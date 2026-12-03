@@ -1,0 +1,10 @@
+node_modules/
+dist/
+generated/
+coverage/
+.vite/
+materials/
+.env
+.env.*
+*.local
+.DS_Store
