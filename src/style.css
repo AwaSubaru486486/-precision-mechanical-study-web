@@ -629,3 +629,114 @@ details[open] {
     }
   }
 }
+.reading aside {
+  position: sticky;
+  top: 24px;
+}
+.reading .drawing {
+  padding: 0;
+  background: #fff;
+  border-color: #b7c5d0;
+}
+.drawing > button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 20px;
+  position: relative;
+  cursor: zoom-in;
+}
+.zoom-icon {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: #193f99;
+  background: #e7edf8;
+}
+.drawing-dialog {
+  width: min(920px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #162f6b;
+  color: var(--ink);
+  background: #fff;
+}
+.drawing-dialog::backdrop {
+  background: #101b34b8;
+}
+.drawing-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.drawing-dialog button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  flex-shrink: 0;
+}
+.reading .drawing-dialog img {
+  display: block;
+  width: auto;
+  max-height: 68dvh;
+  margin: 16px auto;
+  max-width: 100%;
+}
+.reading .drawing-dialog img[src$=".svg"],
+.reading .drawing-dialog img[src^="data:image/svg"] {
+  width: 100%;
+}
+.adjacent {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.equation {
+  border-block: 1px solid #c9d1db;
+  background: #eaf0f6;
+}
+.listing > h1 {
+  font-size: clamp(40px, 6vw, 80px);
+  letter-spacing: -0.035em;
+}
+.listing > .directory {
+  margin-top: 36px;
+}
+.entry:hover {
+  background: #e7ecf3;
+}
+.answer textarea {
+  line-height: 1.8;
+  border-top: 3px solid var(--green);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawing-dialog[open] {
+    animation: enlarge 210ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .drawing-dialog[open]::backdrop {
+    animation: shade-in 180ms ease-out;
+  }
+  @keyframes enlarge {
+    from {
+      opacity: 0.6;
+      transform: translateY(8px) scale(0.96);
+    }
+  }
+  @keyframes shade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

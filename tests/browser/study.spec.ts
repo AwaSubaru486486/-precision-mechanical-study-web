@@ -6,6 +6,13 @@ test("从首页读图、练习，再恢复本机记录", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("link", { name: "开始研读" }).click();
   await expect(page.getByRole("heading", { name: "读图与运算" })).toBeVisible();
+  await page
+    .getByRole("button", { name: /放大图示/ })
+    .first()
+    .click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).not.toBeVisible();
   const slider = page.getByRole("slider", { name: "B 点坐标" });
   await slider.focus();
   await slider.press("Home");

@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { CoordinateBench } from "./CoordinateBench";
 import katex from "katex";
 import "katex/dist/katex.min.css";
@@ -6,6 +7,8 @@ import {
   Check,
   ChevronRight,
   ChevronLeft,
+  Maximize2,
+  X,
 } from "lucide-react";
 import {
   assetUrl,
@@ -17,10 +20,36 @@ import {
 
 type Figure = Extract<ContentBlock, { type: "figure" }>;
 function Diagram({ block }: { block: Figure }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <figure>
-      <img src={assetUrl(block.asset)} alt={block.alt} />
+    <figure className="drawing">
+      <button
+        type="button"
+        aria-label={"放大图示：" + block.alt}
+        onClick={() => dialog.current?.showModal()}
+      >
+        <img src={assetUrl(block.asset)} alt={block.alt} />
+        <span className="zoom-icon">
+          <Maximize2 size={17} />
+        </span>
+      </button>
       {block.caption && <figcaption>{block.caption}</figcaption>}
+      <dialog
+        ref={dialog}
+        aria-label={block.alt}
+        className="drawing-dialog"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+      >
+        <header>
+          <strong>{block.caption ?? block.alt}</strong>
+          <button aria-label="关闭大图" onClick={() => dialog.current?.close()}>
+            <X size={20} />
+          </button>
+        </header>
+        <img src={assetUrl(block.asset)} alt={block.alt} />
+      </dialog>
     </figure>
   );
 }
