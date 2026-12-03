@@ -51,3 +51,31 @@ test("目录撤下章节后旧链接可回到空目录", async ({ page }) => {
   await page.getByRole("link", { name: "返回章节目录" }).click();
   await expect(page.getByText("章节将在教材与课件核对后加入。")).toBeVisible();
 });
+
+test("首页滑台支持分解、拖动、复位与减弱动态效果", async ({ page }) => {
+  await page.goto("./");
+  const bench = page.getByRole("region", { name: "直线滑台 · 坐标示意" });
+  await bench.getByRole("button", { name: "分解视图" }).click();
+  await expect(bench.locator(".carriage-layer")).toHaveClass(/lifted/);
+  const picture = bench.getByRole("img");
+  await picture.scrollIntoViewIfNeeded();
+  const rect = await picture.boundingBox();
+  if (!rect) throw new Error("示意图未显示");
+  const x = rect.x + rect.width / 2,
+    y = rect.y + rect.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - rect.width / 5, y, { steps: 8 });
+  await page.mouse.up();
+  const slider = bench.getByRole("slider");
+  expect(Number(await slider.inputValue())).toBeLessThan(4);
+  await bench.getByRole("button", { name: "复位点 B" }).click();
+  await bench.getByRole("button", { name: "演示行程" }).click();
+  await expect(slider).not.toHaveValue("4");
+  await bench.getByRole("button", { name: "暂停演示" }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await bench.getByRole("button", { name: "复位点 B" }).click();
+  await bench.getByRole("button", { name: "演示行程" }).click();
+  await expect(slider).toHaveValue("-4");
+  await expect(bench.getByRole("button", { name: "演示行程" })).toBeVisible();
+});

@@ -1,15 +1,146 @@
-.bench{color:#f8f5e9;background:#183ea2;overflow:hidden;min-width:0;container-type:inline-size}
-.bench-heading,.bench-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
-.bench-heading{border-bottom:1px solid #ffffff42}.bench-heading h3{font-size:17px;font-family:inherit;font-weight:500}
-.bench button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid #ffffff66;color:inherit;min-height:44px;padding:0 10px}
-.bench button:hover,.bench button[aria-pressed=true]{background:#f1f3e8;color:#193b88}
-.machine{display:block;width:100%;aspect-ratio:600/365;touch-action:pan-y;cursor:ew-resize;user-select:none}
-.bench-grid{color:#ffffff2a}.dimension text{font:17px var(--mono);text-anchor:middle}
-.bench .readout{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;padding:0;margin:0;font-size:12px}
-.bench .readout strong{font:clamp(23px,5.4cqw,39px)/1.1 var(--mono);color:#ffe3a9;white-space:nowrap}
-.bench .readout small{font-size:.46em}.bench-controls{border-top:1px solid #ffffff55;background:#102d74}
-.bench-controls label{flex:1;min-width:0;max-width:50%;font-size:12px}.bench-controls label span{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
-.bench-controls output{font-family:var(--mono)}.bench-controls input{display:block;width:100%;min-height:30px;margin:2px 0 0;accent-color:#ffa76d}
-.bench-controls .reset{width:44px;padding:0}.rail-layer.lifted{transform:translateY(-19px)}.carriage-layer.lifted{transform:translateY(-57px)}
-@media(prefers-reduced-motion:no-preference){.rail-layer,.carriage-layer{transition:transform 440ms cubic-bezier(.23,1,.32,1)}.bench button:active{transform:scale(.96)}}
-@container(max-width:420px){.bench-controls,.bench-heading{padding:10px 12px;gap:9px}.bench-heading h3{font-size:15px}}
+.bench {
+  color: #f8f5e9;
+  background: #183ea2;
+  overflow: hidden;
+  min-width: 0;
+  container-type: inline-size;
+}
+.bench-heading,
+.bench-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+}
+.bench-heading {
+  border-bottom: 1px solid #ffffff42;
+}
+.bench-heading h3 {
+  font-size: 17px;
+  font-family: inherit;
+  font-weight: 500;
+}
+.bench button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid #ffffff66;
+  color: inherit;
+  min-height: 44px;
+  padding: 0 10px;
+}
+.bench button:hover,
+.bench button[aria-pressed="true"] {
+  background: #f1f3e8;
+  color: #193b88;
+}
+.machine {
+  display: block;
+  width: 100%;
+  aspect-ratio: 600/365;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+}
+.bench-grid {
+  color: #ffffff2a;
+}
+.dimension text {
+  font: 17px var(--mono);
+  text-anchor: middle;
+}
+.bench .readout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+}
+.bench .readout strong {
+  font: clamp(23px, 5.4cqw, 39px)/1.1 var(--mono);
+  color: #ffe3a9;
+  white-space: nowrap;
+}
+.bench .readout small {
+  font-size: 0.46em;
+}
+.bench-controls {
+  border-top: 1px solid #ffffff55;
+  background: #102d74;
+}
+.bench-controls label {
+  flex: 1;
+  min-width: 0;
+  max-width: 50%;
+  font-size: 12px;
+}
+.bench-controls label span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.bench-controls output {
+  font-family: var(--mono);
+}
+.bench-controls input {
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  margin: 2px 0 0;
+  accent-color: #ffa76d;
+}
+.bench-controls .reset {
+  width: 44px;
+  padding: 0;
+}
+.rail-layer.lifted {
+  transform: translateY(-19px);
+}
+.carriage-layer.lifted {
+  transform: translateY(-57px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail-layer,
+  .carriage-layer {
+    transition: transform 440ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .bench button:active {
+    transform: scale(0.96);
+  }
+}
+@container (max-width:420px) {
+  .bench-controls,
+  .bench-heading {
+    padding: 10px 12px;
+    gap: 9px;
+  }
+  .bench-heading h3 {
+    font-size: 15px;
+  }
+}
+.bench-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bench .drive {
+  border-color: transparent;
+}
+@container (max-width:375px) {
+  .drive span {
+    display: none;
+  }
+  .bench .drive {
+    width: 44px;
+  }
+  .bench-tools {
+    gap: 2px;
+  }
+}
