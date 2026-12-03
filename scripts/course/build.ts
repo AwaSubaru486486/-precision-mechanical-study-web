@@ -1,0 +1,232 @@
+import { mkdir, mkdtemp, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { z } from "zod";
+import {
+  chapterSource,
+  courseSource,
+  dataVersion,
+  questionSource,
+} from "./contract.ts";
+import type { ChapterData, ContentBlock, CourseCatalog } from "./contract.ts";
+
+async function readSource(root: string, file: string): Promise<Buffer> {
+  const path = join(root, file);
+  try {
+    if (await realpath(path) !== path || !(await stat(path)).isFile()) {
+      throw new Error("expected a regular file without symlinks");
+    }
+    return await readFile(path);
+  } catch (error) {
+    throw new Error(`${file}: ${(error as Error).message}`, { cause: error });
+  }
+}
+
+async function readJson<T extends z.ZodType>(root: string, file: string, schema: T): Promise<z.output<T>> {
+  const buffer = await readSource(root, file);
+  let json: unknown;
+  try {
+    json = JSON.parse(buffer.toString("utf8"));
+  } catch (error) {
+    throw new Error(`${file}: invalid JSON`, { cause: error });
+  }
+
+  const result = schema.safeParse(json);
+  if (!result.success) {
+    const issues = result.error.issues.map((issue) => {
+      const at = issue.path.join(".");
+      return at ? `${at}: ${issue.message}` : issue.message;
+    });
+    throw new Error(`${file}: ${issues.join("; ")}`);
+  }
+  return result.data;
+}
+
+function addUnique<T>(seen: Set<T>, value: T, file: string, label: string): void {
+  if (seen.has(value)) {
+    throw new Error(`${file}: duplicate ${label} "${value}"`);
+  }
+  seen.add(value);
+}
+
+async function compile(source: string, output: string): Promise<CourseCatalog> {
+  const course = await readJson(source, "course.json", courseSource);
+  const catalog: CourseCatalog = {
+    version: dataVersion,
+    title: course.title,
+    editions: course.editions,
+    chapters: [],
+  };
+
+  const editions = new Set<string>();
+  const chapterIds = new Set<string>();
+  const chapterNumbers = new Set<string>();
+  for (const edition of course.editions) {
+    addUnique(editions, edition.id, "course.json", "edition ID");
+  }
+
+  await mkdir(join(output, "chapters"), { recursive: true });
+  for (const chapterId of course.chapters) {
+    addUnique(chapterIds, chapterId, "course.json", "chapter ID");
+    const chapterDirectory = `chapters/${chapterId}`;
+    const chapterFile = `${chapterDirectory}/chapter.json`;
+    const chapter = await readJson(source, chapterFile, chapterSource);
+    if (!editions.has(chapter.editionId)) {
+      throw new Error(`${chapterFile}: unknown edition ID "${chapter.editionId}"`);
+    }
+    addUnique(chapterNumbers, `${chapter.editionId}/${chapter.number}`, chapterFile, "edition/chapter number");
+
+    const assets = new Set<string>();
+    function assetPath(asset: string): string {
+      assets.add(asset);
+      return `assets/${chapterId}/${asset}`;
+    }
+    function mapBlocks<T extends ContentBlock>(blocks: T[]): T[] {
+      return blocks.map((block) => {
+        if (block.type === "figure") {
+          return { ...block, asset: assetPath(block.asset) };
+        }
+        if (block.type === "interaction") {
+          return {
+            ...block,
+            fallback: { ...block.fallback, asset: assetPath(block.fallback.asset) },
+          };
+        }
+        return block;
+      });
+    }
+
+    const sectionIds = new Set<string>();
+    const sections = chapter.sections.map((section) => {
+      addUnique(sectionIds, section.id, chapterFile, "section ID");
+      return { ...section, blocks: mapBlocks(section.blocks) };
+    });
+
+    const questionIds = new Set<string>();
+    const questionNumbers = new Set<string>();
+    const questions: ChapterData["questions"] = [];
+    for (const questionId of chapter.questions) {
+      addUnique(questionIds, questionId, chapterFile, "question ID");
+      const questionFile = `${chapterDirectory}/questions/${questionId}.json`;
+      const question = await readJson(source, questionFile, questionSource);
+      addUnique(questionNumbers, question.number, questionFile, "question number");
+      if (!sectionIds.has(question.sectionId)) {
+        throw new Error(`${questionFile}: unknown section ID "${question.sectionId}"`);
+      }
+      if (question.publication === "reference-only") {
+        questions.push({ ...question, id: questionId });
+      } else {
+        questions.push({
+          ...question,
+          id: questionId,
+          statement: mapBlocks(question.statement),
+          given: question.given && mapBlocks(question.given),
+          hints: mapBlocks(question.hints),
+          solution: mapBlocks(question.solution),
+        });
+      }
+    }
+
+    const file = `chapters/${chapterId}.json`;
+    const chapterData: ChapterData = {
+      version: dataVersion,
+      id: chapterId,
+      editionId: chapter.editionId,
+      number: chapter.number,
+      title: chapter.title,
+      sections,
+      questions,
+    };
+    catalog.chapters.push({
+      id: chapterId,
+      editionId: chapter.editionId,
+      number: chapter.number,
+      title: chapter.title,
+      file,
+      sections: sections.map(({ id, title }) => ({ id, title })),
+      questions: questions.map(({ id, number, sectionId }) => ({ id, number, sectionId })),
+    });
+    await writeJson(join(output, file), chapterData);
+
+    if (assets.size > 0) {
+      const assetDirectory = join(output, "assets", chapterId);
+      await mkdir(assetDirectory, { recursive: true });
+      for (const asset of assets) {
+        const bytes = await readSource(source, `${chapterDirectory}/figures/${asset}`);
+        await writeFile(join(assetDirectory, asset), bytes);
+      }
+    }
+  }
+
+  await writeJson(join(output, "catalog.json"), catalog);
+  return catalog;
+}
+
+function writeJson(file: string, data: unknown) {
+  return writeFile(file, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+}
+
+function within(parent: string, path: string): boolean {
+  const fromParent = relative(parent, path);
+  return fromParent === "" || (!isAbsolute(fromParent) && fromParent !== ".." && !fromParent.startsWith(`..${sep}`));
+}
+
+export async function buildCourse(sourceDirectory: string, outputDirectory: string): Promise<CourseCatalog> {
+  const source = await realpath(sourceDirectory);
+  const requestedOutput = resolve(outputDirectory);
+  const outputParent = dirname(requestedOutput);
+  if (within(source, requestedOutput) || within(requestedOutput, source)) {
+    throw new Error("use disjoint source and output directories");
+  }
+  await mkdir(outputParent, { recursive: true });
+  const output = join(await realpath(outputParent), relative(outputParent, requestedOutput));
+  if (within(source, output) || within(output, source)) {
+    throw new Error("use disjoint source and output directories");
+  }
+
+  const lock = `${output}.lock`;
+  try {
+    await mkdir(lock);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+      throw new Error(`${output}: a course build is already in progress`, { cause: error });
+    }
+    throw error;
+  }
+
+  let staging: string | undefined;
+  let preserveStaging = false;
+  try {
+    staging = await mkdtemp(`${output}.staging-`);
+    const next = join(staging, "next");
+    const previous = join(staging, "previous");
+    const catalog = await compile(source, next);
+
+    let hadPrevious = false;
+    try {
+      await rename(output, previous);
+      hadPrevious = true;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+    try {
+      await rename(next, output);
+    } catch (error) {
+      if (hadPrevious) {
+        try {
+          await rename(previous, output);
+        } catch (restoreError) {
+          preserveStaging = true;
+          throw new AggregateError([error, restoreError], `Previous course data remains at ${previous}`);
+        }
+      }
+      throw error;
+    }
+    return catalog;
+  } finally {
+    try {
+      if (staging && !preserveStaging) await rm(staging, { recursive: true, force: true });
+    } finally {
+      await rm(lock, { recursive: true, force: true });
+    }
+  }
+}

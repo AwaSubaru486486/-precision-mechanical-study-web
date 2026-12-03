@@ -1,0 +1,7 @@
+{
+  "number": "2-1",
+  "sectionId": "sample-section",
+  "publication": "reference-only",
+  "hints": [{ "type": "text", "text": "先统一两个坐标值的单位。" }],
+  "solution": [{ "type": "text", "text": "相减前先换算单位，再取绝对值。" }]
+}

@@ -27,3 +27,19 @@
 两类 JSON 都声明 `version: 1`。前端可用 `CourseCatalog`、`ChapterData` 作为 TypeScript 类型，通过 `import type` 引入。分步提示与解析按数组原顺序展示。前端应支持空课程目录和互动静态回退图，带章节数据的开发样例只用于本机预览和测试。
 
 契约的字段定义见 [contract.ts](../scripts/course/contract.ts)。
+
+## 生成和验证
+
+以下命令使用 Node.js 22.18 或以上版本。
+
+```sh
+npm ci
+npm run typecheck:content
+npm run test:content
+npm run build:content
+npm run build:content:sample
+```
+
+`npm run build:content` 生成 `generated/course/catalog.json` 及其引用文件。站点构建时应只将 `generated/course/` 内的内容作为课程静态资源。只列出并引用的章节、题目和配图会进入产物。校验通过后替换上次产物，撤下章节后旧文件随之清理。
+
+`npm run build:content:sample` 从测试夹具单独生成 `generated/sample/catalog.json`，供前端独立跑通阅读、互动和两种题目展示方式。

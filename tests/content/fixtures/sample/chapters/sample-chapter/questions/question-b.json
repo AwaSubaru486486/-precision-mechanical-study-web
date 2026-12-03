@@ -1,0 +1,15 @@
+{
+  "number": "2-2",
+  "sectionId": "sample-section",
+  "publication": "authorized",
+  "statement": [
+    { "type": "text", "text": "求图中两点的距离。" },
+    { "type": "figure", "asset": "sample-diagram.svg", "alt": "水平线段连接 A、B 两点" }
+  ],
+  "given": [{ "type": "equation", "tex": "x_A = 0,\\quad x_B = 4\\,\\mathrm{mm}" }],
+  "hints": [{ "type": "text", "text": "距离取坐标差的绝对值。" }],
+  "solution": [
+    { "type": "equation", "tex": "d = |4 - 0|\\,\\mathrm{mm} = 4\\,\\mathrm{mm}" },
+    { "type": "text", "text": "距离与两个点的排列顺序无关。" }
+  ]
+}

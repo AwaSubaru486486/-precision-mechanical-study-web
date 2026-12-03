@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "title": "课程数据测试样例",
+  "editions": [
+    { "id": "sample-edition", "title": "示例教材", "edition": "测试版" }
+  ],
+  "chapters": ["sample-chapter"]
+}

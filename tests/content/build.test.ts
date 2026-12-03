@@ -1,0 +1,195 @@
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { buildCourse } from "../../scripts/course/build.ts";
+import type {
+  ChapterData,
+  ChapterSource,
+  CourseCatalog,
+  CourseSource,
+  QuestionSource,
+} from "../../scripts/course/contract.ts";
+
+const sample = fileURLToPath(new URL("./fixtures/sample/", import.meta.url));
+const chapterFile = "chapters/sample-chapter/chapter.json";
+const referenceQuestionFile = "chapters/sample-chapter/questions/question-a.json";
+const authorizedQuestionFile = "chapters/sample-chapter/questions/question-b.json";
+const figureFile = "chapters/sample-chapter/figures/sample-diagram.svg";
+const publishedFigure = "assets/sample-chapter/sample-diagram.svg";
+
+let sandbox: string;
+let source: string;
+let output: string;
+
+async function readJson<T>(directory: string, relativePath: string): Promise<T> {
+  return JSON.parse(await readFile(join(directory, relativePath), "utf8")) as T;
+}
+
+async function writeSource(relativePath: string, value: unknown): Promise<void> {
+  const file = join(source, relativePath);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify(value));
+}
+
+beforeEach(async () => {
+  sandbox = await mkdtemp(join(tmpdir(), "precision-course-test-"));
+  source = join(sandbox, "content");
+  output = join(sandbox, "dist");
+  await cp(sample, source, { recursive: true });
+});
+
+afterEach(async () => {
+  await rm(sandbox, { recursive: true, force: true });
+});
+
+describe("course data build", () => {
+  it("generates a versioned catalog, chapter payloads, and only referenced assets", async () => {
+    await writeFile(join(source, "chapters/sample-chapter/figures/unlisted.svg"), "unlisted");
+    await writeFile(join(source, "private-notes.txt"), "private");
+
+    const catalog = await buildCourse(source, output);
+    expect(await readJson<CourseCatalog>(output, "catalog.json")).toEqual(catalog);
+    expect(catalog).toMatchObject({
+      version: 1,
+      editions: [{ id: "sample-edition", title: "示例教材", edition: "测试版" }],
+      chapters: [{
+        id: "sample-chapter",
+        editionId: "sample-edition",
+        number: 2,
+        file: "chapters/sample-chapter.json",
+        sections: [{ id: "sample-section", title: "读图与运算" }],
+        questions: [
+          { id: "question-b", number: "2-2", sectionId: "sample-section" },
+          { id: "question-a", number: "2-1", sectionId: "sample-section" },
+        ],
+      }],
+    });
+    const chapter = await readJson<ChapterData>(output, catalog.chapters[0].file);
+    expect(chapter).toMatchObject({
+      version: 1,
+      id: "sample-chapter",
+      editionId: "sample-edition",
+      sections: [{
+        id: "sample-section",
+        blocks: [
+          { type: "text" },
+          { type: "equation" },
+          { type: "figure", asset: publishedFigure },
+          {
+            type: "interaction",
+            component: "distance-demo",
+            parameters: { start: 0, end: 4 },
+            fallback: { asset: publishedFigure },
+          },
+        ],
+      }],
+    });
+    const [authorized, reference] = chapter.questions;
+    expect(authorized).toMatchObject({
+      id: "question-b",
+      publication: "authorized",
+      statement: [{ type: "text" }, { type: "figure", asset: publishedFigure }],
+    });
+    expect(reference).toEqual({
+      ...await readJson<QuestionSource>(source, referenceQuestionFile),
+      id: "question-a",
+    });
+    expect(await readFile(join(output, publishedFigure))).toEqual(
+      await readFile(join(source, figureFile)),
+    );
+    expect(await readdir(join(output, "assets/sample-chapter"))).toEqual(["sample-diagram.svg"]);
+    await expect(readFile(join(output, "private-notes.txt"))).rejects.toMatchObject({ code: "ENOENT" });
+  });
+
+  it("adds, reorders, and withdraws chapters while keeping retained IDs stable", async () => {
+    const course = await readJson<CourseSource>(source, "course.json");
+    const initial = await buildCourse(source, output);
+    const extraChapter: ChapterSource = {
+      editionId: "sample-edition",
+      number: 5,
+      title: "新增测试章节",
+      sections: [{
+        id: "extra-section",
+        title: "新增一节",
+        blocks: [{ type: "text", text: "供测试章节变化。" }],
+      }],
+      questions: [],
+    };
+    await writeSource("chapters/extra-chapter/chapter.json", extraChapter);
+    await writeSource("course.json", { ...course, chapters: ["sample-chapter", "extra-chapter"] });
+    const added = await buildCourse(source, output);
+    expect(added.chapters.map(({ id }) => id)).toEqual(["sample-chapter", "extra-chapter"]);
+
+    await writeSource("course.json", { ...course, chapters: ["extra-chapter", "sample-chapter"] });
+    const reordered = await buildCourse(source, output);
+    expect(reordered.chapters.map(({ id }) => id)).toEqual(["extra-chapter", "sample-chapter"]);
+    expect(reordered.chapters[1]).toEqual(initial.chapters[0]);
+
+    await writeSource("course.json", { ...course, chapters: ["extra-chapter"] });
+    const restricted = await buildCourse(source, output);
+    expect(restricted.chapters).toEqual([reordered.chapters[0]]);
+    expect(await readdir(join(output, "chapters"))).toEqual(["extra-chapter.json"]);
+    await expect(readFile(join(output, publishedFigure))).rejects.toMatchObject({ code: "ENOENT" });
+  });
+
+  it.each([
+    {
+      label: "full statement",
+      invalid: { statement: [{ type: "text", text: "测试题干" }] },
+    },
+    {
+      label: "figure in the solution",
+      invalid: { solution: [{ type: "figure", asset: "sample-diagram.svg", alt: "测试配图" }] },
+    },
+  ])("rejects a reference-only exercise containing a $label", async ({ invalid }) => {
+    const exercise = await readJson<QuestionSource>(source, referenceQuestionFile);
+    await writeSource(referenceQuestionFile, { ...exercise, ...invalid });
+
+    await expect(buildCourse(source, output)).rejects.toThrow(referenceQuestionFile);
+  });
+
+  it("locates a duplicate chapter ID in the catalog", async () => {
+    const course = await readJson<CourseSource>(source, "course.json");
+    await writeSource("course.json", { ...course, chapters: ["sample-chapter", "sample-chapter"] });
+
+    await expect(buildCourse(source, output)).rejects.toThrow("course.json");
+  });
+
+  it("locates a duplicate exercise number", async () => {
+    const exercise = await readJson<QuestionSource>(source, authorizedQuestionFile);
+    await writeSource(authorizedQuestionFile, { ...exercise, number: "2-1" });
+
+    await expect(buildCourse(source, output)).rejects.toThrow(/question-(a|b)\.json/);
+  });
+
+  it("locates an exercise that refers to a deleted section", async () => {
+    const exercise = await readJson<QuestionSource>(source, referenceQuestionFile);
+    await writeSource(referenceQuestionFile, { ...exercise, sectionId: "removed-section" });
+
+    await expect(buildCourse(source, output)).rejects.toThrow(referenceQuestionFile);
+  });
+
+  it("reports a missing figure and retains the preceding successful build", async () => {
+    await buildCourse(source, output);
+    const catalogBefore = await readFile(join(output, "catalog.json"));
+    const chapterBefore = await readFile(join(output, "chapters/sample-chapter.json"));
+    const figureBefore = await readFile(join(output, publishedFigure));
+    await rm(join(source, figureFile));
+
+    await expect(buildCourse(source, output)).rejects.toThrow("sample-diagram.svg");
+    expect(await readFile(join(output, "catalog.json"))).toEqual(catalogBefore);
+    expect(await readFile(join(output, "chapters/sample-chapter.json"))).toEqual(chapterBefore);
+    expect(await readFile(join(output, publishedFigure))).toEqual(figureBefore);
+  });
+
+  it("rejects figure links outside the public source tree", async () => {
+    const privateFigure = join(sandbox, "private.svg");
+    await writeFile(privateFigure, "<svg/>");
+    await rm(join(source, figureFile));
+    await symlink(privateFigure, join(source, figureFile));
+
+    await expect(buildCourse(source, output)).rejects.toThrow("sample-diagram.svg");
+  });
+});

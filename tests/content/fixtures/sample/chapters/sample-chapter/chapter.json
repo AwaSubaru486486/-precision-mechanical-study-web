@@ -1,0 +1,32 @@
+{
+  "editionId": "sample-edition",
+  "number": 2,
+  "title": "示例章节",
+  "sections": [
+    {
+      "id": "sample-section",
+      "title": "读图与运算",
+      "blocks": [
+        { "type": "text", "text": "点 A 到点 B 的距离为 4 mm。" },
+        { "type": "equation", "tex": "d = |x_B - x_A|" },
+        {
+          "type": "figure",
+          "asset": "sample-diagram.svg",
+          "alt": "水平线段连接 A、B 两点"
+        },
+        {
+          "type": "interaction",
+          "component": "distance-demo",
+          "title": "改变点 B 的位置",
+          "parameters": { "start": 0, "end": 4 },
+          "fallback": {
+            "type": "figure",
+            "asset": "sample-diagram.svg",
+            "alt": "水平线段连接 A、B 两点"
+          }
+        }
+      ]
+    }
+  ],
+  "questions": ["question-b", "question-a"]
+}
