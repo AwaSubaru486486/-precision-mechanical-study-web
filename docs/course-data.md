@@ -24,7 +24,7 @@
 
 生成目录的入口是 `catalog.json`。按目录里的章节顺序构建导航，由每一章的 `file` 按需读取章节详情。路径均相对生成目录，同样适用于 GitHub Pages 的项目子路径。配图 `asset` 在构建后转换为相对生成目录的路径。前端应以站点配置的部署基路径解析课程入口，再以课程入口为基准解析章节和图片。
 
-两类 JSON 都声明 `version: 1`。前端可用 `CourseCatalog`、`ChapterData` 作为 TypeScript 类型，通过 `import type` 引入。分步提示与解析按数组原顺序展示。前端应支持空课程目录和互动静态回退图，带章节数据的开发样例只用于本机预览和测试。
+两类 JSON 都声明 `version: 1`。前端可用 `CourseCatalog`、`ChapterData` 作为 TypeScript 类型，通过 `import type` 引入。分步提示与解析按数组原顺序展示。前端应支持空课程目录和互动静态回退图，带章节数据的合成样例用于开发测试和本次获准发布的试用版。
 
 契约的字段定义见 [contract.ts](../scripts/course/contract.ts)。
 
