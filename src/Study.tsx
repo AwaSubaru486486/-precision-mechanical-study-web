@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { CoordinateBench } from "./CoordinateBench";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import {
@@ -6,7 +6,6 @@ import {
   Check,
   ChevronRight,
   ChevronLeft,
-  RotateCcw,
 } from "lucide-react";
 import {
   assetUrl,
@@ -23,54 +22,6 @@ function Diagram({ block }: { block: Figure }) {
       <img src={assetUrl(block.asset)} alt={block.alt} />
       {block.caption && <figcaption>{block.caption}</figcaption>}
     </figure>
-  );
-}
-
-function Measure({
-  start,
-  end,
-  title,
-}: {
-  start: number;
-  end: number;
-  title: string;
-}) {
-  const [position, setPosition] = useState(end);
-  const span = Math.max(Math.abs(end - start), 1);
-  const min = start - span,
-    max = start + span;
-  const percent = ((position - min) / (max - min)) * 100;
-  return (
-    <div className="instrument">
-      <header>
-        <h3>{title}</h3>
-        <button aria-label="复位点 B" onClick={() => setPosition(end)}>
-          <RotateCcw size={17} />
-        </button>
-      </header>
-      <div className="scale">
-        <i className="origin">A</i>
-        <b style={{ left: percent + "%" }}>B</b>
-      </div>
-      <label>
-        B 点坐标 <output>{position.toFixed(2)} mm</output>
-        <input
-          aria-label="B 点坐标"
-          type="range"
-          min={min}
-          max={max}
-          step={span / 100}
-          value={position}
-          onChange={(event) => setPosition(Number(event.target.value))}
-        />
-      </label>
-      <div className="readout">
-        AB 距离{" "}
-        <strong>
-          {Math.abs(position - start).toFixed(2)} <small>mm</small>
-        </strong>
-      </div>
-    </div>
   );
 }
 
@@ -102,7 +53,7 @@ export function Blocks({ items }: { items: ContentBlock[] }) {
             return block.component === "distance-demo" &&
               typeof start === "number" &&
               typeof end === "number" ? (
-              <Measure
+              <CoordinateBench
                 key={index}
                 start={start}
                 end={end}
