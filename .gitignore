@@ -9,3 +9,7 @@ materials/
 *.local
 .DS_Store
 dist-sample/
+
+test-results/
+playwright-report/
+.browser-build/

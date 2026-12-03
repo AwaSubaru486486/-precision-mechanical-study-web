@@ -13,3 +13,16 @@
 在独立 Git worktree 的工作分支开发。每完成一项可验证的改动，运行相关检查，提交该项改动并推送工作分支。正式发布由站点所有者确认，发布分支使用 `main`。
 
 GitHub Actions 在分支推送和拉取请求时执行内容校验、类型检查、测试和构建。正式发布工作流由站点集成阶段接入。
+
+## 运行前端
+
+使用 Node.js 22.18 或以上版本。安装依赖后，选择对应的课程目录启动本地预览。
+
+```sh
+npm ci
+npm run dev:sample
+```
+
+`npm run dev:sample` 载入合成样例，可试读、操作量尺和记录解题步骤。`npm run dev` 载入已核实的正式课程。样例与正式课程使用独立的浏览器存储。正式构建使用 `npm run build`，通过 `VITE_BASE_PATH` 设置部署子路径，构建结果在 `dist/`。
+
+`npm test` 运行内容与前端组件测试。`npm run test:browser` 在项目子路径下构建样例，并通过桌面和手机视窗走完整个学习流程。运行前使用 `npx playwright install chromium`，或将 `CHROMIUM_PATH` 指向已安装的 Chromium。首页量具封面为生成图像，教学图解由课程数据单独提供。

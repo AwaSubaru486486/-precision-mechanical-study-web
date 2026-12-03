@@ -1,4 +1,4 @@
-name: Check course data
+name: Check learning site
 
 on:
   push:
@@ -19,7 +19,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run typecheck:content
-      - run: npm run test:content
-      - run: npm run build:content
-      - run: npm run build:content:sample
+      - run: npm test
+      - run: npm run build
+      - name: Exercise sample site on desktop and mobile
+        run: npm run test:browser
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
