@@ -17,7 +17,7 @@ import {
   type CourseCatalog,
 } from "./data";
 import { Study, Missing, readingPath, exercisePath } from "./Study";
-import cover from "./assets/micrometer.webp";
+import { CoordinateBench } from "./CoordinateBench";
 
 function useFile<T extends CourseCatalog | ChapterData>(path?: string) {
   const [result, setResult] = useState<{
@@ -184,21 +184,16 @@ function App() {
         <section className="cover">
           <div className="wrap spread">
             <div className="cover-type">
-              <h1>
-                精密机械
-                <br />
-                设计<span>（上）</span>
+              <h1 aria-label="精密机械设计（上）">
+                <span className="title-line">精密机械</span>
+                <span className="title-line">
+                  设计<i>上册</i>
+                </span>
               </h1>
               <div className="translation" lang="en">
                 Precision Mechanical Design
               </div>
-              <p>
-                {sample
-                  ? "试读「" +
-                    (first?.title ?? "课程样例") +
-                    "」，在图上改变参数，再用一道练习检验理解。"
-                  : "按章节研读机构、公式与图解，随手记下解题过程。"}
-              </p>
+              <p>拖动滑块，看坐标与距离如何变化。</p>
               <a
                 className="action"
                 href={"#" + (last?.path ?? first?.path ?? "library")}
@@ -207,9 +202,7 @@ function App() {
                 <ArrowRight size={18} />
               </a>
             </div>
-            <div className="cover-image">
-              <img src={cover} alt="" fetchPriority="high" />
-            </div>
+            <CoordinateBench title="直线滑台 · 坐标示意" />
           </div>
         </section>
         <div className="wrap dashboard">
@@ -236,7 +229,7 @@ function App() {
     );
   else if (route === "library")
     body = (
-      <main id="main" className="wrap listing">
+      <main key={route} id="main" className="wrap listing">
         <h1>章节目录</h1>
         <p>
           {chapters.length} 章 · {lessons.length} 个小节
@@ -246,7 +239,7 @@ function App() {
     );
   else if (route === "exercises")
     body = (
-      <main id="main" className="wrap listing">
+      <main key={route} id="main" className="wrap listing">
         <h1>习题册</h1>
         <p>共 {exercises.length} 道习题</p>
         {chapters

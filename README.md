@@ -25,4 +25,4 @@ npm run dev:sample
 
 `npm run dev:sample` 载入合成样例，可试读、操作量尺和记录解题步骤。`npm run dev` 载入已核实的正式课程。样例与正式课程使用独立的浏览器存储。正式构建使用 `npm run build`，通过 `VITE_BASE_PATH` 设置部署子路径，构建结果在 `dist/`。
 
-`npm test` 运行内容与前端组件测试。`npm run test:browser` 在项目子路径下构建样例，并通过桌面和手机视窗走完整个学习流程。运行前使用 `npx playwright install chromium`，或将 `CHROMIUM_PATH` 指向已安装的 Chromium。首页量具封面为生成图像，教学图解由课程数据单独提供。
+`npm test` 运行内容与前端组件测试。`npm run test:browser` 在项目子路径下构建样例，并通过桌面和手机视窗走完整个学习流程。运行前使用 `npx playwright install chromium`，或将 `CHROMIUM_PATH` 指向已安装的 Chromium。首页提供可拖动、可分解的直线滑台坐标示意。课程图解与课本、课件分开核验。
