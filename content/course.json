@@ -1,6 +1,14 @@
 {
   "version": 1,
   "title": "精密机械设计",
-  "editions": [],
-  "chapters": []
+  "editions": [
+    {
+      "id": "qiu-2",
+      "title": "精密机械设计基础",
+      "edition": "第 2 版 · 裘祖荣主编"
+    }
+  ],
+  "chapters": [
+    "introduction"
+  ]
 }
