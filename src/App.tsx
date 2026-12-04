@@ -82,6 +82,20 @@ function App() {
   const navigation = useStudyRoute(catalog);
   const { route, from, chapterState, origin } = navigation;
   const surface = useRef<HTMLDivElement>(null);
+  const edges = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const overlay = edges.current!;
+    const mast = document.querySelector(".mast")!;
+    const footer = document.querySelector("footer")!;
+    const observer = new IntersectionObserver(entries => {
+      for (const item of entries) {
+        overlay.toggleAttribute(item.target === mast ? "data-above" : "data-below", !item.isIntersecting);
+      }
+    });
+    observer.observe(mast);
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
   const focused = useRef<typeof navigation>();
   const [progress, setProgress] = useState(loadProgress);
   const [memoryOnly, setMemoryOnly] = useState(false);
@@ -306,6 +320,7 @@ function App() {
         </span>
         {sample && <span>试用样例 · 合成数据</span>}
       </footer>
+      <div ref={edges} className="scroll-edges" aria-hidden="true" />
     </>
   );
 }

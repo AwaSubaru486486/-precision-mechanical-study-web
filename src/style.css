@@ -743,3 +743,17 @@ details[open] {
     }
   }
 }
+
+/* A narrow veil at the viewport boundary leaves the reading column at full contrast. */
+.scroll-edges { pointer-events: none; position: fixed; inset: 0; z-index: 2; }
+.scroll-edges::before, .scroll-edges::after {
+  content: ""; position: absolute; inset-inline: 0; height: clamp(12px, 2.5vh, 24px);
+  background: linear-gradient(to bottom, var(--paper), transparent);
+  opacity: 0;
+}
+.scroll-edges::before { top: 0; }
+.scroll-edges::after { bottom: 0; transform: rotate(180deg); }
+.scroll-edges[data-above]::before, .scroll-edges[data-below]::after { opacity: .46; }
+@media print, (prefers-reduced-motion: reduce), (forced-colors: active), (prefers-contrast: more) {
+  .scroll-edges { display: none; }
+}
