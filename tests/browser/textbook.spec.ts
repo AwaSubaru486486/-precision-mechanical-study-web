@@ -176,3 +176,22 @@ test("点击小节后焦点跟随标题，上下节可往返，减少动态时�
   await expect(title).toHaveText("力的性质");
   await expect(page.locator("article")).toHaveCSS("animation-name", "none");
 });
+
+test("从主导航到目录再到正文，标题跨页移动且读入章节时保留目录", async ({ page }) => {
+  await page.goto("./");
+  const animation = () => page.locator("h1 .route-title").evaluate(el =>
+    el.getAnimations().some(a => a.id === "directory-title-arrives"));
+  await page.getByRole("navigation", { name: "主导航" }).getByText("章节目录").click();
+  await expect(page.locator(".listing h1")).toHaveText("章节目录");
+  expect(await animation()).toBe(true);
+  let resume!: () => void;
+  const gate = new Promise<void>(resolve => { resume = resolve; });
+  await page.route("**/chapters/statics.json", async route => { await gate; await route.continue(); });
+  const enter = page.locator('a[href="#read/statics/rigid-body"]');
+  await enter.click();
+  await expect(enter).toHaveAttribute("data-opening", "");
+  await expect(page.locator(".listing h1")).toBeVisible();
+  resume();
+  await expect(page.locator(".reading h1")).toHaveText("刚体的概念");
+  expect(await animation()).toBe(true);
+});

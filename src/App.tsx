@@ -18,6 +18,7 @@ import {
   type CourseCatalog,
 } from "./data";
 import { Study, Missing, readingPath, exercisePath } from "./Study";
+import { useStudyRoute } from "./useStudyRoute";
 import { ChapterReview } from "./ChapterReview";
 import { AssemblyHero } from "./assembly/AssemblyHero";
 
@@ -41,7 +42,6 @@ function useFile<T extends CourseCatalog | ChapterData>(path?: string) {
   }, [path]);
   return result?.file === path ? result : undefined;
 }
-const locationPath = () => window.location.hash.slice(1) || "home";
 const sample = import.meta.env.MODE === "sample";
 function Header({ page }: { page: string }) {
   return (
@@ -77,33 +77,23 @@ function Header({ page }: { page: string }) {
   );
 }
 function App() {
-  const [navigation, setNavigation] = useState(() => ({ route: locationPath(), from: "" }));
-  const { route, from } = navigation;
+  const catalogState = useFile<CourseCatalog>("catalog.json");
+  const catalog = catalogState?.value;
+  const navigation = useStudyRoute(catalog);
+  const { route, from, chapterState, origin } = navigation;
   const surface = useRef<HTMLDivElement>(null);
   const focused = useRef<typeof navigation>();
   const [progress, setProgress] = useState(loadProgress);
   const [memoryOnly, setMemoryOnly] = useState(false);
   useEffect(() => {
-    const change = () => {
-      const next = locationPath();
-      setNavigation(current => ({ route: next, from: current.route }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-    };
-    window.addEventListener("hashchange", change);
-    return () => window.removeEventListener("hashchange", change);
-  }, []);
-  useEffect(() => {
     setMemoryOnly(!saveProgress(progress));
   }, [progress]);
   const [page, cid, id, extra] = route.split("/");
-  const catalogState = useFile<CourseCatalog>("catalog.json");
-  const catalog = catalogState?.value;
   const chapters = catalog?.chapters ?? [];
   const detail = page === "read" || page === "exercise";
   const chapter = chapters.find((c) => c.id === cid);
   const reviewPage = route === "review/" + cid;
   const fetchChapter = detail || reviewPage;
-  const chapterState = useFile<ChapterData>(fetchChapter ? chapter?.file : undefined);
   const lessons = chapters.flatMap((c) =>
     c.sections.map((s) => ({ ...s, ch: c, path: readingPath(c.id, s.id) })),
   );
@@ -135,11 +125,22 @@ function App() {
     if (!from || focused.current === navigation) return;
     const heading = surface.current?.querySelector("main h1");
     if (heading instanceof HTMLElement) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const label = heading.querySelector<HTMLElement>(".route-title");
+      if (label && origin && origin.text === label.textContent?.trim() &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const rect = label.getBoundingClientRect();
+        const scale = origin.fontSize / parseFloat(getComputedStyle(label).fontSize);
+        label.animate([
+          { transform: `translate(${origin.x - rect.left}px, ${origin.y - rect.top}px) scale(${scale})` },
+          { transform: "none" },
+        ], { id: "directory-title-arrives", duration: 480, easing: "cubic-bezier(.22,.75,.22,1)" });
+      }
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
       focused.current = navigation;
     }
-  }, [navigation, from, chapterState, catalogState]);
+  }, [navigation, from, origin, chapterState, catalogState]);
   const finished = lessons.filter(
     (s) => progress.completed[s.ch.id + "/" + s.id],
   ).length;
@@ -237,7 +238,7 @@ function App() {
   else if (route === "library")
     body = (
       <main key={route} id="main" className="wrap listing">
-        <h1>章节目录</h1>
+        <h1><span className="route-title">章节目录</span></h1>
         <p>
           已收录 {lessons.length} 个小节
         </p>
@@ -247,7 +248,7 @@ function App() {
   else if (route === "exercises")
     body = (
       <main key={route} id="main" className="wrap listing">
-        <h1>习题册</h1>
+        <h1><span className="route-title">习题册</span></h1>
         <p>共 {exercises.length} 道习题</p>
         {chapters
           .filter((c) => c.questions.length)

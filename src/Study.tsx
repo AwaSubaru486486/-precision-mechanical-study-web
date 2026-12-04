@@ -197,7 +197,7 @@ export function Study({
           {edition}　/　{chapterLabel(data)}
           {textbookPages && "　·　" + textbookPages}
         </div>
-        <h1>{question ? "习题 " + question.number : section.title}</h1>
+        <h1><span className="route-title">{question ? "习题 " + question.number : section.title}</span></h1>
         {question ? (
           <>
             {question.publication === "authorized" ? (

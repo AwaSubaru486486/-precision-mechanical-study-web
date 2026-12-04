@@ -9,7 +9,7 @@ export function ChapterReview({ chapter, review }: {
   return <main id="main" className="wrap chapter-review">
     <a className="review-back" href="#library"><ChevronLeft size={16}/>章节目录</a>
     <article>
-      <header className="review-head"><p>{chapterLabel(chapter, true)}</p><h1>章末复习</h1>
+      <header className="review-head"><p>{chapterLabel(chapter, true)}</p><h1><span className="route-title">章末复习</span></h1>
         <div><InlineMath text={review.overview}/></div>
       </header>
       <section className="review-roadmap" aria-labelledby="review-map"><h2 id="review-map">知识脉络</h2>
