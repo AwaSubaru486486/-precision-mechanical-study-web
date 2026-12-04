@@ -57,3 +57,17 @@
   .assembly-pin { position: relative; top: 0 !important; }
   .assembly-hint { display: none; }
 }
+/* Reserve the tallest caption so changing pose cannot shift the scroll endpoint. */
+.assembly-caption { display: grid; }
+.assembly-caption > div { grid-area: 1/1; visibility: hidden; }
+.assembly-caption > [data-active] { visibility: visible; }
+@media (orientation: landscape) and (max-height: 540px) {
+  .assembly-pin { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 4%; padding-block: 8px 28px; }
+  .assembly-intro h1 { font-size: clamp(29px, 5.6vw, 56px); }
+  .assembly-hint { margin-top: 10px; }
+  .assembly-translation { font-size: 20px; margin-top: 6px; }
+  .assembly-window { height: clamp(110px, calc(100svh - 197px), 305px); aspect-ratio: auto; }
+  .assembly-figure figcaption { padding: 4px 0; }
+  .assembly-controls { padding-top: 4px; }
+  .assembly-skip { bottom: 0; min-height: 28px; }
+}

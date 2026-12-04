@@ -106,3 +106,24 @@ test("模型文件无法加载时仍能比较装配与展开图", async ({ page 
   await page.getByRole("link", { name: "开始研读" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("读图与运算");
 });
+
+test("横屏后仍可展开到终点，往返各阶段时图框保持在视口", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  const slider = page.getByRole("slider", { name: "拆解进度" });
+  await slider.waitFor();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await slider.press("End");
+  await expect(slider).toHaveValue("100");
+  const panel = page.locator(".assembly-pin");
+  await page.evaluate(() => document.fonts.ready);
+  const height = await panel.evaluate(el => el.clientHeight);
+  for (const key of ["Home", "End"]) {
+    await slider.press(key);
+    await expect(slider).toHaveValue(key === "Home" ? "0" : "100");
+    expect(await panel.evaluate(el => el.clientHeight)).toBe(height);
+    const rect = await page.locator(".assembly-window").boundingBox();
+    expect(rect!.y).toBeGreaterThanOrEqual(0);
+    expect(rect!.y + rect!.height).toBeLessThanOrEqual(390);
+  }
+});

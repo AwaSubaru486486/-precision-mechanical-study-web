@@ -19,8 +19,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   const canvas = useRef<HTMLCanvasElement>(null);
   const scrubber = useRef<HTMLInputElement>(null);
   const percent = useRef<HTMLOutputElement>(null);
-  const caption = useRef<HTMLParagraphElement>(null);
-  const title = useRef<HTMLElement>(null);
+  const captions = useRef<HTMLDivElement>(null);
   const poster = useRef<HTMLImageElement>(null);
   useEffect(() => {
     const section = track.current!, panel = pin.current!, surface = canvas.current!;
@@ -36,9 +35,9 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       progress = next;
       const index = next < 26 ? 0 : next < 73 ? 1 : 2;
       if (pose !== index) {
+        captions.current!.children[pose]?.removeAttribute("data-active");
+        captions.current!.children[index].setAttribute("data-active", "");
         pose = index;
-        title.current!.textContent = poses[index].title;
-        caption.current!.textContent = poses[index].text;
         if (!stage) poster.current!.src = poses[index].image;
       }
       slider.value = String(next);
@@ -50,11 +49,14 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       if (preference.matches) return display(progress / 100, redraw);
       display(scrollFraction(), redraw);
     }
-    function geometry() {
+    function measureTrack() {
       const offset = Math.min(0, window.innerHeight - panel.offsetHeight);
       panel.style.top = offset + "px";
       top = section.getBoundingClientRect().top + window.scrollY - offset;
       distance = Math.max(1, section.clientHeight - panel.offsetHeight);
+    }
+    function geometry() {
+      measureTrack();
       follow(true);
     }
     function queue() {
@@ -63,7 +65,11 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     }
     function input() {
       const value = Number(slider.value) / 100;
-      if (!preference.matches) window.scrollTo({ top: top + value * distance, behavior: "instant" });
+      if (!preference.matches) {
+        // An orientation or font change can precede the resize observer by a frame.
+        measureTrack();
+        window.scrollTo({ top: top + value * distance, behavior: "instant" });
+      }
       display(value);
     }
     function preferenceChange() {
@@ -126,7 +132,11 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
           <canvas ref={canvas} aria-hidden="true" />
         </div>
         <div className="assembly-controls">
-          <div className="assembly-caption"><strong ref={title}>{poses[0].title}</strong><p ref={caption}>{poses[0].text}</p></div>
+          <div className="assembly-caption" ref={captions}>
+            {poses.map((pose, index) => <div key={pose.title} data-active={index === 0 ? "" : undefined}>
+              <strong>{pose.title}</strong><p>{pose.text}</p>
+            </div>)}
+          </div>
           <div className="assembly-scrub">
             <label htmlFor="stage-scrub">拆解进度</label>
             <input id="stage-scrub" type="range" min="0" max="100" step="1" defaultValue="0" ref={scrubber}/>
