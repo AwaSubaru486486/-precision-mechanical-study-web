@@ -73,7 +73,9 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
     if (!editions.has(chapter.editionId)) {
       throw new Error(`${chapterFile}: unknown edition ID "${chapter.editionId}"`);
     }
-    addUnique(chapterNumbers, `${chapter.editionId}/${chapter.number}`, chapterFile, "edition/chapter number");
+    if (chapter.number !== null) {
+      addUnique(chapterNumbers, `${chapter.editionId}/${chapter.number}`, chapterFile, "edition/chapter number");
+    }
 
     const assets = new Set<string>();
     function assetPath(asset: string): string {

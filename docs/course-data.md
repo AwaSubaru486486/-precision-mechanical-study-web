@@ -2,7 +2,7 @@
 
 ## 编辑入口
 
-- `content/course.json` 保存课程名称、教材版本和发布目录。`chapters` 数组按教材目录顺序列出已核实并可公开的章节。章号沿用教材编号。
+- `content/course.json` 保存课程名称、教材版本和发布目录。`chapters` 数组按教材目录顺序列出已核实并可公开的章节。章号沿用教材编号。绪论等无编号条目的 `number` 为 `null`。
 - `content/chapters/<chapter-id>/chapter.json` 保存教材版本标识、章号、章名、有序小节和有序题目 ID。小节包含标题、可选教材页码和内容块。
 - `content/chapters/<chapter-id>/questions/<question-id>.json` 对应一道题，通过 `sectionId` 关联本章小节。题目位置由教材版本、章号和题号定位。
 - `content/chapters/<chapter-id>/figures/` 保存本站可发布的配图。图的文件名使用小写字母、数字和连字符。

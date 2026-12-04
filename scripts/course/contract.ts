@@ -51,7 +51,7 @@ const section = z.strictObject({
 
 export const chapterSource = z.strictObject({
   editionId: id,
-  number: z.number().int().positive(),
+  number: z.number().int().positive().nullable(),
   title: nonEmpty,
   sections: z.array(section).min(1),
   questions: z.array(id),
@@ -87,7 +87,7 @@ export type ContentBlock = z.infer<typeof contentBlock>;
 export interface ChapterSummary {
   id: string;
   editionId: string;
-  number: number;
+  number: number | null;
   title: string;
   file: string;
   sections: Array<{ id: string; title: string }>;
@@ -105,7 +105,7 @@ export interface ChapterData {
   version: typeof dataVersion;
   id: string;
   editionId: string;
-  number: number;
+  number: number | null;
   title: string;
   sections: ChapterSource["sections"];
   questions: Array<QuestionSource & { id: string }>;

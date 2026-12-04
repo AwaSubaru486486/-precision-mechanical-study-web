@@ -134,6 +134,29 @@ describe("course data build", () => {
     await expect(readFile(join(output, publishedFigure))).rejects.toMatchObject({ code: "ENOENT" });
   });
 
+  it("keeps an unnumbered introduction before the first indexed chapter", async () => {
+    const course = await readJson<CourseSource>(source, "course.json");
+    const sampleChapter = await readJson<ChapterSource>(source, chapterFile);
+    await writeSource("course.json", { ...course, chapters: ["introduction", ...course.chapters] });
+    await writeSource("chapters/introduction/chapter.json", {
+      ...sampleChapter,
+      number: null,
+      title: "绪论",
+      sections: [{ id: "overview", title: "课程概览", blocks: [{ type: "text", text: "导读" }] }],
+      questions: [],
+    });
+
+    const catalog = await buildCourse(source, output);
+    expect(catalog.chapters.map(({ id, number }) => ({ id, number }))).toEqual([
+      { id: "introduction", number: null },
+      { id: "sample-chapter", number: 2 },
+    ]);
+    expect(await readJson<ChapterData>(output, catalog.chapters[0].file)).toMatchObject({
+      title: "绪论",
+      number: null,
+    });
+  });
+
   it.each([
     {
       label: "full statement",
