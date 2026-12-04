@@ -19,12 +19,18 @@
 
 | `type` | 数据 |
 | --- | --- |
-| `text` | `text` 为纯文本。 |
+| `text` | `text` 为文字，可用 `$...$` 包裹行内 TeX 公式。 |
+| `heading` | `text` 为小节内的讲解标题，用于划分知识点。 |
+| `comparison` | `title` 为对照表标题，`columns` 是两个列名，`rows` 是每行两个单元格的数组，单元格支持行内公式。 |
 | `equation` | `tex` 为公式的 TeX 表达式，省略外层定界符。 |
 | `figure` | `asset` 为同章配图文件名，`alt` 为替代文本，`caption` 为可选图注。 |
 | `interaction` | `component` 标识前端互动组件，`title` 是展示标题，`parameters` 是组件约定的 JSON 参数，`fallback` 是同内容的静态图。加入互动时须一起约定和测试对应组件的参数及运动关系。 |
 
 每道题包含题号 `number`、小节 ID `sectionId`、提示 `hints` 和解析 `solution`。授权已确认时用 `publication: "authorized"`，在 `statement` 中排版题干，可在 `given` 单独列出已知条件。授权待确认时用 `publication: "reference-only"`，提示和解析限原创文字与公式。构建会校验字段与引用，授权及公式、机构和尺寸的正确性由人工对照资料核实。
+
+已授权原题保留教材原文、符号和单位；重绘图逐项保留原图的尺寸、作用点、方向及标注。题干与原图存在差异时记录差异，不自行改写题意。题干和配图在作答前完整呈现，提示与解析按需展开。
+
+小节可包含 `learning`：`goal` 是学习目标，`keyIdea` 是核心理解，`summary` 是小结条目；`check` 包含原创自测的 `question`、三个 `options`、从 0 开始的正确选项索引 `correct` 和反馈 `explanation`。已有小节不必提供这些字段。新增正式小节应配齐学习目标、小结和自测，并按知识点选择图解、对照表或互动，不机械地给每节堆同样的内容块。目录会读取 `goal`；自测选择只保存在当前页面，学习完成状态仍保存在当前设备。
 
 ## 前端读取方式
 

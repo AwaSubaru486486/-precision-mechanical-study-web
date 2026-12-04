@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="title">
+<title id="title">静摩擦的质点平衡模型，四力共点</title>
+<defs><marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#213d59"/></marker></defs>
+<rect width="600" height="300" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="26" fill="#213d59">
+<g stroke-width="3" fill="none" marker-end="url(#force)">
+<path d="M300 178H452" stroke="#a64727"/><path d="M300 178H148" stroke="#287767"/>
+<path d="M300 178V54" stroke="#287767"/><path d="M300 178V270" stroke="#a64727"/>
+</g>
+<circle cx="300" cy="178" r="7" fill="#213d59"/>
+<text x="461" y="182" fill="#a64727">F</text>
+<text x="114" y="182" fill="#287767">F<tspan baseline-shift="sub" font-size="14">f</tspan></text>
+<text x="317" y="67" fill="#287767">F<tspan baseline-shift="sub" font-size="14">N</tspan></text>
+<text x="320" y="271" fill="#a64727">G</text>
+<text x="35" y="35" font-size="23">质点模型：只讨论平动平衡</text>
+<text x="356" y="103" font-size="20" fill="#526a7b">相对滑动趋势向右</text>
+<path d="M380 118H495m-7-5 7 5-7 5" stroke="#526a7b" stroke-width="1.5" fill="none"/>
+</g></svg>

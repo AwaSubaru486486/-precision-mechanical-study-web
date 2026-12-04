@@ -144,7 +144,7 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
       number: chapter.number,
       title: chapter.title,
       file,
-      sections: sections.map(({ id, title }) => ({ id, title })),
+      sections: sections.map(({ id, title, learning }) => ({ id, title, ...(learning ? { goal: learning.goal } : {}) })),
       questions: questions.map(({ id, number, sectionId }) => ({ id, number, sectionId })),
     });
     await writeJson(join(output, file), chapterData);

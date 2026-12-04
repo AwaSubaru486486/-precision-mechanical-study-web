@@ -1,3 +1,4 @@
+import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
 import { useRef } from "react";
 import { CoordinateBench } from "./CoordinateBench";
@@ -62,6 +63,19 @@ export function Blocks({ items }: { items: ContentBlock[] }) {
     <>
       {items.map((block, index) => {
         switch (block.type) {
+          case "heading":
+            return <h2 className="lesson-heading" key={index}>{block.text}</h2>;
+          case "comparison":
+            return <section key={index} className="concept-comparison" aria-label={block.title}>
+              <h3>{block.title}</h3>
+              <table>
+                <thead><tr>{block.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
+                <tbody>{block.rows.map(([term, meaning]) => <tr key={term}>
+                  <th scope="row"><InlineMath text={term} /></th>
+                  <td><InlineMath text={meaning} /></td>
+                </tr>)}</tbody>
+              </table>
+            </section>;
           case "text":
             return <p key={index}><InlineMath text={block.text} /></p>;
           case "equation":
@@ -158,7 +172,7 @@ export function Study({
   );
   const questions = data.questions.filter((q) => q.sectionId === section.id);
   return (
-    <main id="main" className="reading wrap">
+    <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")}>
       <aside>
         <a href="#library">
           <ChevronLeft size={16} /> 章节目录
@@ -187,7 +201,10 @@ export function Study({
           <>
             {question.publication === "authorized" ? (
               <>
-                <Blocks items={question.statement} />
+                <section className="exercise-statement" aria-label="题目">
+                  <div className="exercise-copy"><Blocks items={question.statement.filter(block => block.type !== "figure")} /></div>
+                  <div className="exercise-figures"><Blocks items={question.statement.filter(block => block.type === "figure")} /></div>
+                </section>
                 {question.given && (
                   <>
                     <h3>已知条件</h3>
@@ -227,7 +244,22 @@ export function Study({
           </>
         ) : (
           <>
+            {section.learning && (
+              <div className="lesson-opening">
+                <p className="learning-goal"><InlineMath text={section.learning.goal} /></p>
+                <div className="key-idea"><strong>核心理解</strong><p><InlineMath text={section.learning.keyIdea} /></p></div>
+              </div>
+            )}
             <Blocks items={section.blocks} />
+            {section.learning && (
+              <>
+                <section className="lesson-recap" aria-label="本节小结">
+                  <h2>本节小结</h2>
+                  <ul>{section.learning.summary.map(line => <li key={line}><Check size={18} /><span><InlineMath text={line} /></span></li>)}</ul>
+                </section>
+                <LessonCheck check={section.learning.check} />
+              </>
+            )}
             {questions.length > 0 && (
               <div className="related">
                 <h2>配套练习</h2>

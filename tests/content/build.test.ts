@@ -45,6 +45,32 @@ afterEach(async () => {
 });
 
 describe("course data build", () => {
+  it("publishes lesson goals and learning blocks, rejecting an unusable answer key", async () => {
+    const sourceChapter = await readJson<ChapterSource>(source, chapterFile);
+    const lesson = sourceChapter.sections[0];
+    lesson.learning = {
+      goal: "理解受力模型",
+      keyIdea: "先确定研究对象",
+      summary: ["区分外力与内力"],
+      check: { question: "隔离谁？", options: ["研究对象", "所有零件", "支座"], correct: 0, explanation: "由求解目标确定。" },
+    };
+    lesson.blocks.unshift(
+      { type: "heading", text: "确定对象" },
+      { type: "comparison", title: "模型选择", columns: ["问题", "模型"], rows: [["求挠度", "考虑变形"]] },
+    );
+    await writeSource(chapterFile, sourceChapter);
+    const catalog = await buildCourse(source, output);
+    expect(catalog.chapters[0].sections[0].goal).toBe(lesson.learning.goal);
+    const generated = await readJson<ChapterData>(output, catalog.chapters[0].file);
+    expect(generated.sections[0].learning).toEqual(lesson.learning);
+    expect(generated.sections[0].blocks.slice(0, 2)).toEqual(lesson.blocks.slice(0, 2));
+
+    lesson.learning.check.correct = 3;
+    await writeSource(chapterFile, sourceChapter);
+    await expect(buildCourse(source, output)).rejects.toThrow();
+    expect(await readJson<ChapterData>(output, catalog.chapters[0].file)).toEqual(generated);
+  });
+
   it("generates a versioned catalog, chapter payloads, and only referenced assets", async () => {
     await writeFile(join(source, "chapters/sample-chapter/figures/unlisted.svg"), "unlisted");
     await writeFile(join(source, "private-notes.txt"), "private");

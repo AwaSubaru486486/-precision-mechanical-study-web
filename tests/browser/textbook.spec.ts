@@ -32,7 +32,7 @@ test("从绪论读入第一章，核对所有小节、题号和本机记录", as
     await expect(page.locator(".entry").filter({ hasText: new RegExp("习题 1-" + number + "(?![0-9])") })).toHaveCount(1);
   }
   await page.getByRole("link", { name: /习题 1-9/ }).click();
-  await expect(page.getByText(/水平梁 AB 由墙上铰链/)).toBeVisible();
+  await expect(page.locator(".exercise-copy")).toContainText("水平梁");
   await expect(page.locator(".source")).toContainText("教材第 27 页");
   await page.getByText("解题提示", { exact: true }).click();
   await expect(page.getByText(/先求绳索通过滑轮/)).toBeVisible();
@@ -92,14 +92,14 @@ test("第一章题干、已知条件和配图在作答前可直接阅读", async
     await page.goto(root + number);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("习题 1-" + number);
     const article = page.getByRole("article");
-    await expect(article.locator(":scope > p").first()).toBeVisible();
+    await expect(article.locator(".exercise-copy p").first()).toBeVisible();
     await expect(article).not.toContainText("请对照教材");
     await expect(page.locator(".source")).toContainText(
       number <= 7 ? "教材第 26 页" : number === 8 ? "教材第 26–27 页" : "教材第 27 页",
     );
     await expect(article.locator(".katex-error")).toHaveCount(0);
     await expect(article.locator("details[open]")).toHaveCount(0);
-    expect(await article.locator(":scope > .equation").evaluateAll(
+    expect(await article.locator(".exercise-statement .equation").evaluateAll(
       formulas => formulas.every(formula => formula.scrollWidth <= formula.clientWidth),
     )).toBe(true);
     if (number >= 3) {
@@ -111,5 +111,27 @@ test("第一章题干、已知条件和配图在作答前可直接阅读", async
       await page.getByRole("button", { name: "关闭大图" }).click();
     }
     expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test("每节可查看重点小结并完成自测", async ({ page }) => {
+  await page.goto("./");
+  const catalog = await (await page.request.get("catalog.json")).json();
+  for (const chapter of catalog.chapters) {
+    const data = await (await page.request.get(chapter.file)).json();
+    for (const section of data.sections) {
+      await page.goto("./#read/" + chapter.id + "/" + section.id);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(section.title);
+      await expect(page.locator(".key-idea")).toContainText(section.learning.keyIdea);
+      await expect(page.getByRole("region", { name: "本节小结" })).toBeVisible();
+      const check = page.getByRole("region", { name: "检验理解" });
+      await check.getByRole("button").nth((section.learning.check.correct + 1) % 3).click();
+      await expect(check.getByText("再想一想", { exact: true })).toBeVisible();
+      await check.getByRole("button").nth(section.learning.check.correct).click();
+      await expect(check.getByText("理解正确", { exact: true })).toBeVisible();
+      await check.getByRole("button", { name: "重新思考" }).click();
+      await expect(check.getByText("理解正确", { exact: true })).toHaveCount(0);
+      expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+    }
   }
 });

@@ -25,7 +25,16 @@ const interactionBlock = z.strictObject({
 });
 
 const explanationBlock = z.discriminatedUnion("type", [textBlock, equationBlock]);
+const headingBlock = z.strictObject({ type: z.literal("heading"), text: nonEmpty });
+const comparisonBlock = z.strictObject({
+  type: z.literal("comparison"),
+  title: nonEmpty,
+  columns: z.tuple([nonEmpty, nonEmpty]),
+  rows: z.array(z.tuple([nonEmpty, nonEmpty])).min(1),
+});
 const contentBlock = z.discriminatedUnion("type", [
+  headingBlock,
+  comparisonBlock,
   textBlock,
   equationBlock,
   figureBlock,
@@ -47,6 +56,17 @@ const section = z.strictObject({
   title: nonEmpty,
   textbookPages: nonEmpty.optional(),
   blocks: z.array(contentBlock).min(1),
+  learning: z.strictObject({
+    goal: nonEmpty,
+    keyIdea: nonEmpty,
+    summary: z.array(nonEmpty).min(1),
+    check: z.strictObject({
+      question: nonEmpty,
+      options: z.tuple([nonEmpty, nonEmpty, nonEmpty]),
+      correct: z.number().int().min(0).max(2),
+      explanation: nonEmpty,
+    }),
+  }).optional(),
 });
 
 export const chapterSource = z.strictObject({
@@ -91,7 +111,7 @@ export interface ChapterSummary {
   number: number | null;
   title: string;
   file: string;
-  sections: Array<{ id: string; title: string }>;
+  sections: Array<{ id: string; title: string; goal?: string }>;
   questions: Array<{ id: string; number: string; sectionId: string }>;
 }
 

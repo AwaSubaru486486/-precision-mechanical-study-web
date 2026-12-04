@@ -1,0 +1,83 @@
+/* Reading surfaces use the course's Song headings, with denser technical figures. */
+.reading { grid-template-columns: minmax(170px, 19%) minmax(0, 880px); gap: 5%; }
+.reading article { padding-bottom: 28px; }
+.lesson-reading article > h1 { font-size: 42px; border: 0; padding: 0; margin-bottom: 12px; line-height: 1.35; }
+.lesson-reading article > p { max-width: 42em; }
+.learning-goal { color: #42536a; font-size: 18px; }
+.lesson-reading .drawing > button img { width: min(100%, 640px); max-height: none; }
+.lesson-reading .drawing > button { width: 100%; }
+.key-idea {
+  display: grid; grid-template-columns: 100px 1fr; gap: 18px;
+  margin-block: 26px 34px; padding: 22px 24px;
+  color: #f9f6ed; background: #203c58;
+}
+.key-idea strong { font-size: 14px; padding-top: 4px; font-weight: 500; color: #bcd8eb; }
+.key-idea p { margin: 0; font: 500 24px/1.6 var(--serif); }
+.lesson-heading { font-size: 26px; margin: 40px 0 14px; padding-top: 14px; border-top: 1px solid #c9d0d7; }
+.concept-comparison { margin: 24px 0 30px; background: #e9edf0; padding: 22px 24px 16px; }
+.concept-comparison h3 { font: 500 20px/1.5 var(--serif); margin-bottom: 18px; }
+.concept-comparison table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; line-height: 1.65; }
+.concept-comparison thead { color: #4b5c6b; font-size: 13px; }
+.concept-comparison th, .concept-comparison td { padding: 12px 0; border-bottom: 1px solid #cbd4db; vertical-align: top; }
+.concept-comparison tbody tr:last-child > * { border-bottom: 0; }
+.concept-comparison th:first-child { width: 32%; padding-right: 22px; font-weight: 500; }
+.lesson-recap { background: #e3eee8; color: #244638; margin-top: 42px; padding: 26px 28px; }
+.lesson-recap h2 { font-size: 26px; }
+.lesson-recap ul { list-style: none; padding: 0; margin: 16px 0 0; }
+.lesson-recap li { display: flex; gap: 12px; align-items: baseline; line-height: 1.8; margin-top: 8px; }
+.lesson-recap li svg { flex-shrink: 0; align-self: start; margin-top: 5px; }
+.lesson-check { margin: 34px 0; border-block: 1px solid #aebdc9; padding-block: 25px; }
+.lesson-check h2 { font-size: 25px; }
+.check-options { display: grid; gap: 9px; }
+.check-options button { text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 17px; line-height: 1.6; background: #fbfaf5; border: 1px solid #b8c3cd; min-height: 52px; color: #253c51; }
+.check-options button > span:first-child { font: 16px var(--mono); }
+.check-options .correct { background: #dbece2; border-color: #397a5d; }
+.check-options .reconsider { background: #f7e9d9; border-color: #92632d; }
+.check-options svg { margin-left: auto; flex-shrink: 0; }
+.check-feedback { background: #edf0f2; padding: 18px 20px; margin-top: 12px; }
+.check-feedback p { margin: 8px 0; font-size: 16px; }
+.check-reset { border: 0; background: transparent; padding: 8px 0; color: #214d72; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.chapter-copy { flex: 1; min-width: 0; }
+.chapter-copy a { display: grid; grid-template-columns: 18px 1fr 18px; width: 100%; padding: 13px 0; margin: 0; border-bottom: 1px solid #d7dbe0; }
+.chapter-copy a:last-child { border: 0; }
+.chapter-copy h3 { font-size: 28px; margin-bottom: 14px; }
+.directory-section strong { font-weight: 500; display: block; }
+.chapter-copy .directory-section small { display: block; font-size: 13px; line-height: 1.65; margin-top: 4px; color: #526477; }
+.exercise-reading .source { line-height: 1.8; }
+.exercise-reading h1 { font-size: 38px; margin-bottom: 18px; }
+.exercise-copy p { font-size: 19px; line-height: 2; }
+.exercise-reading .drawing { background: #fff; border: 1px solid #bac5cf; padding: 0; }
+.exercise-reading .drawing > button { padding: 24px 18px 8px; }
+.exercise-reading .drawing > button img { width: 100%; max-height: 520px; }
+.exercise-reading figcaption { padding: 8px 12px 16px; font-size: 14px; color: #4d6071; }
+.exercise-reading .answer { background: #e9edf0; padding: 22px; }
+.exercise-reading .answer textarea { border: 1px solid #9faebb; min-height: 150px; margin-top: 13px; }
+.inline-math { white-space: nowrap; }
+.inline-math .katex { font-size: 1.07em; }
+.reading .equation { padding: 12px 14px; background: #eaf0f4; }
+@media (min-width: 1200px) {
+  .exercise-statement:has(.drawing) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px; align-items: start; }
+  .exercise-figures .drawing { margin-top: 15px; }
+}
+@media (max-width: 800px) {
+  .reading { grid-template-columns: minmax(0, 1fr); }
+  .lesson-reading article > h1 { font-size: 31px; }
+  .key-idea { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+  .key-idea p { font-size: 23px; }
+  .concept-comparison { padding: 18px 14px; }
+  .concept-comparison table { font-size: 15px; }
+  .concept-comparison th:first-child { width: 34%; padding-right: 12px; }
+  .lesson-recap { padding: 22px 18px; }
+  .exercise-copy p { font-size: 18px; line-height: 1.95; }
+  .exercise-reading .drawing > button { padding: 26px 3px 4px; }
+  .reading .drawing-dialog img[src$=".svg"] { max-height: none; }
+  .chapter-copy h3 { font-size: 23px; }
+}
+@media (hover: hover) {
+  .check-options button:hover { border-color: #214d72; }
+  .chapter-copy a:hover { background: #e8eef2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .check-options button { transition: background-color 150ms, transform 150ms; }
+  .check-options button:active { transform: translateY(1px); }
+}

@@ -134,7 +134,7 @@ function App() {
             {c.sections.map((s) => (
               <a href={"#" + readingPath(c.id, s.id)} key={s.id}>
                 <BookOpen size={15} />
-                {s.title}
+                <span className="directory-section"><strong>{s.title}</strong>{s.goal && <small>{s.goal}</small>}</span>
                 {progress.completed[c.id + "/" + s.id] ? (
                   <Check size={15} />
                 ) : (

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 285" role="img" aria-labelledby="title">
+<title id="title">同一根悬臂梁的刚体平衡模型与变形示意</title>
+<defs><marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a64727"/></marker></defs>
+<rect width="640" height="285" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="26" fill="#213d59">
+<text x="32" y="38">求支座反力</text><text x="347" y="38">求挠度与定位误差</text>
+<g stroke="#213d59" stroke-width="2" fill="none">
+<path d="M55 70V184m0-104-12 12m12 8-12 12m12 8-12 12m12 8-12 12m12 8-12 12"/>
+<path d="M370 70V184m0-104-12 12m12 8-12 12m12 8-12 12m12 8-12 12m12 8-12 12"/>
+<path d="M55 124H273" stroke-width="7"/>
+<path d="M370 124H588" stroke-dasharray="5 5" stroke="#91a2af"/>
+<path d="M370 124C470 124 520 138 588 167" stroke-width="6"/>
+<path d="M273 65V116 M588 107V158" stroke="#a64727" marker-end="url(#force)"/>
+<path d="M607 124V167m-5-43h10m-10 43h10" stroke="#368378"/>
+</g>
+<text x="284" y="87" fill="#a64727">P</text><text x="603" y="104" fill="#a64727">P</text>
+<text x="34" y="221">形状保持不变</text><text x="346" y="221">受载后位置发生偏移</text>
+<text x="320" y="270" text-anchor="middle" font-size="21" fill="#526a7b">变形放大示意，未按比例计算</text>
+</g></svg>
