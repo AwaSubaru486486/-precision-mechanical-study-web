@@ -23,7 +23,21 @@ def finish(name, color, metal, roughness):
     return mat
 
 
-teal = finish("Petrol anodised aluminium", (.045, .23, .24), .57, .32)
+aluminium = finish("Brushed silver aluminium", (.81, .83, .85), .91, .31)
+# Fine directional variation in roughness breaks up reflections without painting stripes.
+grain = bpy.data.images.new("Brushed finish", width=64, height=128, alpha=False)
+grain.colorspace_settings.name = "Non-Color"
+pixels = []
+for row in range(128):
+    for col in range(64):
+        roughness = .32 + .047*math.sin(row*31.7 + .4*math.sin(col*math.tau/64)) + .022*math.cos(row*13.1)
+        pixels.extend((roughness, roughness, roughness, 1))
+grain.pixels[:] = pixels
+grain.pack()
+texture = aluminium.node_tree.nodes.new("ShaderNodeTexImage")
+texture.image = grain
+aluminium.node_tree.links.new(texture.outputs["Color"],
+                              aluminium.node_tree.nodes["Principled BSDF"].inputs["Roughness"])
 graphite = finish("Black oxide", (.053, .069, .074), .56, .33)
 steel = finish("Machined stainless steel", (.55, .61, .60), .78, .23)
 brass = finish("Bearing bronze", (.69, .395, .117), .64, .34)
@@ -166,15 +180,15 @@ def bolt(x, y, z, length, sign):
 # Two identical 4:1 stages. Each carrier drives the following sun or the output shaft.
 for stage, gear_x in enumerate((-.67, .57)):
     side = -1 if stage == 0 else 1
-    ring_gear = gear((gear_x,0,0), CROWN, .83, teal, internal=True)
+    ring_gear = gear((gear_x,0,0), CROWN, .83, aluminium, internal=True)
     # Shoulder extensions bridge the carrier clearances between the two toothed bands.
     collar_width = .41 if stage == 0 else .31
-    collar = annulus((gear_x+.415+collar_width/2,0,0),2.27,2.51,collar_width,teal)
+    collar = annulus((gear_x+.415+collar_width/2,0,0),2.27,2.51,collar_width,aluminium)
     barrel = [ring_gear, collar]
     if stage == 0:
-        barrel.append(annulus((gear_x-.435,0,0),2.27,2.51,.04,teal))
+        barrel.append(annulus((gear_x-.435,0,0),2.27,2.51,.04,aluminium))
     for groove in (-.31, -.12, .12, .31):
-        barrel.append(annulus((gear_x+groove,0,0), 2.51, 2.67, .077, teal))
+        barrel.append(annulus((gear_x+groove,0,0), 2.51, 2.67, .077, aluminium))
     # A section through the near, upper quadrant reveals the two tooth meshes.
     for item in barrel:
         subtract(item, box((gear_x,-2.9,2.9), (2.2,5.8,5.8), graphite))
@@ -201,7 +215,7 @@ for stage, gear_x in enumerate((-.67, .57)):
         part(f"Planet-pin-{stage+1}-{i+1}", [bevel(pin,.015)], (side*1.31+1.05,0,0), .22,.71,(0,py,pz))
 
     carrier_x = gear_x+.43
-    car = cylinder((carrier_x,0,0), 1.79,.24,teal if stage == 0 else graphite,"X",96)
+    car = cylinder((carrier_x,0,0), 1.79,.24,aluminium if stage == 0 else graphite,"X",96)
     for y,z in planet_centers:
         bore(car,(carrier_x,y,z),.181,.35,"X",28)
     for i in range(3):
@@ -224,7 +238,7 @@ subtract(input_shaft,box((-2.74,0,.25),(.42,.11,.08),graphite))
 part("Input-shaft-and-sun",[gear((-.67,0,0),SUN,.46,orange),input_shaft],(-2.68,0,0),.15,.72)
 
 for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
-    cover = annulus((x,0,0), .754,2.55,.29,graphite if side<0 else teal,96)
+    cover = annulus((x,0,0), .754,2.55,.29,aluminium,96)
     for i in range(3):
         y,z = polar(1.48,math.tau*i/3+.25)
         bore(cover,(x,y,z),.57,.45,"X",36)
@@ -245,7 +259,7 @@ for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
     boss = annulus((x+side*.19,0,0),.754,1.00,.20,orange,64)
     feet=[]
     for y in (-1.52,1.52):
-        foot = box((x,y,-2.21),(.66,.95,.35),teal)
+        foot = box((x,y,-2.21),(.66,.95,.35),aluminium)
         bore(foot,(x,y*1.2,-2.21),.11,.48)
         feet.append(bevel(foot,.04))
     part("End-cover-"+str(side),[bevel(cover,.045),boss,*feet],(side*3.94,0,0),.04,.5)
@@ -265,9 +279,23 @@ for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
         races.append(ball)
     part("Bearing-"+str(side),races,(side*4.74,0,0),.08,.55)
 
+# Project machining marks onto each silver face in assembly coordinates.
+for obj, *_ in moving:
+    mesh = obj.data
+    if aluminium.name not in mesh.materials:
+        continue
+    uv = mesh.uv_layers.active or mesh.uv_layers.new(name="Machining")
+    for face in mesh.polygons:
+        if mesh.materials[face.material_index] != aluminium:
+            continue
+        axis = max(range(3), key=lambda i: abs(face.normal[i]))
+        for loop in face.loop_indices:
+            xyz = mesh.vertices[mesh.loops[loop].vertex_index].co
+            uv.data[loop].uv = (xyz[(axis+1)%3]*.34, xyz[(axis+2)%3]*.85)
+
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(filepath=str(out / "planetary.glb"), use_selection=True,
-                          export_format="GLB", export_extras=True, export_texcoords=False,
+                          export_format="GLB", export_extras=True, export_texcoords=True,
                           export_yup=True, export_animations=False, export_cameras=False)
 
 # Render local fallback poses from the same meshes, camera and framing as the website.

@@ -1,6 +1,6 @@
 import {
   ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight,
-  Mesh, OrthographicCamera, PMREMGenerator,
+  Mesh, MeshStandardMaterial, OrthographicCamera, PMREMGenerator,
   Scene, Vector3, WebGLRenderer, type Object3D,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -21,7 +21,15 @@ function release(model: Object3D) {
     if (!(node instanceof Mesh)) return;
     node.geometry.dispose();
     const materials = Array.isArray(node.material) ? node.material : [node.material];
-    materials.forEach(material => material.dispose());
+    for (const material of materials) {
+      if (material instanceof MeshStandardMaterial) {
+        for (const texture of new Set([material.roughnessMap, material.metalnessMap])) {
+          texture?.dispose();
+          if (typeof ImageBitmap !== "undefined" && texture?.image instanceof ImageBitmap) texture.image.close();
+        }
+      }
+      material.dispose();
+    }
   });
 }
 
