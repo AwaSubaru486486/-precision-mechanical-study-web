@@ -69,12 +69,36 @@ const section = z.strictObject({
   }).optional(),
 });
 
+const chapterReview = z.strictObject({
+  overview: nonEmpty,
+  roadmap: z.array(z.strictObject({
+    sectionId: id,
+    emphasis: z.enum(["foundation", "core"]),
+    takeaway: nonEmpty,
+  })).min(1),
+  formulas: z.array(z.strictObject({
+    name: nonEmpty,
+    tex: nonEmpty,
+    conditions: nonEmpty,
+  })).min(1).optional(),
+  practice: z.array(z.strictObject({
+    title: nonEmpty,
+    method: nonEmpty,
+    questionIds: z.array(id).min(1),
+  })).min(1).optional(),
+  checks: z.array(z.strictObject({
+    prompt: nonEmpty,
+    answer: nonEmpty,
+  })).min(1),
+});
+
 export const chapterSource = z.strictObject({
   editionId: id,
   number: z.number().int().positive().nullable(),
   title: nonEmpty,
   sections: z.array(section).min(1),
   questions: z.array(id),
+  review: chapterReview.optional(),
 });
 
 const questionBase = {
@@ -130,4 +154,5 @@ export interface ChapterData {
   title: string;
   sections: ChapterSource["sections"];
   questions: Array<QuestionSource & { id: string }>;
+  review?: ChapterSource["review"];
 }

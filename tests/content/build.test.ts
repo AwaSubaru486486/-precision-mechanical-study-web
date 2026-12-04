@@ -45,6 +45,25 @@ afterEach(async () => {
 });
 
 describe("course data build", () => {
+  it("publishes chapter review and rejects broken practice links", async () => {
+    const chapter = await readJson<ChapterSource>(source, chapterFile);
+    chapter.review = {
+      overview: "先认图，再计算。",
+      roadmap: [{ sectionId: "sample-section", emphasis: "core", takeaway: "找准方向。" }],
+      practice: [{ title: "读图", method: "先确定坐标。", questionIds: ["question-b"] }],
+      checks: [{ prompt: "需要先确定什么？", answer: "坐标。" }],
+    };
+    await writeSource(chapterFile, chapter);
+    const catalog = await buildCourse(source, output);
+    const file = catalog.chapters[0].file;
+    expect((await readJson<ChapterData>(output, file)).review).toEqual(chapter.review);
+
+    chapter.questions = chapter.questions.filter((questionId) => questionId !== "question-b");
+    await writeSource(chapterFile, chapter);
+    await expect(buildCourse(source, output)).rejects.toThrow('review refers to unknown question ID "question-b"');
+    expect((await readJson<ChapterData>(output, file)).review).toEqual(chapter.review);
+  });
+
   it("publishes lesson goals and learning blocks, rejecting an unusable answer key", async () => {
     const sourceChapter = await readJson<ChapterSource>(source, chapterFile);
     const lesson = sourceChapter.sections[0];

@@ -128,6 +128,27 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
       }
     }
 
+    const review = chapter.review;
+    if (review) {
+      const reviewedSections = new Set<string>();
+      for (const { sectionId } of review.roadmap) {
+        if (!sectionIds.has(sectionId)) {
+          throw new Error(`${chapterFile}: review refers to unknown section ID "${sectionId}"`);
+        }
+        addUnique(reviewedSections, sectionId, chapterFile, "review section ID");
+      }
+      if (reviewedSections.size !== sectionIds.size) {
+        throw new Error(`${chapterFile}: review roadmap must cover every section`);
+      }
+      for (const group of review.practice ?? []) {
+        for (const questionId of group.questionIds) {
+          if (!questionIds.has(questionId)) {
+            throw new Error(`${chapterFile}: review refers to unknown question ID "${questionId}"`);
+          }
+        }
+      }
+    }
+
     const file = `chapters/${chapterId}.json`;
     const chapterData: ChapterData = {
       version: dataVersion,
@@ -137,6 +158,7 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
       title: chapter.title,
       sections,
       questions,
+      ...(review ? { review } : {}),
     };
     catalog.chapters.push({
       id: chapterId,

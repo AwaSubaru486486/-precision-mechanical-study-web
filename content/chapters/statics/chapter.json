@@ -846,5 +846,122 @@
     "exercise-9",
     "exercise-10",
     "exercise-11"
-  ]
+  ],
+  "review": {
+    "overview": "先确定刚体模型和研究对象，辨认已知力与约束反力。接着把分力和力矩合成，按力系类型选平衡方程。出现粗糙接触时，还要验证法向压力、静摩擦上限和临界状态。",
+    "roadmap": [
+      {
+        "sectionId": "rigid-body",
+        "emphasis": "foundation",
+        "takeaway": "按求解目标判断是否忽略变形。"
+      },
+      {
+        "sectionId": "force-properties",
+        "emphasis": "core",
+        "takeaway": "识别二力杆和三力汇交，用力多边形、投影分解或求合力。"
+      },
+      {
+        "sectionId": "force-system",
+        "emphasis": "core",
+        "takeaway": "用有符号的力矩定位合力，区分力偶和单力，向一点简化时保留主矩。"
+      },
+      {
+        "sectionId": "free-body",
+        "emphasis": "core",
+        "takeaway": "划清分离体边界，用正确的反力和力偶替代约束。"
+      },
+      {
+        "sectionId": "equilibrium",
+        "emphasis": "core",
+        "takeaway": "先挑投影轴与矩心，必要时拆体，列足独立方程并验算。"
+      },
+      {
+        "sectionId": "friction",
+        "emphasis": "core",
+        "takeaway": "先求所需静摩擦力，再判普通静止、临界、滑动或自锁。"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "力的投影与合成",
+        "tex": "R_x=\\sum_i F_{ix},\\quad R_y=\\sum_i F_{iy}",
+        "conditions": "投影按坐标轴带符号相加。非汇交力系还须用矩确定等效作用线。"
+      },
+      {
+        "name": "力对点的矩",
+        "tex": "M_O(\\mathbf F)=xF_y-yF_x",
+        "conditions": "坐标相对 O 点，逆时针为正。坐标用 m 时力矩单位是 N·m。"
+      },
+      {
+        "name": "力偶与主矩",
+        "tex": "M_O=\\sum_i M_O(\\mathbf F_i)+\\sum_j M_j",
+        "conditions": "外加力偶直接以矩计入。非零主矢量才能用移动其作用线吸收主矩。"
+      },
+      {
+        "name": "一般力系平衡",
+        "tex": "\\sum F_x=0,\\quad\\sum F_y=0,\\quad\\sum M_O=0",
+        "conditions": "同一平面刚体。改用两个矩方程加一个投影方程时，投影轴不可垂直于矩心连线。三个矩方程的矩心不可共线。"
+      },
+      {
+        "name": "静摩擦上限",
+        "tex": "|F_f|\\leq fF_N,\\quad \\tan\\varphi=f",
+        "conditions": "接触保持且法向压力为正。临界滑动取等号，一般静止按平衡求实际摩擦力。"
+      }
+    ],
+    "practice": [
+      {
+        "title": "力偶、等效载荷与取矩",
+        "method": "用合力大小和总矩检验载荷等效。分布载荷取面积与形心，力偶本身无需再乘力臂。",
+        "questionIds": [
+          "exercise-1",
+          "exercise-3"
+        ]
+      },
+      {
+        "title": "约束、二力杆与联立方程",
+        "method": "按接触形式先定作用线，检查未知量和独立方程数。必要时再拆体。",
+        "questionIds": [
+          "exercise-2",
+          "exercise-4",
+          "exercise-5",
+          "exercise-7"
+        ]
+      },
+      {
+        "title": "整体与构件之间切换",
+        "method": "从整体求支座或接触反力，再取局部求内力。固定理想滑轮上的绳力按每段绳的方向分别画。",
+        "questionIds": [
+          "exercise-6",
+          "exercise-8",
+          "exercise-9"
+        ]
+      },
+      {
+        "title": "滑动临界与卡滞",
+        "method": "确定运动趋势，按受力平衡求法向力和所需摩擦。临界时检查各接触处的摩擦上限。",
+        "questionIds": [
+          "exercise-10",
+          "exercise-11"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "prompt": "一对平行力等大反向，作用线相距 0.20 m，每个力大小 50 N。能等效成一个力吗？",
+        "answer": "主矢量为零，力偶矩大小为 10 N·m，方向由两力的转动趋势确定。只能等效为力偶。"
+      },
+      {
+        "prompt": "对固定铰链中心取矩，哪些量消去？如果是固定端又怎样？",
+        "answer": "两个经过中心的反力分量对该点的矩都为零。固定端的反力偶仍保留，因为力偶矩与矩心无关。"
+      },
+      {
+        "prompt": "把梯子两腿和绳作为一个整体，为什么求不出绳拉力？下一步隔离谁？",
+        "answer": "绳与梯腿间的力在整体内相互抵消。先求地面反力，再取一条腿，把绳拉力作为外力画出，并对顶铰取矩。"
+      },
+      {
+        "prompt": "算出的静摩擦需求比上限小，能直接判定刚体一定平衡吗？",
+        "answer": "还要验证接触反力满足单向约束，所有平动与转动方程成立。存在倾覆、脱离或其他接触约束时，应纳入模型判断。"
+      }
+    ]
+  }
 }

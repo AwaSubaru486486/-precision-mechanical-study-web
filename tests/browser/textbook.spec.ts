@@ -78,7 +78,8 @@ test("隔离梁、移动集中力并与静态图对照", async ({ page }, info) 
   await isolate.click();
   await expect(isolate).toHaveAttribute("aria-pressed", "false");
   await page.getByText("对照静态受力图", { exact: true }).click();
-  await page.getByRole("button", { name: /^放大图示/ }).click();
+  const staticDiagram = page.locator("details").filter({ hasText: "对照静态受力图" });
+  await staticDiagram.getByRole("button", { name: /^放大图示/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   expect(await dialog.getByRole("img").evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
