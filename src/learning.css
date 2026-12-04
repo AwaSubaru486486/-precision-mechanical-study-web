@@ -81,3 +81,30 @@
   .check-options button { transition: background-color 150ms, transform 150ms; }
   .check-options button:active { transform: translateY(1px); }
 }
+
+.chapter-copy a.review-entry { color: #275441; border-top: 1px solid #9caa9e; }
+.lesson-review-link, .review-back, .review-method a {
+  display: inline-flex; align-items: center; gap: 7px; color: var(--green); min-height: 44px;
+}
+.lesson-review-link { margin: 12px 0 0 16px; }
+.chapter-review { max-width: 880px; padding-block: 28px 64px; }
+.review-head { margin: 20px 0 36px; border-block: 2px solid #28483e; padding: 22px 0 28px; }
+.review-head p { font-size: 15px; color: #526258; margin: 0; }
+.review-head h1 { font-size: clamp(38px, 6vw, 70px); margin: 8px 0 15px; }
+.review-head div { font: 400 clamp(19px, 2.4vw, 27px)/1.65 var(--serif); }
+.chapter-review article > section { margin: 36px 0; }
+.chapter-review section h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 14px; }
+.chapter-review section h3 { font-size: 21px; }
+.review-roadmap ol { list-style: none; padding: 0; }
+.review-roadmap li { border-top: 1px solid var(--line); }
+.review-roadmap a { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: baseline; padding: 14px 0; }
+.review-roadmap a > span { font-size: 12px; color: var(--mute); }
+.review-roadmap a > .review-core { color: #8e3c20; font-weight: 600; }
+.chapter-review section p { margin: 5px 0; line-height: 1.75; font-size: 16px; }
+.review-formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px; }
+.review-formulas > div { min-width: 0; background: #e8ece5; padding: 16px; }
+.review-formulas .equation { margin: 8px 0; background: none; padding: 0; }
+.review-method { padding: 15px 0; border-top: 1px solid var(--line); }
+.review-method a { margin-right: 16px; }
+.chapter-review details summary { display: list-item; list-style-position: inside; }
+.chapter-review details summary:after { display: none; }

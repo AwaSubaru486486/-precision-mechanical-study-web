@@ -190,6 +190,7 @@ export function Study({
             {s.title}
           </a>
         ))}
+        {data.review && <a href={"#review/" + data.id}>章末复习 <ChevronRight size={16}/></a>}
       </aside>
       <article>
         <div className="source">
@@ -291,6 +292,9 @@ export function Study({
               <Check size={16} />
               {progress.completed[key] ? "已学完" : "标记本节已学完"}
             </button>
+            {data.review && section.id === data.sections.at(-1)?.id && (
+              <a href={"#review/" + data.id} className="lesson-review-link">进入章末复习 <ChevronRight size={17}/></a>
+            )}
             <nav className="adjacent">
               {sections[pos - 1] && (
                 <a href={"#" + sections[pos - 1].path}>

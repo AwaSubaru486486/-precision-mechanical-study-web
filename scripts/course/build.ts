@@ -166,6 +166,7 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
       number: chapter.number,
       title: chapter.title,
       file,
+      ...(review ? { hasReview: true as const } : {}),
       sections: sections.map(({ id, title, learning }) => ({ id, title, ...(learning ? { goal: learning.goal } : {}) })),
       questions: questions.map(({ id, number, sectionId }) => ({ id, number, sectionId })),
     });

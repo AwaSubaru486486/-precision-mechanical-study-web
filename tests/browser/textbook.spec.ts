@@ -136,3 +136,25 @@ test("每节可查看重点小结并完成自测", async ({ page }) => {
     }
   }
 });
+
+test("从章末复习回看重点、公式和原题，并保留自检入口", async ({ page }) => {
+  await page.goto("./#library");
+  await page.locator('a[href="#review/statics"]').click();
+  await expect(page.getByRole("heading", { name: "章末复习", level: 1 })).toBeVisible();
+  const roadmap = page.getByRole("region", { name: "知识脉络" });
+  await expect(roadmap.getByRole("link")).toHaveCount(6);
+  await expect(page.locator(".review-formulas .katex").first()).toBeVisible();
+  await expect(page.locator(".katex-error")).toHaveCount(0);
+  const check = page.locator(".chapter-review details").first();
+  await check.locator("summary").click();
+  await expect(check.locator("p")).toBeVisible();
+  await page.locator(".review-method a").first().click();
+  await expect(page).toHaveURL(/#exercise\/statics\//);
+  await page.goBack();
+  await roadmap.getByRole("link").last().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("摩擦");
+  await page.getByRole("link", { name: "进入章末复习" }).click();
+  await expect(page.getByRole("heading", { name: "章末复习", level: 1 })).toBeVisible();
+  await page.goto("./#review/unknown");
+  await expect(page.getByRole("heading", { name: "这项内容暂未收录" })).toBeVisible();
+});

@@ -56,6 +56,7 @@ describe("course data build", () => {
     await writeSource(chapterFile, chapter);
     const catalog = await buildCourse(source, output);
     const file = catalog.chapters[0].file;
+    expect(catalog.chapters[0].hasReview).toBe(true);
     expect((await readJson<ChapterData>(output, file)).review).toEqual(chapter.review);
 
     chapter.questions = chapter.questions.filter((questionId) => questionId !== "question-b");

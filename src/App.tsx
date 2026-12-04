@@ -18,6 +18,7 @@ import {
   type CourseCatalog,
 } from "./data";
 import { Study, Missing, readingPath, exercisePath } from "./Study";
+import { ChapterReview } from "./ChapterReview";
 import { AssemblyHero } from "./assembly/AssemblyHero";
 
 function useFile<T extends CourseCatalog | ChapterData>(path?: string) {
@@ -96,26 +97,30 @@ function App() {
   const chapters = catalog?.chapters ?? [];
   const detail = page === "read" || page === "exercise";
   const chapter = chapters.find((c) => c.id === cid);
-  const chapterState = useFile<ChapterData>(detail ? chapter?.file : undefined);
+  const reviewPage = route === "review/" + cid;
+  const fetchChapter = detail || reviewPage;
+  const chapterState = useFile<ChapterData>(fetchChapter ? chapter?.file : undefined);
   const lessons = chapters.flatMap((c) =>
     c.sections.map((s) => ({ ...s, ch: c, path: readingPath(c.id, s.id) })),
   );
   const exercises = chapters.flatMap((c) =>
     c.questions.map((q) => ({ ...q, ch: c, path: exercisePath(c.id, q.id) })),
   );
-  const last = [...lessons, ...exercises].find(
+  const reviews = chapters.filter(c => c.hasReview).map(c => ({ path: "review/" + c.id }));
+  const last = [...lessons, ...exercises, ...reviews].find(
     (item) => item.path === progress.last,
   );
   const validDetail =
     detail &&
     !extra &&
     (page === "read" ? lessons : exercises).some((s) => s.path === route);
+  const validReview = reviewPage && Boolean(chapterState?.value?.review);
   useEffect(() => {
-    if (validDetail && chapterState?.value)
+    if ((validDetail || validReview) && chapterState?.value)
       setProgress((old) =>
         old.last === route ? old : { ...old, last: route },
       );
-  }, [validDetail, route, chapterState?.value]);
+  }, [validDetail, validReview, route, chapterState?.value]);
   const finished = lessons.filter(
     (s) => progress.completed[s.ch.id + "/" + s.id],
   ).length;
@@ -142,6 +147,9 @@ function App() {
                 )}
               </a>
             ))}
+            {c.hasReview && <a className="review-entry" href={"#review/" + c.id}>
+              <LibraryBig size={16}/><strong>章末复习</strong><ArrowUpRight size={15}/>
+            </a>}
           </div>
         </div>
       ))}
@@ -158,12 +166,14 @@ function App() {
         </button>
       </main>
     );
-  else if (!catalog || (detail && chapter && !chapterState))
+  else if (!catalog || (fetchChapter && chapter && !chapterState))
     body = (
       <main id="main" className="wrap notice" role="status">
         正在读取课程…
       </main>
     );
+  else if (reviewPage && chapterState?.value?.review)
+    body = <ChapterReview key={route} chapter={chapterState.value} review={chapterState.value.review} />;
   else if (detail && validDetail && chapterState?.value && chapter) {
     const ed = catalog.editions.find((e) => e.id === chapter.editionId);
     body = (
@@ -262,7 +272,7 @@ function App() {
       </a>
       <Header
         page={
-          page === "read" ? "library" : page === "exercise" ? "exercises" : page
+          (page === "read" || reviewPage) ? "library" : page === "exercise" ? "exercises" : page
         }
       />
       {memoryOnly && (

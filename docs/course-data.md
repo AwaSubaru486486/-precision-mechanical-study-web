@@ -34,7 +34,7 @@
 
 ## 前端读取方式
 
-章节可提供 `review`，含 `overview`、`roadmap` 和 `checks`，并可添加 `formulas`、`practice`。构建将其输出到章节详情 JSON。`roadmap` 逐节引用稳定的 `sectionId`，`emphasis` 表示基础或重点，`takeaway` 描述该节在章内的作用。`formulas` 将 TeX 公式与使用条件配对，`practice` 用本章 `questionIds` 连接解题方法和原题，`checks` 提供自检及解释。构建会拒绝失效的章节内引用和未覆盖所有小节的复习路线。旧数据仍可省略复习字段。
+章节可提供 `review`，含 `overview`、`roadmap` 和 `checks`，并可添加 `formulas`、`practice`。构建将其输出到章节详情 JSON，并在目录对应章节写入 `hasReview: true` 以展示复习入口。`roadmap` 逐节引用稳定的 `sectionId`，`emphasis` 表示基础或重点，`takeaway` 描述该节在章内的作用。`formulas` 将 TeX 公式与使用条件配对，`practice` 用本章 `questionIds` 连接解题方法和原题，`checks` 提供自检及解释。构建会拒绝失效的章节内引用和未覆盖所有小节的复习路线。旧数据仍可省略复习字段。
 
 生成目录的入口是 `catalog.json`。按目录里的章节顺序构建导航，由每一章的 `file` 按需读取章节详情。路径均相对生成目录，同样适用于 GitHub Pages 的项目子路径。配图 `asset` 在构建后转换为相对生成目录的路径。前端应以站点配置的部署基路径解析课程入口，再以课程入口为基准解析章节和图片。
 
