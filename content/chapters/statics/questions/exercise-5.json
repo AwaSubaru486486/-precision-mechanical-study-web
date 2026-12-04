@@ -1,0 +1,29 @@
+{
+  "number": "1-5",
+  "sectionId": "equilibrium",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "先隔离球，确定杆给球的法向力，再隔离杆，用 A 点取矩。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "按图中光滑接触建模，球受到墙和杆的法向反力以及重力。杆对球的法向力的竖直分量为 N sin α，所以法向力大小等于重力除以 sin α。接触点到 A 的杆上距离是 a cot(α/2)。"
+    },
+    {
+      "type": "text",
+      "text": "对杆绕 A 取矩。绳拉力水平，其力臂是 l cos α；球对杆的法向力垂直于杆，其力臂为刚求出的接触距离。"
+    },
+    {
+      "type": "equation",
+      "tex": "F_T=\\frac{F_W a\\cot(\\alpha/2)}{l\\sin\\alpha\\cos\\alpha}=\\frac{F_W a}{l\\cos\\alpha(1-\\cos\\alpha)}"
+    },
+    {
+      "type": "text",
+      "text": "令 u = cos α，在图示几何允许的角度内最大化 u(1−u)。若在 α = 60° 时球与杆的接触仍落在杆段上，最小拉力为 4 F_W a/l。若尺寸排除了这一角度，应在允许范围内重新比较。"
+    }
+  ]
+}

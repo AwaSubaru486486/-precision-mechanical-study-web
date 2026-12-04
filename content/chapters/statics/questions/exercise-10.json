@@ -1,0 +1,29 @@
+{
+  "number": "1-10",
+  "sectionId": "friction",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "分析推杆即将上升时的摩擦力方向。用凸轮自身的力矩平衡求它给推杆的推力。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "忽略凸轮与推杆接触处的摩擦，凸轮对推杆的力 Q 向上。用凸轮绕 O 的力矩平衡，得 Q = M/c，这里 M 取图示驱动方向的大小。"
+    },
+    {
+      "type": "text",
+      "text": "推杆两侧导向反力的大小均为 N。向上滑动的临界状态，两处摩擦向下，大小各为 fN。它们对推杆中心线上的点的力矩相互抵消；两法向反力构成力偶，给出 Nb = Qa。"
+    },
+    {
+      "type": "equation",
+      "tex": "Q-F_W=2f N,\\qquad b_{\\min}=\\frac{2faQ}{Q-F_W}=\\frac{2faM}{M-cF_W}"
+    },
+    {
+      "type": "text",
+      "text": "分母需要为正。达到 bₘᵢₙ 时刚好临界；要留出向上运动的余量，b 应大于临界值。若 Q 不大于 F_W，驱动就不足以克服轴向载荷。"
+    }
+  ]
+}

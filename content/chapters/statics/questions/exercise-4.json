@@ -1,0 +1,29 @@
+{
+  "number": "1-4",
+  "sectionId": "equilibrium",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "先找只有两端铰接且无其他外载的杆，再分别对两根带力偶的杆取矩。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "AB 为二力杆，传力沿 AB 的水平轴线。对 OA 绕 O 取矩，杆力的垂直力臂是 OA 的竖直投影 0.4 sin 30° m，等于 0.2 m。"
+    },
+    {
+      "type": "equation",
+      "tex": "|F_s|=\\frac{|M_1|}{0.4\\sin30^\\circ}=5\\,\\mathrm N"
+    },
+    {
+      "type": "text",
+      "text": "在 O₁B 一侧，绕 O₁ 取矩时，B 点杆力的力臂为 0.6 m。"
+    },
+    {
+      "type": "equation",
+      "tex": "|M_2|=5\\times0.6=3\\,\\mathrm{N\\,m}"
+    }
+  ]
+}

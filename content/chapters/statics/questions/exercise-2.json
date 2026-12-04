@@ -1,0 +1,17 @@
+{
+  "number": "1-2",
+  "sectionId": "force-properties",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "判断交点取矩是否会产生新的方程。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "所有力都通过汇交点，关于该点的力矩恒为零。可用两个独立的投影方程，水平、竖直合力同时为零。这两式最多确定两个独立标量未知量，能否唯一求解还要检查两条方程对未知量是否独立。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "number": "1-9",
+  "sectionId": "equilibrium",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "先求绳索通过滑轮传给梁的力，再对 A 取矩消去铰链反力。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "绳在图示滑轮上的两段拉力等大，分别向左和向下。它们对轮轴的力矩相抵消，于是梁在 D 处承受向左、向下各 1800 N。"
+    },
+    {
+      "type": "text",
+      "text": "BC 为二力杆。竖直分量由对 A 的力矩平衡求出。"
+    },
+    {
+      "type": "equation",
+      "tex": "0.600\\,T_{BC}\\sin45^\\circ=0.200\\times1800,\\qquad T_{BC}=600\\sqrt 2\\,\\mathrm N"
+    },
+    {
+      "type": "text",
+      "text": "B 点杆力斜向左上，水平和竖直分量的大小均为 600 N。再列梁的投影方程，得 A 点反力向右 2400 N、向上 1200 N。"
+    }
+  ]
+}

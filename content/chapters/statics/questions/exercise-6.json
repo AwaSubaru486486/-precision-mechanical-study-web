@@ -1,0 +1,29 @@
+{
+  "number": "1-6",
+  "sectionId": "equilibrium",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "先整体求两脚反力，再单独取未直接受重力载荷的一腿，对顶铰取矩。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "以两梯腿和绳为整体，光滑地面的反力均竖直。对 C 取矩，载荷相对 C 的水平力臂是 a cos α，B 点反力相对 C 的力臂是 2l cos α。"
+    },
+    {
+      "type": "equation",
+      "tex": "N_B(2l\\cos\\alpha)=F_W(a\\cos\\alpha),\\qquad N_B=\\frac{F_Wa}{2l}"
+    },
+    {
+      "type": "text",
+      "text": "再隔离 AB 腿，对 A 取矩。绳的水平拉力有高度差 h 作为力臂，B 点竖直反力有水平投影 l cos α 作为力臂。"
+    },
+    {
+      "type": "equation",
+      "tex": "F_s h=N_B l\\cos\\alpha,\\qquad F_s=\\frac{F_W a\\cos\\alpha}{2h}"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 234" role="img" aria-labelledby="title">
+  <title id="title">关于 O 点的力矩和垂直力臂 d</title>
+  <defs>
+    <marker id="force" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#a6370e"/></marker>
+    <marker id="turn" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#183ea2"/></marker>
+  </defs>
+  <rect width="420" height="234" fill="#f6f8fe"/>
+  <path d="M92 115H301" stroke="#52698a" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M301 44V191" stroke="#52698a" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M290 115v11h11" fill="none" stroke="#52698a" stroke-width="2"/>
+  <path d="M301 59v88" stroke="#a6370e" stroke-width="4" marker-end="url(#force)"/>
+  <path d="M59 111a34 34 0 1 1 52 29" fill="none" stroke="#183ea2" stroke-width="2.4" marker-end="url(#turn)"/>
+  <circle cx="92" cy="115" r="4.5" fill="#183ea2"/>
+  <g fill="#162e50" font-family="system-ui,sans-serif" font-size="19">
+    <text x="85" y="139">O</text><text x="191" y="104">d</text><text x="315" y="87" fill="#a6370e">F</text>
+    <text x="56" y="195">Mₒ(F) = −F d</text>
+  </g>
+</svg>

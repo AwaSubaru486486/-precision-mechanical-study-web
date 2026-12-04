@@ -1,0 +1,29 @@
+{
+  "number": "1-8",
+  "sectionId": "equilibrium",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "先把滑轮传给 E 点的力化为水平与竖直分量，再隔离 CDE。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "图示绳在滑轮两侧的张力相等。传到 E 的合力为向左和向下各 F_W，两张力对轮心所产生的力矩相抵消。CB 是二力杆，其力沿 CB。"
+    },
+    {
+      "type": "text",
+      "text": "对 CDE 绕 D 取矩。C、E 分别在 D 上方和下方 1.5 m，所以 C 点的水平分力向左且等于 F_W。由 CB 的斜率 1.5/2 得 C 点竖向分力向上，大小为 3F_W/4。"
+    },
+    {
+      "type": "equation",
+      "tex": "D_x=2 F_W,\\qquad D_y=\\frac{F_W}{4},\\qquad |\\mathbf D|=\\frac{\\sqrt{65}}{4}F_W"
+    },
+    {
+      "type": "text",
+      "text": "这些分量是铰链对 CDE 杆的作用，水平向右、竖直向上。CDE 对另一侧的作用大小相等、方向相反。"
+    }
+  ]
+}

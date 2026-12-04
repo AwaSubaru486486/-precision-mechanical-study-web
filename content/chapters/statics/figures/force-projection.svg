@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" role="img" aria-labelledby="title">
+  <title id="title">力 F 沿水平与竖直坐标轴的投影</title>
+  <defs>
+    <marker id="axis" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#34465e"/></marker>
+    <marker id="force" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#a6370e"/></marker>
+  </defs>
+  <rect width="420" height="245" fill="#f6f8fe"/>
+  <g stroke="#34465e" stroke-width="2" marker-end="url(#axis)"><path d="M68 194H358"/><path d="M68 194V30"/></g>
+  <g stroke="#52698a" stroke-dasharray="4 5" stroke-width="1.4"><path d="M248 59v135"/><path d="M68 59h180"/></g>
+  <g stroke="#183ea2" stroke-width="4"><path d="M70 194h176"/><path d="M68 192V60"/></g>
+  <path d="M107 194a39 39 0 0 0-8-23" fill="none" stroke="#34465e" stroke-width="1.8"/>
+  <path d="m68 194 180-135" fill="none" stroke="#a6370e" stroke-width="4" marker-end="url(#force)"/>
+  <g fill="#162e50" font-family="system-ui,sans-serif" font-size="18">
+    <text x="57" y="218">O</text><text x="134" y="218">Fₓ</text><text x="31" y="129">Fᵧ</text>
+    <text x="368" y="202">x</text><text x="62" y="25">y</text><text x="115" y="190">θ</text>
+    <text x="200" y="88" fill="#a6370e">F</text>
+  </g>
+</svg>

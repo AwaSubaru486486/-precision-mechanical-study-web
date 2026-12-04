@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" role="img" aria-labelledby="title">
+  <title id="title">铰支滚支梁示意及对应的受力图</title>
+  <defs>
+    <marker id="load" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#a6370e"/></marker>
+    <marker id="support" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#183ea2"/></marker>
+  </defs>
+  <rect width="460" height="280" fill="#f6f8fe"/>
+  <g stroke="#34465e" stroke-width="2" fill="none">
+    <rect x="83" y="64" width="294" height="10" fill="#dce6fa"/>
+    <path d="m83 74-15 20h30Z M64 94h38 M69 94l-4 5m14-5-4 5m14-5-4 5m14-5-4 5"/>
+    <path d="m377 74-15 20h30Z M358 104h38"/>
+    <circle cx="369" cy="99" r="3.6"/><circle cx="383" cy="99" r="3.6"/>
+    <path d="M229 120v20m-7-7 7 7 7-7" stroke="#52698a"/>
+    <rect x="83" y="185" width="294" height="10" fill="#dce6fa"/>
+  </g>
+  <g stroke="#a6370e" stroke-width="3" marker-end="url(#load)"><path d="M181 26v35"/><path d="M181 151v31"/></g>
+  <g stroke="#183ea2" stroke-width="3" marker-end="url(#support)">
+    <path d="M83 238v-40"/><path d="M83 189h-36"/><path d="M377 238v-40"/>
+  </g>
+  <g fill="#162e50" font-family="system-ui,sans-serif" font-size="17">
+    <text x="63" y="58">A</text><text x="378" y="58">B</text>
+    <text x="194" y="35" fill="#a6370e">P</text><text x="194" y="160" fill="#a6370e">P</text>
+    <text x="14" y="214">Aₓ</text><text x="68" y="260">Aᵧ</text><text x="362" y="260">Bᵧ</text>
+  </g>
+</svg>

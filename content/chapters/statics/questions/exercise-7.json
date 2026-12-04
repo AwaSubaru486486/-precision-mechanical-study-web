@@ -1,0 +1,29 @@
+{
+  "number": "1-7",
+  "sectionId": "equilibrium",
+  "publication": "reference-only",
+  "hints": [
+    {
+      "type": "text",
+      "text": "先隔离活塞。从连杆斜率得出杆力的水平与竖直分量之比。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "AB 为二力杆。它对活塞必须提供向上 400 N 的分量。由图的水平跨距 100 mm、竖直跨距 200 mm 得出对活塞的水平分量为 200 N，向右。"
+    },
+    {
+      "type": "text",
+      "text": "因此 AB 在 A 对曲柄施力的分量为向左 200 N、向下 400 N。A 相对 O 向左 0.1 m、向上 0.1 m。其力矩为逆时针。"
+    },
+    {
+      "type": "equation",
+      "tex": "M_O=(-0.1)(-400)-(0.1)(-200)=60\\,\\mathrm{N\\,m}"
+    },
+    {
+      "type": "text",
+      "text": "曲柄要施加大小 60 N·m 的顺时针力偶才能平衡。"
+    }
+  ]
+}
