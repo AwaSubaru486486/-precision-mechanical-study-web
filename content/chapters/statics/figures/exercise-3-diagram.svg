@@ -4,9 +4,12 @@
     <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
     </marker>
+    <marker id="dimension" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 8 4 0 7Z" fill="#1e3a5b"/>
+    </marker>
   </defs>
-  <rect width="440" height="205" fill="#f5f8fc"/>
-  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="440" height="205" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif" font-size="20" font-weight="500" stroke-linecap="round" stroke-linejoin="round">
     <path d="M65 43V161 M65 47l-7 7 M65 56l-7 7 M65 65l-7 7 M65 74l-7 7 M65 83l-7 7 M65 92l-7 7 M65 101l-7 7 M65 110l-7 7 M65 119l-7 7 M65 128l-7 7 M65 137l-7 7 M65 146l-7 7 M65 155l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
     <path d="M65 115H385" fill="none" stroke="#1e3a5b" stroke-width="10"/><path d="M65 115H385" fill="none" stroke="#dce8f4" stroke-width="5"/>
     <text x="75" y="105" fill="#1e3a5b" text-anchor="middle">A</text>

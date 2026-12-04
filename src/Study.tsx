@@ -1,3 +1,4 @@
+import { InlineMath } from "./InlineMath";
 import { useRef } from "react";
 import { CoordinateBench } from "./CoordinateBench";
 import { FreeBodyBench, readBeam } from "./FreeBodyBench";
@@ -62,7 +63,7 @@ export function Blocks({ items }: { items: ContentBlock[] }) {
       {items.map((block, index) => {
         switch (block.type) {
           case "text":
-            return <p key={index}>{block.text}</p>;
+            return <p key={index}><InlineMath text={block.text} /></p>;
           case "equation":
             return (
               <div

@@ -6,19 +6,13 @@
   "statement": [
     {
       "type": "text",
-      "text": "铰接四连杆机构 OABO₁ 在图示位置平衡。AB 水平，O₁B 竖直，OA 与 AB 的夹角为 30°。OA 上作用顺时针力偶 M₁，O₁B 上作用图示力偶 M₂。忽略各杆重量，求 M₂ 的大小与杆 AB 所受轴向力 Fₛ。"
-    }
-  ],
-  "given": [
-    {
-      "type": "equation",
-      "tex": "\\begin{gathered} OA=400\\,\\mathrm{mm},\\quad O_1B=600\\,\\mathrm{mm} \\\\ M_1=1\\,\\mathrm{N\\cdot m} \\end{gathered}"
+      "text": "铰接四连杆机构 $OABO_1$ 如图1-36所示，在图示位置平衡。已知：$OA=400\\mathrm{mm}$，$O_1B=600\\mathrm{mm}$，作用在 $OA$ 上的力偶的力偶矩 $M_1=1\\mathrm{N\\cdot m}$。试求力偶矩 $M_2$ 的大小和杆 $AB$ 所受的力 $F_{\\mathrm S}$。各杆的重量不计。"
     },
     {
       "type": "figure",
       "asset": "exercise-4-diagram.svg",
       "alt": "O 和 O₁ 是固定铰点。A 在 O 的右上方，B 在 A 左侧并垂直位于 O₁ 上方。M₁ 顺时针，M₂ 逆时针。",
-      "caption": "据教材第 26 页图 1-36 自绘。"
+      "caption": "图1-36　题1-4图（重绘）"
     }
   ],
   "hints": [

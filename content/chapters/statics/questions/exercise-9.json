@@ -6,23 +6,13 @@
   "statement": [
     {
       "type": "text",
-      "text": "水平梁 AB 由墙上铰链 A 和斜杆 BC 支承。滑轮通过销子装在梁上 D 点。绕过滑轮的绳一端沿水平方向系在左墙上，另一端竖直向下悬挂重物。忽略梁、杆、滑轮和绳的重量，求铰链 A 和杆 BC 对梁的反力。"
-    }
-  ],
-  "given": [
-    {
-      "type": "equation",
-      "tex": "\\begin{gathered} AD=200\\,\\mathrm{mm},\\quad BD=400\\,\\mathrm{mm} \\\\ r=100\\,\\mathrm{mm} \\end{gathered}"
-    },
-    {
-      "type": "equation",
-      "tex": "F_W=1800\\,\\mathrm N,\\qquad \\alpha=45^\\circ"
+      "text": "水平梁 $AB$ 由铰接链 $A$ 和杆 $BC$ 所支持，如图1-41所示。在梁上 $D$ 处用销子安装半径为 $r=100\\mathrm{mm}$ 的滑轮。有一跨过滑轮的绳子，其一端水平系于墙上，另一端悬挂有重 $F_{\\mathrm W}=1800\\mathrm N$ 的重物。如 $AD=200\\mathrm{mm}$，$BD=400\\mathrm{mm}$，$\\alpha=45^\\circ$，且不计梁、杆、滑轮和绳的重量，试求铰链 $A$ 和杆 $BC$ 对梁的反力。"
     },
     {
       "type": "figure",
       "asset": "exercise-9-diagram.svg",
       "alt": "A、D、B 从左到右在同一水平线上。C 在 B 的左上方，杆 BC 与梁的夹角为 α。绳沿滑轮上缘往左接墙，从右缘向下悬重物。",
-      "caption": "据教材第 27 页图 1-41 自绘。"
+      "caption": "图1-41　题1-9图（重绘）"
     }
   ],
   "hints": [
