@@ -18,7 +18,7 @@ import {
   type CourseCatalog,
 } from "./data";
 import { Study, Missing, readingPath, exercisePath } from "./Study";
-import { CoordinateBench } from "./CoordinateBench";
+import { AssemblyHero } from "./assembly/AssemblyHero";
 
 function useFile<T extends CourseCatalog | ChapterData>(path?: string) {
   const [result, setResult] = useState<{
@@ -181,28 +181,8 @@ function App() {
   } else if (route === "home")
     body = (
       <main id="main">
-        <section className="cover">
-          <div className="wrap spread">
-            <div className="cover-type">
-              <h1 aria-label="精密机械设计">
-                <span className="title-line">精密机械</span>
-                <span className="title-line">设计</span>
-              </h1>
-              <div className="translation" lang="en">
-                Precision Mechanical Design
-              </div>
-              <p>拖动滑块，看坐标与距离如何变化。</p>
-              <a
-                className="action"
-                href={"#" + (last?.path ?? first?.path ?? "library")}
-              >
-                {last ? "继续学习" : first ? "开始研读" : "查看目录"}
-                <ArrowRight size={18} />
-              </a>
-            </div>
-            <CoordinateBench title="直线滑台 · 坐标示意" />
-          </div>
-        </section>
+        <AssemblyHero href={"#" + (last?.path ?? first?.path ?? "library")}
+          action={last ? "继续学习" : first ? "开始研读" : "查看目录"} />
         <div className="wrap dashboard">
           {directory}
           <section className="journal">

@@ -59,30 +59,50 @@ test("目录撤下章节后旧链接可回到空目录", async ({ page }) => {
   await expect(page.getByText("章节将在教材与课件核对后加入。")).toBeVisible();
 });
 
-test("首页滑台支持分解、拖动、复位与减弱动态效果", async ({ page }) => {
+test("首页滑台随滚动拆合，手动检查后可反向装回", async ({ page }) => {
   await page.goto("./");
-  const bench = page.getByRole("region", { name: "直线滑台 · 坐标示意" });
-  await bench.getByRole("button", { name: "分解视图" }).click();
-  await expect(bench.locator(".carriage-layer")).toHaveClass(/lifted/);
-  const picture = bench.getByRole("img");
-  await picture.scrollIntoViewIfNeeded();
-  const rect = await picture.boundingBox();
-  if (!rect) throw new Error("示意图未显示");
-  const x = rect.x + rect.width / 2,
-    y = rect.y + rect.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x - rect.width / 5, y, { steps: 8 });
-  await page.mouse.up();
-  const slider = bench.getByRole("slider");
-  expect(Number(await slider.inputValue())).toBeLessThan(4);
-  await bench.getByRole("button", { name: "复位点 B" }).click();
-  await bench.getByRole("button", { name: "演示行程" }).click();
-  await expect(slider).not.toHaveValue("4");
-  await bench.getByRole("button", { name: "暂停演示" }).click();
+  const story = page.getByRole("region", { name: "丝杠微调滑台拆解" });
+  const slider = story.getByRole("slider", { name: "拆解进度" });
+  await expect(slider).toHaveValue("0");
+  const bounds = await story.evaluate(track => {
+    const panel = track.querySelector<HTMLElement>(".assembly-pin")!;
+    const start = track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(panel).top);
+    return { start, length: track.clientHeight - panel.offsetHeight };
+  });
+  const scroll = (fraction: number) => page.evaluate(y => window.scrollTo(0, y), bounds.start + bounds.length * fraction);
+  await scroll(.5);
+  await expect(slider).toHaveValue("50");
+  await expect(story.getByText("打开工作台", { exact: true })).toBeVisible();
+  await scroll(1.1);
+  await expect(slider).toHaveValue("100");
+  await scroll(0);
+  await expect(slider).toHaveValue("0");
+  await slider.focus();
+  await slider.press("End");
+  await expect(slider).toHaveValue("100");
+  await slider.press("ArrowLeft");
+  await expect(slider).toHaveValue("99");
+  await scroll(.8);
+  await scroll(0);
+  await expect(slider).toHaveValue("0");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await bench.getByRole("button", { name: "复位点 B" }).click();
-  await bench.getByRole("button", { name: "演示行程" }).click();
-  await expect(slider).toHaveValue("-4");
-  await expect(bench.getByRole("button", { name: "演示行程" })).toBeVisible();
+  await page.locator(".directory").scrollIntoViewIfNeeded();
+  await expect(slider).toHaveValue("0");
+  await slider.press("End");
+  await expect(story.getByText("传动与导向", { exact: true })).toBeVisible();
+  await story.getByRole("link", { name: "章节目录" }).click();
+  await expect(page).toHaveURL(/#library$/);
+});
+
+test("模型文件无法加载时仍能比较装配与展开图", async ({ page }) => {
+  await page.route("**/*.glb", route => route.abort());
+  await page.goto("./");
+  const slider = page.getByRole("slider", { name: "拆解进度" });
+  await slider.press("End");
+  const image = page.locator(".assembly-window img");
+  await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute("src", /exploded/);
+  await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole("link", { name: "开始研读" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("读图与运算");
 });
