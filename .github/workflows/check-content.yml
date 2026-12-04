@@ -27,16 +27,16 @@ jobs:
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
 
-      - name: Build approved sample release at the repository path
+      - name: Build the textbook release at the repository path
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npm run build:sample
+        run: npm run build
       - name: Upload static site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-sample
+          path: dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
