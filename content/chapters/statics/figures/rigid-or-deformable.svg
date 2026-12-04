@@ -10,7 +10,8 @@
 <path d="M55 124H273" stroke-width="7"/>
 <path d="M370 124H588" stroke-dasharray="5 5" stroke="#91a2af"/>
 <path d="M370 124C470 124 520 138 588 167" stroke-width="6"/>
-<path d="M273 65V116 M588 107V158" stroke="#a64727" marker-end="url(#force)"/>
+<path d="M273 65V116" stroke="#a64727" marker-end="url(#force)"/>
+<path d="M588 107V158" stroke="#a64727" marker-end="url(#force)"/>
 <path d="M607 124V167m-5-43h10m-10 43h10" stroke="#368378"/>
 </g>
 <text x="284" y="87" fill="#a64727">P</text><text x="603" y="104" fill="#a64727">P</text>
