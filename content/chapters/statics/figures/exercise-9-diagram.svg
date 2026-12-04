@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 285" role="img" aria-labelledby="title">
+  <title id="title">水平梁、斜拉杆、滑轮与悬挂重物</title>
+  <defs>
+    <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
+    </marker>
+  </defs>
+  <rect width="440" height="285" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 57V210 M61 61l-7 7 M61 70l-7 7 M61 79l-7 7 M61 88l-7 7 M61 97l-7 7 M61 106l-7 7 M61 115l-7 7 M61 124l-7 7 M61 133l-7 7 M61 142l-7 7 M61 151l-7 7 M61 160l-7 7 M61 169l-7 7 M61 178l-7 7 M61 187l-7 7 M61 196l-7 7 M61 205l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
+    <path d="M64 56H377 M71 56l-7 7 M79 56l-7 7 M87 56l-7 7 M95 56l-7 7 M103 56l-7 7 M111 56l-7 7 M119 56l-7 7 M127 56l-7 7 M135 56l-7 7 M143 56l-7 7 M151 56l-7 7 M159 56l-7 7 M167 56l-7 7 M175 56l-7 7 M183 56l-7 7 M191 56l-7 7 M199 56l-7 7 M207 56l-7 7 M215 56l-7 7 M223 56l-7 7 M231 56l-7 7 M239 56l-7 7 M247 56l-7 7 M255 56l-7 7 M263 56l-7 7 M271 56l-7 7 M279 56l-7 7 M287 56l-7 7 M295 56l-7 7 M303 56l-7 7 M311 56l-7 7 M319 56l-7 7 M327 56l-7 7 M335 56l-7 7 M343 56l-7 7 M351 56l-7 7 M359 56l-7 7 M367 56l-7 7 M375 56l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
+    <circle cx="169" cy="151" r="40" fill="#e4edf6" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M61 111H169A40 40 0 0 1 209 151V212" fill="none" stroke="#1d665b" stroke-width="2.6"/>
+    <path d="M61 151H385L291 57" fill="none" stroke="#1e3a5b" stroke-width="10"/><path d="M61 151H385L291 57" fill="none" stroke="#dce8f4" stroke-width="5"/>
+    <circle cx="61" cy="151" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="169" cy="151" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="385" cy="151" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="291" cy="57" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M195 179L172 154" fill="none" stroke="#1e3a5b" stroke-width="1.2"/>
+    <text x="181" y="184" fill="#1e3a5b" text-anchor="middle">r</text>
+    <path d="M355 151q0-12 9-21" fill="none" stroke="#1e3a5b" stroke-width="1.2"/>
+    <text x="346" y="132" fill="#1e3a5b" text-anchor="middle">α</text>
+    <text x="78" y="172" fill="#1e3a5b" text-anchor="middle">A</text>
+    <text x="400" y="152" fill="#1e3a5b" text-anchor="middle">B</text>
+    <text x="280" y="83" fill="#1e3a5b" text-anchor="middle">C</text>
+    <text x="166" y="139" fill="#1e3a5b" text-anchor="middle">D</text>
+    <path d="M196 212h26l9 20h-44Z" fill="#dce8f4" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M209 233V262" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="231" y="260" fill="#993a16" text-anchor="middle">F<tspan baseline-shift="sub" font-size="12">W</tspan></text>
+  </g>
+</svg>

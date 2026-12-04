@@ -144,6 +144,7 @@ export function Study({
     (s) => s.id === (exercise ? question?.sectionId : id),
   );
   if (!section || (exercise && !question)) return <Missing />;
+  const textbookPages = question ? question.textbookPages : section.textbookPages;
   const key = data.id + "/" + id;
   const sections = chapters.flatMap((ch) =>
     ch.sections.map((s) => ({
@@ -178,7 +179,7 @@ export function Study({
       <article>
         <div className="source">
           {edition}　/　{chapterLabel(data)}
-          {section.textbookPages && "　·　" + section.textbookPages}
+          {textbookPages && "　·　" + textbookPages}
         </div>
         <h1>{question ? "习题 " + question.number : section.title}</h1>
         {question ? (

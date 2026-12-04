@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 338" role="img" aria-labelledby="title">
+  <title id="title">三杆构架、铰链 D 与挂重滑轮</title>
+  <defs>
+    <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
+    </marker>
+  </defs>
+  <rect width="440" height="338" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67 87V251 M67 91l-7 7 M67 100l-7 7 M67 109l-7 7 M67 118l-7 7 M67 127l-7 7 M67 136l-7 7 M67 145l-7 7 M67 154l-7 7 M67 163l-7 7 M67 172l-7 7 M67 181l-7 7 M67 190l-7 7 M67 199l-7 7 M67 208l-7 7 M67 217l-7 7 M67 226l-7 7 M67 235l-7 7 M67 244l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
+    <path d="M67 145H367L217 53V236" fill="none" stroke="#1e3a5b" stroke-width="10"/><path d="M67 145H367L217 53V236" fill="none" stroke="#dce8f4" stroke-width="5"/>
+    <circle cx="67" cy="145" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="367" cy="145" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M367 153l-12 16h24Z" fill="#e5ebf3" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M352 177H382 M359 177l-7 7 M367 177l-7 7 M375 177l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
+    <circle cx="360" cy="173" r="3" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="374" cy="173" r="3" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="217" cy="236" r="36" fill="#e2edf7" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M67 200H217A36 36 0 0 1 253 236V287" fill="none" stroke="#1d665b" stroke-width="2.5"/>
+    <path d="M241 287h24l7 21h-38Z" fill="#dce8f4" stroke="#1e3a5b" stroke-width="2"/>
+    <text x="253" y="303" fill="#1e3a5b" text-anchor="middle">F<tspan baseline-shift="sub" font-size="12">W</tspan></text>
+    <path d="M217 197V236" fill="none" stroke="#1e3a5b" stroke-width="10"/>
+    <path d="M217 197V236" fill="none" stroke="#dce8f4" stroke-width="5"/>
+    <circle cx="217" cy="53" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="217" cy="145" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="217" cy="236" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <text x="52" y="142" fill="#1e3a5b" text-anchor="middle">A</text>
+    <text x="382" y="145" fill="#1e3a5b" text-anchor="middle">B</text>
+    <text x="231" y="49" fill="#1e3a5b" text-anchor="middle">C</text>
+    <text x="232" y="167" fill="#1e3a5b" text-anchor="middle">D</text>
+    <text x="232" y="252" fill="#1e3a5b" text-anchor="middle">E</text>
+    <path d="M67 131V97 M217 131V97 M67 91H217 M63 95l8-8m142 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="142.0" y="85" fill="#1e3a5b" text-anchor="middle">2 m</text>
+    <path d="M217 131V97 M367 131V97 M217 91H367 M213 95l8-8m142 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="292.0" y="85" fill="#1e3a5b" text-anchor="middle">2 m</text>
+    <path d="M206 53H147 M206 145H147 M152 53V145 M148 57l8-8m-8 100l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="144" y="104.0" fill="#1e3a5b" text-anchor="end">1.5 m</text>
+    <path d="M174 145H147 M174 236H147 M152 145V236 M148 149l8-8m-8 99l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="144" y="195.5" fill="#1e3a5b" text-anchor="end">1.5 m</text>
+  </g>
+</svg>

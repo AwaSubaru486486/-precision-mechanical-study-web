@@ -1,7 +1,14 @@
 {
   "number": "1-1",
   "sectionId": "force-system",
-  "publication": "reference-only",
+  "textbookPages": "教材第 26 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "一个力和一个力偶能否合成为一个力？能否用一个力平衡一个力偶？"
+    }
+  ],
   "hints": [
     {
       "type": "text",

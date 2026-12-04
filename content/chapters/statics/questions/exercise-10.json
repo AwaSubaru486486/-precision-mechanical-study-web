@@ -1,7 +1,26 @@
 {
   "number": "1-10",
   "sectionId": "friction",
-  "publication": "reference-only",
+  "textbookPages": "教材第 27 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图示凸轮机构中，推杆沿滑道作竖直运动，推杆与滑道间的摩擦因数为 f，滑道宽度为 b。偏心轮绕 O 转动，作用力偶的力偶矩为 M，推杆轴线上有竖直向下的力 F_W。忽略偏心轮和推杆接触处的摩擦，求滑道宽度 b 要满足什么条件，推杆才不被卡住。"
+    }
+  ],
+  "given": [
+    {
+      "type": "text",
+      "text": "推杆直径为 d。凸轮与推杆的接触法线距推杆中心线为 a、距偏心轮轴 O 为 c。A、B 为图示导向接触位置。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-10-diagram.svg",
+      "alt": "推杆的水平底板由右下方的偏心凸轮顶住，偏心轴 O 位于凸轮中心线左侧。a 从推杆轴线量到凸轮接触法线，c 从 O 量到该法线，b 为图示导向面上下边缘的竖直距离。",
+      "caption": "据教材第 27 页图 1-42 自绘。"
+    }
+  ],
   "hints": [
     {
       "type": "text",

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" role="img" aria-labelledby="title">
+  <title id="title">曲柄滑块机构及三个尺寸</title>
+  <defs>
+    <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
+    </marker>
+  </defs>
+  <rect width="440" height="340" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M251 24V99 M251 28l-7 7 M251 37l-7 7 M251 46l-7 7 M251 55l-7 7 M251 64l-7 7 M251 73l-7 7 M251 82l-7 7 M251 91l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
+    <path d="M298 24V99 M298 28l-7 7 M298 37l-7 7 M298 46l-7 7 M298 55l-7 7 M298 64l-7 7 M298 73l-7 7 M298 82l-7 7 M298 91l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
+    <path d="M253 37h43v48h-43Z" fill="#dce8f4" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M275 268L205 198L275 58" fill="none" stroke="#1e3a5b" stroke-width="10"/><path d="M275 268L205 198L275 58" fill="none" stroke="#dce8f4" stroke-width="5"/>
+    <path d="M275 268l-13 17h26Z" fill="#e5ebf3" stroke="#1e3a5b" stroke-width="2"/><path d="M258 286H292 M265 286l-7 7 M273 286l-7 7 M281 286l-7 7 M289 286l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/><circle cx="275" cy="268" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="205" cy="198" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="275" cy="58" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M275 8V34" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="318" y="28" fill="#993a16" text-anchor="middle">F</text>
+    <path d="M234 259Q235 220 282 212" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="305" y="220" fill="#993a16" text-anchor="middle">M</text>
+    <text x="189" y="194" fill="#1e3a5b" text-anchor="middle">A</text>
+    <text x="316" y="65" fill="#1e3a5b" text-anchor="middle">B</text>
+    <text x="300" y="278" fill="#1e3a5b" text-anchor="middle">O</text>
+    <path d="M204 58H142 M204 198H142 M147 58V198 M143 62l8-8m-8 148l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="139" y="133.0" fill="#1e3a5b" text-anchor="end">200</text>
+    <path d="M204 198H142 M204 268H142 M147 198V268 M143 202l8-8m-8 78l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="139" y="238.0" fill="#1e3a5b" text-anchor="end">100</text>
+    <path d="M205 272V315 M275 272V315 M205 309H275 M201 313l8-8m62 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="240.0" y="303" fill="#1e3a5b" text-anchor="middle">100</text>
+  </g>
+</svg>

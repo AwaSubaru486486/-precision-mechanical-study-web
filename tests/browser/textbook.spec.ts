@@ -32,7 +32,8 @@ test("从绪论读入第一章，核对所有小节、题号和本机记录", as
     await expect(page.locator(".entry").filter({ hasText: new RegExp("习题 1-" + number + "(?![0-9])") })).toHaveCount(1);
   }
   await page.getByRole("link", { name: /习题 1-9/ }).click();
-  await expect(page.getByText(/请对照教材/)).toContainText("1-9");
+  await expect(page.getByText(/水平梁 AB 由墙上铰链/)).toBeVisible();
+  await expect(page.locator(".source")).toContainText("教材第 27 页");
   await page.getByText("解题提示", { exact: true }).click();
   await expect(page.getByText(/先求绳索通过滑轮/)).toBeVisible();
   await page.getByText("查看分步解析", { exact: true }).click();
@@ -83,4 +84,32 @@ test("隔离梁、移动集中力并与静态图对照", async ({ page }, info) 
   expect(await dialog.getByRole("img").evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await dialog.getByRole("button", { name: "关闭大图" }).click();
   await expect(dialog).not.toBeVisible();
+});
+
+test("第一章题干、已知条件和配图在作答前可直接阅读", async ({ page }) => {
+  const root = "./#exercise/statics/exercise-";
+  for (let number = 1; number <= 11; number++) {
+    await page.goto(root + number);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("习题 1-" + number);
+    const article = page.getByRole("article");
+    await expect(article.locator(":scope > p").first()).toBeVisible();
+    await expect(article).not.toContainText("请对照教材");
+    await expect(page.locator(".source")).toContainText(
+      number <= 7 ? "教材第 26 页" : number === 8 ? "教材第 26–27 页" : "教材第 27 页",
+    );
+    await expect(article.locator(".katex-error")).toHaveCount(0);
+    await expect(article.locator("details[open]")).toHaveCount(0);
+    expect(await article.locator(":scope > .equation").evaluateAll(
+      formulas => formulas.every(formula => formula.scrollWidth <= formula.clientWidth),
+    )).toBe(true);
+    if (number >= 3) {
+      const zoom = article.getByRole("button", { name: /^放大图示/ });
+      await zoom.getByRole("img").evaluate(img => (img as HTMLImageElement).decode());
+      await expect(zoom).toBeVisible();
+      await zoom.click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.getByRole("button", { name: "关闭大图" }).click();
+    }
+    expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+  }
 });

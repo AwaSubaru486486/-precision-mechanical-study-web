@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 362" role="img" aria-labelledby="title">
+  <title id="title">偏心凸轮、推杆与导向面</title>
+  <defs>
+    <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
+    </marker>
+  </defs>
+  <rect width="440" height="362" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M101 73h90l-13 14v132h-64V87Z" fill="#dce8f4" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M95 219h284v18H95Z" fill="#dce8f4" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M75 125h31v38H75Z M186 125h31v38h-31Z" fill="#c6d5e5" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M78 162l15-20" fill="none" stroke="#1e3a5b" stroke-width="1.1"/>
+    <path d="M87 162l15-20" fill="none" stroke="#1e3a5b" stroke-width="1.1"/>
+    <path d="M191 162l15-20" fill="none" stroke="#1e3a5b" stroke-width="1.1"/>
+    <path d="M200 162l15-20" fill="none" stroke="#1e3a5b" stroke-width="1.1"/>
+    <text x="99" y="117" fill="#1e3a5b" text-anchor="middle">A</text>
+    <text x="189" y="180" fill="#1e3a5b" text-anchor="middle">B</text>
+    <path d="M146 20V71" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="164" y="40" fill="#993a16" text-anchor="middle">F<tspan baseline-shift="sub" font-size="12">W</tspan></text>
+    <path d="M114 111V110 M178 111V110 M114 104H178 M110 108l8-8m56 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="146.0" y="98" fill="#1e3a5b" text-anchor="middle">d</text>
+    <path d="M214 125H232 M214 163H232 M237 125V163 M233 129l8-8m-8 46l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="229" y="149.0" fill="#1e3a5b" text-anchor="end">b</text>
+    <circle cx="302" cy="280" r="43" fill="#e7eff7" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M280 294l-13 17h26Z" fill="#e5ebf3" stroke="#1e3a5b" stroke-width="2"/><path d="M263 312H297 M270 312l-7 7 M278 312l-7 7 M286 312l-7 7 M294 312l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/><circle cx="280" cy="294" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <text x="262" y="292" fill="#1e3a5b" text-anchor="middle">O</text>
+    <path d="M146 90V345 M302 208V346" fill="none" stroke="#1e3a5b" stroke-width="1.2"/>
+    <path d="M319 297Q335 274 302 257" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="340" y="273" fill="#993a16" text-anchor="middle">M</text>
+    <path d="M280 298V333 M302 298V333 M280 327H302 M276 331l8-8m14 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="291.0" y="321" fill="#1e3a5b" text-anchor="middle">c</text>
+    <path d="M146 346V352 M302 346V352 M146 346H302 M142 350l8-8m148 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="224.0" y="340" fill="#1e3a5b" text-anchor="middle">a</text>
+  </g>
+</svg>

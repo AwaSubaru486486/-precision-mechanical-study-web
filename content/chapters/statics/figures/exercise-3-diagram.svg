@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 205" role="img" aria-labelledby="title">
+  <title id="title">悬臂梁的三角形分布载荷</title>
+  <defs>
+    <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
+    </marker>
+  </defs>
+  <rect width="440" height="205" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65 43V161 M65 47l-7 7 M65 56l-7 7 M65 65l-7 7 M65 74l-7 7 M65 83l-7 7 M65 92l-7 7 M65 101l-7 7 M65 110l-7 7 M65 119l-7 7 M65 128l-7 7 M65 137l-7 7 M65 146l-7 7 M65 155l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/>
+    <path d="M65 115H385" fill="none" stroke="#1e3a5b" stroke-width="10"/><path d="M65 115H385" fill="none" stroke="#dce8f4" stroke-width="5"/>
+    <text x="75" y="105" fill="#1e3a5b" text-anchor="middle">A</text>
+    <text x="403" y="119" fill="#1e3a5b" text-anchor="middle">B</text>
+    <path d="M225 53L385 109" fill="none" stroke="#993a16" stroke-width="2"/>
+    <path d="M225 53.00V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M243 59.30V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M261 65.60V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M279 71.90V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M297 78.20V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M315 84.50V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M333 90.80V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M351 97.10V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <path d="M369 103.40V110" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="225" y="43" fill="#993a16" text-anchor="middle">100 N/m</text>
+    <path d="M65 120V165 M225 120V165 M65 159H225 M61 163l8-8m152 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="145.0" y="153" fill="#1e3a5b" text-anchor="middle">1 m</text>
+    <path d="M225 120V165 M385 120V165 M225 159H385 M221 163l8-8m152 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="305.0" y="153" fill="#1e3a5b" text-anchor="middle">1 m</text>
+  </g>
+</svg>

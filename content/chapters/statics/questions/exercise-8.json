@@ -1,7 +1,26 @@
 {
   "number": "1-8",
   "sectionId": "equilibrium",
-  "publication": "reference-only",
+  "textbookPages": "教材第 26–27 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "三根杆 AB、CDE 和 CB 组成构架，各连接点均为铰链，各接触面均光滑。A 为墙上铰支，B 为水平面上的滚支。小滑轮铰接在 E 点，绳的一端从滑轮水平引向左侧墙，另一端竖直向下悬挂重量为 F_W 的重物。求 D 处铰链所受的力。"
+    }
+  ],
+  "given": [
+    {
+      "type": "text",
+      "text": "D 在水平杆 AB 上，AD 和 DB 均为 2 m。C、D、E 共线，C 在 D 上方 1.5 m，E 在 D 下方 1.5 m，斜杆连接 C 和 B。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-8-diagram.svg",
+      "alt": "横杆从左侧墙铰 A 跨到右侧滚支 B。竖杆在 D 处与横杆连接，C 在上方而 E 在下方，各距 D 1.5 米。D 到 A 和 B 各为 2 米。E 处滑轮的绳向左系墙、向下悬挂重物。",
+      "caption": "据教材第 26–27 页图 1-40 自绘。"
+    }
+  ],
   "hints": [
     {
       "type": "text",

@@ -1,7 +1,26 @@
 {
   "number": "1-6",
   "sectionId": "equilibrium",
-  "publication": "reference-only",
+  "textbookPages": "教材第 26 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "等长的梯腿 AB 和 AC 在顶点 A 铰接，D、E 两点由水平绳相连。两脚 B、C 位于光滑水平面，两腿与地面的夹角均为 α。竖直向下的力 F_W 作用在 AC 腿上，其作用点沿腿距 C 为 a。求绳的拉力 Fₛ，忽略梯子重量。"
+    }
+  ],
+  "given": [
+    {
+      "type": "text",
+      "text": "两梯腿长度均为 l，绳 DE 到顶铰 A 的竖直距离为 h。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-6-diagram.svg",
+      "alt": "顶铰 A 在中间上方，左脚 B 和右脚 C 落在同一水平面。水平绳在 D、E 两处连接梯腿。右腿载荷向下，作用点沿右腿距 C 为 a，顶铰到绳的竖直距离为 h。",
+      "caption": "据教材第 26 页图 1-38 自绘。"
+    }
+  ],
   "hints": [
     {
       "type": "text",

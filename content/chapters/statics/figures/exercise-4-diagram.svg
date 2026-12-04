@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 303" role="img" aria-labelledby="title">
+  <title id="title">两个力偶作用在铰接四连杆机构上</title>
+  <defs>
+    <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
+    </marker>
+  </defs>
+  <rect width="440" height="303" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 240V54H368L261 116" fill="none" stroke="#1e3a5b" stroke-width="10"/><path d="M82 240V54H368L261 116" fill="none" stroke="#dce8f4" stroke-width="5"/>
+    <path d="M82 240l-13 17h26Z" fill="#e5ebf3" stroke="#1e3a5b" stroke-width="2"/><path d="M65 258H99 M72 258l-7 7 M80 258l-7 7 M88 258l-7 7 M96 258l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/><circle cx="82" cy="240" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M261 116l-13 17h26Z" fill="#e5ebf3" stroke="#1e3a5b" stroke-width="2"/><path d="M244 134H278 M251 134l-7 7 M259 134l-7 7 M267 134l-7 7 M275 134l-7 7" fill="none" stroke="#1e3a5b" stroke-width="1.5"/><circle cx="261" cy="116" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="82" cy="54" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="368" cy="54" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M83 72h17V55" fill="none" stroke="#1e3a5b" stroke-width="1.3"/>
+    <path d="M327 54a41 41 0 0 0 5.5 20.5" fill="none" stroke="#1e3a5b" stroke-width="1.3"/>
+    <text x="65" y="53" fill="#1e3a5b" text-anchor="middle">B</text>
+    <text x="383" y="51" fill="#1e3a5b" text-anchor="middle">A</text>
+    <text x="111" y="89" fill="#1e3a5b" text-anchor="middle">90°</text>
+    <text x="310" y="76" fill="#1e3a5b" text-anchor="middle">30°</text>
+    <text x="248" y="109" fill="#1e3a5b" text-anchor="middle">O</text>
+    <text x="104" y="242" fill="#1e3a5b" text-anchor="middle">O₁</text>
+    <path d="M287 85Q316 97 322 128" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="339" y="112" fill="#993a16" text-anchor="middle">M₁</text>
+    <path d="M113 206Q83 182 52 208" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="45" y="188" fill="#993a16" text-anchor="middle">M₂</text>
+  </g>
+</svg>

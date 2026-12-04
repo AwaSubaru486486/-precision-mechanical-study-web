@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 365" role="img" aria-labelledby="title">
+  <title id="title">砖夹的两根曲杆、砖块宽度及夹持高度</title>
+  <defs>
+    <marker id="force" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#993a16"/>
+    </marker>
+  </defs>
+  <rect width="440" height="365" fill="#f5f8fc"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91 174H349V299H91Z M147 174V299M199 174V299M249 174V299M299 174V299" fill="#e7edf5" stroke="#1e3a5b" stroke-width="2"/>
+    <path d="M91 235H83Q73 235 73 222V126Q73 113 87 113H244" fill="none" stroke="#1e3a5b" stroke-width="11"/>
+    <path d="M91 235H83Q73 235 73 222V126Q73 113 87 113H244" fill="none" stroke="#dce8f4" stroke-width="6"/>
+    <path d="M349 235H361Q373 235 373 223V128Q373 114 358 114H340Q323 114 323 91V49Q323 38 309 38H145Q128 38 128 54V113" fill="none" stroke="#1e3a5b" stroke-width="11"/>
+    <path d="M349 235H361Q373 235 373 223V128Q373 114 358 114H340Q323 114 323 91V49Q323 38 309 38H145Q128 38 128 54V113" fill="none" stroke="#c4d9e5" stroke-width="6"/>
+    <circle cx="128" cy="113" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <circle cx="220" cy="113" r="4" fill="#fff" stroke="#1e3a5b" stroke-width="2"/>
+    <text x="78" y="260" fill="#1e3a5b" text-anchor="middle">A</text>
+    <text x="237" y="108" fill="#1e3a5b" text-anchor="middle">B</text>
+    <text x="116" y="139" fill="#1e3a5b" text-anchor="middle">C</text>
+    <text x="368" y="257" fill="#1e3a5b" text-anchor="middle">D</text>
+    <text x="334" y="41" fill="#1e3a5b" text-anchor="middle">E</text>
+    <text x="104" y="63" fill="#1e3a5b" text-anchor="middle">H</text>
+    <path d="M220 112V24" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="202" y="38" fill="#993a16" text-anchor="middle">Fₛ</text>
+    <path d="M220 230V279" fill="none" stroke="#993a16" stroke-width="2.5" marker-end="url(#force)"/>
+    <text x="240" y="270" fill="#993a16" text-anchor="middle">F<tspan baseline-shift="sub" font-size="12">W</tspan></text>
+    <path d="M91 74V57 M128 74V57 M91 51H128 M87 55l8-8m29 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="109.5" y="45" fill="#1e3a5b" text-anchor="middle">30</text>
+    <path d="M70 113H46 M70 235H46 M51 113V235 M47 117l8-8m-8 130l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="43" y="179.0" fill="#1e3a5b" text-anchor="end">b</text>
+    <path d="M91 301V338 M349 301V338 M91 332H349 M87 336l8-8m250 8l8-8" fill="none" stroke="#1e3a5b" stroke-width="1.2"/><text x="220.0" y="326" fill="#1e3a5b" text-anchor="middle">250 mm</text>
+  </g>
+</svg>

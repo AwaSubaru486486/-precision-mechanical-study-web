@@ -4,7 +4,7 @@
 
 - `content/course.json` 保存课程名称、教材版本和发布目录。`chapters` 数组按教材目录顺序列出已核实并可公开的章节。章号沿用教材编号。绪论等无编号条目的 `number` 为 `null`。
 - `content/chapters/<chapter-id>/chapter.json` 保存教材版本标识、章号、章名、有序小节和有序题目 ID。小节包含标题、可选教材页码和内容块。
-- `content/chapters/<chapter-id>/questions/<question-id>.json` 对应一道题，通过 `sectionId` 关联本章小节。题目位置由教材版本、章号和题号定位。
+- `content/chapters/<chapter-id>/questions/<question-id>.json` 对应一道题，通过 `sectionId` 关联本章小节，可用 `textbookPages` 标注题目所在的教材印刷页。题目位置由教材版本、章号和题号定位。
 - `content/chapters/<chapter-id>/figures/` 保存本站可发布的配图。图的文件名使用小写字母、数字和连字符。
 
 章节 ID 在整个目录内唯一，小节和题目 ID 在章内唯一。ID 使用小写字母、数字和连字符，改变学习顺序时保留已有 ID。本机进度可用章节 ID 与小节或题目 ID 作为键。

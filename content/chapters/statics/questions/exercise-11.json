@@ -1,7 +1,30 @@
 {
   "number": "1-11",
   "sectionId": "friction",
-  "publication": "reference-only",
+  "textbookPages": "教材第 27 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "砖夹的两根曲杆 ACB 和 CED 在 C 点铰接，分别在 A、D 两侧夹住砖块。竖直向上的提力 Fₛ 从 B 点沿砖夹中心线作用，砖重 F_W 也沿中心线作用。求距离 b 为多大时能把砖夹起。"
+    }
+  ],
+  "given": [
+    {
+      "type": "text",
+      "text": "砖夹宽 250 mm，铰点 C 比左侧夹持线向内 30 mm。b 为 C 到 A、D 接触高度的竖直距离。"
+    },
+    {
+      "type": "equation",
+      "tex": "F_W=120\\,\\mathrm N,\\qquad f=0.5"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-11-diagram.svg",
+      "alt": "两爪的夹持点 A 和 D 在同一高度，距离 250 毫米。C 铰点比左侧接触线向内 30 毫米，比两爪接触点高 b。B 位于中心线上，提力向上，砖重向下。",
+      "caption": "据教材第 27 页图 1-43 自绘。"
+    }
+  ],
   "hints": [
     {
       "type": "text",

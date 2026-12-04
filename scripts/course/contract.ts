@@ -60,6 +60,7 @@ export const chapterSource = z.strictObject({
 const questionBase = {
   number: nonEmpty,
   sectionId: id,
+  textbookPages: nonEmpty.optional(),
 };
 
 export const questionSource = z.discriminatedUnion("publication", [

@@ -1,7 +1,14 @@
 {
   "number": "1-2",
   "sectionId": "force-properties",
-  "publication": "reference-only",
+  "textbookPages": "教材第 26 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "对处于平衡状态的平面汇交力系，可以列出几个独立的平衡方程？最多可以求出几个独立的未知量？"
+    }
+  ],
   "hints": [
     {
       "type": "text",
