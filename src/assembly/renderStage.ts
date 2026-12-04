@@ -1,15 +1,20 @@
 import {
-  ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, Group,
-  BufferGeometry, Line, LineDashedMaterial, Mesh, OrthographicCamera, PMREMGenerator,
+  ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight,
+  Mesh, OrthographicCamera, PMREMGenerator,
   Scene, Vector3, WebGLRenderer, type Object3D,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import stageUrl from "./assets/stage.glb?url";
+import stageUrl from "./assets/planetary.glb?url";
 
-const eye = new Vector3(9, 9, 14).normalize();
+const eye = new Vector3(10, 8, 14).normalize();
 const right = new Vector3(0, 1, 0).cross(eye).normalize();
 const up = eye.clone().cross(right);
+
+function ease(value: number) {
+  const t = Math.max(0, Math.min(1, value));
+  return t * t * (3 - 2 * t);
+}
 
 function release(model: Object3D) {
   model.traverse(node => {
@@ -39,15 +44,19 @@ function measure(part: Object3D) {
 }
 
 export async function loadStage(canvas: HTMLCanvasElement, signal: AbortSignal) {
-  const response = await fetch(stageUrl, { signal });
-  if (!response.ok) throw new Error("Model unavailable");
-  const { scene: model } = await new GLTFLoader().parseAsync(await response.arrayBuffer(), "");
-  if (signal.aborted) { release(model); throw signal.reason; }
-  let renderer: WebGLRenderer;
+  if (signal.aborted) throw signal.reason;
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  let model: Object3D | undefined;
   try {
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+    const response = await fetch(stageUrl, { signal });
+    if (!response.ok) throw new Error("Model unavailable");
+    const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), "");
+    model = gltf.scene;
+    if (signal.aborted || renderer.getContext().isContextLost()) throw new Error("Renderer unavailable");
   } catch (error) {
-    release(model);
+    if (model) release(model);
+    renderer.dispose();
+    renderer.forceContextLoss();
     throw error;
   }
   const scene = new Scene();
@@ -57,6 +66,7 @@ export async function loadStage(canvas: HTMLCanvasElement, signal: AbortSignal) 
     part, bounds: measure(part),
     interval: part.userData.interval as [number, number],
     travel: new Vector3().fromArray(part.userData.travel),
+    spread: new Vector3().fromArray(part.userData.spread),
     origin: part.position.clone(),
   }));
   scene.add(model);
@@ -66,9 +76,9 @@ export async function loadStage(canvas: HTMLCanvasElement, signal: AbortSignal) 
   room.dispose();
   pmrem.dispose();
   scene.environment = environment.texture;
-  scene.environmentIntensity = .84;
-  scene.add(new AmbientLight(0xffffff, .68));
-  const key = new DirectionalLight(0xfff2dd, 2.65);
+  scene.environmentIntensity = .73;
+  scene.add(new AmbientLight(0xffffff, .35));
+  const key = new DirectionalLight(0xfff2dd, 1.95);
   key.position.set(4, 9, 6);
   scene.add(key);
   const rim = new DirectionalLight(0xe0f5ff, 1.75);
@@ -78,21 +88,7 @@ export async function loadStage(canvas: HTMLCanvasElement, signal: AbortSignal) 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
   renderer.setClearColor(new Color(0, 0, 0), 0);
 
-  // Exploded-view witness lines share the screw axes and the handwheel centreline.
-  const guideMaterial = new LineDashedMaterial({
-    color: 0x376565, dashSize: .09, gapSize: .065, transparent: true, depthWrite: false,
-  });
-  const guides = new Group();
-  function axis(a: Vector3, b: Vector3) {
-    const line = new Line(new BufferGeometry().setFromPoints([a, b]), guideMaterial);
-    line.computeLineDistances();
-    guides.add(line);
-  }
-  for (const x of [-1.01, 1.01]) for (const z of [-.97, .97]) {
-    axis(new Vector3(x, 1.5, z), new Vector3(x, 4.3, z));
-  }
-  axis(new Vector3(3.3, .98, 0), new Vector3(5.92, .98, 0));
-  scene.add(guides);
+  const delta = new Vector3();
   let width = 0, height = 0;
   function draw(progress: number) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -102,11 +98,12 @@ export async function loadStage(canvas: HTMLCanvasElement, signal: AbortSignal) 
       renderer.setSize(w, h, false);
     }
     let left = Infinity, rightEdge = -Infinity, bottom = Infinity, top = -Infinity;
-    for (const { part, origin, bounds, travel, interval: [start, end] } of parts) {
-      const t = Math.max(0, Math.min(1, (progress - start) / (end - start)));
-      const displacement = t * t * (3 - 2 * t);
-      part.position.copy(origin).addScaledVector(travel, displacement);
-      const dx = travel.dot(right) * displacement, dy = travel.dot(up) * displacement;
+    const fan = ease((progress - .53) / .45);
+    for (const { part, origin, bounds, travel, spread, interval: [start, end] } of parts) {
+      const axial = ease((progress - start) / (end - start));
+      delta.copy(travel).multiplyScalar(axial).addScaledVector(spread, fan);
+      part.position.copy(origin).add(delta);
+      const dx = delta.dot(right), dy = delta.dot(up);
       left = Math.min(left, bounds.left + dx);
       rightEdge = Math.max(rightEdge, bounds.rightEdge + dx);
       bottom = Math.min(bottom, bounds.bottom + dy);
@@ -117,23 +114,19 @@ export async function loadStage(canvas: HTMLCanvasElement, signal: AbortSignal) 
     camera.position.copy(center).addScaledVector(eye, 23);
     camera.lookAt(center);
     const aspect = width / height;
-    const radius = 1.09 * Math.max((rightEdge - left) / aspect, top - bottom) / 2;
+    const radius = (1.33 - .28 * ease(progress)) * Math.max((rightEdge - left) / aspect, top - bottom) / 2;
     camera.left = -radius * aspect;
     camera.right = radius * aspect;
     camera.top = radius;
     camera.bottom = -radius;
     camera.updateProjectionMatrix();
-    guides.visible = progress > .7;
-    guideMaterial.opacity = Math.max(0, (progress - .7) / .3) * .42;
     renderer.render(scene, camera);
   }
   return {
     draw,
     dispose() {
-      release(model);
+      release(scene);
       environment.dispose();
-      guides.children.forEach(line => (line as Line).geometry.dispose());
-      guideMaterial.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },

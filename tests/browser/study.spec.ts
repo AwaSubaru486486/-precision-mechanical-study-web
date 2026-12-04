@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 test("从首页读图、练习，再恢复本机记录", async ({ page }) => {
   const errors: string[] = [];
@@ -59,71 +59,68 @@ test("目录撤下章节后旧链接可回到空目录", async ({ page }) => {
   await expect(page.getByText("章节将在教材与课件核对后加入。")).toBeVisible();
 });
 
-test("首页滑台随滚动拆合，手动检查后可反向装回", async ({ page }) => {
+
+async function scrollAssembly(track: Locator, fraction: number) {
+  await track.evaluate((element, t) => {
+    const pin = element.querySelector<HTMLElement>(".assembly-pin")!;
+    const top = element.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pin).top);
+    scrollTo(0, top + (element.clientHeight - pin.offsetHeight) * t);
+  }, fraction);
+}
+
+test("首页行星减速器只随原生滚动分级展开，快速回滚可复位", async ({ page }) => {
   await page.goto("./");
-  const story = page.getByRole("region", { name: "丝杠微调滑台拆解" });
-  const slider = story.getByRole("slider", { name: "拆解进度" });
-  await expect(slider).toHaveValue("0");
-  const bounds = await story.evaluate(track => {
-    const panel = track.querySelector<HTMLElement>(".assembly-pin")!;
-    const start = track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(panel).top);
-    return { start, length: track.clientHeight - panel.offsetHeight };
-  });
-  const scroll = (fraction: number) => page.evaluate(y => window.scrollTo(0, y), bounds.start + bounds.length * fraction);
-  await scroll(.5);
-  await expect(slider).toHaveValue("50");
-  await expect(story.getByText("打开工作台", { exact: true })).toBeVisible();
-  await scroll(1.1);
-  await expect(slider).toHaveValue("100");
-  await scroll(0);
-  await expect(slider).toHaveValue("0");
-  await slider.focus();
-  await slider.press("End");
-  await expect(slider).toHaveValue("100");
-  await slider.press("ArrowLeft");
-  await expect(slider).toHaveValue("99");
-  await scroll(.8);
-  await scroll(0);
-  await expect(slider).toHaveValue("0");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.locator(".directory").scrollIntoViewIfNeeded();
-  await expect(slider).toHaveValue("0");
-  await slider.press("End");
-  await expect(story.getByText("传动与导向", { exact: true })).toBeVisible();
-  await story.getByRole("link", { name: "章节目录" }).click();
+  const track = page.getByRole("region", { name: "两级行星减速器拆解" });
+  const pin = track.locator(".assembly-pin");
+  await expect(track.getByRole("slider")).toHaveCount(0);
+  await expect(track.locator("progress, output")).toHaveCount(0);
+  await expect(pin).toHaveAttribute("data-pose", "assembled");
+  await scrollAssembly(track, .44);
+  await expect(pin).toHaveAttribute("data-pose", "axial");
+  await scrollAssembly(track, 1.1);
+  await expect(pin).toHaveAttribute("data-pose", "radial");
+  await expect(track.getByText("展开 · 看清两级轮系")).toBeVisible();
+  await scrollAssembly(track, 0);
+  await expect(pin).toHaveAttribute("data-pose", "assembled");
+  await page.keyboard.press("PageDown");
+  await expect(pin).toHaveAttribute("data-pose", "radial");
+  await page.keyboard.press("Control+Home");
+  await expect(pin).toHaveAttribute("data-pose", "assembled");
+  await track.getByRole("link", { name: "章节目录" }).click();
   await expect(page).toHaveURL(/#library$/);
 });
 
-test("模型文件无法加载时仍能比较装配与展开图", async ({ page }) => {
+test("三维资源失效时滚动能看到同一模型的中间姿态与完整爆炸图", async ({ page }) => {
   await page.route("**/*.glb", route => route.abort());
   await page.goto("./");
-  const slider = page.getByRole("slider", { name: "拆解进度" });
-  await slider.press("End");
-  const image = page.locator(".assembly-window img");
-  await expect(image).toBeVisible();
-  await expect(image).toHaveAttribute("src", /exploded/);
-  await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const track = page.locator(".assembly-story");
+  const image = track.locator(".assembly-window img");
+  for (const [t, index] of [[0, 0], [.25, 2], [.5, 4], [.75, 6], [1, 8], [0, 0]]) {
+    await scrollAssembly(track, t);
+    await expect(image).toHaveAttribute("src", new RegExp("planetary-" + index + "-"));
+    await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
   await page.getByRole("link", { name: "开始研读" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("读图与运算");
 });
 
-test("横屏后仍可展开到终点，往返各阶段时图框保持在视口", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("减少动态设置以静态图呈现拆合，横屏仍可自然滚向目录", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const models: string[] = [];
+  page.on("request", req => { if (req.url().endsWith(".glb")) models.push(req.url()); });
   await page.goto("./");
-  const slider = page.getByRole("slider", { name: "拆解进度" });
-  await slider.waitFor();
+  const track = page.locator(".assembly-story");
+  await expect(track.locator(".assembly-pin")).toHaveAttribute("data-pose", "assembled");
   await page.setViewportSize({ width: 844, height: 390 });
-  await slider.press("End");
-  await expect(slider).toHaveValue("100");
-  const panel = page.locator(".assembly-pin");
-  await page.evaluate(() => document.fonts.ready);
-  const height = await panel.evaluate(el => el.clientHeight);
-  for (const key of ["Home", "End"]) {
-    await slider.press(key);
-    await expect(slider).toHaveValue(key === "Home" ? "0" : "100");
-    expect(await panel.evaluate(el => el.clientHeight)).toBe(height);
-    const rect = await page.locator(".assembly-window").boundingBox();
-    expect(rect!.y).toBeGreaterThanOrEqual(0);
-    expect(rect!.y + rect!.height).toBeLessThanOrEqual(390);
-  }
+  await scrollAssembly(track, .24);
+  await expect(track.locator("img")).toHaveAttribute("src", /planetary-0-/);
+  await scrollAssembly(track, .76);
+  await expect(track.locator("img")).toHaveAttribute("src", /planetary-8-/);
+  const rect = await track.locator(".assembly-window").boundingBox();
+  expect(rect!.y).toBeGreaterThanOrEqual(0);
+  expect(rect!.y + rect!.height).toBeLessThanOrEqual(390);
+  expect(models).toEqual([]);
+  await page.locator(".directory h2").scrollIntoViewIfNeeded();
+  await expect(page.locator(".directory h2")).toBeInViewport();
 });

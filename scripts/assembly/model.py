@@ -1,4 +1,4 @@
-"""Build the original micrometer stage and its compact browser assets with Blender 4.3+.
+"""Build the original two-stage planetary gearbox and its compact browser assets with Blender 4.3+.
 Run from the repository root: blender -b -t 4 -P scripts/assembly/model.py
 """
 import math
@@ -79,7 +79,7 @@ def bevel(obj, width):
 moving = []
 
 
-def part(name, objects, travel, start, end):
+def part(name, objects, travel, start, end, spread=(0, 0, 0)):
     bpy.ops.object.select_all(action="DESELECT")
     for obj in objects:
         obj.select_set(True)
@@ -88,132 +88,190 @@ def part(name, objects, travel, start, end):
     obj = bpy.context.object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     obj.name = name
-    # Blender Z-up to glTF Y-up. Travel and timing are shared by preview and runtime.
-    x, y, z = travel
-    obj["travel"] = [float(x), float(z), float(-y)]
+    for key, (x, y, z) in [("travel", travel), ("spread", spread)]:
+        obj[key] = [float(x), float(z), float(-y)]
     obj["interval"] = [float(start), float(end)]
-    moving.append((obj, Vector(travel), start, end))
+    moving.append((obj, Vector(travel), Vector(spread), start, end))
 
 
-def socket_bolt(x, y, z):
-    head = cylinder((x, y, z), .145, .15, graphite)
-    bore(head, (x, y, z + .065), .082, .12, sides=6)
-    return [bevel(head, .016), cylinder((x, y, z - .22), .069, .35, steel)]
+def polar(radius, angle):
+    return (radius * math.cos(angle), radius * math.sin(angle))
 
 
-# Base mounting holes and two shallow milled recesses.
-base = box((0, 0, .18), (7.65, 3.45, .36), teal)
-for x in (-3.42, 3.42):
-    for y in (-1.4, 1.4):
-        bore(base, (x, y, .18), .103, .6)
-        bore(base, (x, y, .35), .185, .18)
-for y in (-.58, .58):
-    cutter = bevel(box((0, y, .365), (4.75, .41, .13), graphite), .055)
-    subtract(base, cutter)
-part("Base", [bevel(base, .073)], (0, 0, -.45), .38, .95)
+def ring(name, center, width, contours, material):
+    """Extrude an annular section on the X axis from (angle, inner, outer) samples."""
+    x, y, z = center
+    points, faces = [], []
+    for angle, inner, outer in contours:
+        for dx, radius in [(-width/2, outer), (width/2, outer), (width/2, inner), (-width/2, inner)]:
+            dy, dz = polar(radius, angle)
+            points.append((x + dx, y + dy, z + dz))
+    for i in range(len(contours)):
+        a, b = 4*i, 4*((i+1) % len(contours))
+        faces.extend([(a,b,b+1,a+1), (a+1,b+1,b+2,a+2),
+                      (a+2,b+2,b+3,a+3), (a+3,b+3,b,a)])
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(points, [], faces)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(material)
+    return obj
 
-# Both guide assemblies keep their plain bearings on their own shaft.
-for side in (-1, 1):
-    y = side * .97
-    rod = cylinder((0, y, .97), .153, 6.52, steel, "X")
-    carrier = box((0, y, 1.07), (2.63, .67, .79), graphite)
-    bore(carrier, (0, y, .97), .211, 2.9, "X")
-    for x in (-1.01, 1.01):
-        bore(carrier, (x, y, 1.45), .074, .28)
-    items = [rod, bevel(carrier, .055)]
-    for x in (-1.21, 1.21):
-        sleeve = cylinder((x, y, .97), .209, .25, brass, "X")
-        bore(sleeve, (x, y, .97), .154, .35, "X")
-        items.append(bevel(sleeve, .008))
-    part("Guide-" + str(side), items, (0, side * 1.22, .24), .49, .97)
 
-# Bearing seats at the ends of the stage, with a visible bearing ring around the screw.
-for side in (-1, 1):
-    x = side * 3.12
-    seat = box((x, 0, .92), (.44, 2.58, 1.12), steel)
-    for y in (-.97, .97):
-        bore(seat, (x, y, .97), .155, .7, "X")
-    bore(seat, (x, 0, .98), .255, .7, "X")
-    ring = cylinder((x, 0, .98), .252, .45, graphite, "X")
-    bore(ring, (x, 0, .98), .116, .55, "X")
-    part("Bearing-seat-" + str(side), [bevel(seat, .08), bevel(ring, .008)],
-         (side * .95, 0, 0), .25, .52)
+def annulus(center, inner, outer, width, material, sides=64):
+    return ring("Turned ring", center, width,
+                [(math.tau*i/sides, inner, outer) for i in range(sides)], material)
 
-# A single-start external thread. The nut stays engaged as the drive group separates.
-thread_parts = [cylinder((0, 0, .98), .115, 7.12, steel, "X")]
-verts, faces = [], []
-turns, steps = 27, 27 * 28
-for i in range(steps + 1):
-    t = i / steps
-    phi = t * turns * math.tau
-    for dx, radius in ((-.063, .114), (-.016, .165), (.016, .165), (.063, .114)):
-        verts.append((-2.82 + t * 5.64 + dx, radius * math.sin(phi), .98 + radius * math.cos(phi)))
-for i in range(steps):
-    for j in range(3):
-        k = i * 4 + j
-        faces.append((k, k + 1, k + 5, k + 4))
-mesh = bpy.data.meshes.new("Continuous helical thread")
-mesh.from_pydata(verts, [], faces)
-mesh.update()
-thread = bpy.data.objects.new("Thread", mesh)
-bpy.context.collection.objects.link(thread)
-thread.data.materials.append(steel)
-nut = box((0, 0, 1.088), (.81, .59, .756), brass)
-bore(nut, (0, 0, .98), .167, 1.1, "X")
-for x in (-.23, .23):
-    bore(nut, (x, 0, 1.43), .06, .2)
-part("Drive", [*thread_parts, thread, bevel(nut, .045)], (0, 0, .31), .5, 1)
 
-# The tapped top plate bolts to the two guides and the nut.
-plate = box((0, 0, 1.656), (3.71, 2.88, .38), teal)
-bolts = []
-for x in (-1.01, 1.01):
-    for y in (-.97, .97):
-        bore(plate, (x, y, 1.66), .077, .55)
-        bore(plate, (x, y, 1.84), .151, .15)
-        bolts.append((x, y))
-for x in (-1.42, -.71, 0, .71, 1.42):
-    for y in (-.54, .54):
-        bore(plate, (x, y, 1.66), .094, .55)
-for x in (-.23, .23):
-    bore(plate, (x, 0, 1.66), .067, .6)
-    bore(plate, (x, 0, 1.83), .12, .15)
-part("Table", [bevel(plate, .065)], (0, 0, 1.78), .15, .8)
-for i, (x, y) in enumerate(bolts):
-    part("Cap-screw-" + str(i), socket_bolt(x, y, 1.84), (0, 0, 2.56), 0, .72)
-for i, x in enumerate((-.23, .23)):
-    screw = socket_bolt(x, 0, 1.83)
-    for obj in screw:
-        obj.scale.x *= .76
-        obj.scale.y *= .76
-    part("Nut-screw-" + str(i), screw, (0, 0, 2.46), 0, .72)
+MODULE = .08
+SUN, PLANET, CROWN = 18, 18, 54
+assert CROWN == SUN + 2*PLANET and (CROWN + SUN) % 3 == 0
+spacing = MODULE*(SUN+PLANET)/2
 
-# Graduated handwheel. Flutes and engraved radial divisions follow the shaft axis.
-drum = cylinder((3.85, 0, .98), .565, .83, orange, "X", 96)
-for i in range(32):
-    a = math.tau * i / 32
-    bore(drum, (4.03, .583 * math.cos(a), .98 + .583 * math.sin(a)), .042, .66, "X", 12)
-bore(drum, (3.58, 0, .98), .118, .52, "X")
-items = [bevel(drum, .016)]
-cap = cylinder((4.272, 0, .98), .28, .02, graphite, "X")
-bore(cap, (4.272, 0, .98), .092, .05, "X", 6)
-items.append(bevel(cap, .006))
-for i in range(40):
-    a = math.tau * i / 40
-    length = .145 if i % 5 == 0 else .076
-    mark = box((3.45 + length / 2, .565 * math.cos(a), .98 + .565 * math.sin(a)),
-               (length, .009, .011), ivory)
-    mark.rotation_euler.x = a
-    items.append(mark)
-part("Handwheel", items, (1.9, 0, 0), 0, .56)
+
+def gear(center, teeth, width, material, phase=0, internal=False):
+    """20 degree involute flanks, common module, standard addendum and dedendum."""
+    pitch = MODULE*teeth/2
+    pressure = math.radians(20)
+    base = pitch * math.cos(pressure)
+    root = pitch + 1.25*MODULE if internal else pitch - 1.25*MODULE
+    tip = pitch - MODULE if internal else pitch + MODULE
+    radii = [root]
+    start = root if internal else max(root, base)
+    if start != root:
+        radii.append(start)
+    radii += [start + (tip-start)*i/3 for i in range(1,4)]
+    flank = []
+    for r in radii:
+        a = math.acos(min(1, base/r))
+        delta = math.tan(a)-a - (math.tan(pressure)-pressure)
+        flank.append((math.pi/(2*teeth) + (delta if internal else -delta), r))
+    profile = []
+    for tooth in range(teeth):
+        middle = phase + math.tau*tooth/teeth
+        for angle, radius in [(-a, r) for a, r in flank] + list(reversed(flank)):
+            inner, outer = (radius, 2.54) if internal else (.246, radius)
+            profile.append((middle + angle, inner, outer))
+    return ring("Involute gear", center, width, profile, material)
+
+
+def bolt(x, y, z, length, sign):
+    head = cylinder((x,y,z), .148, .17, graphite, "X", 32)
+    bore(head, (x+sign*.08,y,z), .083, .13, "X", 6)
+    shank = cylinder((x-sign*(length+.16)/2,y,z), .073, length, steel, "X", 20)
+    return [bevel(head,.014), shank]
+
+
+# Two identical 4:1 stages. Each carrier drives the following sun or the output shaft.
+for stage, gear_x in enumerate((-.67, .57)):
+    side = -1 if stage == 0 else 1
+    ring_gear = gear((gear_x,0,0), CROWN, .83, teal, internal=True)
+    # Shoulder extensions bridge the carrier clearances between the two toothed bands.
+    collar_width = .41 if stage == 0 else .31
+    collar = annulus((gear_x+.415+collar_width/2,0,0),2.27,2.51,collar_width,teal)
+    barrel = [ring_gear, collar]
+    if stage == 0:
+        barrel.append(annulus((gear_x-.435,0,0),2.27,2.51,.04,teal))
+    for groove in (-.31, -.12, .12, .31):
+        barrel.append(annulus((gear_x+groove,0,0), 2.51, 2.67, .077, teal))
+    # A section through the near, upper quadrant reveals the two tooth meshes.
+    for item in barrel:
+        subtract(item, box((gear_x,-2.9,2.9), (2.2,5.8,5.8), graphite))
+    for i in range(6):
+        a = math.tau*i/6 + math.pi/12
+        y,z = polar(2.4,a)
+        if y < 0 and z > 0:
+            continue
+        for item in barrel[:3 if stage == 0 else 2]:
+            bore(item,(gear_x,y,z),.083,2.2,"X",16)
+    part("Fixed-ring-" + str(stage+1), barrel, (side*2.45,0,0), .14,.63,
+         (0, 1.65 if stage == 0 else -1.6, 2.15 if stage == 0 else -2.75))
+
+    planet_centers = []
+    for i in range(3):
+        a = math.tau*i/3 + stage*math.pi/3
+        y,z = polar(spacing,a)
+        planet_centers.append((y,z))
+        py,pz = polar(2.3 if stage==0 else 2.6,a)
+        planet = gear((gear_x,y,z), PLANET, .46, steel if stage == 0 else brass, math.pi/PLANET)
+        sleeve = annulus((gear_x,y,z),.184,.246,.47,brass if stage == 0 else steel,40)
+        part(f"Planet-{stage+1}-{i+1}", [planet,sleeve], (side*1.31,0,0), .25,.68,(0,py,pz))
+        pin = cylinder((gear_x+.18,y,z), .18, .88, steel, "X",32)
+        part(f"Planet-pin-{stage+1}-{i+1}", [bevel(pin,.015)], (side*1.31+1.05,0,0), .22,.71,(0,py,pz))
+
+    carrier_x = gear_x+.43
+    car = cylinder((carrier_x,0,0), 1.79,.24,teal if stage == 0 else graphite,"X",96)
+    for y,z in planet_centers:
+        bore(car,(carrier_x,y,z),.181,.35,"X",28)
+    for i in range(3):
+        a = (i+.5)*math.tau/3 + stage*math.pi/3
+        y,z = polar(1.06,a)
+        bore(car,(carrier_x,y,z),.46,.36,"X",32)
+    items = [bevel(car,.033)]
+    if stage == 0:
+        # The shaft and second sun are rigidly coupled to the first carrier.
+        items += [cylinder((.31,0,0),.245,.98,steel,"X"),
+                  gear((.57,0,0),SUN,.46,orange)]
+    else:
+        items += [cylinder((1.2625,0,0),.48,.285,steel,"X"),cylinder((2.05,0,0),.369,1.64,steel,"X")]
+        subtract(items[-1],box((2.64,0,.37),(.59,.14,.11),graphite))
+    part("Intermediate-carrier-and-sun" if stage == 0 else "Output-carrier-and-shaft", items,
+         (.17 if stage == 0 else 2.55,0,0),.18,.72)
+
+input_shaft = cylinder((-1.71,0,0),.245,2.4,steel,"X")
+subtract(input_shaft,box((-2.74,0,.25),(.42,.11,.08),graphite))
+part("Input-shaft-and-sun",[gear((-.67,0,0),SUN,.46,orange),input_shaft],(-2.68,0,0),.15,.72)
+
+for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
+    cover = annulus((x,0,0), .754,2.55,.29,graphite if side<0 else teal,96)
+    for i in range(3):
+        y,z = polar(1.48,math.tau*i/3+.25)
+        bore(cover,(x,y,z),.57,.45,"X",36)
+    for i in range(6):
+        y,z = polar(2.4,math.tau*i/6+math.pi/12)
+        bore(cover,(x,y,z),.08,.4,"X",20)
+        # Leave the cut quadrant open rather than anchoring bolts in a sectioned wall.
+        if y<0 and z>0:
+            continue
+        if side > 0:
+            hardware = bolt(x+.22,y,z,3.2,side)
+        else:
+            nut = cylinder((x-.27,y,z),.159,.19,brass,"X",6)
+            bore(nut,(x-.27,y,z),.073,.28,"X",20)
+            hardware = [bevel(nut,.012), annulus((x-.16,y,z),.079,.179,.034,steel,32)]
+        part(f"Tie-rod-{i}" if side > 0 else f"Retaining-nut-{i}",hardware,
+             (side*5.9,0,0),0,.52,(0,y*.45,z*.45))
+    boss = annulus((x+side*.19,0,0),.754,1.00,.20,orange,64)
+    feet=[]
+    for y in (-1.52,1.52):
+        foot = box((x,y,-2.21),(.66,.95,.35),teal)
+        bore(foot,(x,y*1.2,-2.21),.11,.48)
+        feet.append(bevel(foot,.04))
+    part("End-cover-"+str(side),[bevel(cover,.045),boss,*feet],(side*3.94,0,0),.04,.5)
+    # Visible rolling elements run between two concentric races around the shaft.
+    pitch = (journal+.75)/2
+    radius = (.75-journal)*.27
+    races = [annulus((x+.1*side,0,0),journal,pitch-radius,.27,steel),
+             annulus((x+.1*side,0,0),pitch+radius,.751,.27,steel)]
+    for i in range(10):
+        y,z = polar(pitch,math.tau*i/10)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=radius,
+                                            location=(x+.1*side,y,z))
+        ball=bpy.context.object
+        ball.data.materials.append(brass)
+        for f in ball.data.polygons:
+            f.use_smooth=True
+        races.append(ball)
+    part("Bearing-"+str(side),races,(side*4.74,0,0),.08,.55)
 
 bpy.ops.object.select_all(action="SELECT")
-bpy.ops.export_scene.gltf(filepath=str(out / "stage.glb"), use_selection=True,
+bpy.ops.export_scene.gltf(filepath=str(out / "planetary.glb"), use_selection=True,
                           export_format="GLB", export_extras=True, export_texcoords=False,
                           export_yup=True, export_animations=False, export_cameras=False)
 
 # Render local fallback poses from the same meshes, camera and framing as the website.
-direction = Vector((9, -14, 9)).normalized()
+direction = Vector((10, -14, 8)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
 bpy.context.collection.objects.link(camera)
@@ -234,7 +292,7 @@ for pos, size, energy in [((2,-4,10), 7, 1250), ((-4,3,5), 5, 1050), ((7,4,3), 4
     lamp.data.energy, lamp.data.shape, lamp.data.size = energy, "DISK", size
 
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 24
+scene.cycles.samples = 16
 scene.cycles.use_denoising = False
 scene.render.film_transparent = True
 scene.render.resolution_x, scene.render.resolution_y = 960, 620
@@ -242,11 +300,18 @@ scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "WEBP"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.image_settings.quality = 91
-for frame, name in [(0, "assembled"), (.5, "opening"), (1, "exploded")]:
+def ease(t):
+    t = min(1, max(0,t))
+    return t*t*(3-2*t)
+
+
+for step in range(9):
+    frame = step/8
+    name = f"planetary-{step}"
     extents = []
-    for obj, travel, start, end in moving:
+    for obj, travel, spread, start, end in moving:
         t = min(1, max(0, (frame - start) / (end - start)))
-        obj.location = travel * (t * t * (3 - 2 * t))
+        obj.location = travel * ease(t) + spread * ease((frame-.53)/.45)
         points = [v.co + obj.location for v in obj.data.vertices]
         xs = [p.dot(right) for p in points]
         ys = [p.dot(up) for p in points]
@@ -255,6 +320,6 @@ for frame, name in [(0, "assembled"), (.5, "opening"), (1, "exploded")]:
     bottom, top = min(e[2] for e in extents), max(e[3] for e in extents)
     center = right * ((left + right_edge) / 2) + up * ((bottom + top) / 2)
     camera.location = center + direction * 23
-    camera_data.ortho_scale = 1.09 * max(right_edge - left, (top - bottom) * 960 / 620)
+    camera_data.ortho_scale = (1.33-.28*ease(frame)) * max(right_edge - left, (top - bottom) * 960 / 620)
     scene.render.filepath = str(out / (name + ".webp"))
     bpy.ops.render.render(write_still=True)

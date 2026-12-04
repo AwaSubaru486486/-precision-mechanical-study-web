@@ -1,15 +1,14 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowRight, Box, ChevronDown } from "lucide-react";
-import assembled from "./assets/assembled.webp";
-import opening from "./assets/opening.webp";
-import exploded from "./assets/exploded.webp";
 import type { loadStage } from "./renderStage";
 import "./assembly.css";
 
+const images = import.meta.glob<string>("./assets/planetary-*.webp", { eager: true, import: "default" });
+const frames = Object.keys(images).sort().map(path => images[path]);
 const poses = [
-  { title: "整机装配", text: "转动手轮，丝杠通过螺母带动工作台沿双轴直线移动。", image: assembled },
-  { title: "打开工作台", text: "沿螺钉轴线抬起台面，可以看见导向套和连接台面的铜螺母。", image: opening },
-  { title: "传动与导向", text: "中央丝杠负责传动，两侧平行轴负责导向。对照左右两组导向套，找出台面载荷传给底座的路径。", image: exploded },
+  { id: "assembled", title: "合拢 · 动力从轴端输入", text: "壳体局部剖开。透过齿圈，可以看到太阳轮与行星轮的啮合。" },
+  { id: "axial", title: "开壳 · 沿主轴分级", text: "两端的端盖与轴承拉开。第一级行星架和第二级太阳轮连在一起，把转动传给下一级。" },
+  { id: "radial", title: "展开 · 看清两级轮系", text: "每级三颗行星轮围绕太阳轮。两级齿圈固定时，每级减速四倍，串联后传动比为 16∶1。" },
 ];
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
@@ -17,37 +16,36 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   const track = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const scrubber = useRef<HTMLInputElement>(null);
-  const percent = useRef<HTMLOutputElement>(null);
   const captions = useRef<HTMLDivElement>(null);
   const poster = useRef<HTMLImageElement>(null);
   useEffect(() => {
     const section = track.current!, panel = pin.current!, surface = canvas.current!;
-    const slider = scrubber.current!, counter = percent.current!;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const controller = new AbortController();
     let stage: Awaited<ReturnType<typeof loadStage>> | undefined;
-    let frame = 0, progress = 0, pose = -1, top = 0, distance = 1, visible = true;
-    const scrollFraction = () => clamp((window.scrollY - top) / distance);
-    const display = (value: number, redraw = false) => {
-      const next = Math.round(clamp(value) * 100);
-      if (next === progress && !redraw && pose >= 0) return;
-      progress = next;
-      const index = next < 26 ? 0 : next < 73 ? 1 : 2;
-      if (pose !== index) {
+    let frame = 0, progress = -1, pose = -1, imageIndex = -1;
+    let top = 0, distance = 1, visible = true, attempted = false;
+    function follow(redraw = false) {
+      const scroll = clamp((window.scrollY - top) / distance);
+      const value = preference.matches ? (scroll >= .5 ? 1 : 0) : scroll;
+      if (!redraw && progress === value) return;
+      progress = value;
+      const index = value < .21 ? 0 : value < .69 ? 1 : 2;
+      if (index !== pose) {
         captions.current!.children[pose]?.removeAttribute("data-active");
         captions.current!.children[index].setAttribute("data-active", "");
+        panel.dataset.pose = poses[index].id;
         pose = index;
-        if (!stage) poster.current!.src = poses[index].image;
       }
-      slider.value = String(next);
-      slider.setAttribute("aria-valuetext", poses[index].title + "，拆解 " + next + "%");
-      counter.textContent = next + "%";
-      if (visible) stage?.draw(next / 100);
-    };
-    function follow(redraw = false) {
-      if (preference.matches) return display(progress / 100, redraw);
-      display(scrollFraction(), redraw);
+      if (!stage || preference.matches) {
+        const next = Math.round(value * (frames.length - 1));
+        if (next !== imageIndex) poster.current!.src = frames[next];
+        imageIndex = next;
+        panel.dataset.renderer = "poster";
+      } else if (visible) {
+        stage.draw(value);
+        panel.dataset.renderer = "webgl";
+      }
     }
     function measureTrack() {
       const offset = Math.min(0, window.innerHeight - panel.offsetHeight);
@@ -63,27 +61,25 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       if (!visible || frame) return;
       frame = requestAnimationFrame(() => { frame = 0; follow(); });
     }
-    function input() {
-      const value = Number(slider.value) / 100;
-      if (!preference.matches) {
-        // An orientation or font change can precede the resize observer by a frame.
-        measureTrack();
-        window.scrollTo({ top: top + value * distance, behavior: "instant" });
-      }
-      display(value);
-    }
-    function preferenceChange() {
-      geometry();
-    }
     function usePoster() {
       if (controller.signal.aborted) return;
-      poster.current!.src = poses[pose].image;
-      panel.dataset.renderer = "poster";
-      stage?.dispose();
+      const previous = stage;
       stage = undefined;
+      follow(true);
+      previous?.dispose();
     }
-    geometry();
-    panel.dataset.renderer = "poster";
+    function loadGraphics() {
+      geometry();
+      if (preference.matches || attempted) return;
+      attempted = true;
+      import("./renderStage").then(({ loadStage }) => loadStage(surface, controller.signal))
+        .then(loaded => {
+          if (controller.signal.aborted) return loaded.dispose();
+          stage = loaded;
+          follow(true);
+        }).catch(usePoster);
+    }
+    loadGraphics();
     const size = new ResizeObserver(geometry);
     size.observe(section);
     size.observe(panel);
@@ -93,17 +89,9 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     });
     intersection.observe(section);
     surface.addEventListener("webglcontextlost", usePoster);
-    slider.addEventListener("input", input);
-    preference.addEventListener("change", preferenceChange);
+    preference.addEventListener("change", loadGraphics);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", geometry);
-    import("./renderStage").then(({ loadStage }) => loadStage(surface, controller.signal))
-      .then(loaded => {
-        if (controller.signal.aborted) return loaded.dispose();
-        stage = loaded;
-        follow(true);
-        panel.dataset.renderer = "webgl";
-      }).catch(usePoster);
     return () => {
       controller.abort();
       surface.removeEventListener("webglcontextlost", usePoster);
@@ -111,24 +99,23 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       cancelAnimationFrame(frame);
       size.disconnect();
       intersection.disconnect();
-      slider.removeEventListener("input", input);
-      preference.removeEventListener("change", preferenceChange);
+      preference.removeEventListener("change", loadGraphics);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", geometry);
     };
   }, []);
-  return <section className="assembly-story" ref={track} aria-label="丝杠微调滑台拆解">
+  return <section className="assembly-story" ref={track} aria-label="两级行星减速器拆解">
     <div className="assembly-pin wrap" ref={pin}>
       <div className="assembly-intro">
         <h1 aria-label="精密机械设计"><span>精密机械</span><span>设计</span></h1>
         <p className="assembly-translation" lang="en">Precision Mechanical Design</p>
-        <p className="assembly-hint"><ArrowDown size={16} /><span>下滑拆解滑台，继续浏览课程目录。</span></p>
+        <p className="assembly-hint"><ArrowDown size={16} /><span>向下滚动，拆开减速器。</span></p>
         <a className="action" href={href}>{action}<ArrowRight size={18} /></a>
       </div>
       <figure className="assembly-figure">
-        <figcaption><Box size={19}/><h2>丝杠微调滑台</h2><span>装配示意</span></figcaption>
-        <div className="assembly-window" role="img" aria-label="丝杠微调滑台三维装配示意：上方是工作台，下方是底座，中间装有双导向轴、丝杠与螺母，手轮位于轴端。">
-          <img src={assembled} alt="" ref={poster} width="960" height="620" />
+        <figcaption><Box size={19}/><h2>两级行星减速器</h2><span>局部剖视</span></figcaption>
+        <div className="assembly-window" role="img" aria-label="两级同轴行星减速器局部剖视。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。">
+          <img src={frames[0]} alt="" ref={poster} width="960" height="620" />
           <canvas ref={canvas} aria-hidden="true" />
         </div>
         <div className="assembly-controls">
@@ -136,11 +123,6 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
             {poses.map((pose, index) => <div key={pose.title} data-active={index === 0 ? "" : undefined}>
               <strong>{pose.title}</strong><p>{pose.text}</p>
             </div>)}
-          </div>
-          <div className="assembly-scrub">
-            <label htmlFor="stage-scrub">拆解进度</label>
-            <input id="stage-scrub" type="range" min="0" max="100" step="1" defaultValue="0" ref={scrubber}/>
-            <output ref={percent} htmlFor="stage-scrub" aria-live="off">0%</output>
           </div>
         </div>
       </figure>
