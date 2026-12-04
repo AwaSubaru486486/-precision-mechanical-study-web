@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowRight, Box, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowRight, Box } from "lucide-react";
 import { renderSequence } from "./renderSequence";
 import "./assembly.css";
 
@@ -99,7 +99,6 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
           </div>
         </div>
       </figure>
-      <a className="assembly-skip" href="#library">章节目录 <ChevronDown size={16}/></a>
     </div>
   </section>;
 }

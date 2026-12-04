@@ -9,7 +9,7 @@
   position: relative;
   display: grid; grid-template-columns: minmax(0, .67fr) minmax(0, 1.33fr);
   gap: 5%; align-content: center; align-items: center;
-  padding-block: clamp(20px, 3vw, 44px) 32px;
+  padding-block: clamp(20px, 3vw, 44px) 22px;
 }
 .assembly-intro h1 { font-size: clamp(54px, 7.2vw, 105px); line-height: 1.13; font-weight: 500; letter-spacing: -.055em; }
 .assembly-intro h1 span { display: block; }
@@ -34,9 +34,8 @@
 .assembly-caption { min-height: 62px; }
 .assembly-caption strong { font-family: var(--serif); font-size: 19px; font-weight: 600; }
 .assembly-caption p { color: var(--mute); font-size: 14px; line-height: 1.65; margin-top: 3px; }
-.assembly-skip { position: absolute; bottom: 0; left: 0; display: flex; align-items: center; min-height: 40px; gap: 6px; font-size: 13px; color: var(--green); }
 @media (max-width: 720px) {
-  .assembly-pin { grid-template-columns: 1fr; min-height: auto; gap: 14px; padding: 18px 0 36px; }
+  .assembly-pin { grid-template-columns: 1fr; min-height: auto; gap: 14px; padding: 18px 0; }
   .assembly-intro { position: relative; }
   .assembly-intro h1 { font-size: clamp(35px, 8.6vw, 56px); }
   .assembly-intro h1 span { display: inline; }
@@ -55,13 +54,12 @@
 .assembly-caption > div { grid-area: 1/1; visibility: hidden; }
 .assembly-caption > [data-active] { visibility: visible; }
 @media (orientation: landscape) and (max-height: 540px) {
-  .assembly-pin { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 4%; padding-block: 8px 28px; }
+  .assembly-pin { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 4%; padding-block: 8px; }
   .assembly-intro h1 { font-size: clamp(29px, 5.6vw, 56px); }
   .assembly-hint { margin-top: 10px; }
   .assembly-translation { font-size: 20px; margin-top: 6px; }
   .assembly-window { height: clamp(110px, calc(100svh - 197px), 305px); aspect-ratio: auto; }
   .assembly-figure figcaption { padding: 4px 0; }
   .assembly-controls { padding-top: 4px; }
-  .assembly-skip { bottom: 0; min-height: 28px; }
 }
 .assembly-story + .dashboard { padding-top: clamp(16px, 2.3vw, 30px); }

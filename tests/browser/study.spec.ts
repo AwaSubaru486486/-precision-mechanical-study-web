@@ -93,8 +93,11 @@ test("首页行星减速器只随原生滚动分级展开，快速回滚可复�
   await expect(pin).toHaveAttribute("data-pose", "radial");
   await page.keyboard.press("Control+Home");
   await expect(pin).toHaveAttribute("data-pose", "assembled");
-  await track.getByRole("link", { name: "章节目录" }).click();
-  await expect(page).toHaveURL(/#library$/);
+  await expect(track.getByRole("link", { name: "章节目录", exact: true })).toHaveCount(0);
+  await directory.scrollIntoViewIfNeeded();
+  await expect(directory).toBeInViewport();
+  await page.locator(".dashboard .directory").getByRole("link", { name: /读图与运算/ }).click();
+  await expect(page.getByRole("heading", { name: "读图与运算", level: 1 })).toBeVisible();
 });
 
 test("连续拆解帧失效时滚动能看到同一模型的中间姿态与完整爆炸图", async ({ page }) => {
