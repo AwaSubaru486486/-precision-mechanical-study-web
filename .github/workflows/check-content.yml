@@ -22,7 +22,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Exercise sample site on desktop and mobile
+      - name: Exercise textbook and sample sites on desktop and mobile
         run: npm run test:browser
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
