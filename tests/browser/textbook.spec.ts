@@ -158,3 +158,21 @@ test("从章末复习回看重点、公式和原题，并保留自检入口", as
   await page.goto("./#review/unknown");
   await expect(page.getByRole("heading", { name: "这项内容暂未收录" })).toBeVisible();
 });
+
+test("点击小节后焦点跟随标题，上下节可往返，减少动态时直接呈现", async ({ page }) => {
+  await page.goto("./#library");
+  await page.locator('a[href="#read/statics/rigid-body"]').press("Enter");
+  const title = page.getByRole("heading", { level: 1 });
+  await expect(title).toHaveText("刚体的概念");
+  await expect(title).toBeFocused();
+  await page.getByRole("link", { name: /^下一节/ }).click();
+  await expect(title).toHaveText("力的性质");
+  await expect(page.locator(".route-content")).toHaveAttribute("data-entry", "next");
+  await page.goBack();
+  await expect(title).toBeFocused();
+  await expect(page.locator(".route-content")).toHaveAttribute("data-entry", "previous");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("link", { name: /^下一节/ }).click();
+  await expect(title).toHaveText("力的性质");
+  await expect(page.locator("article")).toHaveCSS("animation-name", "none");
+});

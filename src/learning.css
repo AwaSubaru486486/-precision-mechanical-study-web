@@ -108,3 +108,21 @@
 .review-method a { margin-right: 16px; }
 .chapter-review details summary { display: list-item; list-style-position: inside; }
 .chapter-review details summary:after { display: none; }
+
+/* A directory entry opens vertically. Adjacent lessons move in reading order. */
+.route-content { --reading-x: 0px; --reading-y: 12px; }
+.route-content[data-entry="previous"] { --reading-x: -18px; --reading-y: 0px; }
+.route-content[data-entry="next"] { --reading-x: 18px; --reading-y: 0px; }
+.route-content h1:focus { outline: none; }
+.chapter-copy a:active, .adjacent a:active, .review-roadmap a:active { background: #dfe6dd; }
+@media (prefers-reduced-motion: no-preference) {
+  .route-content[data-entry]:not([data-entry="initial"]) :is(.reading, .chapter-review) article {
+    animation: enter-reading 240ms cubic-bezier(.2,.72,.2,1) both;
+  }
+  .chapter-copy a:active .directory-section { transform: translateX(3px); }
+  .directory-section { transition: transform 130ms ease-out; }
+  @keyframes enter-reading {
+    from { opacity: .5; transform: translate(var(--reading-x), var(--reading-y)); }
+    to { opacity: 1; transform: none; }
+  }
+}

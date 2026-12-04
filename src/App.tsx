@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -77,13 +77,17 @@ function Header({ page }: { page: string }) {
   );
 }
 function App() {
-  const [route, setRoute] = useState(locationPath);
+  const [navigation, setNavigation] = useState(() => ({ route: locationPath(), from: "" }));
+  const { route, from } = navigation;
+  const surface = useRef<HTMLDivElement>(null);
+  const focused = useRef<typeof navigation>();
   const [progress, setProgress] = useState(loadProgress);
   const [memoryOnly, setMemoryOnly] = useState(false);
   useEffect(() => {
     const change = () => {
-      setRoute(locationPath());
-      window.scrollTo(0, 0);
+      const next = locationPath();
+      setNavigation(current => ({ route: next, from: current.route }));
+      window.scrollTo({ top: 0, behavior: "instant" });
     };
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
@@ -121,6 +125,21 @@ function App() {
         old.last === route ? old : { ...old, last: route },
       );
   }, [validDetail, validReview, route, chapterState?.value]);
+  const previousLesson = lessons.findIndex(item => item.path === from);
+  const currentLesson = lessons.findIndex(item => item.path === route);
+  let entry = from ? "open" : "initial";
+  if (previousLesson >= 0 && currentLesson >= 0) {
+    entry = currentLesson < previousLesson ? "previous" : "next";
+  }
+  useLayoutEffect(() => {
+    if (!from || focused.current === navigation) return;
+    const heading = surface.current?.querySelector("main h1");
+    if (heading instanceof HTMLElement) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      focused.current = navigation;
+    }
+  }, [navigation, from, chapterState, catalogState]);
   const finished = lessons.filter(
     (s) => progress.completed[s.ch.id + "/" + s.id],
   ).length;
@@ -278,7 +297,7 @@ function App() {
       {memoryOnly && (
         <p role="status">浏览器存储不可用，本次记录仅在当前页面保留。</p>
       )}
-      {body}
+      <div ref={surface} className="route-content" data-entry={entry}>{body}</div>
       <footer className="wrap">
         <span>
           <LibraryBig size={15} />
