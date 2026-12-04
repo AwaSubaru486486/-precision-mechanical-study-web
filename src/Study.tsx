@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { CoordinateBench } from "./CoordinateBench";
+import { FreeBodyBench, readBeam } from "./FreeBodyBench";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import {
@@ -79,6 +80,18 @@ export function Blocks({ items }: { items: ContentBlock[] }) {
           case "figure":
             return <Diagram key={index} block={block} />;
           case "interaction": {
+            if (block.component === "statics-free-body") {
+              const beam = readBeam(block.parameters);
+              if (beam) return (
+                <div key={index}>
+                  <FreeBodyBench {...beam} title={block.title} />
+                  <details>
+                    <summary>对照静态受力图</summary>
+                    <Diagram block={block.fallback} />
+                  </details>
+                </div>
+              );
+            }
             const { start, end } = block.parameters;
             return block.component === "distance-demo" &&
               typeof start === "number" &&

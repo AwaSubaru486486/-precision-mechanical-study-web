@@ -29,3 +29,19 @@ it("renders formulas as accessible math", () => {
     renderToStaticMarkup(<Blocks items={[{ type: "equation", tex: "x^2" }]} />),
   ).toContain("<math");
 });
+
+it.each([
+  {},
+  { spanMeters: 0, loadPositionMeters: 0, loadNewtons: 120 },
+  { spanMeters: 6, loadPositionMeters: 7, loadNewtons: 120 },
+  { spanMeters: 6, loadPositionMeters: 2, loadNewtons: -120 },
+  { spanMeters: Infinity, loadPositionMeters: 2, loadNewtons: 120 },
+])("falls back for unsupported beam parameters", (parameters) => {
+  const html = renderToStaticMarkup(<Blocks items={[{
+    type: "interaction", title: "隔离梁", component: "statics-free-body",
+    parameters: { ...parameters } as Record<string, number>,
+    fallback: { type: "figure", asset: "beam.svg", alt: "梁的静态受力图" },
+  }]} />);
+  expect(html).toContain('alt="梁的静态受力图"');
+  expect(html).not.toContain('type="range"');
+});
