@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   assetUrl,
+  chapterLabel,
   type ContentBlock,
   type ChapterData,
   type Progress,
@@ -148,7 +149,7 @@ export function Study({
           <ChevronLeft size={16} /> 章节目录
         </a>
         <h3>
-          第 {data.number} 章 · {data.title}
+          {chapterLabel(data, true)}
         </h3>
         {data.sections.map((s) => (
           <a
@@ -163,7 +164,7 @@ export function Study({
       </aside>
       <article>
         <div className="source">
-          {edition}　/　第 {data.number} 章
+          {edition}　/　{chapterLabel(data)}
           {section.textbookPages && "　·　" + section.textbookPages}
         </div>
         <h1>{question ? "习题 " + question.number : section.title}</h1>
@@ -181,7 +182,7 @@ export function Study({
               </>
             ) : (
               <p>
-                请对照教材第 {data.number} 章第 {question.number} 题作答。
+                请对照教材「{chapterLabel(data)}」第 {question.number} 题作答。
               </p>
             )}
             <label className="answer">

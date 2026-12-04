@@ -10,6 +10,7 @@ import {
   HardDrive,
 } from "lucide-react";
 import {
+  chapterLabel,
   readData,
   loadProgress,
   saveProgress,
@@ -125,12 +126,11 @@ function App() {
       <h2>{home ? "课程目录" : "章节目录"}</h2>
       {chapters.map((c) => (
         <div className="chapter-row" key={c.id}>
-          <div className="chapter-number" aria-label={"第 " + c.number + " 章"}>
-            {String(c.number).padStart(2, "0")}
+          <div className="chapter-number" aria-hidden="true">
+            {c.number === null ? <BookOpen size={32} /> : String(c.number).padStart(2, "0")}
           </div>
           <div className="chapter-copy">
-            <small>章节</small>
-            <h3>{c.title}</h3>
+            <h3 aria-label={chapterLabel(c, true)}>{c.title}</h3>
             {c.sections.map((s) => (
               <a href={"#" + readingPath(c.id, s.id)} key={s.id}>
                 <BookOpen size={15} />
@@ -230,7 +230,7 @@ function App() {
       <main key={route} id="main" className="wrap listing">
         <h1>章节目录</h1>
         <p>
-          {chapters.length} 章 · {lessons.length} 个小节
+          已收录 {lessons.length} 个小节
         </p>
         {directory}
       </main>
@@ -245,7 +245,7 @@ function App() {
           .map((c) => (
             <section key={c.id}>
               <h2>
-                第 {c.number} 章 · {c.title}
+                {chapterLabel(c, true)}
               </h2>
               {exercises
                 .filter((q) => q.ch.id === c.id)
