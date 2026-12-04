@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 625" role="img" aria-labelledby="title">
+<title id="title">五种约束及其反力作用线</title>
+<defs>
+  <marker id="force" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a13d24"/></marker>
+</defs>
+<style>
+  .part {fill:#dce8ef;stroke:#243e56;stroke-width:3}
+  .structure {fill:none;stroke:#243e56;stroke-width:4}
+  .guide {stroke:#687c8c;stroke-width:2;fill:none}
+  .ref {stroke:#627887;stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+  .force {stroke:#a13d24;stroke-width:3;fill:none;marker-end:url(#force)}
+  text {font:23px system-ui,sans-serif;fill:#243e56}
+  .load {fill:#8f311b}
+</style>
+<rect width="540" height="625" fill="#fff"/>
+<text x="30" y="52">柔软绳索</text><text x="30" y="166">光滑斜面</text><text x="30" y="280">固定铰链</text><text x="30" y="394">活动铰链</text><text x="30" y="508">固定端</text>
+<path class="guide" d="M25 114H515m-490 114H515m-490 114H515m-490 114H515"/>
+<rect class="part" x="334" y="65" width="56" height="27"/>
+<path class="structure" d="M334 65L297 16"/><path class="force" d="M334 65L309 32"/><text class="load" x="328" y="35">T</text>
+<path class="structure" d="M284 206l151-40"/><circle class="part" cx="349" cy="159" r="28"/><path class="force" d="M356 186l-15-56"/><text class="load" x="311" y="139">N</text>
+<path class="part" d="M341 293l-19 27h38Z"/><path class="structure" d="M341 293h97"/><path class="guide" d="M307 323h67"/>
+<circle class="part" cx="341" cy="293" r="5"/><path class="force" d="M341 293v-49"/><path class="force" d="M341 293h65"/>
+<text class="load" x="353" y="257">Aᵧ</text><text class="load" x="409" y="282">Aₓ</text>
+<path class="part" d="M341 407l-19 24h38Z"/><path class="structure" d="M341 407h97"/><path class="guide" d="M306 444h68"/>
+<g class="part"><circle cx="341" cy="407" r="4"/><circle cx="330" cy="437" r="5"/><circle cx="352" cy="437" r="5"/></g>
+<path class="force" d="M341 407v-52"/><text class="load" x="353" y="370">Bᵧ</text>
+<path class="structure" d="M341 549h99M341 496v100"/><path class="guide" d="M341 504l-13 12m13 11-13 12m13 11-13 12m13 11-13 12"/>
+<path class="force" d="M341 549v-59"/><path class="force" d="M341 549h68"/><path class="force" d="M360 583A39 39 0 0 1 309 530"/>
+<text class="load" x="352" y="510">Aᵧ</text><text class="load" x="413" y="538">Aₓ</text><text class="load" x="275" y="589">M<tspan baseline-shift="sub" font-size="15">A</tspan></text>
+</svg>

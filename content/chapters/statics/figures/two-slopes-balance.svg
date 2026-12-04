@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 365" role="img" aria-labelledby="title">
+<title id="title">双斜面上的滑块与相反的绳力</title>
+<defs>
+  <marker id="force" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a13d24"/></marker>
+</defs>
+<style>
+  .part {fill:#dce8ef;stroke:#243e56;stroke-width:3}
+  .structure {fill:none;stroke:#243e56;stroke-width:4}
+  .guide {stroke:#687c8c;stroke-width:2;fill:none}
+  .ref {stroke:#627887;stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+  .force {stroke:#a13d24;stroke-width:3;fill:none;marker-end:url(#force)}
+  text {font:23px system-ui,sans-serif;fill:#243e56}
+  .load {fill:#8f311b}
+</style>
+<rect width="620" height="365" fill="#fff"/>
+<path class="part" d="M39 300L390 97l117 203Z"/>
+<rect class="part" x="132" y="208" width="44" height="24" rx="2" transform="rotate(-30 154 220)"/>
+<rect class="part" x="432" y="172" width="44" height="24" rx="2" transform="rotate(60 454 184)"/>
+<path class="guide" d="M154 220l300-36"/><path class="ref" d="M154 220H360"/>
+<text x="108" y="230">A</text><text x="474" y="189">B</text><text x="264" y="214">θ</text>
+<path class="force" d="M154 220l-40-69"/><path class="force" d="M154 220v91"/><path class="force" d="M154 220l88-10.56"/>
+<path class="force" d="M454 184l69-40"/><path class="force" d="M454 184v91"/><path class="force" d="M454 184l-88 10.56"/>
+<text class="load" x="67" y="150">N<tspan baseline-shift="sub" font-size="15">A</tspan></text><text class="load" x="170" y="286">20 N</text><text class="load" x="243" y="210">T</text>
+<text class="load" x="537" y="135">N<tspan baseline-shift="sub" font-size="15">B</tspan></text><text class="load" x="474" y="257">5 N</text><text class="load" x="347" y="194">T</text>
+<text x="69" y="287">30°</text><text x="446" y="285">60°</text>
+<text x="119" y="344">实线为绳与斜面，箭头为各滑块外力</text>
+</svg>

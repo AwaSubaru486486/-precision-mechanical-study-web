@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 335" role="img" aria-labelledby="title">
+<title id="title">静摩擦力与全反力的允许方向</title>
+<defs>
+  <marker id="force" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a13d24"/></marker>
+</defs>
+<style>
+  .part {fill:#dce8ef;stroke:#243e56;stroke-width:3}
+  .structure {fill:none;stroke:#243e56;stroke-width:4}
+  .guide {stroke:#687c8c;stroke-width:2;fill:none}
+  .ref {stroke:#627887;stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+  .force {stroke:#a13d24;stroke-width:3;fill:none;marker-end:url(#force)}
+  text {font:23px system-ui,sans-serif;fill:#243e56}
+  .load {fill:#8f311b}
+</style>
+<rect width="580" height="335" fill="#fff"/>
+<path d="M290 252l-103-206h206Z" fill="#e7f0ef"/>
+<path class="ref" d="M187 46l103 206 103-206"/>
+<path class="structure" d="M123 252H454"/><path class="guide" d="M138 252l-10 11m38-11-10 11m38-11-10 11m38-11-10 11m38-11-10 11m38-11-10 11m38-11-10 11m38-11-10 11m38-11-10 11m38-11-10 11m38-11-10 11"/>
+<path class="ref" d="M237 68v184M237 68h53"/>
+<path class="force" d="M290 252V68"/><path class="force" d="M290 252H237"/><path class="force" d="M290 252L237 68"/>
+<path class="guide" d="M290 166a86 86 0 0 0-24 3M290 111a141 141 0 0 0-63 15"/>
+<text x="236" y="115">φ</text><text x="266" y="155">α</text>
+<text class="load" x="304" y="83">F<tspan baseline-shift="sub" font-size="15">N</tspan></text><text class="load" x="206" y="75">F<tspan baseline-shift="sub" font-size="15">R</tspan></text><text class="load" x="197" y="240">F<tspan baseline-shift="sub" font-size="15">f</tspan></text>
+<text x="135" y="302">全反力位于法线两侧的允许范围内</text>
+</svg>

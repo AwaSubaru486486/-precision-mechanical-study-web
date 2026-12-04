@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 390" role="img" aria-labelledby="title">
+<title id="title">均布载荷、自重及外力偶的等效表示</title>
+<defs>
+  <marker id="force" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a13d24"/></marker>
+</defs>
+<style>
+  .part {fill:#dce8ef;stroke:#243e56;stroke-width:3}
+  .structure {fill:none;stroke:#243e56;stroke-width:4}
+  .guide {stroke:#687c8c;stroke-width:2;fill:none}
+  .ref {stroke:#627887;stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+  .force {stroke:#a13d24;stroke-width:3;fill:none;marker-end:url(#force)}
+  text {font:23px system-ui,sans-serif;fill:#243e56}
+  .load {fill:#8f311b}
+</style>
+<rect width="620" height="390" fill="#fff"/>
+<text x="24" y="33">原载荷</text><text x="24" y="227">等效载荷</text>
+<path class="structure" d="M80 136H545M80 315H545"/>
+<g class="part">
+  <path d="M80 136l-14 21h28Z m465 0-14 21h28Z"/>
+  <circle cx="537" cy="163" r="4"/><circle cx="553" cy="163" r="4"/>
+</g>
+<path class="guide" d="M56 168h48m415 0h50M80 172v15m232-15v15m233-15v15M80 181h465"/>
+<text x="177" y="205">2a</text><text x="410" y="205">2a</text>
+<path class="guide" d="M88 71H303"/>
+<path class="force" d="M88 71v61"/><path class="force" d="M131 71v61"/><path class="force" d="M174 71v61"/><path class="force" d="M217 71v61"/><path class="force" d="M260 71v61"/><path class="force" d="M303 71v61"/>
+<text class="load" x="181" y="60">q</text>
+<path class="force" d="M312 90v67"/><text class="load" x="324" y="107">F<tspan baseline-shift="sub" font-size="15">W</tspan></text>
+<path class="force" d="M400 116a31 26 0 0 1 62 0"/><text class="load" x="420" y="78">M</text>
+<text x="57" y="134">A</text><text x="287" y="164">C</text><text x="552" y="135">B</text>
+<path class="force" d="M196 250v62"/><text class="load" x="207" y="269">2qa</text>
+<path class="force" d="M312 267v62"/><text class="load" x="324" y="282">F<tspan baseline-shift="sub" font-size="15">W</tspan></text>
+<path class="force" d="M400 295a31 26 0 0 1 62 0"/><text class="load" x="420" y="256">M</text>
+<path class="guide" d="M80 321v34m116-34v34m-116-6h116"/>
+<text x="132" y="377">a</text><text x="57" y="316">A</text><text x="288" y="344">C</text><text x="552" y="316">B</text>
+</svg>

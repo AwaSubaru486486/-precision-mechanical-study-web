@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-labelledby="title">
+<title id="title">连杆压紧机构与 B 销钉、C 滑块的受力图</title>
+<defs>
+  <marker id="force" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a13d24"/></marker>
+</defs>
+<style>
+  .part {fill:#dce8ef;stroke:#243e56;stroke-width:3}
+  .structure {fill:none;stroke:#243e56;stroke-width:4}
+  .guide {stroke:#687c8c;stroke-width:2;fill:none}
+  .ref {stroke:#627887;stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+  .force {stroke:#a13d24;stroke-width:3;fill:none;marker-end:url(#force)}
+  text {font:23px system-ui,sans-serif;fill:#243e56}
+  .load {fill:#8f311b}
+</style>
+<rect width="660" height="400" fill="#fff"/>
+<text x="35" y="35">机构</text><text x="312" y="35">B 销钉</text><text x="492" y="35">C 滑块</text>
+<path class="guide" d="M61 69V352M61 85l-12 10m12 17-12 10m12 17-12 10m12 17-12 10m12 17-12 10m12 17-12 10m12 17-12 10m12 17-12 10m12 17-12 10m12 17-12 10"/>
+<path class="ref" d="M91 92V296M91 82V58M151 181V58M91 62H151M87 66l8-8m52 8 8-8"/>
+<text x="113" y="57">h</text>
+<path class="guide" d="M78 92V194M78 194V296M74 96l8-8m-8 110 8-8m-8 110 8-8"/>
+<text x="30" y="156">L</text><text x="30" y="259">L</text>
+<path class="structure" d="M91 92L151 194 91 296M151 194H244"/>
+<rect class="part" x="186" y="181" width="46" height="26"/><path class="guide" d="M184 211H240"/>
+<rect class="part" x="77" y="279" width="28" height="29"/>
+<path class="part" d="M68 310H114V334H68Z"/>
+<g class="part"><circle cx="91" cy="92" r="5"/><circle cx="151" cy="194" r="5"/><circle cx="91" cy="296" r="5"/></g>
+<text x="106" y="94">A</text><text x="146" y="230">B</text><text x="111" y="301">C</text><text x="70" y="369">工件</text>
+<text x="110" y="154">α</text><path class="force" d="M276 194H236"/><text class="load" x="247" y="182">F</text>
+<circle class="part" cx="347" cy="194" r="6"/><path class="ref" d="M347 101V284"/>
+<path class="force" d="M347 194l47 80"/><path class="force" d="M347 194l47-80"/><path class="force" d="M347 194h-75"/>
+<text class="load" x="402" y="280">F₁</text><text class="load" x="402" y="117">F₂</text><text class="load" x="278" y="183">F</text>
+<rect class="part" x="531" y="178" width="32" height="32"/><path class="ref" d="M547 119V276"/>
+<path class="force" d="M547 194l-47 80"/><path class="force" d="M547 194h74"/><path class="force" d="M547 194v-84"/>
+<text class="load" x="460" y="281">F₂</text><text class="load" x="563" y="119">F<tspan baseline-shift="sub" font-size="15">NC</tspan></text><text class="load" x="602" y="183">N</text>
+</svg>
