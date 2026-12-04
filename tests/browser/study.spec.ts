@@ -62,9 +62,8 @@ test("目录撤下章节后旧链接可回到空目录", async ({ page }) => {
 
 async function scrollAssembly(track: Locator, fraction: number) {
   await track.evaluate((element, t) => {
-    const pin = element.querySelector<HTMLElement>(".assembly-pin")!;
-    const top = element.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pin).top);
-    scrollTo(0, top + (element.clientHeight - pin.offsetHeight) * t);
+    const plot = element.querySelector(".assembly-window")!;
+    scrollTo(0, (plot.getBoundingClientRect().top + scrollY) * t);
   }, fraction);
 }
 
@@ -75,8 +74,16 @@ test("首页行星减速器只随原生滚动分级展开，快速回滚可复�
   await expect(track.getByRole("slider")).toHaveCount(0);
   await expect(track.locator("progress, output")).toHaveCount(0);
   await expect(pin).toHaveAttribute("data-pose", "assembled");
+  const directory = page.locator(".dashboard .directory h2");
+  expect(await directory.evaluate(el => el.getBoundingClientRect().top -
+    document.querySelector(".assembly-pin")!.getBoundingClientRect().bottom)).toBeLessThan(40);
   await scrollAssembly(track, .44);
   await expect(pin).toHaveAttribute("data-pose", "axial");
+  await expect(pin).toHaveAttribute("data-renderer", "sequence");
+  const tile = () => track.locator("canvas").evaluate(canvas => canvas.toDataURL());
+  const initial = await tile();
+  await scrollAssembly(track, .46);
+  await expect.poll(async () => (await tile()) !== initial).toBe(true);
   await scrollAssembly(track, 1.1);
   await expect(pin).toHaveAttribute("data-pose", "radial");
   await expect(track.getByText("展开 · 看清两级轮系")).toBeVisible();
@@ -90,8 +97,8 @@ test("首页行星减速器只随原生滚动分级展开，快速回滚可复�
   await expect(page).toHaveURL(/#library$/);
 });
 
-test("三维资源失效时滚动能看到同一模型的中间姿态与完整爆炸图", async ({ page }) => {
-  await page.route("**/*.glb", route => route.abort());
+test("连续拆解帧失效时滚动能看到同一模型的中间姿态与完整爆炸图", async ({ page }) => {
+  await page.route("**/motion-*.webp", route => route.abort());
   await page.goto("./");
   const track = page.locator(".assembly-story");
   const image = track.locator(".assembly-window img");
@@ -108,7 +115,7 @@ test("三维资源失效时滚动能看到同一模型的中间姿态与完整�
 test("减少动态设置以静态图呈现拆合，横屏仍可自然滚向目录", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const models: string[] = [];
-  page.on("request", req => { if (req.url().endsWith(".glb")) models.push(req.url()); });
+  page.on("request", req => { if (req.url().includes("/motion-")) models.push(req.url()); });
   await page.goto("./");
   const track = page.locator(".assembly-story");
   await expect(track.locator(".assembly-pin")).toHaveAttribute("data-pose", "assembled");

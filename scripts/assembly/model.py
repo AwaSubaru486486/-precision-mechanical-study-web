@@ -1,7 +1,9 @@
-"""Build the original two-stage planetary gearbox and its compact browser assets with Blender 4.3+.
-Run from the repository root: blender -b -t 4 -P scripts/assembly/model.py
+"""Build the original two-stage planetary gearbox and its compact scroll sequence with Blender 4.3 and Pillow.
+Run from the repository root: blender -b -t 4 --python-exit-code 1 -P scripts/assembly/model.py
 """
 import math
+import tempfile
+from PIL import Image, ImageFilter
 from pathlib import Path
 
 import bpy
@@ -23,14 +25,14 @@ def finish(name, color, metal, roughness):
     return mat
 
 
-aluminium = finish("Brushed silver aluminium", (.81, .83, .85), .91, .31)
+aluminium = finish("Brushed silver aluminium", (.91, .93, .96), .98, .20)
 # Fine directional variation in roughness breaks up reflections without painting stripes.
 grain = bpy.data.images.new("Brushed finish", width=64, height=128, alpha=False)
 grain.colorspace_settings.name = "Non-Color"
 pixels = []
 for row in range(128):
     for col in range(64):
-        roughness = .32 + .047*math.sin(row*31.7 + .4*math.sin(col*math.tau/64)) + .022*math.cos(row*13.1)
+        roughness = .205 + .040*math.sin(row*1.78 + .4*math.sin(col*math.tau/64)) + .016*math.cos(row*2.61)
         pixels.extend((roughness, roughness, roughness, 1))
 grain.pixels[:] = pixels
 grain.pack()
@@ -38,6 +40,7 @@ texture = aluminium.node_tree.nodes.new("ShaderNodeTexImage")
 texture.image = grain
 aluminium.node_tree.links.new(texture.outputs["Color"],
                               aluminium.node_tree.nodes["Principled BSDF"].inputs["Roughness"])
+aluminium.node_tree.nodes["Principled BSDF"].inputs["Anisotropic"].default_value = .62
 graphite = finish("Black oxide", (.053, .069, .074), .56, .33)
 steel = finish("Machined stainless steel", (.55, .61, .60), .78, .23)
 brass = finish("Bearing bronze", (.69, .395, .117), .64, .34)
@@ -102,9 +105,6 @@ def part(name, objects, travel, start, end, spread=(0, 0, 0)):
     obj = bpy.context.object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     obj.name = name
-    for key, (x, y, z) in [("travel", travel), ("spread", spread)]:
-        obj[key] = [float(x), float(z), float(-y)]
-    obj["interval"] = [float(start), float(end)]
     moving.append((obj, Vector(travel), Vector(spread), start, end))
 
 
@@ -291,14 +291,8 @@ for obj, *_ in moving:
         axis = max(range(3), key=lambda i: abs(face.normal[i]))
         for loop in face.loop_indices:
             xyz = mesh.vertices[mesh.loops[loop].vertex_index].co
-            uv.data[loop].uv = (xyz[(axis+1)%3]*.34, xyz[(axis+2)%3]*.85)
+            uv.data[loop].uv = (xyz[(axis+1)%3]*.34, xyz[(axis+2)%3]*1.25)
 
-bpy.ops.object.select_all(action="SELECT")
-bpy.ops.export_scene.gltf(filepath=str(out / "planetary.glb"), use_selection=True,
-                          export_format="GLB", export_extras=True, export_texcoords=True,
-                          export_yup=True, export_animations=False, export_cameras=False)
-
-# Render local fallback poses from the same meshes, camera and framing as the website.
 direction = Vector((10, -14, 8)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
@@ -312,42 +306,71 @@ world = bpy.data.worlds.new("Softbox")
 scene.world = world
 world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = (.72, .78, .84, 1)
-world.node_tree.nodes["Background"].inputs[1].default_value = .68
+world.node_tree.nodes["Background"].inputs[1].default_value = .42
 for pos, size, energy in [((2,-4,10), 7, 1250), ((-4,3,5), 5, 1050), ((7,4,3), 4, 750)]:
     bpy.ops.object.light_add(type="AREA", location=pos)
     lamp = bpy.context.object
     lamp.rotation_euler = (-lamp.location).to_track_quat("-Z", "Y").to_euler()
     lamp.data.energy, lamp.data.shape, lamp.data.size = energy, "DISK", size
 
+# Rectangular reflection cards read as distinct bands on the metallic end caps.
+for pos, length, width, power in [((6,7,-3), 9, 1.25, 1650), ((3,-7,5), 7, .75, 1450)]:
+    bpy.ops.object.light_add(type="AREA", location=pos)
+    lamp = bpy.context.object
+    lamp.rotation_euler = (-lamp.location).to_track_quat("-Z", "Y").to_euler()
+    lamp.data.shape = "RECTANGLE"
+    lamp.data.size, lamp.data.size_y, lamp.data.energy = length, width, power
+
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 16
+scene.cycles.samples = 24
 scene.cycles.use_denoising = False
 scene.render.film_transparent = True
-scene.render.resolution_x, scene.render.resolution_y = 960, 620
+scene.render.resolution_x, scene.render.resolution_y = 768, 496
 scene.render.resolution_percentage = 100
-scene.render.image_settings.file_format = "WEBP"
+scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
-scene.render.image_settings.quality = 91
 def ease(t):
     t = min(1, max(0,t))
     return t*t*(3-2*t)
 
 
-for step in range(9):
-    frame = step/8
-    name = f"planetary-{step}"
+# Eight neighboring poses per sheet. Keep the coarse poses for reduced motion and slow links.
+temp = tempfile.TemporaryDirectory()
+bounds = {}
+for obj, *_ in moving:
+    xs = [v.co.dot(right) for v in obj.data.vertices]
+    ys = [v.co.dot(up) for v in obj.data.vertices]
+    bounds[obj] = (min(xs), max(xs), min(ys), max(ys))
+for step in range(65):
+    frame = step/64
     extents = []
     for obj, travel, spread, start, end in moving:
         t = min(1, max(0, (frame - start) / (end - start)))
         obj.location = travel * ease(t) + spread * ease((frame-.53)/.45)
-        points = [v.co + obj.location for v in obj.data.vertices]
-        xs = [p.dot(right) for p in points]
-        ys = [p.dot(up) for p in points]
-        extents.append((min(xs), max(xs), min(ys), max(ys)))
+        x1,x2,y1,y2 = bounds[obj]
+        dx,dy = obj.location.dot(right), obj.location.dot(up)
+        extents.append((x1+dx,x2+dx,y1+dy,y2+dy))
     left, right_edge = min(e[0] for e in extents), max(e[1] for e in extents)
     bottom, top = min(e[2] for e in extents), max(e[3] for e in extents)
     center = right * ((left + right_edge) / 2) + up * ((bottom + top) / 2)
     camera.location = center + direction * 23
     camera_data.ortho_scale = (1.33-.28*ease(frame)) * max(right_edge - left, (top - bottom) * 960 / 620)
-    scene.render.filepath = str(out / (name + ".webp"))
+    path = Path(temp.name) / "pose.png"
+    scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
+    with Image.open(path) as rendered:
+        # Suppress isolated sampling speckles but retain the alpha silhouette and fine teeth.
+        rgb = rendered.convert("RGB")
+        image = Image.blend(rgb, rgb.filter(ImageFilter.MedianFilter(3)), .62)
+        image.putalpha(rendered.getchannel("A"))
+        if step % 8 == 0:
+            image.save(out / f"planetary-{step//8}.webp", quality=90)
+        if step == 64:
+            break
+        tile = step % 8
+        if tile == 0:
+            sheet = Image.new("RGBA", (image.width*4,image.height*2))
+        sheet.paste(image, ((tile%4)*image.width, (tile//4)*image.height))
+        if tile == 7:
+            sheet.save(out / f"motion-{step//8}.webp", quality=84, method=4)
+temp.cleanup()

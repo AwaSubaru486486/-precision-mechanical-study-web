@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowRight, Box, ChevronDown } from "lucide-react";
-import type { loadStage } from "./renderStage";
+import { renderSequence } from "./renderSequence";
 import "./assembly.css";
 
 const images = import.meta.glob<string>("./assets/planetary-*.webp", { eager: true, import: "default" });
@@ -21,13 +21,12 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   useEffect(() => {
     const section = track.current!, panel = pin.current!, surface = canvas.current!;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const controller = new AbortController();
-    let stage: Awaited<ReturnType<typeof loadStage>> | undefined;
+    const sequence = renderSequence(surface, () => { if (visible) follow(true); });
     let frame = 0, progress = -1, pose = -1, imageIndex = -1;
-    let top = 0, distance = 1, visible = true, attempted = false;
+    let distance = 1, visible = true;
     function follow(redraw = false) {
-      const scroll = clamp((window.scrollY - top) / distance);
-      const value = preference.matches ? (scroll >= .5 ? 1 : 0) : scroll;
+      const scroll = clamp(window.scrollY / distance);
+      const value = preference.matches ? (scroll >= .5 ? 1 : 0) : Math.round(scroll * 64) / 64;
       if (!redraw && progress === value) return;
       progress = value;
       const index = value < .21 ? 0 : value < .69 ? 1 : 2;
@@ -37,49 +36,26 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
         panel.dataset.pose = poses[index].id;
         pose = index;
       }
-      if (!stage || preference.matches) {
+      if (!visible) return;
+      if (preference.matches || !sequence.draw(value * 64)) {
         const next = Math.round(value * (frames.length - 1));
         if (next !== imageIndex) poster.current!.src = frames[next];
         imageIndex = next;
-        panel.dataset.renderer = "poster";
-      } else if (visible) {
-        stage.draw(value);
-        panel.dataset.renderer = "webgl";
+        if (panel.dataset.renderer !== "poster") panel.dataset.renderer = "poster";
+      } else if (panel.dataset.renderer !== "sequence") {
+        panel.dataset.renderer = "sequence";
       }
     }
-    function measureTrack() {
-      const offset = Math.min(0, window.innerHeight - panel.offsetHeight);
-      panel.style.top = offset + "px";
-      top = section.getBoundingClientRect().top + window.scrollY - offset;
-      distance = Math.max(1, section.clientHeight - panel.offsetHeight);
-    }
     function geometry() {
-      measureTrack();
+      // Finish opening as the illustration reaches the top and the directory enters below.
+      distance = Math.max(1, surface.getBoundingClientRect().top + window.scrollY);
       follow(true);
     }
     function queue() {
       if (!visible || frame) return;
       frame = requestAnimationFrame(() => { frame = 0; follow(); });
     }
-    function usePoster() {
-      if (controller.signal.aborted) return;
-      const previous = stage;
-      stage = undefined;
-      follow(true);
-      previous?.dispose();
-    }
-    function loadGraphics() {
-      geometry();
-      if (preference.matches || attempted) return;
-      attempted = true;
-      import("./renderStage").then(({ loadStage }) => loadStage(surface, controller.signal))
-        .then(loaded => {
-          if (controller.signal.aborted) return loaded.dispose();
-          stage = loaded;
-          follow(true);
-        }).catch(usePoster);
-    }
-    loadGraphics();
+    geometry();
     const size = new ResizeObserver(geometry);
     size.observe(section);
     size.observe(panel);
@@ -88,18 +64,15 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       if (visible) follow(true);
     });
     intersection.observe(section);
-    surface.addEventListener("webglcontextlost", usePoster);
-    preference.addEventListener("change", loadGraphics);
+    preference.addEventListener("change", geometry);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", geometry);
     return () => {
-      controller.abort();
-      surface.removeEventListener("webglcontextlost", usePoster);
-      stage?.dispose();
+      sequence.dispose();
       cancelAnimationFrame(frame);
       size.disconnect();
       intersection.disconnect();
-      preference.removeEventListener("change", loadGraphics);
+      preference.removeEventListener("change", geometry);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", geometry);
     };
@@ -116,7 +89,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
         <figcaption><Box size={19}/><h2>两级行星减速器</h2><span>局部剖视</span></figcaption>
         <div className="assembly-window" role="img" aria-label="两级同轴行星减速器局部剖视。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。">
           <img src={frames[0]} alt="" ref={poster} width="960" height="620" />
-          <canvas ref={canvas} aria-hidden="true" />
+          <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
         </div>
         <div className="assembly-controls">
           <div className="assembly-caption" ref={captions}>

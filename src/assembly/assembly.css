@@ -3,14 +3,13 @@
   --plate: #e1eaf2;
   color: var(--ink);
   background: var(--plate);
-  border-bottom: 4px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
-.assembly-story::after { content: ""; display: block; height: clamp(320px, 59svh, 620px); }
 .assembly-pin {
-  position: sticky; top: 0; min-height: min(78svh, 790px);
+  position: relative;
   display: grid; grid-template-columns: minmax(0, .67fr) minmax(0, 1.33fr);
   gap: 5%; align-content: center; align-items: center;
-  padding-block: clamp(26px, 4.3vw, 70px) 54px;
+  padding-block: clamp(20px, 3vw, 44px) 32px;
 }
 .assembly-intro h1 { font-size: clamp(54px, 7.2vw, 105px); line-height: 1.13; font-weight: 500; letter-spacing: -.055em; }
 .assembly-intro h1 span { display: block; }
@@ -29,15 +28,15 @@
   opacity: .55; pointer-events: none;
 }
 .assembly-window canvas, .assembly-window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-.assembly-window canvas, [data-renderer="webgl"] .assembly-window img { visibility: hidden; }
-[data-renderer="webgl"] .assembly-window canvas { visibility: visible; }
+.assembly-window canvas, [data-renderer="sequence"] .assembly-window img { visibility: hidden; }
+[data-renderer="sequence"] .assembly-window canvas { visibility: visible; }
 .assembly-controls { border-top: 1px solid var(--line); padding: 11px 0 4px; }
 .assembly-caption { min-height: 62px; }
 .assembly-caption strong { font-family: var(--serif); font-size: 19px; font-weight: 600; }
 .assembly-caption p { color: var(--mute); font-size: 14px; line-height: 1.65; margin-top: 3px; }
-.assembly-skip { position: absolute; bottom: 8px; left: 0; display: flex; align-items: center; min-height: 40px; gap: 6px; font-size: 13px; color: var(--green); }
+.assembly-skip { position: absolute; bottom: 0; left: 0; display: flex; align-items: center; min-height: 40px; gap: 6px; font-size: 13px; color: var(--green); }
 @media (max-width: 720px) {
-  .assembly-pin { grid-template-columns: 1fr; min-height: auto; gap: 22px; padding: 24px 0 48px; }
+  .assembly-pin { grid-template-columns: 1fr; min-height: auto; gap: 14px; padding: 18px 0 36px; }
   .assembly-intro { position: relative; }
   .assembly-intro h1 { font-size: clamp(35px, 8.6vw, 56px); }
   .assembly-intro h1 span { display: inline; }
@@ -47,10 +46,8 @@
   .assembly-caption { min-height: 71px; }
   .assembly-caption strong { font-size: 17px; }
   .assembly-caption p { font-size: 13px; }
-  .assembly-story::after { height: clamp(240px, 43svh, 380px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .assembly-story::after { height: 150px; }
   .assembly-hint { display: none; }
 }
 /* Reserve the tallest caption so changing pose cannot shift the scroll endpoint. */
@@ -67,3 +64,4 @@
   .assembly-controls { padding-top: 4px; }
   .assembly-skip { bottom: 0; min-height: 28px; }
 }
+.assembly-story + .dashboard { padding-top: clamp(16px, 2.3vw, 30px); }
