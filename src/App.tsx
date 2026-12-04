@@ -184,11 +184,9 @@ function App() {
         <section className="cover">
           <div className="wrap spread">
             <div className="cover-type">
-              <h1 aria-label="精密机械设计（上）">
+              <h1 aria-label="精密机械设计">
                 <span className="title-line">精密机械</span>
-                <span className="title-line">
-                  设计<i>上册</i>
-                </span>
+                <span className="title-line">设计</span>
               </h1>
               <div className="translation" lang="en">
                 Precision Mechanical Design
@@ -294,7 +292,7 @@ function App() {
       <footer className="wrap">
         <span>
           <LibraryBig size={15} />
-          精密机械设计（上）
+          精密机械设计
         </span>
         {sample && <span>试用样例 · 合成数据</span>}
       </footer>
