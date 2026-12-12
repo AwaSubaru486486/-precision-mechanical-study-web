@@ -31,3 +31,18 @@ test("站名、教材出处与轻量阅读控件在窄屏和减少动效下可�
   await page.getByText("教材说明").click();
   await expect(page.locator(".edition-info p").first()).toContainText("精密机械设计基础");
 });
+
+test("矮窗口的阅读导览跟随当前项，不移动正文", async ({page}) => {
+  await page.setViewportSize({width:1024,height:600});
+  await page.goto("./#read/statics/force-properties");
+  const rail=page.locator(".reading-map");
+  const current=rail.locator("li [aria-current]");
+  await expect(current).toBeVisible();
+  await page.evaluate(async () => { await document.fonts.ready; scrollTo(0,document.body.scrollHeight); });
+  await expect(current).toContainText("配套练习");
+  await expect(current).toBeInViewport({ratio:0.99});
+  expect(await page.evaluate(()=>Math.abs(document.documentElement.scrollHeight-scrollY-innerHeight))).toBeLessThan(2);
+  await page.locator(".lesson-heading").first().evaluate(el=>el.scrollIntoView());
+  await expect(current).toContainText("力的三要素");
+  await expect(current).toBeInViewport({ratio:0.99});
+});

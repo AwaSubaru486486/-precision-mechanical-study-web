@@ -37,6 +37,29 @@ export function ReadingMap({ focus, toggle }: { focus: boolean; toggle: () => vo
       size.disconnect();
     };
   }, []);
+  useLayoutEffect(() => {
+    const box = rail.current!;
+    const active = box.querySelector<HTMLElement>("li [aria-current]");
+    if (focus || !active) return;
+    // Move the outline alone. scrollIntoView would also move the reading column.
+    function follow() {
+      if (!active?.offsetHeight || box.matches(":focus-within, :hover")) return;
+      const top = active.offsetTop - box.scrollTop;
+      const bottom = top + active.offsetHeight - box.clientHeight;
+      if (top < 0 || bottom > 0) box.scrollTop += top < 0 ? top : bottom;
+    }
+    follow();
+    const resize = new ResizeObserver(follow);
+    resize.observe(box);
+    box.addEventListener("pointerleave", follow);
+    box.addEventListener("focusout", follow);
+    return () => {
+      resize.disconnect();
+      box.removeEventListener("pointerleave", follow);
+      box.removeEventListener("focusout", follow);
+    };
+  }, [current, headings, focus]);
+
   function visit(i: number) {
     const el = headings[i];
     el.tabIndex = -1;
