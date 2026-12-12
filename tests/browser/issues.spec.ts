@@ -213,15 +213,17 @@ test("学习记录中的笔记与正文标题可以分别打开，同页也有�
 
 test("连续拖动跨过零点和数位边界时，滑杆和单位留在原位", async ({page}) => {
   await page.emulateMedia({reducedMotion:"reduce"});
-  for (const [route, unit, values] of [
-    ["introduction/purpose", "圈", [0, 4, 4.05, 4.1, 4.65, 6]],
-    ["introduction/requirements", "μm", [-12, -8, 0, 9, 12]],
-    ["statics/force-properties", "°", [0, 9, 10, 90, 110, 180]],
-    ["statics/friction", "°", [0, 0.1, 9.9, 10, 18, 30]],
+  for (const [route, name, unit, values] of [
+    ["introduction/purpose", "转动手轮", "圈", [0, 4, 4.05, 4.1, 4.65, 6]],
+    ["introduction/requirements", "调整偏差", "μm", [-12, -8, 0, 9, 12]],
+    ["statics/force-properties", "改变方向", "°", [0, 9, 10, 90, 110, 180]],
+    ["statics/friction", "抬高斜面", "°", [0, 0.1, 9.9, 10, 18, 30]],
   ] as const) {
     await page.goto("./#read/" + route);
-    const line = page.locator(".experiment-line");
-    await expect(line.locator("input")).toBeVisible();
+    // The previous lesson stays visible while a new chapter loads, even after the hash changes.
+    const control = page.getByRole("slider", {name, exact:true});
+    await expect(control).toBeVisible();
+    const line = page.locator(".experiment-line").filter({has:control});
     const readings = await line.evaluate(async (el, {unit, values}) => {
       await document.fonts.ready;
       const input = el.querySelector("input")!;
@@ -244,7 +246,7 @@ test("连续拖动跨过零点和数位边界时，滑杆和单位留在原位",
         throw new Error("缺少单位 " + unit);
       });
     }, {unit,values});
-    expect(readings.map(r=>r.value).at(-1)).not.toBe(readings[0].value);
+    expect(new Set(readings.map(r=>r.value)).size,route).toBe(values.length);
     for (const reading of readings) expect(reading.positions,route+" "+reading.value).toEqual(readings[0].positions);
   }
 });
