@@ -332,6 +332,11 @@
 .lesson-pages .flagged { font-size:14px; margin:10px 0; }
 .lesson-notes { margin:25px 0; }
 .lesson-notes summary { color:var(--board); }
+.note-copies { padding:16px 0 0; font-size:15px; }
+.note-copies > div { border-top:1px solid var(--line); padding-top:12px; }
+.note-copies p { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; }
+.note-copies [role=status] { color:var(--copper); }
+.note-copies button { background:none; border:none; padding:0; min-height:44px; color:var(--board); }
 .lesson-notes textarea {
   display:block; width:100%; min-height:7em; padding:12px 18px; resize:vertical;
   background:white; color:var(--ink); border:1px solid var(--line); font-size:17px; line-height:1.75;

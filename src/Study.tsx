@@ -6,7 +6,7 @@ import { Principle, experimentFor } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PlayCircle, PenLine, Bookmark, Check, ChevronDown, ChevronRight, ChevronLeft } from "lucide-react";
 import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "./data";
 import { useRoundSession } from "./RoundSession";
@@ -40,6 +40,37 @@ function LessonNavigation({data, current}: {data:ChapterData; current:number}) {
       </select>
     </label>
   </>;
+}
+
+function LessonNotes({noteKey,progress,update}: {noteKey:string; progress:Progress; update:UpdateProgress}) {
+  const saved = progress.notes?.[noteKey] ?? "";
+  const copies = progress.noteCopies?.[noteKey];
+  const previous = useRef(saved);
+  const [draft,setDraft] = useState<string>();
+  function edit(text:string) {
+    update({type:"notes",key:noteKey,text,previous:previous.current});
+    previous.current = text;
+    setDraft(text);
+  }
+  function choose(text:string) {
+    update({type:"notes",key:noteKey,text,previous:saved,resolved:copies});
+    previous.current = text;
+    setDraft(undefined);
+  }
+  return <details className="lesson-notes">
+    <summary>{saved.trim() || copies ? "我的笔记" : "写一条笔记"}{copies && " · 有其他版本"}</summary>
+    <textarea aria-label="小节笔记" placeholder="记下这节最容易忘的一点"
+      value={draft ?? saved} onFocus={()=>setDraft(saved)}
+      onBlur={()=>setDraft(undefined)} onChange={e=>edit(e.target.value)}/>
+    {copies && <div className="note-copies">
+      <p role="status">另一标签页也编辑了这条笔记。选择后只保留选中的版本。</p>
+      <button onClick={()=>choose(saved)}>保留当前笔记</button>
+      {copies.map((text,i)=><div key={i}>
+        <p>{text}</p>
+        <button onClick={()=>choose(text)}>使用此版本</button>
+      </div>)}
+    </div>}
+  </details>;
 }
 
 export function Study({
@@ -185,11 +216,7 @@ export function Study({
                 {marked && <p className="flagged">已记入本机错题，答对后自动移出。</p>}
               </>
             )}
-            <details className="lesson-notes">
-              <summary>{progress.notes?.[key]?.trim()?"我的笔记":"写一条笔记"}</summary>
-              <textarea aria-label="小节笔记" placeholder="记下这节最容易忘的一点" value={progress.notes?.[key]??""}
-                onChange={e=>update({ type:"notes", key, text:e.target.value })}/>
-            </details>
+            <LessonNotes noteKey={key} progress={progress} update={update}/>
             {questions.length > 0 && (
               <div className="related">
                 <h2>配套练习</h2>

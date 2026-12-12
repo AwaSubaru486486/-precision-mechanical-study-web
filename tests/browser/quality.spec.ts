@@ -228,3 +228,27 @@ test("直接访问复习或正文网址时，导航与演示入口无需先访�
   await expect(demo).toHaveCSS("display", "flex");
   expect((await demo.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 });
+
+test("两个标签页同时编辑同一条笔记，刷新后仍可查看和选择两个版本",async({page,context})=>{
+  const other=await context.newPage();
+  for (const tab of [page,other]){
+    await tab.goto("./#read/statics/rigid-body");
+    await tab.locator(".lesson-notes summary").click();
+    await expect(tab.getByLabel("小节笔记")).toBeVisible();
+  }
+  await Promise.all([page.getByLabel("小节笔记").fill("保留甲稿"),other.getByLabel("小节笔记").fill("保留乙稿")]);
+  await expect(page.locator(".note-copies")).toBeVisible();
+  await page.reload();
+  await page.locator(".lesson-notes summary").click();
+  const otherVersion=page.locator(".note-copies > div p");
+  await expect(otherVersion).toBeVisible();
+  const alternative=await otherVersion.innerText();
+  const current=await page.getByLabel("小节笔记").inputValue();
+  expect([alternative,current].sort()).toEqual(["保留甲稿","保留乙稿"].sort());
+  await page.getByRole("button",{name:"使用此版本"}).click();
+  await expect(page.locator(".note-copies")).toHaveCount(0);
+  await page.reload();
+  await page.locator(".lesson-notes summary").click();
+  await expect(page.getByLabel("小节笔记")).toHaveValue(alternative);
+  await other.close();
+});

@@ -1,4 +1,4 @@
-# 精密机械设计 · 机械研习室
+# 精密机械设计 · Precision Mechanical Design
 
 [打开学习站](https://awasubaru486486.github.io/-precision-mechanical-study-web/)　·　[章节目录](https://awasubaru486486.github.io/-precision-mechanical-study-web/#library)　·　[习题册](https://awasubaru486486.github.io/-precision-mechanical-study-web/#exercises)　·　[考前速览](https://awasubaru486486.github.io/-precision-mechanical-study-web/#cram)
 
@@ -10,13 +10,15 @@
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
-| 看懂机械结构 | 在[首页](https://awasubaru486486.github.io/-precision-mechanical-study-web/)切换装配、轮系与线稿，局部放大后向下滚动拆开两级行星减速器。打开传动演示，输入 8 圈，看看两级输出各是多少 |
+| 看懂机械结构 | 在[首页](https://awasubaru486486.github.io/-precision-mechanical-study-web/)切换装配、轮系与线稿，向下滚动拆开两级行星减速器。停在整机、半开或完全展开的位置，点放大镜查看对应零件。打开传动演示，输入 8 圈，看看两级输出各是多少 |
 | 从实物过渡到原理 | 看[丝杠滑台](https://awasubaru486486.github.io/-precision-mechanical-study-web/#lab/introduction)或[简支梁](https://awasubaru486486.github.io/-precision-mechanical-study-web/#lab/statics)。可暂停、倒看、逐步跳转，再进入对应小节 |
 | 带着问题读一节 | 从[受力图](https://awasubaru486486.github.io/-precision-mechanical-study-web/#read/statics/free-body)开始，先隔离梁，再把支座换成反力。读完可自测、订正、写笔记和标记学完 |
 | 独立做题 | 打开[习题 1-9](https://awasubaru486486.github.io/-precision-mechanical-study-web/#exercise/statics/exercise-9)，放大题图，画出力的方向并记录思路，需要时再展开提示和分步解析 |
 | 集中复习 | [章末复习](https://awasubaru486486.github.io/-precision-mechanical-study-web/#review/statics)串联知识点与题型。[本章快测](https://awasubaru486486.github.io/-precision-mechanical-study-web/#cram/statics/checks)里可回看正文、返回原题、只练错题。按字母作答，主动关闭或刷新会结束本轮 |
 
-按 `Ctrl / ⌘ + K` 搜小节或题号。手机可在小节标题区横滑翻节，题图支持双指缩放。进度、笔记、错题和笔迹保存在当前浏览器，不需要登录。换设备、换浏览器或清除网站数据后无法自动恢复。
+按 `Ctrl / ⌘ + K` 搜小节、正文小标题或题号。试试「三力平衡」直达对应段落，或输入「1－9」找题。打开「学习记录」后，点小节标题从头读，点「有笔记」直接编辑笔记。手机可在小节标题区横滑翻节，题图支持双指缩放。
+
+从配套练习后退会回到正文的原位置。返回习题册时保留筛选和展开状态。进度、笔记、错题和笔迹保存在当前浏览器，不需要登录。若两个标签页同时改同一条笔记，可在笔记下方查看其他版本，选定前可先复制需要合并的文字。换设备、换浏览器或清除网站数据后无法自动恢复。
 
 ## 给下一位维护者
 
