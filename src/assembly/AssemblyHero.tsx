@@ -13,6 +13,11 @@ import "./assembly.css";
 const images = import.meta.glob<string>("./assets/planetary-*.webp", { eager: true, import: "default" });
 const frames = Object.keys(images).sort().map(path => images[path]);
 
+// Both banks are rendered from the cover camera. Never move the reflection
+// images across the surface: blend adjacent light angles in place.
+const banks = ["face", "shell"] as const;
+const reflections = import.meta.glob<string>("./assets/light-*.webp", { eager: true, import: "default" });
+
 const poses = [
   { id: "assembled", title: "合拢 · 动力从轴端输入", text: "壳体局部剖开。透过齿圈，可以看到太阳轮与行星轮的啮合。" },
   { id: "axial", title: "开壳 · 沿主轴分级", text: "两端的端盖与轴承拉开。第一级行星架和第二级太阳轮连在一起，把转动传给下一级。" },
@@ -149,18 +154,30 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     const zoomButton = panel.querySelector<HTMLButtonElement>(".inspect-toggle")!;
     const vernier = panel.querySelector<SVGGElement>(".vernier")!;
     const pointer = matchMedia("(pointer:fine) and (hover:hover)");
-    const light = shine.current!;
+    const lights = shine.current!;
     const housing = surface.parentElement!;
+    const banksByAxis = banks.map(bank => lights.querySelectorAll<HTMLElement>(`[data-bank="${bank}"]`));
+    function illuminate(lamps: NodeListOf<HTMLElement>, t: number, intensity: number) {
+      const angle = clamp(t) * (lamps.length - 1);
+      lamps.forEach((lamp, i) => {
+        const weight = Math.max(0, 1 - Math.abs(i - angle));
+        lamp.style.opacity = (intensity * weight).toFixed(3);
+      });
+    }
     function reflect(e:PointerEvent) {
-      if (!pointer.matches || preference.matches || progress!==0 || e.pointerType!=="mouse" || panel.dataset.zoom) return;
-      const rect=housing.getBoundingClientRect();
+      if (!pointer.matches || preference.matches || progress!==0 || e.pointerType!=="mouse" ||
+          panel.dataset.zoom || panel.dataset.view!=="0") return;
+      if (!lights.hasAttribute("data-ready") && fallback.getAnimations().some(a=>a.playState==="running")) return;
+      const rect = fallback.getBoundingClientRect();
       const x=(e.clientX-rect.left)/rect.width, y=(e.clientY-rect.top)/rect.height;
       if (x<.19 || x>.81 || y<0 || y>1) { reset(); return; }
-      light.style.transform = "translateX("+((x-.5)*110)+"%)";
-      light.style.opacity = "1";
+      if (!lights.hasAttribute("data-ready")) lights.setAttribute("data-ready", "");
+      lights.style.opacity = "1";
+      illuminate(banksByAxis[0], (x-.26)/.48, .48);
+      illuminate(banksByAxis[1], (y-.12)/.76, .82);
     }
     function reset(){
-      light.style.opacity="0";
+      if (lights.style.opacity==="1") lights.style.opacity="0";
     }
     section.addEventListener("pointermove", reflect);
     section.addEventListener("pointerleave", reset);
@@ -207,6 +224,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       sequence.draw(value, preference.matches);
     }
     function geometry() {
+      reset();
       // Finish opening as the illustration reaches the top and the directory enters below.
       const rect = housing.getBoundingClientRect();
       distance = Math.max(1, rect.top + window.scrollY);
@@ -261,7 +279,10 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
         <Reticle/>
         <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
         <img src={frames[0]} decoding="async" alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
-        <span className="housing-mask" aria-hidden="true" style={{maskImage:"url("+(dense ? coverDetail : frames[0])+")"}}><span ref={shine}/></span>
+        <span ref={shine} className="reflections" aria-hidden="true">
+          {banks.map(bank => [0,1,2].map(i => <span key={bank+i} data-bank={bank}
+            style={{backgroundImage:`url(${reflections[`./assets/light-${bank}-${i}.webp`]})`}}/>))}
+        </span>
         {view !== 0 && <div className="inspection-pass" key={view} aria-hidden="true">
           <span className="technical-lines" style={{backgroundImage:"url("+(dense ? drawingDetail : drawing)+")"}}/>
           {view===1 && <span style={{backgroundImage:"url("+(dense ? trainDetail : train)+")"}}/>}

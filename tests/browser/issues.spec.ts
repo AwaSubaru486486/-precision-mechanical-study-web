@@ -248,3 +248,36 @@ test("连续拖动跨过零点和数位边界时，滑杆和单位留在原位",
     for (const reading of readings) expect(reading.positions,route+" "+reading.value).toEqual(readings[0].positions);
   }
 });
+
+test("端盖与壳体随两个方向独立反光，触屏和低动效无需光照图", async ({page},info) => {
+  const lights: string[] = [];
+  page.on("request", r => { if (/\/light-(face|shell)-.*\.webp/.test(r.url())) lights.push(r.url()); });
+  await page.goto("./");
+  const image = page.locator(".assembly-window img");
+  const layer = page.locator(".reflections");
+  await expect(image).toBeVisible();
+  await image.evaluate(async el => { await Promise.all(el.getAnimations().map(a=>a.finished)); });
+  const r = (await image.boundingBox())!;
+  const move = (x:number,y:number) => page.mouse.move(r.x+x*r.width, r.y+y*r.height);
+  await move(.32,.25);
+  if (info.project.use.hasTouch) {
+    await expect(layer).toBeHidden();
+    expect(lights).toHaveLength(0);
+    return;
+  }
+  await expect(layer).toBeVisible();
+  await expect.poll(()=>lights.length).toBe(6);
+  const bank = (name:string) => layer.locator(`[data-bank="${name}"]`).evaluateAll(nodes => nodes.map(n=>(n as HTMLElement).style.opacity));
+  const face = await bank("face"), shell = await bank("shell");
+  await move(.68,.25);
+  expect(await bank("face")).not.toEqual(face);
+  expect(await bank("shell")).toEqual(shell);
+  await move(.68,.78);
+  expect(await bank("shell")).not.toEqual(shell);
+  await page.getByRole("button", {name:"线稿",exact:true}).first().click();
+  await expect(layer).toBeHidden();
+  await page.getByRole("button", {name:"装配",exact:true}).click();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await move(.4,.4);
+  await expect(layer).toBeHidden();
+});

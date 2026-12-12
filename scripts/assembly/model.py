@@ -1,6 +1,6 @@
 """Build the two-stage gearbox with Blender 4.3, Pillow, NumPy and oidnDenoise on PATH.
 Run from the repository root: blender -b -t 4 --python-exit-code 1 -P scripts/assembly/model.py
-Append -- cover, -- studies, -- parts or -- fallback to rebuild only that pass.
+Append -- cover, -- studies, -- parts, -- reflections or -- fallback to rebuild only that pass.
 """
 import math
 import sys
@@ -459,6 +459,46 @@ def position(frame):
     return center, camera_data.ortho_scale
 
 
+def reflections():
+    """Isolate two banks of studio lights at the exact cover pose and projection."""
+    position(0)
+    lights = [o for o in scene.objects if o.type == "LIGHT"]
+    for obj in lights:
+        obj.hide_render = True
+    environment = world.node_tree.nodes["Background"].inputs[1]
+    strength, bounces = environment.default_value, scene.cycles.max_bounces
+    environment.default_value = 0
+    scene.cycles.max_bounces = 2
+    scene.render.resolution_percentage = 50
+    bpy.ops.object.light_add(type="AREA")
+    strip = bpy.context.object
+    strip.data.shape = "RECTANGLE"
+    # A vertical panel travels across the end plate. A longer strip rolls
+    # around the housing. Ray tracing handles holes, occlusion and anisotropy.
+    for name, positions, length, width, watts in [
+        ("face", [(7, 4, -6), (7, 7, -5), (7, 10, -4)], 6, 1.45, 240),
+        ("shell", [(-6, 1, 9), (-6, -6, 6), (-6, -9, -2)], 8, 2.3, 780),
+    ]:
+        strip.data.size, strip.data.size_y, strip.data.energy = length, width, watts
+        for index, pos in enumerate(positions):
+            strip.location = pos
+            strip.rotation_euler = (-strip.location).to_track_quat("-Z", "X" if name == "face" else "Y").to_euler()
+            render(12, path)
+            # Keep light only, with enough tonal steps for a subtle screen blend.
+            rgba = np.asarray(Image.open(path).convert("RGBA"), dtype=np.float32)/255
+            light = np.clip((rgba[:, :, :3].mean(axis=2) - .11) / .89, 0, 1)**1.4
+            matte = Image.fromarray(np.rint(light * rgba[:, :, 3] * 255).astype("uint8"))
+            matte = matte.resize((1152, 744), Image.Resampling.LANCZOS)
+            contribution = Image.new("RGB", matte.size, (242, 248, 255))
+            contribution.putalpha(matte.point(lambda a: round(a / 8) * 8))
+            contribution.save(out / f"light-{name}-{index}.webp", lossless=True, method=6)
+    bpy.data.objects.remove(strip, do_unlink=True)
+    for obj in lights:
+        obj.hide_render = False
+    environment.default_value, scene.cycles.max_bounces = strength, bounces
+    scene.render.resolution_percentage = 100
+
+
 def vector(v):
     return [round(v.dot(axis), 5) for axis in (right, up, direction)]
 
@@ -541,6 +581,8 @@ def parts():
 
 path = Path(temp.name) / "film.png"
 passes = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+if not passes or "reflections" in passes:
+    reflections()
 if not passes or "cover" in passes:
     for frame, name in [(0, "cover"), (1, "exploded")]:
         position(frame)

@@ -5,16 +5,17 @@
   position: relative;
   overflow: clip;
 }
-/* Reflected light is masked to the actual assembled shell. */
-.housing-mask { display:none; }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .assembly-pin[data-renderer="poster"][data-pose=assembled][data-view="0"]:not([data-zoom]) .housing-mask {
-    display:block; position:absolute; inset:0; mask-size:100% 100%; mix-blend-mode:screen;
+/* The maps have transparent cutouts at the bores and behind occluders.
+   Load them only on the first mouse pass over the assembled gearbox. */
+.reflections { display:none; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .assembly-pin[data-renderer="poster"][data-pose=assembled][data-view="0"]:not([data-zoom]) .reflections[data-ready] {
+    display:block; position:absolute; inset:0; mix-blend-mode:screen;
+    opacity:0; transition:opacity .24s var(--ease);
   }
-  .housing-mask span {
-    position:absolute; inset:0; opacity:0;
-    background:linear-gradient(112deg,transparent 39%,#ffeccc12 44%,#fff5 47%,#fff1 51%,transparent 58%);
-    transition:transform .22s var(--ease),opacity .18s;
+  .reflections > span {
+    position:absolute; inset:0; background-size:100% 100%; opacity:0;
+    transition:opacity .14s ease-out;
   }
 }
 .assembly-pin {
@@ -138,7 +139,7 @@
   }
   .assembly-pin h1 { top: 5%; }
   .assembly-window { top: calc(50% - 38px); height: auto; width: min(109%, calc(var(--height) * .65)); transform: translate(-50%,-50%); }
-  .assembly-window img, .assembly-window > canvas, .reticle { scale: calc(1 + .16 * var(--guides, 1)); }
+  .assembly-window img, .assembly-window > canvas, .reflections, .reticle { scale: calc(1 + .16 * var(--guides, 1)); }
   .reticle { transform-origin: left center; }
   .cover-start, .cover-model { padding-bottom: 26px; }
   .cover-start p { display: none; }
@@ -265,7 +266,7 @@ button.assembly-hint { background:transparent; border:0; padding:0; width:fit-co
 }
 
 @media(orientation:landscape) and (max-height:540px) {
-  .assembly-window img,.assembly-window > canvas,.reticle { scale:1; }
+  .assembly-window img,.assembly-window > canvas,.reflections,.reticle { scale:1; }
   .view-tools { flex-direction:row-reverse; gap:10px; }
   .view-tools .view-options button { min-height:33px; }
 }
