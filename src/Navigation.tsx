@@ -174,7 +174,8 @@ export function Navigation({ page, chapters, progress }: {
                 e.preventDefault();
                 move((active+(e.key==="ArrowDown"?1:-1)+matches.length)%matches.length);
               }
-            }}/></>}
+            }}/>
+            {query && <button className="finder-clear" onClick={()=>{setQuery("");setActive(0);input.current?.focus();}}>清空</button>}</>}
           <button aria-label="关闭" onClick={() => panel.current?.close()}><X size={20}/></button>
         </header>
         <div className="finder-content" data-preview={preview?true:undefined}>

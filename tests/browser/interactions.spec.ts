@@ -100,13 +100,17 @@ test("搜索显示真实段落，方向键切换预览，回车打开所选段�
   await input.fill("１－９");
   await expect(page.locator(".finder-list mark").first()).toHaveText("1-9");
   await expect(pane).toContainText("水平梁");
+  await page.locator(".finder-clear").click();
+  await expect(pane).toHaveCount(0);
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("");
   await input.fill("力矩");
   await input.press("ArrowDown");
   await input.press("Enter");
   await expect(page.locator(".lesson-heading").nth(1)).toBeFocused();
 });
 
-test("选字可复制、追加到已有笔记，标记跨刷新保留并能撤销",async({page,isMobile})=>{
+test("选字可复制、追加到已有笔记，标记跨刷新保留并能撤销",async({page},info)=>{
   await page.goto("./#read/statics/rigid-body");
   const open=page.locator(".lesson-notes summary");
   const notes=page.getByRole("textbox",{name:"小节笔记"});
@@ -130,7 +134,7 @@ test("选字可复制、追加到已有笔记，标记跨刷新保留并能撤�
   await tools.getByText("复制").click();
   await expect(page.locator("body")).toHaveAttribute("data-copied","机械零件受力时");
   await select();
-  if(isMobile) await tools.getByText("记笔记").tap();
+  if(info.project.use.hasTouch) await tools.getByText("记笔记").tap();
   else {
     await page.keyboard.press("Tab");
     await expect(tools.getByText("记笔记")).toBeFocused();

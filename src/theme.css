@@ -65,7 +65,7 @@
 :root[data-theme="dark"] .beam-direct .beam-arm text { fill:var(--vermilion); }
 :root[data-theme="dark"] .reading .equation {
   border-color:var(--accent-line); background-color:#1b2332; border-radius:4px;
-  padding-block:12px;
+  box-shadow:0 -5px #1b2332,0 5px #1b2332;
 }
 :root[data-theme="dark"] .reading .equation .katex .frac-line { border-bottom-color:currentColor; }
 :root[data-theme="dark"] .projection text:not([fill]) { fill:var(--ink); }
