@@ -57,3 +57,29 @@ test("目录聚焦不同小节时只标出本章的结构，移出后收起",asy
   await page.keyboard.press("Tab");
   await expect(hint).toHaveCount(0);
 });
+
+test("题图从原位展开，缩放后关闭保持阅读位置和焦点，深色下辅助线清晰",async({page})=>{
+  await page.emulateMedia({colorScheme:"dark",reducedMotion:"no-preference"});
+  await page.goto("./#exercise/statics/exercise-9");
+  const button = page.getByRole("button",{name:/^放大图示/});
+  await button.scrollIntoViewIfNeeded();
+  await button.locator("img").evaluate(async img=>{await (img as HTMLImageElement).decode(); await document.fonts.ready;});
+  await button.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+  const before=await page.evaluate(()=>scrollY);
+  await button.click();
+  const modal=page.getByRole("dialog");
+  await expect(modal).toBeVisible();
+  await expect(modal).not.toHaveAttribute("data-flying","");
+  await page.getByRole("button",{name:"放大两倍"}).click();
+  await page.keyboard.press("Escape");
+  await expect(modal).toBeHidden();
+  await expect(button).toBeFocused();
+  expect(await page.evaluate(()=>scrollY)).toBe(before);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await button.click();
+  await expect(modal).not.toHaveAttribute("data-flying","");
+  await page.keyboard.press("Escape");
+  await page.getByText("查看分步解析",{exact:true}).click();
+  await expect(page.locator(".solution-layer:visible")).toBeVisible();
+  await expect(page.locator(".solution-mobile img")).toHaveCSS("filter",/invert/);
+});

@@ -472,8 +472,9 @@ details[open] {
   .drawing-dialog[open] :is(header,.ink-tools,.ink-help) {
     animation: reveal-detail 210ms var(--ease);
   }
-  .drawing-dialog[data-closing] { opacity:0; transition:opacity .17s ease-in; pointer-events:none; }
-  .drawing-dialog[open][data-closing]::backdrop { animation:shade-in .17s ease-in reverse both; }
+  .drawing-dialog[data-closing] { background:transparent; pointer-events:none; }
+  .drawing-dialog[data-closing] > :not(.zoom-copy) { opacity:0; }
+  .drawing-dialog[open][data-closing]::backdrop { animation:shade-in .205s ease-in reverse both; }
   .drawing-dialog[open]::backdrop {
     animation: shade-in 180ms ease-out;
   }

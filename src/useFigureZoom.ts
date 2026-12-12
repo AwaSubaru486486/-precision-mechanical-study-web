@@ -1,46 +1,69 @@
 import { useRef } from "react";
 
-// Animate the image only. The SVG drawing surface keeps its final geometry, so
-// an immediate pen stroke maps to exactly the same coordinates as a later one.
+// A fixed copy inside the modal can cross the scroll frame's clip. Keep the
+// live annotation surface at its final coordinates, even on the first stroke.
 export function useFigureZoom() {
-  const dialog=useRef<HTMLDialogElement>(null);
-  const thumbnail=useRef<HTMLButtonElement>(null);
-  const motion=useRef<Animation>();
-  const closing=useRef(false);
-  function interrupt(){
-    if(!closing.current) motion.current?.cancel();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const thumbnail = useRef<HTMLButtonElement>(null);
+  const pending = useRef<() => void>();
+
+  function interrupt() {
+    if (!dialog.current?.hasAttribute("data-closing")) pending.current?.();
   }
   function change(out:boolean) {
-    const panel=dialog.current;
-    if(!panel || closing.current) return;
+    const panel = dialog.current;
+    const trigger = thumbnail.current;
+    if (!panel || !trigger || panel.hasAttribute("data-closing")) return;
     interrupt();
-    if(!out) panel.showModal();
-    const picture=panel.querySelector<HTMLElement>(".ink-paper img");
-    const start=thumbnail.current?.querySelector("img")?.getBoundingClientRect();
-    const end=picture?.getBoundingClientRect();
-    if(!picture || !start?.width || !end?.width || !end.height || !start.height ||
-      !picture.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if(out)panel.close();
+    const start = trigger.querySelector("img")?.getBoundingClientRect();
+    if (!out) panel.showModal();
+
+    const picture = panel.querySelector<HTMLImageElement>(".ink-paper img");
+    const frame = panel.querySelector(".ink-frame")?.getBoundingClientRect();
+    const end = picture?.getBoundingClientRect();
+    const copy = panel.querySelector<HTMLElement>(".zoom-copy");
+    function finish() {
+      if (out) {
+        panel!.close();
+        trigger!.focus({preventScroll:true});
+      }
+    }
+    if (!copy?.animate || !picture || !start?.width || !start.height || !end?.width || !end.height ||
+        !frame || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
       return;
     }
-    const dx=start.x+start.width/2-end.x-end.width/2;
-    const dy=start.y+start.height/2-end.y-end.height/2;
-    const scale=Math.min(start.width/end.width,start.height/end.height);
-    const small={transform:"translate("+dx+"px,"+dy+"px) scale("+scale+")",opacity:.48};
-    const large={transform:"none",opacity:1};
-    closing.current=out;
-    if(out) panel.dataset.closing="";
-    const sequence=picture.animate(out?[large,small]:[small,large],{
-      id:"figure-zoom",duration:out?170:320,easing:out?"ease-in":"cubic-bezier(.18,.82,.18,1)",
+    const dx = start.left + start.width/2 - end.left - end.width/2;
+    const dy = start.top + start.height/2 - end.top - end.height/2;
+    const scale = Math.min(start.width/end.width, start.height/end.height);
+    const clip = [frame.top-end.top,end.right-frame.right,end.bottom-frame.bottom,frame.left-end.left]
+      .map(x=>Math.max(0,x)+"px").join(" ");
+    const small = {transform:"translate("+dx+"px,"+dy+"px) scale("+scale+")",clipPath:"inset(0px round 6px)"};
+    const large = {transform:"none",clipPath:"inset("+clip+" round 3px)"};
+
+    Object.assign(copy.style, {
+      backgroundImage:"url("+JSON.stringify(picture.currentSrc || picture.src)+")",
+      top:end.top+"px", left:end.left+"px", width:end.width+"px", height:end.height+"px",
     });
-    motion.current=sequence;
-    sequence.onfinish=()=>{
-      if(out) {
-        panel.close();
-        delete panel.dataset.closing;
-        closing.current=false;
-      }
-    };
+    copy.toggleAttribute("data-vector", /\.svg$|^data:image\/svg/.test(picture.src));
+    panel.dataset.flying = "";
+    if (out) panel.dataset.closing = "";
+    const animation = copy.animate(out?[large,small]:[small,large], {
+      id:"figure-zoom",duration:out?205:290,easing:out?"cubic-bezier(.48,0,.38,1)":"cubic-bezier(.19,.8,.22,1)",
+    });
+    function settle() {
+      if (pending.current !== settle) return;
+      pending.current = undefined;
+      window.removeEventListener("resize",settle);
+      animation.cancel();
+      copy!.removeAttribute("style");
+      delete panel!.dataset.flying;
+      delete panel!.dataset.closing;
+      finish();
+    }
+    pending.current = settle;
+    animation.onfinish = animation.oncancel = settle;
+    window.addEventListener("resize",settle,{once:true});
   }
   return {dialog,thumbnail,open:()=>change(false),close:()=>change(true),interrupt};
 }

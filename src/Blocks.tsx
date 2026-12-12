@@ -34,7 +34,7 @@ function Diagram({ block,step }: { block: Figure; step?:number }) {
       {block.caption && <figcaption>{block.caption}</figcaption>}
       <dialog
         ref={dialog}
-        onPointerDown={interrupt}
+        onPointerDownCapture={interrupt} onWheel={interrupt} onKeyDown={interrupt}
         onCancel={e=>{e.preventDefault();close();}}
         aria-label={block.alt}
         className="drawing-dialog"
@@ -49,6 +49,7 @@ function Diagram({ block,step }: { block: Figure; step?:number }) {
           </button>
         </header>
         <DiagramPad asset={block.asset} alt={block.alt}/>
+        <span aria-hidden="true" className="zoom-copy"/>
       </dialog>
     </figure>
   );

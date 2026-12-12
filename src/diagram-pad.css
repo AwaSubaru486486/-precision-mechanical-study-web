@@ -29,3 +29,12 @@
   .drawing-dialog .ink-tools button { font-size:12px; padding:2px; }
   .drawing-dialog .ink-tools button svg { width:15px; }
 }
+.zoom-copy { display:none; }
+.drawing-dialog[data-flying] .zoom-copy {
+  display:block; position:fixed; z-index:2; pointer-events:none;
+  background-position:center; background-size:contain; background-repeat:no-repeat;
+}
+.drawing-dialog[data-flying] .ink-paper { opacity:0; }
+.drawing-dialog { transition:background-color .16s; }
+.drawing-dialog[data-flying]:not([data-closing]) { animation:pad-enter .24s ease-out; }
+@keyframes pad-enter { from { background-color:transparent; } }

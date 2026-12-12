@@ -20,7 +20,8 @@
   --on-solid: #101722;
   --solid-hover: #bcd2ff;
   --selection: #344e78;
-  --formula: #a8c6ff;
+  --formula: #bed5ff;
+  --technical-ink:invert(1) hue-rotate(180deg) brightness(1.15) saturate(1.18);
   --placeholder: var(--mute);
   --option-ink: var(--ink);
   --force-label: var(--vermilion);
@@ -47,11 +48,26 @@
 :root[data-theme="dark"] .drawing > button { background:var(--paper); }
 :root[data-theme="dark"] .ink-paper { background:var(--panel); }
 :root[data-theme="dark"] :is(.drawing > button, .problem-preview) img { mix-blend-mode:normal; }
-:root[data-theme="dark"] :is(.drawing > button, .ink-paper, .problem-preview) img:is([src$=".svg"], [src^="data:image/svg"]),
+:root[data-theme="dark"] :is(.drawing > button, .ink-paper, .problem-preview, .solution-mobile) img:is([src$=".svg"], [src^="data:image/svg"]),
 :root[data-theme="dark"] :is(.plate-art img:first-child, .projection img + img) {
-  filter:invert(1) hue-rotate(180deg);
+  filter:var(--technical-ink);
   mix-blend-mode:screen;
 }
+/* Keep light dimension rules visible alongside a brighter selected force. */
+:root[data-theme="dark"] .zoom-copy[data-vector] { filter:var(--technical-ink); }
+:root[data-theme="dark"] :is(.solution-mobile,.drawing-view):has(.solution-layer) {
+  background:var(--panel); border-radius:6px; isolation:isolate;
+}
+:root[data-theme="dark"] :is(.solution-mobile,.drawing-view):has(.solution-layer) img { opacity:.61; }
+:root[data-theme="dark"] .solution-layer text { stroke:var(--panel); }
+:root[data-theme="dark"] .tracing-table .principle { --grid:#97bcff12; }
+:root[data-theme="dark"] .tracing svg { opacity:.36; }
+:root[data-theme="dark"] .beam-direct .beam-arm text { fill:var(--vermilion); }
+:root[data-theme="dark"] .reading .equation {
+  border-color:var(--accent-line); background-color:#1b2332; border-radius:4px;
+  padding-block:12px;
+}
+:root[data-theme="dark"] .reading .equation .katex .frac-line { border-bottom-color:currentColor; }
 :root[data-theme="dark"] .projection text:not([fill]) { fill:var(--ink); }
 :root[data-theme="dark"] .reading .action[aria-pressed=true] svg { color:var(--on-solid); }
 
