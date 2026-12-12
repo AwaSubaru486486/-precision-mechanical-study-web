@@ -37,12 +37,6 @@
 .check-feedback { background: #edf0f2; padding: 18px 20px; margin-top: 12px; }
 .check-feedback p { margin: 8px 0; font-size: 16px; }
 .check-reset { border: 0; background: transparent; padding: 8px 0; color: #214d72; display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.chapter-copy { flex: 1; min-width: 0; }
-.chapter-copy a { display: grid; grid-template-columns: 18px 1fr 18px; width: 100%; padding: 13px 0; margin: 0; border-bottom: 1px solid #d7dbe0; }
-.chapter-copy a:last-child { border: 0; }
-.chapter-copy h3 { font-size: 28px; margin-bottom: 14px; }
-.directory-section strong { font-weight: 500; display: block; }
-.chapter-copy .directory-section small { display: block; font-size: 13px; line-height: 1.65; margin-top: 4px; color: #526477; }
 .exercise-reading .source { line-height: 1.8; }
 .exercise-reading h1 { font-size: 38px; margin-bottom: 18px; }
 .exercise-copy p { font-size: 19px; line-height: 2; }
@@ -71,18 +65,17 @@
   .exercise-copy p { font-size: 18px; line-height: 1.95; }
   .exercise-reading .drawing > button { padding: 26px 3px 4px; }
   .reading .drawing-dialog img[src$=".svg"] { max-height: none; }
-  .chapter-copy h3 { font-size: 23px; }
+
 }
 @media (hover: hover) {
   .check-options button:hover { border-color: #214d72; }
-  .chapter-copy a:hover { background: #e8eef2; }
+
 }
 @media (prefers-reduced-motion: no-preference) {
   .check-options button { transition: background-color 150ms, transform 150ms; }
   .check-options button:active { transform: translateY(1px); }
 }
 
-.chapter-copy a.review-entry { color: #275441; border-top: 1px solid #9caa9e; }
 .lesson-review-link, .review-back, .review-method a {
   display: inline-flex; align-items: center; gap: 7px; color: var(--green); min-height: 44px;
 }
@@ -114,13 +107,11 @@
 .route-content[data-entry="previous"] { --reading-x: -18px; --reading-y: 0px; }
 .route-content[data-entry="next"] { --reading-x: 18px; --reading-y: 0px; }
 .route-content h1:focus { outline: none; }
-.chapter-copy a:active, .adjacent a:active, .review-roadmap a:active { background: #dfe6dd; }
+.adjacent a:active, .review-roadmap a:active { background: #dfe6dd; }
 @media (prefers-reduced-motion: no-preference) {
   .route-content[data-entry]:not([data-entry="initial"]) :is(.reading, .chapter-review) article {
     animation: enter-reading 240ms cubic-bezier(.2,.72,.2,1) both;
   }
-  .chapter-copy a:active .directory-section { transform: translateX(3px); }
-  .directory-section { transition: transform 130ms ease-out; }
   @keyframes enter-reading {
     from { opacity: .5; transform: translate(var(--reading-x), var(--reading-y)); }
     to { opacity: 1; transform: none; }
@@ -128,7 +119,6 @@
 }
 
 .route-title { display: inline-block; transform-origin: left top; position: relative; z-index: 1; }
-.chapter-copy a[data-opening] { background: #e1eaf2; }
 @media (prefers-reduced-motion: no-preference) {
   .route-content[data-entry="open"] :is(.reading, .chapter-review) article,
   .route-content[data-entry="open"] .listing { animation: open-page 380ms ease-out; }

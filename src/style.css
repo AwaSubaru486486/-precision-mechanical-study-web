@@ -98,22 +98,12 @@ p {
   top: 10px;
 }
 footer span,
-.chapter-copy a,
 .action,
 .entry,
-aside a,
-.journal a {
+aside a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-.action {
-  color: #16233e;
-  background: #ffbc86;
-  border-color: #ffbc86;
-}
-.cover .action:hover {
-  background: #ffcca5;
 }
 .action {
   border: 1px solid var(--green);
@@ -131,74 +121,20 @@ aside a,
 .action:active {
   transform: translateY(1px);
 }
-.dashboard {
-  display: grid;
-  grid-template-columns: 1.75fr 1fr;
-  gap: 8%;
-  padding: 44px 0 64px;
-}
 h2 {
   line-height: 1.3;
   font-size: clamp(23px, 2.2vw, 34px);
 }
-.directory h2,
-.journal h2 {
-  padding-bottom: 17px;
-  border-bottom: 1px solid var(--ink);
-}
-.chapter-row {
-  display: flex;
-  gap: 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-.chapter-number {
-  font: 400 46px/1 var(--mono);
-  color: #4566a1;
-}
-.chapter-copy small,
 .source,
 .listing > p,
 .entry small {
   color: var(--mute);
   font-size: 14px;
 }
-.chapter-copy h3 {
-  font-size: 22px;
-  margin: 3px 0;
-}
-.chapter-copy a {
-  color: var(--green);
-  min-height: 44px;
-  margin-right: 20px;
-}
-.chapter-copy a:hover,
 .entry:hover,
 .adjacent a:hover,
 aside a:hover {
   color: var(--accent);
-}
-.journal .count {
-  font: 36px var(--mono);
-  margin-top: 18px;
-}
-.count span {
-  font-size: 18px;
-  color: var(--mute);
-}
-.journal p {
-  font-size: 14px;
-}
-.journal progress {
-  width: 100%;
-  height: 5px;
-  accent-color: var(--green);
-  display: block;
-  margin: 10px 0 12px;
-}
-.journal a {
-  min-height: 44px;
-  color: var(--green);
 }
 footer {
   border-top: 1px solid var(--line);
@@ -234,7 +170,6 @@ aside .current {
   border-bottom: 1px solid var(--line);
 }
 article h1,
-.listing h1,
 .notice h1 {
   font-size: clamp(34px, 4vw, 54px);
   margin: 14px 0 26px;
@@ -314,15 +249,6 @@ summary {
   padding-block: 40px 80px;
   min-height: 55vh;
 }
-.listing section {
-  margin-top: 30px;
-}
-.listing .directory > h2 {
-  display: none;
-}
-.listing .chapter-row {
-  border-top: 1px solid var(--line);
-}
 .directory > p {
   margin-top: 18px;
 }
@@ -342,18 +268,9 @@ summary {
     margin-top: 16px;
   }
 
-  .dashboard {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 28px 0;
-  }
   .reading {
     padding-block: 28px 60px;
   }
-  .chapter-row {
-    gap: 15px;
-  }
-
   footer {
     gap: 8px;
     font-size: 12px;
@@ -361,29 +278,6 @@ summary {
   .notice h1 {
     font-size: 30px;
   }
-}
-.dashboard {
-  align-items: start;
-}
-.journal {
-  background: #e3e6eb;
-  padding: 22px 28px;
-  border-top: 4px solid var(--ink);
-}
-.chapter-number {
-  font:
-    italic 60px/1 Newsreader,
-    serif;
-}
-.chapter-copy small {
-  display: none;
-}
-.journal h2 {
-  border-bottom: 0;
-  padding: 0;
-}
-.journal .count {
-  font-size: 44px;
 }
 .reading aside {
   border-top-width: 5px;
@@ -398,8 +292,7 @@ summary {
   font-size: 13px;
   letter-spacing: 0.02em;
 }
-.reading h1,
-.listing h1 {
+.reading h1 {
   border-bottom: 3px solid var(--ink);
   padding-bottom: 18px;
 }
@@ -434,15 +327,6 @@ details[open] {
   color: var(--green);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cover .title-line {
-    animation: uncover 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  }
-  .cover .title-line:nth-child(2) {
-    animation-delay: 60ms;
-  }
-  .cover .machine {
-    animation: slide-in 540ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  }
   .reading article,
   .listing {
     animation: slide-in 210ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -573,13 +457,6 @@ details[open] {
   border-block: 1px solid #c9d1db;
   background: #eaf0f6;
 }
-.listing > h1 {
-  font-size: clamp(40px, 6vw, 80px);
-  letter-spacing: -0.02em;
-}
-.listing > .directory {
-  margin-top: 36px;
-}
 .entry:hover {
   background: #e7ecf3;
 }
@@ -611,7 +488,7 @@ details[open] {
 .scroll-edges { pointer-events: none; position: fixed; inset: 0; z-index: 2; }
 .scroll-edges::before, .scroll-edges::after {
   content: ""; position: absolute; inset-inline: 0; height: clamp(12px, 2.5vh, 24px);
-  background: linear-gradient(to bottom, var(--paper), transparent);
+  background: linear-gradient(to bottom, var(--edge-color, var(--paper)), transparent);
   opacity: 0;
 }
 .scroll-edges::before { top: 0; }
@@ -626,3 +503,6 @@ button:active, .action:active { transform: scale(.965); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+body:has(.cover-mast) .scroll-edges { --edge-color: #edf2ff; }
+body:has(.cover-mast) .scroll-edges::after { opacity: .10; }

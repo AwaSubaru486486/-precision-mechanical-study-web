@@ -1,19 +1,11 @@
 import { Navigation } from "./Navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { LibraryBig } from "lucide-react";
+import { Directory, Workbook } from "./Library";
+import { useFile } from "./useFile";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  LibraryBig,
-  NotebookPen,
-  Check,
-} from "lucide-react";
-import {
-  chapterLabel,
-  readData,
   loadProgress,
   saveProgress,
-  type ChapterData,
   type CourseCatalog,
 } from "./data";
 import { Study, Missing, readingPath, exercisePath } from "./Study";
@@ -21,26 +13,6 @@ import { useStudyRoute } from "./useStudyRoute";
 import { ChapterReview } from "./ChapterReview";
 import { AssemblyHero } from "./assembly/AssemblyHero";
 
-function useFile<T extends CourseCatalog | ChapterData>(path?: string) {
-  const [result, setResult] = useState<{
-    file: string;
-    value?: T;
-    error?: boolean;
-  }>();
-  useEffect(() => {
-    if (!path) return;
-    const ctrl = new AbortController();
-    readData<T>(path, ctrl.signal)
-      .then((value) => {
-        if (!ctrl.signal.aborted) setResult({ file: path, value });
-      })
-      .catch(() => {
-        if (!ctrl.signal.aborted) setResult({ file: path, error: true });
-      });
-    return () => ctrl.abort();
-  }, [path]);
-  return result?.file === path ? result : undefined;
-}
 const sample = import.meta.env.MODE === "sample";
 
 function App() {
@@ -122,41 +94,8 @@ function App() {
       focused.current = navigation;
     }
   }, [navigation, from, origin, chapterState, catalogState]);
-  const finished = lessons.filter(
-    (s) => progress.completed[s.ch.id + "/" + s.id],
-  ).length;
   const first = lessons[0];
-  const home = page === "home";
-  const directory = (
-    <section className="directory">
-      <h2>{home ? "课程目录" : "章节目录"}</h2>
-      {chapters.map((c) => (
-        <div className="chapter-row" key={c.id}>
-          <div className="chapter-number" aria-hidden="true">
-            {c.number === null ? <BookOpen size={32} /> : String(c.number).padStart(2, "0")}
-          </div>
-          <div className="chapter-copy">
-            <h3 aria-label={chapterLabel(c, true)}>{c.title}</h3>
-            {c.sections.map((s) => (
-              <a href={"#" + readingPath(c.id, s.id)} key={s.id}>
-                <BookOpen size={15} />
-                <span className="directory-section"><strong>{s.title}</strong>{s.goal && <small>{s.goal}</small>}</span>
-                {progress.completed[c.id + "/" + s.id] ? (
-                  <Check size={15} />
-                ) : (
-                  <ArrowUpRight size={15} />
-                )}
-              </a>
-            ))}
-            {c.hasReview && <a className="review-entry" href={"#review/" + c.id}>
-              <LibraryBig size={16}/><strong>章末复习</strong><ArrowUpRight size={15}/>
-            </a>}
-          </div>
-        </div>
-      ))}
-      {!chapters.length && <p>章节将在教材与课件核对后加入。</p>}
-    </section>
-  );
+  const directory = <Directory chapters={chapters} progress={progress} home={page === "home"}/>;
   let body;
   if (catalogState?.error || chapterState?.error)
     body = (
@@ -196,66 +135,13 @@ function App() {
           action={last ? "继续学习" : first ? "开始研读" : "查看目录"} />
         <div className="wrap dashboard">
           {directory}
-          <section className="journal">
-            <h2>学习记录</h2>
-            <div className="count">
-              {finished}
-              <span> / {lessons.length}</span>
-            </div>
-            <p>已学完的小节</p>
-            <progress
-              value={finished}
-              max={lessons.length || 1}
-              aria-label="小节完成进度"
-            />
-            <a href="#exercises">
-              <NotebookPen size={17} />
-              打开习题册 <ArrowRight size={16} />
-            </a>
-          </section>
         </div>
       </main>
     );
   else if (route === "library")
-    body = (
-      <main key={route} id="main" className="wrap listing">
-        <h1><span className="route-title">章节目录</span></h1>
-        <p>
-          已收录 {lessons.length} 个小节
-        </p>
-        {directory}
-      </main>
-    );
+    body = <main key={route} id="main" className="wrap listing">{directory}</main>;
   else if (route === "exercises")
-    body = (
-      <main key={route} id="main" className="wrap listing">
-        <h1><span className="route-title">习题册</span></h1>
-        <p>共 {exercises.length} 道习题</p>
-        {chapters
-          .filter((c) => c.questions.length)
-          .map((c) => (
-            <section key={c.id}>
-              <h2>
-                {chapterLabel(c, true)}
-              </h2>
-              {exercises
-                .filter((q) => q.ch.id === c.id)
-                .map((q) => (
-                  <a className="entry" href={"#" + q.path} key={q.id}>
-                    <span>习题 {q.number}</span>
-                    <small>
-                      {progress.answers[c.id + "/" + q.id]
-                        ? "已有记录"
-                        : "待作答"}
-                    </small>
-                    <ArrowRight size={17} />
-                  </a>
-                ))}
-            </section>
-          ))}
-        {!exercises.length && <p>习题将在课程资料核对后加入。</p>}
-      </main>
-    );
+    body = <Workbook chapters={chapters} progress={progress}/>;
   else body = <Missing />;
   return (
     <>
