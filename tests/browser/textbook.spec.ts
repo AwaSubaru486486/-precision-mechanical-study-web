@@ -357,6 +357,10 @@ test("在题图上画力与笔记，重载后可看原图、撤销且不会串�
   };
   await draw(.3,.3);
   await expect(strokes).toHaveCount(1);
+  await dialog.getByRole("button",{name:"放大两倍"}).click();
+  await expect.poll(async()=> (await drawing.boundingBox())!.width).toBeGreaterThan(box.width*1.9);
+  await expect(strokes).toHaveCount(1);
+  await dialog.getByRole("button",{name:"恢复大小"}).click();
   await dialog.getByRole("button",{name:"画笔"}).click();
   await draw(.14,.72);
   await expect(strokes).toHaveCount(2);

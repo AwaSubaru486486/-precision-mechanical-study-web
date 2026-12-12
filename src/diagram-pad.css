@@ -11,12 +11,20 @@
   position:relative; width:fit-content; max-width:100%; margin:auto; user-select:none; -webkit-user-select:none;
 }
 .reading .drawing-dialog .ink-paper img { display:block; margin:0; height:auto; max-height:none; max-width:100%; }
-.drawing-dialog .ink-paper:has(img[src$=".svg"],img[src^="data:image/svg"]) { width:min(100%,82dvh); }
+.drawing-dialog .ink-paper:has(img[src$=".svg"],img[src^="data:image/svg"]) { width:100%; }
 .ink-paper svg { position:absolute; inset:0; width:100%; height:100%; }
 .ink-paper svg[data-visible] { touch-action:none; cursor:crosshair; }
 .ink-help { color:var(--mute); padding-top:12px; font-size:13px; }
 @media(max-width:600px) {
   .drawing-dialog .ink-tools { gap:0; justify-content:space-between; }
-  .drawing-dialog .ink-tools button { font-size:13px; padding:4px; gap:2px; flex:1; }
+  .drawing-dialog .ink-tools button { font-size:13px; padding:4px; gap:2px; flex:auto; min-width:34px; }
   .drawing-dialog header strong { font-size:14px; text-align:left; }
+}
+.ink-frame { width:min(100%,92dvh); max-height:55dvh; margin:auto; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+.drawing-dialog .ink-frame[data-zoom] .ink-paper { width:200%; max-width:none; }
+.ink-paper svg[data-pan] { touch-action:none; cursor:grab; }
+.ink-paper svg[data-pan]:active { cursor:grabbing; }
+@media(max-width:365px) {
+  .drawing-dialog .ink-tools button { font-size:12px; padding:2px; }
+  .drawing-dialog .ink-tools button svg { width:15px; }
 }
