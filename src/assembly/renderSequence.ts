@@ -2,8 +2,8 @@ import film from "./assets/motion-parts.webp";
 import depth from "./assets/motion-depth.webp";
 
 export type Frame = { t: number; width: number; fine: boolean; image?: ImageData };
-export type Request = Frame | { film: string; depth: string };
-type Result = { t: number; image: ImageData } | "ready" | "error";
+export type Request = Frame | { film: Blob; depth: Blob };
+type Result = { t: number; image: ImageData } | "preview" | "ready" | "error";
 
 // The endpoint photos are sharper, but an <img> can keep displaying the old
 // photo while its replacement loads. Until decode succeeds the worker owns
@@ -13,9 +13,11 @@ export function renderSequence(
   paint: (still: boolean, opacity: number) => void,
 ) {
   let worker: Worker | undefined;
+  const downloads = new AbortController();
+  let available = false, full = false;
   let busy = false, failed = false, disposed = false;
   let motionWidth = 0, detailWidth = 0;
-  let width = 0, target = 0, timer = 0;
+  let target = 0, timer = 0, resting = false;
   let images: string[], reduced = false;
   let photo = -1, decoded = false, revision = 0;
   let displayed = 0;
@@ -43,13 +45,17 @@ export function renderSequence(
   }
 
   function showPhoto() {
+    // If a transfer fails mid-scroll, keep the last live frame visible until
+    // its static substitute is decoded, just as for the two endpoint photos.
+    if (!decoded && available) return;
     displayed = target;
     clearTimeout(timer);
     paint(true, 1);
   }
 
   function fallback() {
-    if (disposed) return;
+    if (disposed || failed) return;
+    downloads.abort();
     worker?.terminate();
     worker = undefined;
     failed = true;
@@ -57,12 +63,23 @@ export function renderSequence(
     showPhoto();
   }
 
+  function frameWidth() {
+    return full ? (resting ? detailWidth : motionWidth) : 640;
+  }
+
   function request() {
-    if (!worker || busy || usePhoto()) return;
+    if (!worker || !available || busy || usePhoto()) return;
+    const width = frameWidth();
     busy = true;
     const image = spare?.width === width ? spare : undefined;
     worker.postMessage({ t: target, width, fine: width === detailWidth, image }, image ? [image.data.buffer] : []);
     spare = undefined;
+  }
+
+  async function read(url: string) {
+    const response = await fetch(url, { signal: downloads.signal });
+    if (!response.ok) throw new Error("Missing component data");
+    return response.blob();
   }
 
   function start() {
@@ -70,13 +87,17 @@ export function renderSequence(
       const context = canvas.getContext("2d");
       if (!context || typeof OffscreenCanvas === "undefined") return fallback();
       worker = new Worker(new URL("./partRenderer.ts", import.meta.url), { type: "module" });
-      busy = true;
       worker.onerror = fallback;
       worker.onmessage = ({ data }: MessageEvent<Result>) => {
-        if (disposed) return;
-        busy = false;
+        if (disposed || failed) return;
         if (data === "error") return fallback();
-        if (data === "ready") return request();
+        if (data === "preview" || data === "ready") {
+          available = true;
+          full = data === "ready";
+          return request();
+        }
+        busy = false;
+        const width = frameWidth();
         spare = data.image;
         if (usePhoto()) return;
         // Only present frames still on the path to the latest scroll position.
@@ -94,7 +115,11 @@ export function renderSequence(
         }
         if (data.t !== target || data.image.width !== width) request();
       };
-      worker.postMessage({ film: new URL(film, document.baseURI).href, depth: new URL(depth, document.baseURI).href });
+      // Start both transfers alongside the worker download. Blobs can be
+      // shared across threads without reading pixels on the main thread.
+      Promise.all([read(film), read(depth)]).then(([film, depth]) => {
+        if (!disposed) worker?.postMessage({ film, depth });
+      }).catch(fallback);
     } catch {
       fallback();
     }
@@ -115,15 +140,16 @@ export function renderSequence(
       if (reduced || failed) selectPhoto(Math.round(t * (images.length - 1)));
       else if (t < .35 || t > .65 || (photo !== 0 && photo !== images.length - 1)) selectPhoto(t > .5 ? images.length - 1 : 0);
       if (usePhoto()) return showPhoto();
-      width = motionWidth;
+      resting = false;
       request();
       timer = window.setTimeout(() => {
-        width = detailWidth;
+        resting = true;
         request();
       }, 100);
     },
     dispose() {
       disposed = true;
+      downloads.abort();
       clearTimeout(timer);
       worker?.terminate();
     },

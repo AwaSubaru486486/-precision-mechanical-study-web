@@ -1,10 +1,9 @@
 import { aspect, createProjection, unitsPerPixel } from "./projection";
 import type { Frame, Request } from "./renderSequence";
+import startup from "./assets/startup.webp?inline";
 
-async function decode(url: string) {
-  const result = await fetch(url, { priority: "low" });
-  if (!result.ok) throw new Error("Missing component data");
-  return createImageBitmap(await result.blob(), { colorSpaceConversion: "none" });
+async function decode(blob: Blob) {
+  return createImageBitmap(blob, { colorSpaceConversion: "none" });
 }
 
 // Interpolate two byte pairs at a time. Transparent texels have no color of
@@ -18,25 +17,45 @@ function mix(a: number, b: number, f: number) {
   return (rb & mask) | (ga & 0xff00ff00);
 }
 
-async function prepare(filmUrl: string, depthUrl: string) {
-  const [film, depth] = await Promise.all([decode(filmUrl), decode(depthUrl)]);
+// Give an early scroll a chance to render between full-atlas readbacks.
+const yieldToFrames = () => new Promise<void>(resolve => setTimeout(resolve, 0));
+
+async function prepare(film: ImageBitmap, depth?: ImageBitmap) {
   const {width, height} = film;
-  const projection = createProjection();
   const source = new OffscreenCanvas(width, height);
   const plate = source.getContext("2d", {willReadFrequently:true})!;
   plate.globalCompositeOperation = "copy";
-  plate.drawImage(depth, 0, 0);
-  depth.close();
-  const rgba = plate.getImageData(0,0,width,height).data;
   const z = new Uint8Array(width*height);
-  for (let i=0;i<z.length;i++) z[i] = rgba[4*i];
-  const scales = [1,2,4].map(k => {
+  if (depth) {
+    plate.drawImage(depth, 0, 0);
+    depth.close();
+    const rgba = plate.getImageData(0,0,width,height).data;
+    for (let i=0;i<z.length;i++) z[i] = rgba[4*i];
+    await yieldToFrames();
+  }
+  const scales: Uint32Array[] = [];
+  for (const k of depth ? [1,2,4] : [1]) {
     const w = width/k, h = Math.ceil(height/k);
     plate.drawImage(film, 0, 0, w, height/k);
-    return new Uint32Array(plate.getImageData(0,0,w,h).data.buffer);
-  });
+    const pixels = new Uint32Array(plate.getImageData(0,0,w,h).data.buffer);
+    if (!depth) {
+      // The small boot atlas packs depth in the alpha channel. Unpack it
+      // once, then use the exact same projection and occlusion tests.
+      for (let i=0; i<pixels.length; i++) {
+        z[i] = pixels[i] >>> 24;
+        if (z[i]) pixels[i] |= 0xff000000;
+      }
+    }
+    scales.push(pixels);
+    if (k < 4 && depth) await yieldToFrames();
+  }
   film.close();
   source.width = source.height = 0;
+  return createRenderer(width, z, scales, depth ? 0 : 2);
+}
+
+function createRenderer(width: number, z: Uint8Array, scales: Uint32Array[], shift: number) {
+  const projection = createProjection();
   let buffer = new Uint16Array(0);
   return ({ t, width: w, fine, image }: Frame) => {
     const h = Math.round(w / aspect);
@@ -47,9 +66,9 @@ async function prepare(filmUrl: string, depthUrl: string) {
     else buffer.fill(0);
     const { poses, scale } = projection(t);
     const ratio = w*unitsPerPixel/scale;
-    const lod = Math.max(0, Math.min(2, Math.floor(.2-Math.log2(ratio))));
-    const colors = scales[lod];
-    const stride = width >> lod;
+    const lod = shift || Math.max(0, Math.min(2, Math.floor(.2-Math.log2(ratio))));
+    const colors = scales[lod-shift];
+    const stride = width >> (lod-shift);
     const shade = 1 - Math.min(1, t/.48);
     const texel = 1 / (1 << lod);
     const step = 1 / ratio;
@@ -64,13 +83,13 @@ async function prepare(filmUrl: string, depthUrl: string) {
       const dz = Math.round(p.z*32) + 256;
       for (let y = Math.round(y0); y < bottom; y++) {
         const v = sy + (y + .5 - y0)*step;
-        const depthRow = (v|0)*width;
+        const depthRow = (v >> shift)*width;
         const row = v*texel - .5;
         const sample = (row|0)*stride;
         const fy = (row*256) & 255;
         let u = xStart;
         for (let x = left, i = y*w + left; x < right; x++, i++, u += step) {
-          const d = z[depthRow + (u|0)];
+          const d = z[depthRow + (u >> shift)];
           if (!d || d + dz < buffer[i]) continue;
           let color = colors[(v >> lod)*stride + (u >> lod)];
           if (fine) {
@@ -98,16 +117,30 @@ async function prepare(filmUrl: string, depthUrl: string) {
   };
 }
 
-let render: Awaited<ReturnType<typeof prepare>>;
+let render: ReturnType<typeof createRenderer> | undefined;
+
+// The boot atlas travels with this worker, so it needs no network round trip.
+// If the full maps win the race, never downgrade a live renderer.
+async function bootstrap() {
+  const blob = await (await fetch(startup)).blob();
+  const preview = await prepare(await decode(blob));
+  if (!render) {
+    render = preview;
+    postMessage("preview");
+  }
+}
+void bootstrap().catch(() => { /* Full maps can run independently. */ });
+
 self.onmessage = async ({ data }: MessageEvent<Request>) => {
   if ("film" in data) {
     try {
-      render = await prepare(data.film, data.depth);
+      const [film, depth] = await Promise.all([decode(data.film), decode(data.depth)]);
+      render = await prepare(film, depth);
       postMessage("ready");
     } catch {
       postMessage("error");
     }
-  } else {
+  } else if (render) {
     const image = render(data);
     postMessage({ t: data.t, image }, { transfer: [image.data.buffer] });
   }

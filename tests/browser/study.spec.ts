@@ -135,6 +135,46 @@ test.describe("高像素密度的减速器", () => {
   });
 });
 
+test("高清贴图未到时也能连续拆装，补齐后保留当前角度和滚动位置", async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/motion-*.webp", async route => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto("./", { waitUntil: "domcontentloaded" });
+  const track = page.locator(".assembly-story");
+  const pin = track.locator(".assembly-pin");
+  const canvas = pin.locator(".assembly-window > canvas");
+  const width = () => canvas.evaluate((el: HTMLCanvasElement) => el.width);
+  // Measure the painted silhouette, not just the scroll-driven caption.
+  // Spreading the two stages leaves more empty space in the viewport.
+  const coverage = () => canvas.evaluate((el: HTMLCanvasElement) => {
+    const {width, height} = el;
+    const rgba = el.getContext("2d")!.getImageData(0, 0, width, height).data;
+    let count = 0;
+    for (let i = 3; i < rgba.length; i += 4) if (rgba[i] > 128) count++;
+    return count / (width * height);
+  });
+  await scrollAssembly(track, .14);
+  await expect(canvas).toBeVisible();
+  await expect.poll(coverage).toBeGreaterThan(.35);
+  await scrollAssembly(track, .78);
+  await expect.poll(coverage).toBeLessThan(.30);
+  await scrollAssembly(track, .32);
+  await expect(pin).toHaveAttribute("data-pose", "axial");
+  await expect.poll(coverage).toBeGreaterThan(.37);
+  const preview = await coverage();
+  const y = await page.evaluate(() => scrollY);
+  await expect.poll(width).toBeLessThan(1000);
+  release();
+  await expect.poll(width).toBeGreaterThanOrEqual(1536);
+  await expect(canvas).toBeVisible();
+  await expect(pin).toHaveAttribute("data-pose", "axial");
+  expect(Math.abs(await coverage() - preview)).toBeLessThan(.04);
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+});
+
 for (const failure of [false, true]) {
   test("展开图" + (failure ? "下载失败" : "还在下载") + "时保持展开并可反向合拢", async ({ page }) => {
     let release!: () => void;

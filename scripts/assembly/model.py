@@ -1,6 +1,6 @@
 """Build the two-stage gearbox with Blender 4.3, Pillow, NumPy and oidnDenoise on PATH.
 Run from the repository root: blender -b -t 4 --python-exit-code 1 -P scripts/assembly/model.py
-Append -- cover, -- studies, -- parts, -- reflections or -- fallback to rebuild only that pass.
+Append -- cover, -- studies, -- parts, -- reflections, -- startup or -- fallback to rebuild only that pass.
 """
 import math
 import sys
@@ -579,6 +579,21 @@ def parts():
         obj.hide_render = False
 
 
+def startup():
+    """Pack a quarter-scale RGB + camera-depth buffer for early scrolls."""
+    rgb = Image.open(out / "motion-parts.webp").convert("RGBA")
+    depth = Image.open(out / "motion-depth.webp").convert("L")
+    assert rgb.size == depth.size and rgb.width % 4 == 0
+    # Pad, don't rescale the last row. Projection coordinates are in full texels.
+    h = (rgb.height+3)//4
+    size = (rgb.width//4, h)
+    box = (0, 0, rgb.width, h*4)
+    packed = rgb.crop(box).resize(size, Image.Resampling.LANCZOS)
+    z = depth.crop(box).resize(size, Image.Resampling.NEAREST)
+    packed.putalpha(z.point(lambda value: (value//4)*4))
+    packed.save(out / "startup.webp", quality=72, method=6)
+
+
 path = Path(temp.name) / "film.png"
 passes = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 if not passes or "reflections" in passes:
@@ -591,6 +606,8 @@ if not passes or "cover" in passes:
 
 if not passes or "parts" in passes:
     parts()
+if not passes or "parts" in passes or "startup" in passes:
+    startup()
 if not passes or "fallback" in passes:
     # The seven intermediate poses are only used if continuous rendering fails.
     scene.render.resolution_x, scene.render.resolution_y = 1536, 992
