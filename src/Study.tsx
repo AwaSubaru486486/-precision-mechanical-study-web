@@ -2,12 +2,12 @@ import { useSectionTurn } from "./useSectionTurn";
 import { Blocks } from "./Blocks";
 import { exercisePath, readingPath, type Lesson } from "./courseIndex";
 import { planFor } from "./studio/plans";
-import { Principle } from "./Principle";
+import { Principle, experimentFor } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
 import { useState } from "react";
-import { PlayCircle, PenLine, Bookmark, Check, ChevronRight, ChevronLeft } from "lucide-react";
+import { PlayCircle, PenLine, Bookmark, Check, ChevronDown, ChevronRight, ChevronLeft } from "lucide-react";
 import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "./data";
 import { useRoundSession } from "./RoundSession";
 import { Missing } from "./Missing";
@@ -17,6 +17,29 @@ function LessonTitle({ text }: { text: string }) {
   if (!("Segmenter" in Intl)) return text;
   const words = new Intl.Segmenter("zh", {granularity: "word"}).segment(text);
   return <>{Array.from(words, ({segment, index}) => <span key={index} style={{whiteSpace:"nowrap"}}>{segment}</span>)}</>;
+}
+
+function LessonNavigation({data, current}: {data:ChapterData; current:number}) {
+  const compact = data.sections.length > 9;
+  return <>
+    {!compact && <div className="lesson-tabs">
+      {data.sections.map((s,i) => <a key={s.id} aria-label={s.title} title={s.title}
+        aria-current={current === i ? "page" : undefined} href={"#" + readingPath(data.id, s.id)}>
+        {String(i+1).padStart(2,"0")}
+      </a>)}
+      {data.review && <a href={"#review/" + data.id}>章末复习</a>}
+    </div>}
+    <label className="lesson-picker" data-compact={compact || undefined}>
+      第 {current+1} / {data.sections.length} 节 <ChevronDown size={16}/>
+      <select aria-label="切换小节" value={readingPath(data.id, data.sections[current].id)}
+        onChange={e => location.hash = e.currentTarget.value}>
+        {data.sections.map((s,i) => <option value={readingPath(data.id,s.id)} key={s.id}>
+          {i+1}　{s.title}
+        </option>)}
+        {data.review && <option value={"review/"+data.id}>章末复习</option>}
+      </select>
+    </label>
+  </>;
 }
 
 export function Study({
@@ -60,6 +83,7 @@ export function Study({
   const next = data.questions[questionIndex + 1];
   const current = data.sections.indexOf(section);
   const plan = planFor(data.id);
+  const experiment = experimentFor(key);
   return (
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
       <article>
@@ -75,13 +99,7 @@ export function Study({
           {question ? <div>
             {previous && <a href={"#" + exercisePath(data.id, previous.id)}><ChevronLeft size={16}/>上一题</a>}
             {next && <a href={"#" + exercisePath(data.id, next.id)}>下一题<ChevronRight size={16}/></a>}
-          </div> : <div className="lesson-tabs">
-            {data.sections.map((s,i) => <a key={s.id} aria-label={s.title} title={s.title}
-              aria-current={current === i ? "page" : undefined} href={"#" + readingPath(data.id, s.id)}>
-              {String(i+1).padStart(2,"0")}
-            </a>)}
-            {data.review && <a href={"#review/" + data.id}>章末复习</a>}
-          </div>}
+          </div> : <LessonNavigation data={data} current={current}/>}
         </nav>
         <div className="paper-title">
           <div className="paper-intro" {...(question?{}:swipe)}>
@@ -96,9 +114,9 @@ export function Study({
               </div>
             </>}
           </div>
-          {!question && <div className="principle-page">
+          {!question && (experiment || plan?.lesson === section.id) && <div className="principle-page">
             <div style={{viewTransitionName:plan?.lesson===section.id?"specimen-"+plan.model:undefined}}>
-              <Principle path={data.id+"/"+section.id}/>
+              {experiment && <Principle experiment={experiment}/>}
             </div>
             {plan?.lesson===section.id && <a className="play-lesson" href={"#lab/"+data.id}>
               <PlayCircle size={18}/>{plan.name}演示 · {plan.subtitle}
@@ -158,7 +176,7 @@ export function Study({
           <div className="reading-desk">
             <ReadingMap focus={focus} toggle={() => setFocus(value => !value)}/>
             <div className="lesson-pages">
-            <Blocks items={section.blocks} moment={key==="statics/force-system"} />
+            <Blocks items={section.blocks} afterFirstEquation={experiment?.afterFirstEquation} />
             {section.learning && (
               <>
                 <section className="lesson-recap" aria-label="本节小结">

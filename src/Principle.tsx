@@ -1,6 +1,8 @@
 import { beamReactions, direction, exampleBeam, inclineForces } from "./mechanics";
+import { trials, type Trial } from "./studio/trials";
+import { Moment } from "./studio/Moment";
 import { Forecast } from "./studio/Forecast";
-import { createContext, useContext, useState, type PointerEvent, type ReactNode } from "react";
+import { createContext, useContext, useState, type ComponentType, type PointerEvent, type ReactNode } from "react";
 import { ArrowRight, ArrowLeftRight, DraftingCompass, MoveHorizontal, Pin, X } from "lucide-react";
 import "./principle.css";
 
@@ -273,24 +275,36 @@ function Incline({value,set}: Setting) {
   </Board>;
 }
 
-const experiments: Record<string, [number, (settings: Setting) => ReactNode]> = {
-  "introduction/purpose": [2, Screw],
-  "introduction/requirements": [-8, ErrorScale],
-  "introduction/process": [0, Iteration],
-  "statics/rigid-body": [1, Cantilever],
-  "statics/force-properties": [42, Projection],
-  "statics/force-system": [0, Translation],
-  "statics/free-body": [0, settings => <Beam {...settings} balance={false}/>],
-  "statics/equilibrium": [exampleBeam.loadPositionMeters, settings => <Beam {...settings} balance/>],
-  "statics/friction": [15, Incline],
+type Experiment = {
+  initial: number;
+  Drawing: ComponentType<Setting>;
+  trial?: Trial;
+  afterFirstEquation?: ComponentType;
 };
 
-export function Principle({ path }: {path:string}) {
-  const experiment = experiments[path];
-  const [value,set]=useState(experiment?.[0] ?? 0);
+// One registration per illustrated lesson. Missing entries use the full-width reader.
+const experiments: Record<string, Experiment> = {
+  "introduction/purpose": { initial: 2, Drawing: Screw },
+  "introduction/requirements": { initial: -8, Drawing: ErrorScale, trial: trials.position },
+  "introduction/process": { initial: 0, Drawing: Iteration },
+  "statics/rigid-body": { initial: 1, Drawing: Cantilever },
+  "statics/force-properties": { initial: 42, Drawing: Projection, trial: trials.projection },
+  "statics/force-system": { initial: 0, Drawing: Translation, afterFirstEquation: Moment },
+  "statics/free-body": { initial: 0, Drawing: props => <Beam {...props} balance={false}/> },
+  "statics/equilibrium": {
+    initial: exampleBeam.loadPositionMeters, Drawing: props => <Beam {...props} balance/>, trial: trials.beam,
+  },
+  "statics/friction": { initial: 15, Drawing: Incline, trial: trials.friction },
+};
+
+export function experimentFor(path: string): Experiment | undefined {
+  return experiments[path];
+}
+
+export function Principle({ experiment }: { experiment: Experiment }) {
+  const { Drawing, initial, trial } = experiment;
+  const [value, set] = useState(initial);
   const [reference, pin] = useState<number | null>(null);
-  if (!experiment) return null;
-  const Drawing=experiment[1];
   return <>
     <div className="tracing-tools">
       <span><DraftingCompass size={17}/>原理实验</span>
@@ -311,6 +325,6 @@ export function Principle({ path }: {path:string}) {
         <Layer.Provider value="reference"><Drawing value={reference} set={() => {}}/></Layer.Provider>
       </div>}
     </div>
-    <Forecast path={path} value={value} set={set} initial={experiment[0]}/>
+    {trial && <Forecast trial={trial} value={value} set={set} initial={initial}/>}
   </>;
 }

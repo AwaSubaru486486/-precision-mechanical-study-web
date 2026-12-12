@@ -1,9 +1,8 @@
-import { Fragment, memo } from "react";
+import { Fragment, memo, type ComponentType } from "react";
 import { Maximize2, X } from "lucide-react";
 import { useFigureZoom } from "./useFigureZoom";
 import { DiagramPad } from "./DiagramPad";
 import { Comparison } from "./Recall";
-import { Moment } from "./studio/Moment";
 import { CoordinateBench } from "./CoordinateBench";
 import { FreeBodyBench, readBeam } from "./FreeBodyBench";
 import { InlineMath, Equation } from "./InlineMath";
@@ -47,8 +46,10 @@ function Diagram({ block }: { block: Figure }) {
   );
 }
 
-export const Blocks = memo(function Blocks({ items, moment=false }: { items: ContentBlock[]; moment?:boolean }) {
-  const firstFormula=moment?items.findIndex(b=>b.type==="equation"):-1;
+export const Blocks = memo(function Blocks({ items, afterFirstEquation: Experiment }: {
+  items: ContentBlock[]; afterFirstEquation?: ComponentType;
+}) {
+  const firstFormula = Experiment ? items.findIndex(b => b.type === "equation") : -1;
   return (
     <>
       {items.map((block, index) => {
@@ -63,7 +64,7 @@ export const Blocks = memo(function Blocks({ items, moment=false }: { items: Con
             return (
               <Fragment key={index}>
                 <Equation tex={block.tex}/>
-                {index===firstFormula && <Moment/>}
+                {Experiment && index === firstFormula && <Experiment/>}
               </Fragment>
             );
           case "figure":

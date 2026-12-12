@@ -836,3 +836,25 @@ test("目录缺项和缓存串章可重试，错误页面不会成为继续学�
   await expect(page.locator(".reading h1")).toHaveText("刚体的概念");
   expect(errors).toEqual([]);
 });
+
+test("新章有很多小节但没有配套实验时，长目录不撑宽页面且标题用满版心", async ({page}, info) => {
+  await page.setViewportSize({width:info.project.use.hasTouch ? 360 : 1024, height:800});
+  const sections = Array.from({length:24}, (_,i) => ({id:"unit-"+i, title:"测试小节 "+(i+1)}));
+  const chapter = {id:"long", editionId:"edition", number:10, title:"测试长章", sections, questions:[]};
+  await page.route("**/catalog.json", route => route.fulfill({json:{
+    version:1, title:"测试", editions:[{id:"edition",title:"示例",edition:"第 1 版"}],
+    chapters:[{...chapter,file:"chapters/long.json"}],
+  }}));
+  await page.route("**/chapters/long.json", route => route.fulfill({json:{
+    version:1, ...chapter, sections:sections.map(s=>({...s, blocks:[{type:"text",text:"示例正文"}]})),
+  }}));
+  await page.goto("./#read/long/unit-17");
+  await expect(page.locator(".reading h1")).toHaveText("测试小节 18");
+  await expect(page.locator(".paper-title")).not.toHaveText("");
+  expect(await page.locator(".paper-intro").evaluate(el =>
+    el.clientWidth / el.parentElement!.clientWidth)).toBeGreaterThan(.95);
+  expect(await page.evaluate(()=>document.body.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole("combobox", {name:"切换小节"}).selectOption("read/long/unit-23");
+  await expect(page.locator(".reading h1")).toHaveText("测试小节 24");
+  await expect(page.getByRole("link",{name:/下一节/})).toHaveCount(0);
+});

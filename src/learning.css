@@ -8,6 +8,13 @@
 .paper-bar a { min-height:44px; white-space:nowrap; }
 .paper-bar .return-round { color:var(--board); font-weight:600; }
 .paper-bar a:hover { color:var(--blue); }
+.lesson-picker {
+  display:none; position:relative; align-items:center; gap:5px; min-height:44px;
+  color:var(--board); font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.lesson-picker select { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; font-size:16px; }
+.lesson-picker:focus-within { outline:2px solid var(--board); outline-offset:3px; }
+.lesson-picker[data-compact] { display:flex; }
 .lesson-tabs a { padding:0 12px; font:14px var(--mono); justify-content:center; min-width:42px; border-radius:50%; transition:background-color .18s; }
 .lesson-tabs a:last-child { font:500 14px "Study Hei",sans-serif; border-radius:22px; }
 .lesson-tabs a:hover { background:#e2eaff; }
@@ -144,6 +151,7 @@
     top:0; display:flex; align-items:center; justify-content:space-between; width:100%; gap:12px;
     padding:8px 0; background:var(--paper); margin:0 0 26px; z-index:2; border-bottom:1px solid var(--line);
   }
+  .lesson-picker { display:flex; }
   .reading-map :is(ol,h3), .paper-bar .lesson-tabs { display:none; }
   .reading[data-focus] .reading-map label { display:none; }
   .reading[data-focus] .reading-map { justify-content:flex-end; }

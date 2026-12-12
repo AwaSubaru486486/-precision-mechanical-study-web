@@ -36,7 +36,7 @@
 ### 下一章怎样接入
 
 1. 沿用[课程数据契约](course-data.md)编写正文、题目、解析与重绘图。考前速览从 `review.roadmap`、`formulas`、`practice`、`checks` 和各节的 `learning` 生成。重点沿用核对过的标记，不能据此声称考试频率。加入新章后先检查目录、正文、复习和空栏目，无需改导航。
-2. 需要动手验证时，在 `src/Principle.tsx` 按章节和小节 ID 选择图解。需要预测时，在 `src/studio/Forecast.tsx` 给出起始条件、验证目标、理由与计算。题面数据与图中刻度、方向、读数应能逐项核对。扩充正文时留意 `Study.tsx` 中力矩实验紧随本节第一条公式的约定。
+2. 需要动手验证时，在 `src/Principle.tsx` 按章节和小节 ID 选择图解。需要预测时，在 `src/studio/trials.ts` 给出验证目标、理由与计算，通过同一条实验配置的 `trial` 接入。共用的力学计算在 `src/mechanics.ts`。题面数据与图中刻度、方向、读数应能逐项核对。通过 `afterFirstEquation` 关联紧随第一条公式的实验，例如力矩实验。普通章节不需要注册实验。
 3. 适合从实物讲到图解的章节，可参照 `src/studio/plans.ts` 编写分镜。新机构另配模型、线稿和 `Projection.tsx` 里的几何映射。已有两套模型由 Blender 运行 `blender -b -t 4 -P scripts/assembly/plates.py -- orbit` 生成。按相机投影核对支点、接触点和作用线。保留普通正文入口，无演示时也能完整学习。
 4. 用 `npm test`、`npm run build` 和 `npm run test:browser` 复验。手机要核对实际可视宽度、横竖屏、回滚、快速连点和减少动态效果。标题区横滑只负责翻节，图中拖动只改图，双指缩放题图不应留下笔迹。检查旧的记录可恢复、答对后错项自动移出、习题可手动移出且笔记仍在。
 
