@@ -509,6 +509,7 @@ button:active, .action:active { transform:translateY(1px) scale(.965); transitio
   @keyframes latch { 28% { transform:translateY(2px) scale(.965); } 62% { transform:translateY(-1px); } }
 }
 @media (prefers-reduced-motion: reduce) {
+  button:active, .action:active, .brand:hover svg { transform:none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 

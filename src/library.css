@@ -92,7 +92,13 @@
 .workbook .collection-title { display:grid; grid-template-columns:1fr auto auto; gap:32px; align-items:end; }
 .sheet-switch, .filter-switch button { font-size:15px; min-height:44px; border:0; padding:0; background:none; white-space:nowrap; }
 .sheet-switch { display:flex; align-items:center; gap:8px; color:var(--board); }
-.sheet-switch:hover { text-decoration:underline; text-underline-offset:4px; }
+.sheet-switch:hover { color:var(--accent); }
+.edition-info { margin:32px 0; font-size:14px; color:var(--mute); }
+.edition-info summary { cursor:pointer; width:fit-content; padding-block:12px; }
+.sheet .problem-preview img { border-radius:6px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .filter-switch button:not([aria-pressed=true]):hover { color:var(--board); transform:translateY(-1px); }
+}
 .filter-switch { gap:20px; border-left:1px solid var(--line); padding-left:30px; }
 .filter-switch button { color:var(--mute); position:relative; }
 .filter-switch button::before {

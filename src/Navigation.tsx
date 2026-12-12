@@ -97,7 +97,9 @@ export function Navigation({ page, chapters, progress }: {
   return <>
     <header className={"mast" + (home ? " cover-mast" : "")}>
       <div className="wrap mast-inner">
-        <a className="brand" href="#home"><Wheel/><span>机械研习室</span></a>
+        <a className="brand" href="#home" aria-label="Precision Mechanical Design">
+          <Wheel/><span lang="en">Precision Mechanical Design</span>
+        </a>
         <nav aria-label="主导航">
           {[["home","学习总览"],["library","章节目录"],["exercises","习题册"],["cram","考前速览"]].map(([link,title]) =>
             <a key={link} aria-current={page === link ? "page" : undefined} href={"#" + link}>{title}</a>)}

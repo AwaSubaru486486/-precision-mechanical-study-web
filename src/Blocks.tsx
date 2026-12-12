@@ -1,5 +1,5 @@
 import { Fragment, memo, type ComponentType } from "react";
-import { Maximize2, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useFigureZoom } from "./useFigureZoom";
 import { DiagramPad } from "./DiagramPad";
 import { Comparison } from "./Recall";
@@ -20,7 +20,10 @@ function Diagram({ block }: { block: Figure }) {
       >
         <img src={assetUrl(block.asset)} alt={block.alt} />
         <span className="zoom-icon">
-          <Maximize2 size={17} />放大标记
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 5h5v5m0-5-6 6"/><path d="M10 19H5v-5m0 5 6-6"/>
+          </svg>放大标记
         </span>
       </button>
       {block.caption && <figcaption>{block.caption}</figcaption>}

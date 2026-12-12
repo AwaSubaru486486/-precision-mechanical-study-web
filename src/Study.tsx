@@ -47,7 +47,6 @@ export function Study({
   sections,
   id,
   exercise,
-  edition,
   progress,
   update,
 }: {
@@ -55,7 +54,6 @@ export function Study({
   sections: Lesson[];
   id: string;
   exercise: boolean;
-  edition: string;
   progress: Progress;
   update: UpdateProgress;
 }) {
@@ -104,7 +102,7 @@ export function Study({
         <div className="paper-title">
           <div className="paper-intro" {...(question?{}:swipe)}>
             <div className="source">
-              <span>{edition}</span><span>{chapterLabel(data)}{textbookPages && "　·　" + textbookPages}</span>
+              {chapterLabel(data)}{textbookPages && "　·　" + textbookPages}
             </div>
             <h1><span className="route-title">{question ? "习题 " + question.number : <LessonTitle text={section.title}/>}</span></h1>
             {!question && section.learning && <>
