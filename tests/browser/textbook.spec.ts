@@ -228,3 +228,34 @@ test("查看行星轮与两级减速传动，输入 16 圈后输出 1 圈", asyn
   await page.keyboard.press("Escape");
   await expect(drive).not.toBeVisible();
 });
+
+test("检索小节、节内跳读与专注模式，按解题记录找题", async ({ page }, info) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "搜索课程" }).click();
+  const input = page.getByRole("searchbox");
+  await input.fill("零件受力");
+  await input.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("零件受力分析与受力图");
+  await expect(page.locator("dialog.finder a")).toHaveCount(0);
+  const map = page.getByRole("complementary", { name: "本节导览" });
+  if (info.project.use.hasTouch) {
+    await map.getByRole("combobox").selectOption({label:"亲手把支座换成力"});
+  } else {
+    await map.getByRole("button", { name: /亲手把支座换成力/ }).click();
+  }
+  await expect(page.getByRole("heading", { name: "亲手把支座换成力" })).toBeInViewport();
+  await map.getByRole("button", { name: "专注阅读" }).click();
+  await map.getByRole("button", { name: "退出专注" }).click();
+  await page.getByRole("link", { name: "习题册", exact:true }).click();
+  await page.getByRole("button", { name: /已有记录/ }).click();
+  await expect(page.getByRole("status")).toContainText("还没有解题记录");
+  await page.getByRole("button", { name: /全部/ }).click();
+  await page.locator('.sheet a[href="#exercise/statics/exercise-9"]').click();
+  await page.getByRole("textbox", { name: "我的解题记录" }).fill("铰链反力");
+  await page.getByRole("link", { name: "下一题" }).click();
+  await expect(page.getByRole("heading", {level:1})).toHaveText("习题 1-10");
+  await page.getByRole("link", { name: "返回习题册" }).click();
+  await page.getByRole("button", { name: /已有记录/ }).click();
+  await expect(page.locator(".sheet .entry")).toHaveCount(1);
+  await expect(page.locator(".sheet .entry")).toContainText("习题 1-9");
+});

@@ -1,0 +1,55 @@
+import { useLayoutEffect, useRef, useState } from "react";
+import { List, Minimize2, Maximize2 } from "lucide-react";
+
+export function ReadingMap({ focus, toggle }: { focus: boolean; toggle: () => void }) {
+  const rail = useRef<HTMLElement>(null);
+  const [headings, setHeadings] = useState<HTMLElement[]>([]);
+  const [current, setCurrent] = useState(0);
+  useLayoutEffect(() => {
+    const anchors = Array.from(rail.current!.parentElement!.querySelectorAll<HTMLElement>(".lesson-pages h2"));
+    setHeadings(anchors);
+    let frame = 0;
+    function read() {
+      frame = 0;
+      const limit = Math.min(180, innerHeight * .32);
+      let last = 0;
+      for (const [i, el] of anchors.entries()) {
+        if (el.getBoundingClientRect().top >= limit) break;
+        last = i;
+      }
+      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      setCurrent(end ? anchors.length - 1 : Math.max(0, last));
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(read); };
+    read();
+    const size = new ResizeObserver(queue);
+    size.observe(rail.current!.parentElement!);
+    window.addEventListener("scroll", queue, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      size.disconnect();
+    };
+  }, []);
+  function visit(i: number) {
+    const el = headings[i];
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+  return <aside ref={rail} className="reading-map" aria-label="本节导览">
+    {headings.length > 0 && <>
+      <h3>本节导览</h3>
+      <ol>
+        {headings.map((h,i) => <li key={i}><button aria-current={current===i ? "location" : undefined}
+          onClick={() => visit(i)}><span>{String(i+1).padStart(2,"0")}</span>{h.textContent}</button></li>)}
+      </ol>
+      <label><List size={20}/><select aria-label="跳到本节内容" value={current} onChange={e => visit(Number(e.target.value))}>
+        {headings.map((h,i) => <option key={i} value={i}>{h.textContent}</option>)}
+      </select></label>
+    </>}
+    <button type="button" className="focus-switch" aria-pressed={focus} onClick={toggle}>
+      {focus ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}{focus ? "退出专注" : "专注阅读"}
+    </button>
+  </aside>;
+}

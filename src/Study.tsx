@@ -1,12 +1,14 @@
+import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { CoordinateBench } from "./CoordinateBench";
 import { FreeBodyBench, readBeam } from "./FreeBodyBench";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import {
-  BookOpen,
+  Crosshair,
+  PenLine,
   Check,
   ChevronRight,
   ChevronLeft,
@@ -152,6 +154,7 @@ export function Study({
   progress: Progress;
   update: (p: Progress) => void;
 }) {
+  const [focus, setFocus] = useState(false);
   const question = exercise
     ? data.questions.find((q) => q.id === id)
     : undefined;
@@ -171,35 +174,44 @@ export function Study({
     (s) => s.path === readingPath(data.id, section.id),
   );
   const questions = data.questions.filter((q) => q.sectionId === section.id);
+  const questionIndex = data.questions.findIndex(q => q.id === id);
+  const previous = data.questions[questionIndex - 1];
+  const next = data.questions[questionIndex + 1];
+  const current = data.sections.indexOf(section);
   return (
-    <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")}>
-      <aside>
-        <a href="#library">
-          <ChevronLeft size={16} /> 章节目录
-        </a>
-        <h3>
-          {chapterLabel(data, true)}
-        </h3>
-        {data.sections.map((s) => (
-          <a
-            className={s.id === section.id ? "current" : ""}
-            key={s.id}
-            href={"#" + readingPath(data.id, s.id)}
-          >
-            <BookOpen size={16} />
-            {s.title}
-          </a>
-        ))}
-        {data.review && <a href={"#review/" + data.id}>章末复习 <ChevronRight size={16}/></a>}
-      </aside>
+    <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
       <article>
-        <div className="source">
-          {edition}　/　{chapterLabel(data)}
-          {textbookPages && "　·　" + textbookPages}
+        <nav className="paper-bar" aria-label={question ? "习题导航" : "章节导航"}>
+          <a href={question ? "#exercises" : "#library"}>
+            <ChevronLeft size={17}/>{question ? "返回习题册" : "返回章节目录"}
+          </a>
+          {question ? <div>
+            {previous && <a href={"#" + exercisePath(data.id, previous.id)}><ChevronLeft size={16}/>上一题</a>}
+            {next && <a href={"#" + exercisePath(data.id, next.id)}>下一题<ChevronRight size={16}/></a>}
+          </div> : <div className="lesson-tabs">
+            {data.sections.map((s,i) => <a key={s.id} aria-label={s.title} title={s.title}
+              aria-current={current === i ? "page" : undefined} href={"#" + readingPath(data.id, s.id)}>
+              {String(i+1).padStart(2,"0")}
+            </a>)}
+            {data.review && <a href={"#review/" + data.id}>章末复习</a>}
+          </div>}
+        </nav>
+        <div className="paper-title">
+          <div className="paper-intro">
+            <div className="source">{edition}　/　{chapterLabel(data)}
+              {textbookPages && "　·　" + textbookPages}
+            </div>
+            <h1><span className="route-title">{question ? "习题 " + question.number : section.title}</span></h1>
+            {!question && section.learning && <p className="learning-goal"><InlineMath text={section.learning.goal} /></p>}
+          </div>
+          {!question && section.learning && <div className="key-idea">
+            <strong><Crosshair size={19}/>核心理解</strong>
+            <p><InlineMath text={section.learning.keyIdea} /></p>
+          </div>}
         </div>
-        <h1><span className="route-title">{question ? "习题 " + question.number : section.title}</span></h1>
         {question ? (
-          <>
+          <div className="workpad">
+            <div className="question-page">
             {question.publication === "authorized" ? (
               <>
                 <section className="exercise-statement" aria-label="题目">
@@ -218,8 +230,10 @@ export function Study({
                 请对照教材「{chapterLabel(data)}」第 {question.number} 题作答。
               </p>
             )}
+            </div>
+            <div className="answer-page">
             <label className="answer">
-              我的解题记录
+              <span><PenLine size={19}/>我的解题记录</span>
               <textarea
                 value={progress.answers[key] ?? ""}
                 onChange={(e) =>
@@ -242,15 +256,12 @@ export function Study({
             <a className="action" href={"#" + readingPath(data.id, section.id)}>
               回到小节 <ChevronRight size={16} />
             </a>
-          </>
+            </div>
+          </div>
         ) : (
-          <>
-            {section.learning && (
-              <div className="lesson-opening">
-                <p className="learning-goal"><InlineMath text={section.learning.goal} /></p>
-                <div className="key-idea"><strong>核心理解</strong><p><InlineMath text={section.learning.keyIdea} /></p></div>
-              </div>
-            )}
+          <div className="reading-desk">
+            <ReadingMap focus={focus} toggle={() => setFocus(value => !value)}/>
+            <div className="lesson-pages">
             <Blocks items={section.blocks} />
             {section.learning && (
               <>
@@ -307,7 +318,8 @@ export function Study({
                 </a>
               )}
             </nav>
-          </>
+            </div>
+          </div>
         )}
       </article>
     </main>
