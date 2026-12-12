@@ -35,20 +35,20 @@ export function Navigation({ page, chapters, progress }: {
 }) {
   const panel = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const [history, setHistory] = useState(false);
+  const [mode, setMode] = useState<"history" | "search" | null>(null);
+  const history = mode === "history";
   const [query, setQuery] = useState("");
   const home = page === "home";
   function open(records: boolean) {
-    setHistory(records);
+    setMode(records ? "history" : "search");
     setQuery("");
-    panel.current?.showModal();
   }
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         open(false);
-        input.current?.focus();
+
       }
     }
     const close = () => panel.current?.close();
@@ -60,9 +60,10 @@ export function Navigation({ page, chapters, progress }: {
     };
   }, []);
   useEffect(() => {
-    if (panel.current?.open && !history) input.current?.focus();
-  }, [history]);
-  const all = entries(chapters, progress);
+    if (mode) panel.current?.showModal();
+    if (mode === "search") input.current?.focus();
+  }, [mode]);
+  const all = mode ? entries(chapters, progress) : [];
   const matches = history
     ? all.filter(s => s.status || s.path === progress.last).sort((a,b) =>
       Number(b.path === progress.last) - Number(a.path === progress.last))
@@ -85,9 +86,9 @@ export function Navigation({ page, chapters, progress }: {
         </div>
       </div>
     </header>
-    <dialog ref={panel} className="finder" aria-label={history ? "学习记录" : "搜索课程"}
+    <dialog ref={panel} onClose={() => setMode(null)} className="finder" aria-label={history ? "学习记录" : "搜索课程"}
       onClick={e => { if (e.target === panel.current) panel.current.close(); }}>
-      <div>
+      {mode && <div>
         <header>
           {history ? <><History/><h2>学习记录</h2></> : <><Search/><input autoFocus ref={input} type="search" aria-label="搜索课程"
             value={query} placeholder="搜索小节、知识点或题号" onChange={e => setQuery(e.target.value)}
@@ -104,7 +105,7 @@ export function Navigation({ page, chapters, progress }: {
           </a>)}
           {!matches.length && <p>{history ? "开始研读后，可以从这里回到上次的位置。" : "没有找到相关内容，试试「力」或「1-3」。"}</p>}
         </div>
-      </div>
+      </div>}
     </dialog>
   </>;
 }
