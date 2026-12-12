@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check, GalleryHorizontalEnd, List } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "./data";
 import { useChapter } from "./useFile";
 import { exercisePath } from "./courseIndex";
@@ -11,21 +11,36 @@ const filters = ["全部", "待作答", "已有记录"] as const;
 type Filter = typeof filters[number];
 const answered = (progress: Progress, key: string) => !!progress.answers[key]?.trim();
 function Sheet({ chapter, filter, progress, expanded }: { chapter: ChapterSummary; filter: Filter; progress: Progress; expanded:boolean }) {
-  const data = useChapter(chapter);
+  const sheet = useRef<HTMLElement>(null);
+  const [nearby, setNearby] = useState(false);
   const exercises = chapter.questions.filter(q => filter === "全部" ||
     answered(progress, chapter.id + "/" + q.id) === (filter === "已有记录"));
-  if (!exercises.length) return null;
-  return <section className="sheet">
+  const shown = exercises.length > 0;
+  useEffect(() => {
+    if (nearby || !shown || !sheet.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setNearby(true);
+    }, { rootMargin: "240px 0px" });
+    observer.observe(sheet.current);
+    return () => observer.disconnect();
+  }, [nearby, shown]);
+
+  // Keep all links available to search and keyboard users before previews arrive.
+  const data = useChapter(nearby && shown ? chapter : undefined);
+  const questions = useMemo(() => new Map(data.value?.questions.map(q => [q.id, q])), [data.value]);
+  const topics = useMemo(() => new Map(chapter.sections.map(s => [s.id, s.title])), [chapter]);
+  if (!shown) return null;
+  return <section className="sheet" ref={sheet}>
     <h2>{chapterLabel(chapter,true)}</h2>
     {data.error && <p role="alert">本章题目预览读取失败。<button onClick={data.retry}>重新读取</button></p>}
     <div className="sheet-grid" data-expanded={expanded || undefined} key={String(expanded)}>
       {exercises.map(q => {
-        const full = data.value?.questions.find(item => item.id === q.id);
+        const full = questions.get(q.id);
         const statement = full?.publication === "authorized" ? full.statement : [];
         const figure = statement.find(block => block.type === "figure");
         const text = statement.find(block => block.type === "text");
         const done = answered(progress, chapter.id + "/" + q.id);
-        const topic = chapter.sections.find(s => s.id === q.sectionId)?.title;
+        const topic = topics.get(q.sectionId);
         return <a key={q.id} className="entry" href={"#"+exercisePath(chapter.id,q.id)}>
           <div><strong>习题 {q.number}</strong><small>{done && <Check size={14}/>}{done ? "已有记录" : "待作答"}</small></div>
           <div className="problem-preview">

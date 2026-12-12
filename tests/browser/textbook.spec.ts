@@ -715,3 +715,32 @@ test("速览、正文、习题册共用章节，浏览同一章只需要一次�
   await expect(page.locator(".sheet img").first()).toBeAttached();
   expect(requests).toBe(1);
 });
+
+test("全书习题册只下载靠近视窗的章节，预览失败后能就地重试", async ({page}) => {
+  const downloads: string[] = [];
+  await page.route("**/catalog.json", async route => {
+    const catalog = await (await route.fetch()).json();
+    const chapter = catalog.chapters.find((c: {id:string}) => c.id === "statics");
+    catalog.chapters = Array.from({length: 8}, (_,i) => ({
+      ...chapter, number:i+1, id:"part-"+i, file:"chapters/part-"+i+".json",
+    }));
+    await route.fulfill({json:catalog});
+  });
+  await page.route("**/chapters/part-*.json", async route => {
+    const url = route.request().url();
+    const id = url.split("/").pop()!.split(".")[0];
+    downloads.push(id);
+    if (downloads.length === 1) return route.fulfill({status:503});
+    const original = await (await route.fetch({url: new URL("statics.json", url).href})).json();
+    await route.fulfill({json:{...original, id, number:Number(id.split("-")[1])+1}});
+  });
+  await page.goto("./#exercises");
+  const first = page.locator(".sheet").first();
+  await first.getByRole("button", {name:"重新读取"}).click();
+  await expect(first.locator("img").first()).toBeAttached();
+  expect(downloads).toEqual(["part-0", "part-0"]);
+  const last = page.locator(".sheet").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last.locator("img").first()).toBeAttached();
+  expect(downloads).toContain("part-7");
+});
