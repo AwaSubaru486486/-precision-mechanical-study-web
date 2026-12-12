@@ -46,7 +46,7 @@ git grep -n -F 'exercise-9' -- content/chapters/statics
 
 ## 最小数据示例
 
-以下三段是独立的合成示例，只说明字段如何串联。它们与正式课本无关，勿粘到正式目录或当成一节课的深度标准。每一段上方给出相对路径。
+以下三段是独立的合成示例，只说明字段如何串联。它们与正式课本无关，勿粘到正式目录或当成一节课的深度标准。每一段上方给出相对路径。[手册测试](../tests/content/handbook.test.ts)在临时目录逐段构建这些文件，运行 `npm run test:content` 即可复查。
 
 `course.json`
 
