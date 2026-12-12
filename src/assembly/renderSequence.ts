@@ -52,7 +52,8 @@ export function renderSequence(canvas: HTMLCanvasElement, refresh: () => void) {
           width, height, 0, 0, width, height);
         painted = frame;
       }
-      return true;
+      // Rest on the high-resolution poster without delaying preparation of the first sheet.
+      return frame !== 0;
     },
     dispose() { active = false; ready.clear(); },
   };

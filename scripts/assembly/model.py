@@ -25,14 +25,14 @@ def finish(name, color, metal, roughness):
     return mat
 
 
-aluminium = finish("Brushed silver aluminium", (.91, .93, .96), .98, .20)
+aluminium = finish("Brushed silver aluminium", (.81, .86, .95), .96, .20)
 # Fine directional variation in roughness breaks up reflections without painting stripes.
 grain = bpy.data.images.new("Brushed finish", width=64, height=128, alpha=False)
 grain.colorspace_settings.name = "Non-Color"
 pixels = []
 for row in range(128):
     for col in range(64):
-        roughness = .205 + .040*math.sin(row*1.78 + .4*math.sin(col*math.tau/64)) + .016*math.cos(row*2.61)
+        roughness = .217 + .077*math.sin(row*1.78 + .4*math.sin(col*math.tau/64)) + .016*math.cos(row*2.61)
         pixels.extend((roughness, roughness, roughness, 1))
 grain.pixels[:] = pixels
 grain.pack()
@@ -41,10 +41,10 @@ texture.image = grain
 aluminium.node_tree.links.new(texture.outputs["Color"],
                               aluminium.node_tree.nodes["Principled BSDF"].inputs["Roughness"])
 aluminium.node_tree.nodes["Principled BSDF"].inputs["Anisotropic"].default_value = .62
-graphite = finish("Black oxide", (.053, .069, .074), .56, .33)
-steel = finish("Machined stainless steel", (.55, .61, .60), .78, .23)
-brass = finish("Bearing bronze", (.69, .395, .117), .64, .34)
-orange = finish("Vermilion enamel", (.88, .163, .046), .35, .30)
+graphite = finish("Black oxide", (.022, .033, .051), .76, .26)
+steel = finish("Machined stainless steel", (.63, .68, .75), .93, .21)
+brass = finish("Bearing bronze", (.75, .39, .12), .84, .25)
+cobalt = finish("Cobalt enamel", (.006, .075, .83), .46, .23)
 ivory = finish("Engraved graduations", (.86, .84, .71), .22, .42)
 
 
@@ -101,7 +101,8 @@ def part(name, objects, travel, start, end, spread=(0, 0, 0)):
     for obj in objects:
         obj.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
-    bpy.ops.object.join()
+    if len(objects) > 1:
+        bpy.ops.object.join()
     obj = bpy.context.object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     obj.name = name
@@ -133,7 +134,7 @@ def ring(name, center, width, contours, material):
     return obj
 
 
-def annulus(center, inner, outer, width, material, sides=64):
+def annulus(center, inner, outer, width, material, sides=140):
     return ring("Turned ring", center, width,
                 [(math.tau*i/sides, inner, outer) for i in range(sides)], material)
 
@@ -188,7 +189,7 @@ for stage, gear_x in enumerate((-.67, .57)):
     if stage == 0:
         barrel.append(annulus((gear_x-.435,0,0),2.27,2.51,.04,aluminium))
     for groove in (-.31, -.12, .12, .31):
-        barrel.append(annulus((gear_x+groove,0,0), 2.51, 2.67, .077, aluminium))
+        barrel.append(bevel(annulus((gear_x+groove,0,0), 2.51, 2.67, .077, aluminium),.015))
     # A section through the near, upper quadrant reveals the two tooth meshes.
     for item in barrel:
         subtract(item, box((gear_x,-2.9,2.9), (2.2,5.8,5.8), graphite))
@@ -226,16 +227,19 @@ for stage, gear_x in enumerate((-.67, .57)):
     if stage == 0:
         # The shaft and second sun are rigidly coupled to the first carrier.
         items += [cylinder((.31,0,0),.245,.98,steel,"X"),
-                  gear((.57,0,0),SUN,.46,orange)]
+                  gear((.57,0,0),SUN,.46,cobalt)]
     else:
         items += [cylinder((1.2625,0,0),.48,.285,steel,"X"),cylinder((2.05,0,0),.369,1.64,steel,"X")]
         subtract(items[-1],box((2.64,0,.37),(.59,.14,.11),graphite))
+        bevel(items[-1],.02)
+        for rim in (1.88, 1.93):
+            items.append(annulus((rim,0,0),.368,.373,.018,graphite))
     part("Intermediate-carrier-and-sun" if stage == 0 else "Output-carrier-and-shaft", items,
          (.17 if stage == 0 else 2.55,0,0),.18,.72)
 
 input_shaft = cylinder((-1.71,0,0),.245,2.4,steel,"X")
 subtract(input_shaft,box((-2.74,0,.25),(.42,.11,.08),graphite))
-part("Input-shaft-and-sun",[gear((-.67,0,0),SUN,.46,orange),input_shaft],(-2.68,0,0),.15,.72)
+part("Input-shaft-and-sun",[gear((-.67,0,0),SUN,.46,cobalt),input_shaft],(-2.68,0,0),.15,.72)
 
 for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
     cover = annulus((x,0,0), .754,2.55,.29,aluminium,96)
@@ -256,13 +260,28 @@ for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
             hardware = [bevel(nut,.012), annulus((x-.16,y,z),.079,.179,.034,steel,32)]
         part(f"Tie-rod-{i}" if side > 0 else f"Retaining-nut-{i}",hardware,
              (side*5.9,0,0),0,.52,(0,y*.45,z*.45))
-    boss = annulus((x+side*.19,0,0),.754,1.00,.20,orange,64)
+    boss = bevel(annulus((x+side*.19,0,0),.754,1.00,.20,cobalt),.023)
+    details = [
+        bevel(annulus((x+side*.16,0,0),2.20,2.233,.035,steel),.009),
+        annulus((x+side*.149,0,0),2.14,2.158,.012,graphite),
+        bevel(annulus((x+side*.03,0,0),2.54,2.59,.145,cobalt),.01),
+        bevel(annulus((x+side*.28,0,0),.77,.819,.045,aluminium),.008),
+        annulus((x+side*.292,0,0),.93,.95,.01,steel)
+    ]
+    # Index the stationary end plate in five degree divisions.
+    for i in range(72):
+        a = math.tau*i/72
+        height = .088 if i % 3 == 0 else .042
+        y,z = polar(2.14-height/2,a)
+        mark = box((x+side*.148,y,z),(.007,height,.014), graphite)
+        mark.rotation_euler[0] = a
+        details.append(mark)
     feet=[]
     for y in (-1.52,1.52):
         foot = box((x,y,-2.21),(.66,.95,.35),aluminium)
         bore(foot,(x,y*1.2,-2.21),.11,.48)
         feet.append(bevel(foot,.04))
-    part("End-cover-"+str(side),[bevel(cover,.045),boss,*feet],(side*3.94,0,0),.04,.5)
+    part("End-cover-"+str(side),[bevel(cover,.035),boss,*feet,*details],(side*3.94,0,0),.04,.5)
     # Visible rolling elements run between two concentric races around the shaft.
     pitch = (journal+.75)/2
     radius = (.75-journal)*.27
@@ -293,7 +312,7 @@ for obj, *_ in moving:
             xyz = mesh.vertices[mesh.loops[loop].vertex_index].co
             uv.data[loop].uv = (xyz[(axis+1)%3]*.34, xyz[(axis+2)%3]*1.25)
 
-direction = Vector((10, -14, 8)).normalized()
+direction = Vector((11, -13, 9)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
 bpy.context.collection.objects.link(camera)
@@ -305,16 +324,18 @@ up = camera.rotation_euler.to_matrix() @ Vector((0, 1, 0))
 world = bpy.data.worlds.new("Softbox")
 scene.world = world
 world.use_nodes = True
-world.node_tree.nodes["Background"].inputs[0].default_value = (.72, .78, .84, 1)
-world.node_tree.nodes["Background"].inputs[1].default_value = .42
-for pos, size, energy in [((2,-4,10), 7, 1250), ((-4,3,5), 5, 1050), ((7,4,3), 4, 750)]:
+world.node_tree.nodes["Background"].inputs[0].default_value = (.46, .53, .67, 1)
+world.node_tree.nodes["Background"].inputs[1].default_value = .32
+for pos, size, energy in [((2,-4,10), 7, 930), ((-4,3,5), 5, 1100), ((7,4,3), 4, 570)]:
     bpy.ops.object.light_add(type="AREA", location=pos)
     lamp = bpy.context.object
     lamp.rotation_euler = (-lamp.location).to_track_quat("-Z", "Y").to_euler()
     lamp.data.energy, lamp.data.shape, lamp.data.size = energy, "DISK", size
 
 # Rectangular reflection cards read as distinct bands on the metallic end caps.
-for pos, length, width, power in [((6,7,-3), 9, 1.25, 1650), ((3,-7,5), 7, .75, 1450)]:
+for pos, length, width, power in [((6,7,-3), 9, 1.25, 420), ((3,-7,5), 7, .75, 720),
+                                 ((5,9,-7), 10, 3.5, 55), ((-6,-3,-5), 9, 2, 670),
+                                 ((-7,1,6), 7, 1, 850), ((2,-9,-3), 10, 2.5, 750)]:
     bpy.ops.object.light_add(type="AREA", location=pos)
     lamp = bpy.context.object
     lamp.rotation_euler = (-lamp.location).to_track_quat("-Z", "Y").to_euler()
@@ -323,7 +344,9 @@ for pos, length, width, power in [((6,7,-3), 9, 1.25, 1650), ((3,-7,5), 7, .75, 
 
 scene.render.engine = "CYCLES"
 scene.cycles.samples = 24
+scene.view_settings.look = "AgX - Medium High Contrast"
 scene.cycles.use_denoising = False
+scene.view_settings.exposure = -1.15
 scene.render.film_transparent = True
 scene.render.resolution_x, scene.render.resolution_y = 768, 496
 scene.render.resolution_percentage = 100
@@ -342,6 +365,10 @@ for obj, *_ in moving:
     ys = [v.co.dot(up) for v in obj.data.vertices]
     bounds[obj] = (min(xs), max(xs), min(ys), max(ys))
 for step in range(65):
+    # The two resting frames double as detail views on high-density screens.
+    hero = step in (0, 64)
+    scene.render.resolution_percentage = 200 if hero else 100
+    scene.cycles.samples = 96 if hero else 24
     frame = step/64
     extents = []
     for obj, travel, spread, start, end in moving:
@@ -354,7 +381,7 @@ for step in range(65):
     bottom, top = min(e[2] for e in extents), max(e[3] for e in extents)
     center = right * ((left + right_edge) / 2) + up * ((bottom + top) / 2)
     camera.location = center + direction * 23
-    camera_data.ortho_scale = (1.33-.28*ease(frame)) * max(right_edge - left, (top - bottom) * 960 / 620)
+    camera_data.ortho_scale = (1.045 + .03*ease(frame)) * max(right_edge - left, (top - bottom) * 960 / 620)
     path = Path(temp.name) / "pose.png"
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
@@ -364,9 +391,11 @@ for step in range(65):
         image = Image.blend(rgb, rgb.filter(ImageFilter.MedianFilter(3)), .62)
         image.putalpha(rendered.getchannel("A"))
         if step % 8 == 0:
-            image.save(out / f"planetary-{step//8}.webp", quality=90)
+            image.save(out / f"planetary-{step//8}.webp", quality=94)
         if step == 64:
             break
+        if hero:
+            image = image.resize((768,496), Image.Resampling.LANCZOS)
         tile = step % 8
         if tile == 0:
             sheet = Image.new("RGBA", (image.width*4,image.height*2))
