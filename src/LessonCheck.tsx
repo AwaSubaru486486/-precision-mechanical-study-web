@@ -4,7 +4,7 @@ import { InlineMath } from "./InlineMath";
 import type { ChapterData } from "./data";
 
 type CheckData = NonNullable<ChapterData["sections"][number]["learning"]>["check"];
-export function LessonCheck({ check }: { check: CheckData }) {
+export function LessonCheck({ check, answer }: { check: CheckData; answer:(correct:boolean)=>void }) {
   const [choice, setChoice] = useState<number | null>(null);
   const feedback = useId();
   return (
@@ -14,7 +14,7 @@ export function LessonCheck({ check }: { check: CheckData }) {
       <div className="check-options">
         {check.options.map((option, index) => (
           <button key={option} type="button" aria-pressed={choice === index}
-            onClick={() => setChoice(index)} aria-describedby={choice === index ? feedback : undefined}
+            onClick={() => {setChoice(index); answer(index===check.correct);}} aria-describedby={choice === index ? feedback : undefined}
             className={choice === index ? (index === check.correct ? "correct" : "reconsider") : ""}>
             <span>{String.fromCharCode(65 + index)}</span><span><InlineMath text={option} /></span>
             {choice === index && index === check.correct && <Check size={19} />}

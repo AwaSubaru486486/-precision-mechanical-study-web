@@ -14,6 +14,7 @@ import "katex/dist/katex.min.css";
 import {
   PlayCircle,
   PenLine,
+  Bookmark,
   Check,
   ChevronRight,
   ChevronLeft,
@@ -170,6 +171,14 @@ export function Study({
   if (!section || (exercise && !question)) return <Missing />;
   const textbookPages = question ? question.textbookPages : section.textbookPages;
   const key = data.id + "/" + id;
+  const mistakeKey = exercise ? exercisePath(data.id,id) : readingPath(data.id,id);
+  const marked=!!progress.mistakes?.[mistakeKey];
+  function mark(wrong:boolean) {
+    const mistakes={...progress.mistakes};
+    if(wrong) mistakes[mistakeKey]=true;
+    else delete mistakes[mistakeKey];
+    update({...progress,mistakes});
+  }
   const sections = chapters.flatMap((ch) =>
     ch.sections.map((s) => ({
       title: s.title,
@@ -261,6 +270,9 @@ export function Study({
                 placeholder="写下思路、步骤或答案"
               />
             </label>
+            <button className="bookmark" aria-pressed={marked} onClick={()=>mark(!marked)}>
+              <Bookmark size={17} fill={marked?"currentColor":"none"}/>{marked?"移出错题":"加入错题"}
+            </button>
             <details>
               <summary>解题提示</summary>
               <Blocks items={question.hints} />
@@ -285,9 +297,15 @@ export function Study({
                   <h2>本节小结</h2>
                   <ul>{section.learning.summary.map(line => <li key={line}><span><InlineMath text={line} /></span></li>)}</ul>
                 </section>
-                <LessonCheck check={section.learning.check} />
+                <LessonCheck check={section.learning.check} answer={correct=>mark(!correct)} />
+                {marked && <p className="flagged">已记入本机错题，答对后自动移出。</p>}
               </>
             )}
+            <details className="lesson-notes">
+              <summary>{progress.notes?.[key]?.trim()?"我的笔记":"写一条笔记"}</summary>
+              <textarea aria-label="小节笔记" placeholder="记下这节最容易忘的一点" value={progress.notes?.[key]??""}
+                onChange={e=>update({...progress,notes:{...progress.notes,[key]:e.target.value}})}/>
+            </details>
             {questions.length > 0 && (
               <div className="related">
                 <h2>配套练习</h2>

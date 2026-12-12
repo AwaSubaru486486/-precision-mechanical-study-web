@@ -31,6 +31,8 @@ export interface Progress {
   last: string;
   completed: Record<string, boolean>;
   answers: Record<string, string>;
+  mistakes?: Record<string, boolean>;
+  notes?: Record<string, string>;
 }
 const storageKey =
   "precision-study/v1/" + import.meta.env.BASE_URL + "/" + import.meta.env.MODE;
@@ -47,7 +49,11 @@ export function loadProgress(): Progress {
       dictionary(parsed.completed, "boolean") &&
       dictionary(parsed.answers, "string")
     )
-      return parsed;
+      return {
+        last:parsed.last, completed:parsed.completed, answers:parsed.answers,
+        mistakes:dictionary(parsed.mistakes,"boolean")?parsed.mistakes:{},
+        notes:dictionary(parsed.notes,"string")?parsed.notes:{},
+      };
   } catch {
     /* Some browsers disable local storage. */
   }

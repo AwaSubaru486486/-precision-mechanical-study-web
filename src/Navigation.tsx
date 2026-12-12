@@ -18,12 +18,14 @@ function entries(chapters: ChapterSummary[], progress: Progress) {
     const chapter = chapterLabel(ch);
     const sections = ch.sections.map(s => ({
       path: readingPath(ch.id, s.id), title: s.title, context: chapter, detail: s.goal,
-      status: progress.completed[ch.id + "/" + s.id] ? "已学完" : "",
+      status: progress.mistakes?.[readingPath(ch.id,s.id)] ? "自测待订正" :
+        progress.notes?.[ch.id+"/"+s.id]?.trim() ? "有笔记" : progress.completed[ch.id + "/" + s.id] ? "已学完" : "",
     }));
     const questions = ch.questions.map(q => ({
       path: exercisePath(ch.id, q.id), title: "习题 " + q.number,
       context: ch.sections.find(s => s.id === q.sectionId)?.title || chapter,
-      detail: chapter, status: progress.answers[ch.id + "/" + q.id]?.trim() ? "已有记录" : "",
+      detail: chapter, status: progress.mistakes?.[exercisePath(ch.id,q.id)] ? "错题" :
+        progress.answers[ch.id + "/" + q.id]?.trim() ? "已有记录" : "",
     }));
     const review = ch.hasReview ? [{ path: "review/" + ch.id, title: "章末复习", context: chapterLabel(ch, true), status: "", detail: "" }] : [];
     return [...sections, ...review, ...questions];

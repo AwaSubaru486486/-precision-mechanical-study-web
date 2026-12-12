@@ -275,3 +275,15 @@
   .source { gap:2px 12px; }
   .paper-title { border:none; padding:10px 0 0; }
 }
+.answer-page .bookmark {
+  display:flex; align-items:center; gap:8px; color:var(--board); background:none; border:0;
+  min-height:44px; padding:0; margin:6px 0 14px; font-size:15px;
+}
+.answer-page .bookmark[aria-pressed=true], .lesson-pages .flagged { color:var(--copper); }
+.lesson-pages .flagged { font-size:14px; margin:10px 0; }
+.lesson-notes { margin:25px 0; }
+.lesson-notes summary { color:var(--board); }
+.lesson-notes textarea {
+  display:block; width:100%; min-height:7em; padding:12px 18px; resize:vertical;
+  background:white; color:var(--ink); border:1px solid var(--line); font-size:17px; line-height:1.75;
+}
