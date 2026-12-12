@@ -39,7 +39,7 @@
 .folio-desk .quick-round h2 {
   font:600 clamp(21px,2vw,29px)/1.52 var(--serif); margin:16px 0 25px; text-wrap:pretty; outline:none;
 }
-.quick-round .check-options button { border-radius:0; padding-inline:12px; }
+.quick-round .check-options button { padding-inline:12px; }
 .quick-round .check-options button:disabled { cursor:default; opacity:1; }
 .quick-round .check-options button:disabled:not(.correct,.reconsider) { color:var(--mute); background:none; }
 .folio-desk .round-help { color:var(--mute); font-size:13px; margin:20px 0 0; }

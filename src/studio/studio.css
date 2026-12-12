@@ -40,7 +40,14 @@ body:has(.studio) :is(.mast,footer,.scroll-edges) { display:none; }
 .studio-steps button span { display:block; font:500 14px "Study Hei",sans-serif; padding-top:6px; }
 .studio-steps button[aria-current],.studio-steps button:hover { color:var(--board); }
 .studio-steps button[aria-current]::before { border:0; background:var(--vermilion); height:12px; width:12px; top:-7px; border-radius:50%; }
-@media(hover:hover) and (pointer:fine) { .studio-page .studio-play:hover { background:var(--board); } }
+@media(hover:hover) and (pointer:fine) {
+  .studio-page .studio-play:hover { background:var(--board); }
+  .studio-keys button:enabled:hover:not(.studio-play) { background:var(--lifted); border-radius:50%; }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .studio-steps button::before { transition:transform .24s var(--spring); transform-origin:top; }
+  .studio-steps button:not([aria-current]):hover::before { transform:scale(2,1.7); }
+}
 @media(prefers-reduced-motion:no-preference) { .step-narrative { animation:register .28s var(--ease); }
 }
 @media(max-width:1120px) { .studio-steps button span { display:none; } }

@@ -49,6 +49,13 @@
 .tools button + button::before { content:""; width: 1px; height: 18px; margin-right: 8px; background: currentColor; opacity: .34; }
 .tools kbd { font: 12px/1 Inter, sans-serif; padding: 4px 5px; border: 1px solid color-mix(in srgb,currentColor 45%, transparent); border-radius: 5px; }
 .tools button:hover, .finder button:hover { color: var(--blue); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .tools :is(svg,kbd), .finder button svg { transition:transform .25s var(--spring); }
+  .tools button:hover .lucide-search { transform:translate(-1px,-1px) scale(1.17); }
+  .tools button:hover kbd { transform:translateY(2px); }
+  .tools button:hover .lucide-history { transform:rotate(-36deg); }
+  .finder button:hover svg { transform:rotate(90deg); }
+}
 .cover-mast { color: white; background: var(--board); }
 .cover-mast .mast-inner { border-color: #ffffff45; }
 .cover-mast .brand svg { color: white; }

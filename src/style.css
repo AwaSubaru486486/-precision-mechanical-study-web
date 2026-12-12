@@ -499,7 +499,7 @@ details[open] {
 }
 
 button, .action { transition: color .16s, background-color .18s, transform .18s var(--ease); }
-button:active, .action:active { transform:translateY(1px) scale(.965); transition-duration:70ms; }
+button:enabled:active, .action:active { transform:translateY(1px) scale(.965); transition-duration:70ms; }
 .action, .demo-trigger, .focus-switch, .drive-buttons button {
   transition:transform .29s cubic-bezier(.23,1.09,.35,1), color .16s, background-color .18s, box-shadow .18s;
 }
@@ -510,10 +510,25 @@ button:active, .action:active { transform:translateY(1px) scale(.965); transitio
 .reading .action[aria-pressed=true] svg { color:var(--brass); }
 @media(prefers-reduced-motion:no-preference) {
   .reading .action[aria-pressed=true] { animation:latch .34s var(--ease); }
+  :is(.quick-start,.round-actions button,.to-workbook,.forecast button,.studio-keys button) {
+    transition:transform .26s var(--spring), box-shadow .19s, color .15s, background-color .15s;
+  }
+  :is(.quick-start,.round-actions button,.to-workbook,.forecast button,.studio-keys button):not(:disabled):active {
+    transform:translateY(1px) scale(.952); transition-duration:65ms;
+  }
+  .lucide-rotate-ccw, .lucide-arrow-right, .lucide-chevron-left, .lucide-chevron-right { transition:transform .28s var(--spring); }
+  @media (hover:hover) and (pointer:fine) {
+    button:enabled:hover .lucide-rotate-ccw { transform:rotate(-55deg); }
+    button:enabled:hover :is(.lucide-arrow-right,.lucide-chevron-right) { transform:translateX(3px); }
+    button:enabled:hover .lucide-chevron-left { transform:translateX(-3px); }
+    :is(.quick-start,.to-workbook,.round-actions button,.studio-keys button,.reading .action):hover:not(:active,:disabled) {
+      transform:translateY(-2px); box-shadow:var(--lift-shadow);
+    }
+  }
   @keyframes latch { 28% { transform:translateY(2px) scale(.965); } 62% { transform:translateY(-1px); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  button:active, .action:active, .brand:hover svg { transform:none; }
+  button:enabled:active, .action:active, .brand:hover svg { transform:none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 

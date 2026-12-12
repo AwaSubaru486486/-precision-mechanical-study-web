@@ -280,19 +280,34 @@
 .lesson-recap li::before { counter-increment:recap; content:counter(recap,decimal-leading-zero); font:italic 22px var(--serif); color:var(--board); }
 .lesson-check { margin: 34px 0; border-block: 1px solid #aebdc9; padding-block: 25px; }
 .lesson-check h2 { font-size: 25px; }
-.check-options { display:grid; gap:0; border-top:1px solid var(--line); }
-.check-options button { text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 17px; line-height: 1.6; background:none; border:0; border-bottom:1px solid var(--line); min-height: 52px; color: #253c51; }
-.check-options button > span:first-child { font:italic 24px var(--serif); color:var(--board); }
-.check-options button:hover { background:#e7eeff; }
-.check-options .correct { background: #dbece2; border-color: #397a5d; }
-.check-options .reconsider { background: #f7e9d9; border-color: #92632d; }
+.check-options { display:grid; gap:6px; }
+.check-options button { text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px 17px; line-height: 1.6; background:#ffffff87; border:0; border-radius:13px; min-height:52px; color:#253c51; }
+@media (hover:hover) and (pointer:fine) {
+  .check-options button:enabled:not([aria-pressed=true]):hover { background:#e7eeff; }
+}
+.check-options button > span:first-child { font:italic 23px var(--serif); color:var(--board); flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:10px; }
+.check-options .correct > span:first-child { color:white; background:#236348; }
+.check-options .reconsider > span:first-child { color:white; background:#9a491f; }
+.check-options .correct { background:#dbece2; }
+.check-options .reconsider { background:#f7e9d9; }
 .check-options svg { margin-left: auto; flex-shrink: 0; }
 .check-feedback { background: #e5edff; padding: 18px 20px; margin-top: 12px; }
 .check-feedback p { margin: 8px 0; font-size: 16px; }
 .check-reset { border: 0; background: transparent; padding: 8px 0; color: var(--blue); display: flex; align-items: center; gap: 8px; min-height: 44px; }
 @media (prefers-reduced-motion: no-preference) {
-  .check-options button { transition: background-color 150ms, transform 150ms; }
-  .check-options button:active { transform: translateY(1px); }
+  .check-options button { transition: background-color 150ms, transform .21s var(--spring); }
+  .check-options button > span:first-child, .focus-switch svg, .bookmark svg { transition:transform .22s var(--spring),background-color .15s; }
+  .check-options button:enabled:active { transform:translateY(1px) scale(.988); transition-duration:70ms; }
+  .check-options button[aria-pressed=true] > span:first-child, .bookmark[aria-pressed=true] svg { animation:latch .3s var(--ease); }
+  @media (hover:hover) and (pointer:fine) {
+    .check-options button:enabled:not([aria-pressed=true]):hover > span:first-child {
+      background:white; transform:translateX(2px) rotate(-5deg); box-shadow:var(--lift-shadow);
+    }
+    .reading:not([data-focus]) .focus-switch:hover { background:var(--lifted); color:var(--board); border-color:transparent; box-shadow:var(--rim),var(--lift-shadow); }
+    .focus-switch:hover svg { transform:scale(1.21); }
+    [data-focus] .focus-switch:hover svg { transform:scale(.84); }
+    .bookmark:hover svg { transform:translateY(-2px) rotate(-12deg); }
+  }
 }
 
 .review-jump, .review-jump a { display:flex; align-items:center; gap:8px; }

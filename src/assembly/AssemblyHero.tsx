@@ -36,6 +36,16 @@ const views = [
   { label:"线稿", detail:drawingDetail, Icon:DraftingCompass, image:drawing, description:"原视角下的装配轮廓线" },
 ];
 
+// A shallow pivot around the centre feels like pressing the nearer edge.
+// CSS applies the angles only on hover, never to touch or reduced motion.
+function pivot(event: ReactPointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse") return;
+  const button = event.currentTarget;
+  const box = button.getBoundingClientRect();
+  button.style.setProperty("--tilt-x", (8 * (.5 - (event.clientY-box.top)/box.height)).toFixed(2) + "deg");
+  button.style.setProperty("--tilt-y", (7 * ((event.clientX-box.left)/box.width - .5)).toFixed(2) + "deg");
+}
+
 function Reticle() {
   return <svg className="reticle" viewBox="-360 -360 720 720" fill="none" stroke="currentColor" aria-hidden="true">
     <circle r="297" opacity=".32"/>
@@ -325,11 +335,11 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       </div>
       <div className="cover-start">
         <p lang="en">Precision<br/>Mechanical<br/>Design</p>
-        <a className="action begin" href={href}>{action}<ArrowUpRight size={22}/></a>
+        <a className="action begin" href={href} onPointerMove={pivot}>{action}<ArrowUpRight size={22}/></a>
       </div>
       <div className="cover-model">
         <h2>两级行星减速器</h2>
-        <button className="demo-trigger" onClick={() => setDemo(true)}><Play size={16} fill="currentColor"/>传动演示</button>
+        <button className="demo-trigger" onPointerMove={pivot} onClick={() => setDemo(true)}><Play size={16} fill="currentColor"/>传动演示</button>
       </div>
       <div className="cover-foot">
         <h2>两级行星减速器</h2>

@@ -80,6 +80,15 @@
 }
 .forecast-actions button:last-child { background:var(--board); color:white; border-color:transparent; margin-left:auto; }
 .forecast button:disabled { opacity:.4; cursor:default; }
+@media (prefers-reduced-motion:no-preference) {
+  .forecast-actions button[aria-pressed=true] { animation:latch .26s var(--ease); }
+  .forecast-actions button:last-child:enabled svg { animation:unlock .26s var(--spring); }
+  @keyframes unlock { from { opacity:0; transform:translateX(-7px); } }
+  .dial input::-webkit-slider-thumb { transition:box-shadow .17s, transform .18s var(--spring); }
+  .dial input::-moz-range-thumb { transition:box-shadow .17s, transform .18s var(--spring); }
+  .dial input:is(:focus-visible,:active)::-webkit-slider-thumb { box-shadow:0 0 0 6px #e84b2726; transform:scale(1.18); }
+  .dial input:is(:focus-visible,:active)::-moz-range-thumb { box-shadow:0 0 0 6px #e84b2726; transform:scale(1.18); }
+}
 .forecast-result { margin-top:12px; border-left:2px solid var(--board); padding-left:16px; }
 .forecast-result b { color:var(--board); }
 .forecast-result small { font-size:13px; display:block; color:var(--mute); margin:10px 0 3px; }
@@ -107,12 +116,20 @@
 .tracing-tools button {
   padding:0 4px; min-height:44px; min-width:36px; border:0; justify-content:center; background:none;
 }
+.tracing-tools button { border-radius:12px; }
 .tracing-tools button:enabled:is(:hover,:focus-visible) { color:var(--accent); }
+@media (hover:hover) and (pointer:fine) {
+  .tracing-tools button:enabled:hover { background:#e7edff; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tracing-tools:has(.lucide-arrow-left-right) button svg { animation:register .25s var(--ease); }
+}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .tracing-tools button:enabled svg { transition:transform 160ms var(--ease); }
-  .tracing-tools button:enabled:hover svg { transform:translateY(2px); }
-  .tracing-tools button:enabled:hover .lucide-arrow-left-right { transform:translateX(2px); }
-  .tracing-tools button:enabled:hover .lucide-x { transform:rotate(12deg); }
+  .tracing-tools button:enabled svg { transition:transform .22s var(--spring); }
+  .tracing-tools button:enabled:hover .lucide-pin { transform:translateY(-2px) rotate(-28deg); }
+  .tracing-tools button:enabled:active .lucide-pin { transform:translateY(2px); transition-duration:65ms; }
+  .tracing-tools button:enabled:hover .lucide-arrow-left-right { transform:rotate(180deg); }
+  .tracing-tools button:enabled:hover .lucide-x { transform:rotate(90deg); }
 }
 .tracing-tools button:disabled { color:var(--mute); opacity:.67; cursor:default; }
 .tracing-table { position:relative; isolation:isolate; container-type:inline-size; }
