@@ -1,43 +1,74 @@
-# 精密机械设计学习站
+# 精密机械设计 · 机械研习室
 
-本站通过 Git 维护课程目录、讲解、习题与图解。本机试用进度由前端保存，课程数据由构建程序生成。
+[打开学习站](https://awasubaru486486.github.io/-precision-mechanical-study-web/)　·　[章节目录](https://awasubaru486486.github.io/-precision-mechanical-study-web/#library)　·　[习题册](https://awasubaru486486.github.io/-precision-mechanical-study-web/#exercises)　·　[考前速览](https://awasubaru486486.github.io/-precision-mechanical-study-web/#cram)
 
-课本、PPT 原件、导出页、私有链接和逐页核对记录存放于本地 `materials/` 或私有网盘。课程目录只收录已核实并可公开的内容。公开授权待确认的课后题保留教材版本、章、题号、原创提示和解析。
+把一个 120 N 的载荷从梁的左端移向右端，哪边支座的反力会增大？在[平面一般力系的平衡](https://awasubaru486486.github.io/-precision-mechanical-study-web/#read/statics/equilibrium)里先选答案，再移动载荷、定格对照，看看图上的反力与手算结果能否对上。
 
-## 内容维护
+本站按裘祖荣主编《精密机械设计基础》第 2 版的教材顺序组织，目标是逐章覆盖全书。V4 已接入绪论和第 1 章，后续范围以[课程源目录](content/course.json)和[线上目录](https://awasubaru486486.github.io/-precision-mechanical-study-web/catalog.json)为准。直接按章学习，无学期划分。
 
-本站按整本教材的目录和原章号组织，逐章制作并逐步发布，目标是覆盖全书。学习者直接从目录选择当前要复习的章节。
+## 先试一遍
 
-从 `content/course.json` 更新已核实的发布目录。按教材版本、章和题号定位题目文件，保留已有标识以便前端恢复本机记录。资料核对流程、构建命令和产物约定见 [课程数据契约](docs/course-data.md)。
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 看懂机械结构 | 在[首页](https://awasubaru486486.github.io/-precision-mechanical-study-web/)切换装配、轮系与线稿，局部放大后向下滚动拆开两级行星减速器。打开传动演示，输入 8 圈，看看两级输出各是多少 |
+| 从实物过渡到原理 | 看[丝杠滑台](https://awasubaru486486.github.io/-precision-mechanical-study-web/#lab/introduction)或[简支梁](https://awasubaru486486.github.io/-precision-mechanical-study-web/#lab/statics)。可暂停、倒看、逐步跳转，再进入对应小节 |
+| 带着问题读一节 | 从[受力图](https://awasubaru486486.github.io/-precision-mechanical-study-web/#read/statics/free-body)开始，先隔离梁，再把支座换成反力。读完可自测、订正、写笔记和标记学完 |
+| 独立做题 | 打开[习题 1-9](https://awasubaru486486.github.io/-precision-mechanical-study-web/#exercise/statics/exercise-9)，放大题图，画出力的方向并记录思路，需要时再展开提示和分步解析 |
+| 集中复习 | [章末复习](https://awasubaru486486.github.io/-precision-mechanical-study-web/#review/statics)串联知识点与题型。[本章快测](https://awasubaru486486.github.io/-precision-mechanical-study-web/#cram/statics/checks)里可回看正文、返回原题、只练错题。按字母作答，主动关闭或刷新会结束本轮 |
 
-## 开发与发布
+按 `Ctrl / ⌘ + K` 搜小节或题号。手机可在小节标题区横滑翻节，题图支持双指缩放。进度、笔记、错题和笔迹保存在当前浏览器，不需要登录。换设备、换浏览器或清除网站数据后无法自动恢复。
 
-[V4 工程导览](docs/architecture.md)列出数据流、维护入口、浏览器存储、故障处理和回归测试。
+## 给下一位维护者
 
-在独立 Git worktree 的工作分支开发。每完成一项可验证的改动，运行相关检查，提交该项改动并推送工作分支。正式发布由站点所有者确认，发布分支使用 `main`。
+**从 [AGENTS.md](AGENTS.md) 开始。** 新任务显式从最新 `origin/main` 建工作树，续作先找交接分支与提交号。`main` 是公开发布分支。不要根据默认检出分支猜测当前版本。查看 [main 版 README](https://github.com/AwaSubaru486486/-precision-mechanical-study-web/blob/main/README.md)。
 
-GitHub Actions 在分支推送和拉取请求时执行内容校验、类型检查、测试和构建。Pages 来源设为 GitHub Actions，推送至 `main` 后构建并部署经过浏览器验证的同一份 `dist/`。上线范围由 `content/course.json` 中的课程目录决定。其他开发分支仅运行检查。
+| 这次接到的任务 | 操作指南 | 可核对的实例 |
+| --- | --- | --- |
+| 新会话接手、恢复中断任务、换模型、多人协作 | [接手与交接](docs/agent-workflow.md) | [可复制的交接模板](docs/agent-workflow.md#交接模板) |
+| 继续下一章、补老师新发的 PPT | [课程建设约定](docs/learning-guide.md)和[内容实作手册](docs/content-workflow.md) | [绪论与第一章核对摘要](docs/introduction-statics-review.md) |
+| 改一道题、补公式或换图 | [源文件与数据契约](docs/course-data.md) | [习题 1-9 源文件](content/chapters/statics/questions/exercise-9.json)与[重绘图](content/chapters/statics/figures/exercise-9-diagram.svg) |
+| 新增学习板块、原理实验或机构演示 | [V4 工程导览](docs/architecture.md)和[前端与互动手册](docs/frontend-workflow.md) | [第一章联调案例](docs/first-chapter-integration.md) |
+| 回归测试、查 Actions 失败、合入或上线 | [验证、发布与恢复](docs/verification-release.md) | [工作流配置](.github/workflows/check-content.yml)与[主线运行记录](https://github.com/AwaSubaru486486/-precision-mechanical-study-web/actions?query=branch%3Amain) |
 
-## 运行前端
+### 如何判断一节课做完了
 
-使用 Node.js 22.18 或以上版本。安装依赖后，选择对应的课程目录启动本地预览。
+按教材内部标题逐项核对文字、公式、图表、例题和课后题。有课件时查看原始页面，无课件时先按教材做，后续回填同一节。核心方法要让学生说清适用条件、画出模型、独立计算、检查结果并指出常见误区。每节保留学习目标、核心理解、小结和有反馈的自测。每批一至两章完成一次前端联调。
+
+已确认可公开的原题排成网页文字、公式和重绘图，保留教材版本、章、题号及印刷页。授权待确认的题仅列出处、题号、原创提示和解析。原书、原始 PPT、转换页、私有链接、核对底稿和凭据留在仓库外。开发分支也按未来可能公开的标准管理。
+
+## 在本地运行
+
+使用 Node.js 22.18 或以上版本与 npm。在[独立工作树](docs/agent-workflow.md#新任务)的项目根目录执行。
 
 ```sh
 npm ci
-npm run dev:sample
+npm run dev
 ```
 
-`npm run dev:sample` 载入合成样例，可试读、操作量尺和记录解题步骤。`npm run dev` 载入已核实的正式课程。样例与正式课程使用独立的浏览器存储。正式构建使用 `npm run build`，通过 `VITE_BASE_PATH` 设置部署子路径，构建结果在 `dist/`。
+打开终端给出的本地网址。前端独立开发可用 `npm run dev:sample`，它读取[合成样例](tests/content/fixtures/sample)。开发、样例和正式构建的本机记录按模式与部署路径隔离。修改源 JSON 后重新生成对应数据或重启开发命令。
 
-`npm test` 运行内容与前端组件测试。`npm run test:browser` 在项目子路径下构建样例与正式课程，并通过桌面和手机视窗走完整个学习流程。运行前使用 `npx playwright install chromium`，或将 `CHROMIUM_PATH` 指向已安装的 Chromium。课程图解与课本、课件分开核验。
+### 从课程文件到网页
 
-## V4 交互导览
+| 位置 | 职责 |
+| --- | --- |
+| [content/](content) | 版本与章节目录，每章正文、独立题目文件、可公开配图 |
+| [scripts/course/](scripts/course) 与 [shared/](shared) | 构建时用 Zod 校验结构、引用和路径，用 KaTeX 试排公式。生成 `generated/course/` 或 `generated/sample/` |
+| [src/](src) | React、TypeScript 与 Vite。读取 `catalog.json` 后按需加载页面和章节。本机记录沿用 v1，线上无需常驻后端服务 |
+| [src/assembly/](src/assembly) 与 [scripts/assembly/](scripts/assembly) | 首页拆解、传动及模型生成。日常改题与写章节无需重新渲染模型 |
+| [tests/](tests) | Vitest 验证生成规则、手册示例、组件与计算。Playwright 验证合成站、正式教材和跨页面学习流程 |
+| [docs/](docs) | 项目取舍、操作手册、核对记录与联调案例 |
 
-- 首页保留钴蓝封面与两级行星减速器。选择「装配」「轮系」「线稿」对照各零件，打开放大镜后移动指针、在图上滑动或用方向键查看局部，按 Esc 收起。向下滚动拆解，回滚合拢。
-- 在「传动演示」中顺时针拨动左图，或把输入圈数调到 8 圈，核对一级输出 2 圈、二级输出 0.5 圈。刻度支持方向键、Home 和 End。
-- 在小节的「原理实验」中选择「定格对照」，再调节图示。灰色轮廓和「定格」行保留原状态，「当前」行跟随操作。「交换读数」可互换两次实验。验证后，预测结果保留题设条件，随图验算显示当前条件。离开小节后定格自动清除。
-- 「考前速览」中的「本章快测」沿用各节自测题。点击选项或按字母键作答，完成后可只练错题。错题记录与小节自测共用，订正后从「我的」移出。从题目或结果页回看正文，用「返回快测」或浏览器后退可在同一标签页内接着答，保留当前错题组与反馈。主动关闭或刷新页面会结束本轮，已记录的错题仍保留。
+生成目录和 `dist/` 由命令重建。请改源文件，保持章节、小节、习题 ID 稳定。Git 管理课程内容，暂不设在线编辑、账号或跨设备同步。
 
-首页用同一台正交相机渲染的零件图和深度图合成拆解画面。滚动时只处理最新位置，停下后会细化当前画面。浏览器无法合成时按滚动位置使用九幅静态图。系统开启减少动态效果时只切换整机和爆炸图。
+### 验证与正式上线
 
-若调整模型或相机，请用 Blender 4.3、Pillow、NumPy 和 Intel Open Image Denoise（命令行工具 `oidnDenoise`）运行[建模脚本](scripts/assembly/model.py)开头的命令。默认重建全部素材。单独更新时可以追加 `-- cover`、`-- parts`、`-- fallback` 或 `-- studies`。零件图、深度图和 `projection.json` 必须一起更新。检查装配、轮系、线稿的轴线，以及往返拆解时端盖与轴承的对齐情况。
+运行浏览器测试前使用 `npx playwright install chromium`，或将 `CHROMIUM_PATH` 指向已有的 Chromium。以下命令与本站实际的 Pages 子路径一致。
+
+```sh
+export VITE_BASE_PATH=/-precision-mechanical-study-web/
+npm test &&
+npm run build &&
+USE_BUILT_COURSE=1 npm run test:browser
+```
+
+每项独立改动验证后单独提交，推送到对应工作分支。**只有站点所有者明确确认发布时才合入 `main`。** GitHub Actions 在主线检查通过后，将浏览器刚验证过的同一份 `dist/` 发布到 GitHub Pages。部署后还要验证公开网址、学习记录、关键资源和中国大陆网络访问，详见[上线操作手册](docs/verification-release.md)。
