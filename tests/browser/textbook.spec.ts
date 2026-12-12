@@ -320,3 +320,22 @@ test("标题图以教材算例检验跨中与端点反力、静摩擦上限和�
   await expect(diagram).toContainText("9.992 mm");
   await expect(diagram).toContainText("-8 μm");
 });
+
+test("对照表与章末公式可逐条默记并恢复原文", async ({ page }) => {
+  for (const [path, selector, action] of [
+    ["read/statics/free-body",".concept-comparison","遮住右栏"],
+    ["review/statics",".review-formulas","遮住公式"],
+  ]) {
+    await page.goto("./#"+path);
+    const section=page.locator(selector);
+    const rows=section.locator(".recall-line");
+    await page.getByRole("button", {name:action}).click();
+    await expect(rows.first().locator("div").first()).toBeHidden();
+    await rows.first().getByRole("button").click();
+    await expect(rows.first().locator("div").first()).toBeVisible();
+    await expect(rows.last().locator("div").first()).toBeHidden();
+    await page.getByRole("button", {name:"全部显示"}).click();
+    await expect(rows).toHaveCount(0);
+    await expect(section).toBeVisible();
+  }
+});

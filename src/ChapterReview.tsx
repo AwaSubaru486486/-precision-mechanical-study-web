@@ -1,3 +1,5 @@
+import { ChapterPlate } from "./ChapterPlate";
+import { Formulas } from "./Recall";
 import { ArrowUpRight, ChevronLeft } from "lucide-react";
 import { Blocks, exercisePath, readingPath } from "./Study";
 import { chapterLabel, type ChapterData } from "./data";
@@ -9,8 +11,9 @@ export function ChapterReview({ chapter, review }: {
   return <main id="main" className="wrap chapter-review">
     <a className="review-back" href="#library"><ChevronLeft size={16}/>章节目录</a>
     <article>
-      <header className="review-head"><p>{chapterLabel(chapter, true)}</p><h1><span className="route-title">章末复习</span></h1>
-        <div><InlineMath text={review.overview}/></div>
+      <header className="review-head"><div><p>{chapterLabel(chapter, true)}</p><h1><span className="route-title">章末复习</span></h1>
+        <div><InlineMath text={review.overview}/></div></div>
+        <ChapterPlate chapter={chapter.id} ink/>
       </header>
       <section className="review-roadmap" aria-labelledby="review-map"><h2 id="review-map">知识脉络</h2>
         <ol>{review.roadmap.map(({ sectionId, emphasis, takeaway }) => (
@@ -24,14 +27,11 @@ export function ChapterReview({ chapter, review }: {
           </li>
         ))}</ol>
       </section>
-      {review.formulas && <section><h2>公式与适用条件</h2>
-        <div className="review-formulas">{review.formulas.map(formula => (
-          <div key={formula.name}><h3>{formula.name}</h3>
-            <Blocks items={[{ type: "equation", tex: formula.tex }]}/>
-            <p><InlineMath text={formula.conditions}/></p>
-          </div>
-        ))}</div>
-      </section>}
+      {review.formulas && <Formulas items={review.formulas.map(formula => ({
+        name:formula.name,
+        expression:<Blocks items={[{ type: "equation", tex: formula.tex }]}/>,
+        conditions:<InlineMath text={formula.conditions}/>,
+      }))}/>}
       {review.practice && <section><h2>按题型练习</h2>
         {review.practice.map(group => <div className="review-method" key={group.title}>
           <h3>{group.title}</h3><p><InlineMath text={group.method}/></p>

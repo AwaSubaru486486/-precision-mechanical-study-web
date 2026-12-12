@@ -1,3 +1,4 @@
+import { Comparison } from "./Recall";
 import { Principle } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
@@ -75,16 +76,7 @@ export function Blocks({ items }: { items: ContentBlock[] }) {
           case "heading":
             return <h2 className="lesson-heading" key={index}>{block.text}</h2>;
           case "comparison":
-            return <section key={index} className="concept-comparison" aria-label={block.title}>
-              <h3>{block.title}</h3>
-              <table>
-                <thead><tr>{block.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
-                <tbody>{block.rows.map(([term, meaning]) => <tr key={term}>
-                  <th scope="row"><InlineMath text={term} /></th>
-                  <td><InlineMath text={meaning} /></td>
-                </tr>)}</tbody>
-              </table>
-            </section>;
+            return <Comparison block={block} key={index}/>;
           case "text":
             return <p key={index}><InlineMath text={block.text} /></p>;
           case "equation":
@@ -276,7 +268,7 @@ export function Study({
               <>
                 <section className="lesson-recap" aria-label="本节小结">
                   <h2>本节小结</h2>
-                  <ul>{section.learning.summary.map(line => <li key={line}><Check size={18} /><span><InlineMath text={line} /></span></li>)}</ul>
+                  <ul>{section.learning.summary.map(line => <li key={line}><span><InlineMath text={line} /></span></li>)}</ul>
                 </section>
                 <LessonCheck check={section.learning.check} />
               </>
@@ -318,12 +310,12 @@ export function Study({
             <nav className="adjacent">
               {sections[pos - 1] && (
                 <a href={"#" + sections[pos - 1].path}>
-                  上一节 · {sections[pos - 1].title}
+                  <span className="prev-label"><ChevronLeft size={16}/>上一节</span>{sections[pos - 1].title}
                 </a>
               )}
               {sections[pos + 1] && (
                 <a href={"#" + sections[pos + 1].path}>
-                  下一节 · {sections[pos + 1].title}
+                  <span className="next-label">下一节<ChevronRight size={16}/></span>{sections[pos + 1].title}
                 </a>
               )}
             </nav>
