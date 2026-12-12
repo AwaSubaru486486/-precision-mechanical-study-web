@@ -612,3 +612,22 @@ test("拨动输入轮、拖动刻度和键盘步进保持两级减速比", async
   await dial.press("Home");
   await expect(values).toHaveText(["0.00","0.00","0.00"]);
 });
+
+test("原理实验定格旧受力图，交换 A/B 后可以继续调节并清除", async ({page})=>{
+  await page.goto("./#read/statics/equilibrium");
+  const live=page.getByRole("group",{name:"动手验证"});
+  const trace=page.getByRole("group",{name:"定格读数"});
+  await page.getByRole("button",{name:"定格对照"}).click();
+  await expect(trace).toContainText("80 N");
+  const swap=page.getByRole("button",{name:"交换 A/B"});
+  await expect(swap).toBeDisabled();
+  await live.getByRole("slider").press("End");
+  await expect(live.locator(".reaction-value")).toHaveText(["0 N","120 N"]);
+  await expect(trace).toContainText("80 N");
+  await swap.click();
+  await expect(trace).toContainText("120 N");
+  await expect(live.locator(".reaction-value")).toHaveText(["80 N","40 N"]);
+  await page.getByRole("button",{name:"退出对照"}).click();
+  await expect(trace).toHaveCount(0);
+  await expect(live.getByRole("slider")).toHaveValue("2");
+});

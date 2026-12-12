@@ -34,7 +34,20 @@
 .reading .reading-map {
   position:sticky; top:22px; border:none; display:block; max-height:calc(100dvh - 48px); overflow:auto; scrollbar-width:thin;
 }
-.reading-map h3 { font:600 15px "Study Hei",sans-serif; margin:0 0 14px; }
+.reading-map h3 { display:flex; align-items:center; justify-content:space-between; font:600 15px "Study Hei",sans-serif; margin:0 0 14px; }
+.reading-map h3 span { font:12px var(--mono); color:var(--board); }
+.reading-map::before,.reading-map::after { content:""; position:absolute; }
+.reading-map::before { inset:0 0 auto; height:8px; background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 6px); }
+.reading-map::after { inset:0 0 auto; height:8px; transform:scaleX(var(--read,0)); transform-origin:left;
+  background:repeating-linear-gradient(to right,var(--board) 0 1px,transparent 1px 6px); }
+@media(min-width:801px) {
+  .reading:not([data-focus]) .reading-map { padding-top:23px; }
+  [data-focus] .reading-map::before,[data-focus] .reading-map::after { display:none; }
+}
+@media(max-width:800px) {
+  .reading-map::before { display:none; }
+  .reading-map::after { inset:auto 0 0; height:2px; background:var(--board); }
+}
 .reading-map ol { margin:0 0 18px 4px; padding:0; list-style:none; border-left:1px solid var(--line); }
 .reading-map li button, .focus-switch {
   display:flex; width:100%; align-items:baseline; text-align:left; gap:12px; background:transparent;

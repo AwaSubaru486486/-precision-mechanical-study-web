@@ -1,6 +1,6 @@
 import { ChapterPlate } from "./ChapterPlate";
 import { ArrowUpRight, Check, Layers3, NotebookPen, GalleryHorizontalEnd, List } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "./data";
 import { useFile } from "./useFile";
 import type { ChapterData } from "./data";
@@ -18,7 +18,7 @@ export function Directory({ chapters, progress, home }: IndexProps & { home: boo
       {home ? <h2>课程目录</h2> : <h1><span className="route-title">章节目录</span></h1>}
       <div className="progress-readout">
         <span>已学完 <b>{finished}</b> / {keys.length} 小节</span>
-        <progress value={finished} max={keys.length || 1} aria-label="小节完成进度"/>
+        <progress value={finished} max={keys.length || 1} style={{"--segments":keys.length || 1} as CSSProperties} aria-label="小节完成进度"/>
       </div>
     </header>
     {chapters.map(c => <div className="volume" key={c.id}>
@@ -28,6 +28,7 @@ export function Directory({ chapters, progress, home }: IndexProps & { home: boo
         </h3>
         <div className="folio-print">
           <span aria-hidden="true">{String(c.number??0).padStart(2,"0")}</span>
+          <div className="print-grid" aria-hidden="true"/>
           <ChapterPlate chapter={c.id}/>
         </div>
       </div>

@@ -6,7 +6,8 @@ export function ReadingMap({ focus, toggle }: { focus: boolean; toggle: () => vo
   const [headings, setHeadings] = useState<HTMLElement[]>([]);
   const [current, setCurrent] = useState(0);
   useLayoutEffect(() => {
-    const anchors = Array.from(rail.current!.parentElement!.querySelectorAll<HTMLElement>(".lesson-pages h2"));
+    const article = rail.current!.parentElement!.querySelector(".lesson-pages")!;
+    const anchors = Array.from(article.querySelectorAll<HTMLElement>("h2"));
     setHeadings(anchors);
     let frame = 0;
     function read() {
@@ -17,6 +18,11 @@ export function ReadingMap({ focus, toggle }: { focus: boolean; toggle: () => vo
         if (el.getBoundingClientRect().top >= limit) break;
         last = i;
       }
+      // This tracks the reading column, independent of manually completed lessons.
+      const rect = article.getBoundingClientRect();
+      const readHeight = Math.max(1, rect.height - innerHeight + limit);
+      const progress = Math.min(1, Math.max(0, (limit - rect.top) / readHeight));
+      rail.current!.style.setProperty("--read", String(progress));
       const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       setCurrent(end ? anchors.length - 1 : Math.max(0, last));
     }
@@ -39,7 +45,7 @@ export function ReadingMap({ focus, toggle }: { focus: boolean; toggle: () => vo
   }
   return <aside ref={rail} className="reading-map" aria-label="本节导览">
     {headings.length > 0 && <>
-      <h3>本节导览</h3>
+      <h3>本节导览<span aria-hidden="true">{String(current+1).padStart(2,"0")} / {String(headings.length).padStart(2,"0")}</span></h3>
       <ol>
         {headings.map((h,i) => <li key={i}><button aria-current={current===i ? "location" : undefined}
           onClick={() => visit(i)}><span>{String(i+1).padStart(2,"0")}</span>{h.textContent}</button></li>)}

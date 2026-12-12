@@ -1,15 +1,25 @@
 import { Forecast } from "./studio/Forecast";
-import { useState, type PointerEvent, type ReactNode } from "react";
-import { ArrowRight, MoveHorizontal } from "lucide-react";
+import { createContext, useContext, useState, type PointerEvent, type ReactNode } from "react";
+import { ArrowRight, ArrowLeftRight, DraftingCompass, MoveHorizontal, Pin, X } from "lucide-react";
 import "./principle.css";
 
 const ink = "var(--ink)", blue = "var(--board)", hot = "var(--signal)", paper = "var(--paper)";
 const sequence = (n: number) => Array.from({length:n}, (_,i) => i);
 
-function Board({ children, result, control }: { children: ReactNode; result: string; control: ReactNode }) {
+// Reuse the drawing for the tracing. Only the live sheet defines markers and controls.
+const Tracing = createContext(false);
+
+function Board({ children, result, control, record = result }: {
+  children: ReactNode; result: string; control: ReactNode; record?: string;
+}) {
+  if (useContext(Tracing)) return <>
+    <svg viewBox="0 0 440 212" fill="none" stroke={ink} aria-hidden="true">{children}</svg>
+    <div className="tracing-value"><span>A　定格</span>{record}</div>
+  </>;
   return <div className="principle" role="group" aria-label="动手验证">
     <svg viewBox="0 0 440 212" fill="none" stroke={ink} aria-hidden="true">
       <defs>
+        <clipPath id="thread"><path d="M78 112H334V134H78Z"/></clipPath>
         <pattern id="section-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
           <path stroke={blue} d="M0 0v6" strokeWidth="2"/>
         </pattern>
@@ -42,7 +52,6 @@ function Screw({value, set}: Setting) {
   const dx = 20*value;
   return <Board control={<Dial {...{value,set}} name="转动手轮" min={0} max={6} step={.05} unit=" 圈"/>}
     result={Number(value.toFixed(2))+" 圈 · "+Number(value.toFixed(2))+" 个导程"}>
-    <defs><clipPath id="thread"><path d="M78 112H334V134H78Z"/></clipPath></defs>
     <path d="M6 123H434" strokeDasharray="20 4 2 4" opacity=".6"/>
     <path fill={ink} d="M26 173H375V186H26Z"/>
     <path d="M27 187H375V197H27Z" fill="url(#section-hatch)" stroke="none"/>
@@ -138,7 +147,7 @@ function Projection({value,set}: Setting) {
   const a = value*Math.PI/180, cx = Math.cos(a), sy = Math.sin(a);
   const x = 212+158*cx, y = 189-158*sy;
   return <Board control={<Dial {...{value,set}} name="改变方向" min={0} max={180} unit="°"/>}
-    result={'θ = '+value+'°'}>
+    result={'θ = '+value+'°'} record={value+"°　Fₓ / F = "+cx.toFixed(2)+"　Fᵧ / F = "+sy.toFixed(2)}>
     <path d="M16 189H405M212 203V12" strokeWidth="1.5" markerEnd="url(#axis-tip)"/>
     <text x="413" y="196" className="variable">x</text><text x="222" y="22" className="variable">y</text>
     <path d={'M212 '+y+'H'+x+'V189'} stroke={blue} strokeDasharray="4 4"/>
@@ -211,7 +220,10 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
       e.currentTarget.setPointerCapture(e.pointerId);
       move(e);
     }} onPointerMove={move}>
-    <Board control={control} result={balance?'距 A '+arm.toFixed(1)+' / 6 m':'跨度 6 m'}>
+    <Board control={control} result={balance?'距 A '+arm.toFixed(1)+' / 6 m':'跨度 6 m'}
+      record={balance
+        ? arm.toFixed(1)+" m　Aᵧ "+Math.round(120-arm*20)+" N　Bᵧ "+Math.round(arm*20)+" N"
+        : value ? "支座反力" : "原始支座"}>
       <path d="M58 95H382" stroke={blue} strokeWidth="14"/>
       {sequence(31).map(i=><path d={'M'+(58+i*10.8)+' 88v'+(i%5?4:8)} key={i} stroke={paper}/>)}
       <text x="22" y="103" className="variable">A</text>
@@ -236,7 +248,8 @@ function Incline({value,set}: Setting) {
   const a=value*Math.PI/180, demand=100*Math.sin(a), limit=30*Math.cos(a);
   const safe=demand<=limit;
   return <Board control={<Dial {...{value,set}} name="抬高斜面" min={0} max={30} step={.1} unit="°"/>}
-    result={value.toFixed(1)+"° · "+(safe?"能静止":"将下滑")}>
+    result={value.toFixed(1)+"° · "+(safe?"能静止":"将下滑")}
+    record={value.toFixed(1)+"°　所需 "+demand.toFixed(2)+" N　上限 "+limit.toFixed(2)+" N"}>
     <path d="M12 162H248" strokeDasharray="8 4"/>
     <g transform={'translate(14 162) rotate('+(-value)+')'}>
       <path d="M0 0H228" stroke={blue} strokeWidth="4"/>
@@ -271,10 +284,27 @@ const experiments: Record<string, [number, (settings: Setting) => ReactNode]> = 
 export function Principle({ path }: {path:string}) {
   const experiment = experiments[path];
   const [value,set]=useState(experiment?.[0] ?? 0);
+  const [reference, pin] = useState<number | null>(null);
   if (!experiment) return null;
   const Drawing=experiment[1];
   return <>
-    <Drawing value={value} set={set}/>
+    <div className="tracing-tools">
+      <span><DraftingCompass size={17}/>原理实验</span>
+      {reference === null ?
+        <button onClick={() => pin(value)}><Pin size={15}/>定格对照</button> :
+        <>
+          <button disabled={value === reference} onClick={() => {set(reference); pin(value);}}>
+            <ArrowLeftRight size={16}/>交换 A/B
+          </button>
+          <button aria-label="退出对照" onClick={() => pin(null)}><X size={18}/></button>
+        </>}
+    </div>
+    <div className="tracing-table">
+      <Drawing value={value} set={set}/>
+      {reference !== null && <div className="tracing" role="group" aria-label="定格读数">
+        <Tracing.Provider value={true}><Drawing value={reference} set={() => {}}/></Tracing.Provider>
+      </div>}
+    </div>
     <Forecast path={path} value={value} set={set} initial={experiment[0]}/>
   </>;
 }

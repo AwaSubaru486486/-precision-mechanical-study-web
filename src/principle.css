@@ -66,3 +66,41 @@
   .principle-page:has(.forecast-result) .support-pair path { animation:reaction-arrives .34s var(--ease); transform-origin:center top; transform-box:fill-box; }
   @keyframes reaction-arrives { from { transform:scaleY(.2); } }
 }
+
+/* Two sheets on the same projection grid. The fixed copy supplies no hit targets. */
+.tracing-tools,.tracing-tools span,.tracing-tools button,.tracing-value {
+  display:flex; align-items:center; gap:7px; font-size:13px;
+}
+.tracing-tools {
+  margin-bottom:16px; color:var(--board); border-bottom:1px solid var(--line);
+}
+.tracing-tools span { margin-right:auto; font-weight:500; color:var(--ink); }
+.tracing-tools button {
+  padding:0 4px; min-height:44px; min-width:36px; border:0; justify-content:center; background:none;
+}
+.tracing-tools button:hover { color:var(--ink); }
+.tracing-tools button:disabled { color:var(--mute); opacity:.67; cursor:default; }
+.tracing-table { position:relative; isolation:isolate; }
+.tracing-table .principle > svg {
+  background-image:linear-gradient(#2543850b 1px,transparent 1px), linear-gradient(90deg,#2543850b 1px,transparent 1px);
+  background-size:22px 22px;
+  background-position:center;
+}
+.tracing { pointer-events:none; }
+.tracing svg {
+  position:absolute; top:0; left:0; width:100%; overflow:visible; opacity:.24; z-index:-1;
+  filter:grayscale(1);
+}
+.tracing svg text { display:none; }
+.tracing-value {
+  justify-content:space-between; min-height:40px; border-bottom:1px solid var(--line); color:var(--mute);
+  font:13px/1.55 var(--mono),"Study Hei",sans-serif;
+}
+.tracing-value span { white-space:nowrap; }
+.tracing-table:has(.tracing) output::before { content:"B　"; color:var(--board); }
+@media(max-width:470px) {
+  .tracing-value { font-size:clamp(11px,3vw,13px); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .tracing-value { animation:register .28s var(--ease); }
+}
