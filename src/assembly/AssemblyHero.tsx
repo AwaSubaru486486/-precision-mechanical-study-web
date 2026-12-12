@@ -39,6 +39,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   const pin = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const captions = useRef<HTMLDivElement>(null);
+  const shine = useRef<HTMLSpanElement>(null);
   const poster = useRef<HTMLImageElement>(null);
   useLayoutEffect(() => {
     const section = track.current!, panel = pin.current!, surface = canvas.current!;
@@ -48,11 +49,30 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     const sequence = renderSequence(surface, () => { if (visible) follow(true); });
     let frame = 0, progress = -1, pose = -1, imageIndex = -1;
     let distance = 1, visible = true;
+    const pointer = matchMedia("(pointer:fine) and (hover:hover)");
+    const light = shine.current!;
+    const housing = surface.parentElement!;
+    function reflect(e:PointerEvent) {
+      if (!pointer.matches || preference.matches || progress!==0 || e.pointerType!=="mouse") return;
+      const rect=housing.getBoundingClientRect();
+      const x=(e.clientX-rect.left)/rect.width, y=(e.clientY-rect.top)/rect.height;
+      if (x<.19 || x>.81 || y<0 || y>1) { reset(); return; }
+      housing.style.translate = ((x-.5)*14)+"px "+((y-.5)*7)+"px";
+      light.style.transform = "translateX("+((x-.5)*110)+"%)";
+      light.style.opacity = "1";
+    }
+    function reset(){
+      housing.style.translate="";
+      light.style.opacity="0";
+    }
+    section.addEventListener("pointermove", reflect);
+    section.addEventListener("pointerleave", reset);
     function follow(redraw = false) {
       if (disposed) return;
       const scroll = clamp(window.scrollY / distance);
       const value = preference.matches ? (scroll >= .5 ? 1 : 0) : Math.round(scroll * 64) / 64;
       if (!redraw && progress === value) return;
+      if (progress===0 && value!==0) reset();
       progress = value;
       const index = value < .21 ? 0 : value < .69 ? 1 : 2;
       if (index !== pose) {
@@ -97,6 +117,8 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", geometry);
     return () => {
+      section.removeEventListener("pointermove", reflect);
+      section.removeEventListener("pointerleave", reset);
       disposed = true;
       sequence.dispose();
       cancelAnimationFrame(frame);
@@ -111,12 +133,13 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     <div className="assembly-pin wrap" ref={pin} data-enter>
       <h1 aria-label="精密机械设计">
         {Array.from("精密机械设计").map((letter, i) => <span aria-hidden="true" key={letter}
-          style={{animationDelay: i * 45 + "ms"}}>{letter}</span>)}
+          style={{animationDelay: [0,35,62,85,104,119][i] + "ms"}}>{letter}</span>)}
       </h1>
       <div className="assembly-window" role="group" aria-label="两级同轴行星减速器局部剖视">
         <Reticle/>
         <img src={frames[0]} alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
         <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
+        <span className="housing-mask" aria-hidden="true" style={{maskImage:"url("+frames[0]+")"}}><span ref={shine}/></span>
         <div className="locators" onKeyDown={e => { if (e.key === "Escape") setPart(null); }}>
           {points.map(({ name, description, x, y, end, rise }, i) =>
             <div className={"locator side-"+i} key={name}>

@@ -1,5 +1,5 @@
 .principle {
-  --signal:#e74e1d;
+  --signal:var(--vermilion);
   width:100%; position:relative; color:var(--ink);
   user-select:none; min-width:0;
 }

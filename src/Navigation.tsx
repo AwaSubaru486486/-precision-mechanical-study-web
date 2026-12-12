@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Check, History, NotebookPen, Search, X } from "lucide-react";
 import { chapterLabel, type ChapterSummary, type Progress } from "./data";
 import { exercisePath, readingPath } from "./Study";
@@ -33,6 +33,30 @@ function entries(chapters: ChapterSummary[], progress: Progress) {
 export function Navigation({ page, chapters, progress }: {
   page: string; chapters: ChapterSummary[]; progress: Progress;
 }) {
+  const index = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const cursor = index.current!;
+    const nav = cursor.parentElement!;
+    const position = (el: HTMLElement | null) => {
+      cursor.style.transform = el ? `translateX(${el.offsetLeft}px) scaleX(${el.offsetWidth/100})` : "scaleX(0)";
+    };
+    const reset = () => position(nav.querySelector("[aria-current]"));
+    const hover = (event:PointerEvent) => {
+      if (event.pointerType === "mouse" && event.target instanceof HTMLAnchorElement) position(event.target);
+    };
+    reset();
+    const frame = requestAnimationFrame(() => cursor.setAttribute("data-ready",""));
+    const size = new ResizeObserver(reset);
+    size.observe(nav);
+    nav.addEventListener("pointerover",hover);
+    nav.addEventListener("pointerleave",reset);
+    return () => {
+      cancelAnimationFrame(frame);
+      size.disconnect();
+      nav.removeEventListener("pointerover",hover);
+      nav.removeEventListener("pointerleave",reset);
+    };
+  },[page]);
   const panel = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<"history" | "search" | null>(null);
@@ -75,6 +99,7 @@ export function Navigation({ page, chapters, progress }: {
         <nav aria-label="主导航">
           {[["home","学习总览"],["library","章节目录"],["exercises","习题册"]].map(([link,title]) =>
             <a key={link} aria-current={page === link ? "page" : undefined} href={"#" + link}>{title}</a>)}
+          <i ref={index} aria-hidden="true" className="nav-index"/>
         </nav>
         <div className="tools">
           <button type="button" aria-label="搜索课程" title="搜索课程 (Ctrl / ⌘ K)" onClick={() => open(false)}>

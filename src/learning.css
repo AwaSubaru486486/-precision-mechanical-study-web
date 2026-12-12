@@ -20,7 +20,7 @@
 .learning-goal { font-size:17px; line-height:1.7; margin:17px 0 0; color:var(--mute); }
 .key-idea { margin-top:clamp(25px,3vw,50px); }
 .key-idea strong { color:var(--copper); font-size:13px; font-weight:500; }
-.key-idea strong::before { content:""; height:9px; width:9px; border-radius:50%; background:#e74e1d; }
+.key-idea strong::before { content:""; height:9px; width:9px; border-radius:50%; background:var(--vermilion); }
 .key-idea p { font:600 clamp(19px,1.65vw,26px)/1.6 var(--serif); margin:6px 0 0; text-wrap:pretty; }
 .reading-desk { display:grid; grid-template-columns:minmax(185px,22%) minmax(0,780px); gap:8%; align-items:start; padding-top:40px; }
 .lesson-pages { min-width:0; counter-reset:topic; }
@@ -45,7 +45,7 @@
 .reading-map li button { position:relative; }
 .reading-map li button::before {
   content:""; position:absolute; left:-5px; top:18px; width:9px; height:9px;
-  background:#e74e1d; border-radius:50%; transform:scale(0); transition:transform .35s var(--ease);
+  background:var(--vermilion); border-radius:50%; transform:scale(0); transition:transform .35s var(--ease);
 }
 .reading-map li button[aria-current] { color:var(--board); font-weight:600; }
 .reading-map li button[aria-current]::before { transform:scale(1); }

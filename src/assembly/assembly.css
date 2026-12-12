@@ -5,14 +5,18 @@
   position: relative;
   overflow: clip;
 }
-.assembly-story::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(to right,#ecf4ff12 1px,transparent 1px),linear-gradient(to bottom,#ecf4ff12 1px,transparent 1px);
-  background-position: center;
-  background-size: 52px 52px;
-  mask-image: radial-gradient(ellipse 62% 66% at 50% 57%,black 10%, transparent 97%);
+/* Reflected light is masked to the actual assembled shell. */
+.housing-mask { display:none; }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .assembly-window { transition:translate .24s var(--ease); }
+  .assembly-pin[data-pose=assembled] .housing-mask {
+    display:block; position:absolute; inset:0; mask-size:100% 100%; mix-blend-mode:screen;
+  }
+  .housing-mask span {
+    position:absolute; inset:0; opacity:0;
+    background:linear-gradient(112deg,transparent 39%,#ffeccc12 44%,#fff5 47%,#fff1 51%,transparent 58%);
+    transition:transform .22s var(--ease),opacity .18s;
+  }
 }
 .assembly-pin {
   --height: clamp(600px, calc(100svh - var(--header)), 1000px);

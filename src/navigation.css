@@ -5,11 +5,14 @@
   font-display: swap;
 }
 :root {
-  --blue: #1547ea;
-  --brass: #ffd098;
+  --blue: #173fe8;
+  --gold: #c69352;
+  --brass: #ffcf94;
+  --vermilion: #e84b27;
+  --silver: #c5cad2;
   --porcelain: #fff8ea;
   --copper: #a3441a;
-  --board: #113fdd;
+  --board: #173fe8;
   --display: "Plate", "Study Hei", sans-serif;
   --ease: cubic-bezier(.18,.82,.23,1);
   --header: 78px;
@@ -22,11 +25,11 @@
 .mast .brand { gap: 11px; justify-self: start; font: 870 20px/1 var(--display); white-space: nowrap; }
 .brand svg { color: var(--blue); transition: transform 650ms var(--ease); }
 .brand:hover svg { transform: rotate(77deg); }
-.mast nav { gap: clamp(25px, 3.4vw, 68px); height: 100%; }
+.mast nav { position:relative; gap: clamp(25px, 3.4vw, 68px); height: 100%; }
 .mast nav a { position: relative; display: grid; place-items: center; height: 100%; font-weight: 500; font-size: 15px; }
-.mast nav a::after { content: ""; height: 3px; background: currentColor; position: absolute; bottom: -1px; inset-inline: 0; transform: scaleX(0); transition: transform 230ms var(--ease); }
 .mast nav a[aria-current], .mast nav a:hover { color: var(--blue); }
-.mast nav a:is([aria-current],:hover)::after { transform: scaleX(1); }
+.nav-index { position:absolute; bottom:-1px; left:0; width:100px; height:3px; pointer-events:none; background:var(--blue); transform-origin:0 50%; transform:scaleX(0); }
+.nav-index[data-ready] { transition:transform .34s cubic-bezier(.23,.95,.25,1.09); }
 .tools { justify-self: end; gap: 15px; }
 .tools button, .finder button { border: 0; background: transparent; padding: 0; min-height: 44px; min-width: 36px; justify-content: center; gap: 9px; font-size: 14px; }
 .tools button + button::before { content:""; width: 1px; height: 18px; margin-right: 8px; background: currentColor; opacity: .34; }
@@ -36,7 +39,7 @@
 .cover-mast .mast-inner { border-color: #ffffff45; }
 .cover-mast .brand svg { color: white; }
 .cover-mast nav a[aria-current] { color: white; }
-.cover-mast nav a[aria-current]::after { background: var(--brass); }
+.cover-mast .nav-index { background: var(--brass); }
 .cover-mast nav a:hover, .cover-mast .tools button:hover { color: var(--brass); }
 .cover-mast :focus-visible { outline-color: white; }
 body:has(dialog[open]) { overflow: hidden; }
@@ -63,7 +66,7 @@ body:has(dialog[open]) { overflow: hidden; }
   :root { --header: 64px; }
   .mast .brand span { display:none; }
   .mast nav a { font-size: 13px; }
-  .mast nav { gap: clamp(12px, 4.5vw, 22px); }
+  .mast nav { position:relative; gap: clamp(12px, 4.5vw, 22px); }
   .mast .brand svg { width: 31px; }
   .tools { gap: 0; }
   .tools button { min-width: 32px; }

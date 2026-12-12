@@ -55,7 +55,7 @@
 .contents small { display:block; font-size:15px; line-height:1.7; color:var(--mute); margin-top:5px; }
 .contents .folio { font:italic 29px/1 var(--serif); color:var(--blue); position:relative; }
 .contents .folio::before {
-  content:""; width:8px; height:8px; position:absolute; background:#e74e1d; top:25%; left:-14px;
+  content:""; width:8px; height:8px; position:absolute; background:var(--vermilion); top:25%; left:-14px;
   border-radius:50%; transform:scale(0); transition:transform .23s var(--ease);
 }
 .contents a:is(:focus-visible,[data-opening]) .folio::before { transform:scale(1); }
