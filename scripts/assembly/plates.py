@@ -1,7 +1,9 @@
 """Build the chapter plates (render and registered technical lines) with Blender 4.3+.
+Append " -- orbit" for the registration sequence.
 Run from the repository root: blender -b -t 4 -P scripts/assembly/plates.py
 """
 import math
+import sys
 from pathlib import Path
 
 import bpy
@@ -270,23 +272,65 @@ lines.linestyle.color = (.014, .054, .45)
 lines.linestyle.thickness = 1.95
 layer.freestyle_settings.crease_angle = math.radians(166)
 
+
+def orbit(build, points):
+    """Rotate from the plate to a true elevation. Keep the origin registered to the diagrams."""
+    dest = out / "orbit"
+    dest.mkdir(exist_ok=True)
+    scene.render.resolution_x, scene.render.resolution_y = 720, 440
+    scene.render.image_settings.quality = 85
+    for i in range(1, 21):
+        t = i / 20
+        eye = Vector((8*(1-t), -15, 8*(1-t))).normalized()
+        camera.rotation_euler = (-eye).to_track_quat("-Z","Y").to_euler()
+        axes = camera.rotation_euler.to_matrix()
+        def bounds(axis):
+            dots = [p.dot(axis) for p in points]
+            return min(dots), max(dots)
+        a, b = bounds(axes.col[0])
+        c, d = bounds(axes.col[1])
+        center = axes @ Vector(((a+b)/2,(c+d)/2,0))
+        target = Vector((0,0,1.35) if build is beam else (.22,0,1.04))
+        camera.location = center.lerp(target, t) + eye*23
+        camera_data.ortho_scale = max(1.045*max(b-a,(d-c)*720/440), 9.5*t)
+        scene.render.use_freestyle = False
+        scene.view_settings.view_transform = "AgX"
+        scene.view_settings.look = "AgX - Medium High Contrast"
+        scene.view_settings.exposure = -.6
+        layer.material_override = None
+        scene.cycles.samples = 14 if i<20 else 48
+        scene.render.filepath = str(dest / f"{build.__name__}-{i:02d}.webp")
+        bpy.ops.render.render(write_still=True)
+    scene.render.use_freestyle = True
+    layer.material_override = paper
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.look = "None"
+    scene.view_settings.exposure = 0
+    scene.cycles.samples = 4
+    scene.render.filepath = str(dest / f"{build.__name__}-line.webp")
+    bpy.ops.render.render(write_still=True)
+
+
 for build in [stage, beam]:
     build()
     layer.update()
     objects = [obj for obj in scene.objects if obj.type == "MESH"]
     points = [obj.matrix_world @ v.co for obj in objects for v in obj.data.vertices]
-    xs, ys = [p.dot(right) for p in points], [p.dot(up) for p in points]
-    center = right * ((min(xs)+max(xs))/2) + up * ((min(ys)+max(ys))/2)
-    camera.location = center + direction * 23
-    camera_data.ortho_scale = 1.045 * max(max(xs)-min(xs), (max(ys)-min(ys))*960/590)
-    for ink in (False, True):
-        scene.view_settings.view_transform = "Standard" if ink else "AgX"
-        scene.view_settings.look = "None" if ink else "AgX - Medium High Contrast"
-        scene.view_settings.exposure = 0 if ink else -.6
-        layer.material_override = paper if ink else None
-        scene.render.use_freestyle = ink
-        scene.cycles.samples = 4 if ink else 64
-        scene.render.filepath = str(out / (build.__name__ + ("-ink" if ink else "") + ".webp"))
-        bpy.ops.render.render(write_still=True)
+    if "orbit" in sys.argv:
+        orbit(build, points)
+    else:
+        xs, ys = [p.dot(right) for p in points], [p.dot(up) for p in points]
+        center = right * ((min(xs)+max(xs))/2) + up * ((min(ys)+max(ys))/2)
+        camera.location = center + direction * 23
+        camera_data.ortho_scale = 1.045 * max(max(xs)-min(xs), (max(ys)-min(ys))*960/590)
+        for ink in (False, True):
+            scene.view_settings.view_transform = "Standard" if ink else "AgX"
+            scene.view_settings.look = "None" if ink else "AgX - Medium High Contrast"
+            scene.view_settings.exposure = 0 if ink else -.6
+            layer.material_override = paper if ink else None
+            scene.render.use_freestyle = ink
+            scene.cycles.samples = 4 if ink else 64
+            scene.render.filepath = str(out / (build.__name__ + ("-ink" if ink else "") + ".webp"))
+            bpy.ops.render.render(write_still=True)
     for obj in objects:
         bpy.data.objects.remove(obj, do_unlink=True)
