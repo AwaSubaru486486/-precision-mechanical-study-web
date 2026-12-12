@@ -75,3 +75,26 @@ it("删除笔记和订正错题后，另一个旧标签页的保存不会恢复�
   expect(data.completed[key]).toBe(true);
   expect(data.answers["a/q"]).toBe("验算");
 });
+
+it("标签页获得写锁后仍读到旧副本时，迟到的存储事件可以找回被覆盖的笔记", () => {
+  const tab = Object.assign(new EventTarget(), {navigator:{}});
+  vi.stubGlobal("window", tab);
+  let raw: string | null=null;
+  vi.stubGlobal("localStorage", {getItem:()=>raw,setItem:(_:string,value:string)=>{raw=value;}});
+  const a = createProgressStore(), b = createProgressStore(), key="a/b";
+  const stop = a.subscribe(()=>{});
+  a.update({type:"notes",key,text:"甲稿",previous:""});
+  // The second renderer still sees the shared starting point until its storage event.
+  raw=null;
+  b.update({type:"notes",key,text:"乙稿",previous:""});
+  const notify = () => tab.dispatchEvent(Object.assign(new Event("storage"), {key:null}));
+  notify();
+  const saved = loadProgress();
+  expect([saved.notes?.[key], ...(saved.noteCopies?.[key] ?? [])].sort()).toEqual(["甲稿","乙稿"].sort());
+  b.update({type:"notes",key,text:"确认版",previous:saved.notes?.[key],resolved:saved.noteCopies?.[key]});
+  notify();
+  notify();
+  expect(loadProgress().notes?.[key]).toBe("确认版");
+  expect(loadProgress().noteCopies).toBeUndefined();
+  stop();
+});

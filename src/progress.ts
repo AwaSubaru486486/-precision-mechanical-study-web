@@ -9,7 +9,11 @@ export interface Progress {
 const storageKey =
   "precision-study/v1/" + import.meta.env.BASE_URL + "/" + import.meta.env.MODE;
 type Issue = "unavailable" | "damaged";
-type Snapshot = { progress: Progress; issue?: Issue; raw?: string };
+type Snapshot = {
+  progress: Progress; issue?: Issue; raw?: string;
+  revision?: number;
+  localNotes?: Extract<Change, {type:"notes"}>[];
+};
 const empty = (): Progress => ({last: "", completed: {}, answers: {}});
 
 function dictionary<T extends "boolean" | "string">(value: unknown, type: T) {
@@ -36,7 +40,7 @@ function readSnapshot(previous?: Snapshot): Snapshot {
   try {
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-      return { raw, progress: {
+      return { raw, revision:Number.isSafeInteger(parsed.revision) ? parsed.revision : 0, progress: {
         last: typeof parsed.last === "string" ? parsed.last : "",
         completed: dictionary(parsed.completed, "boolean"),
         answers: dictionary(parsed.answers, "string"),
@@ -55,11 +59,12 @@ export function loadProgress() {
   return readSnapshot().progress;
 }
 
-function persist(progress: Progress): Snapshot {
+function persist(progress: Progress, base?: Snapshot, edits: Change[] = []): Snapshot {
   try {
-    const raw = JSON.stringify(progress);
+    const revision = (base?.revision ?? 0) + 1;
+    const raw = JSON.stringify({...progress,revision});
     localStorage.setItem(storageKey, raw);
-    return { progress, raw };
+    return { progress, raw, revision, localNotes:edits.filter(e => e.type==="notes") };
   } catch {
     return { progress, issue: "unavailable" };
   }
@@ -128,14 +133,33 @@ export function createProgressStore() {
     const latest = readSnapshot();
     if (latest.issue) return publish({...current,issue:latest.issue});
     const progress = edits.reduce(apply,latest.progress);
-    publish(progress === latest.progress ? latest : persist(progress));
+    publish(progress === latest.progress ? latest : persist(progress,latest,edits));
   }
   function receive(event: StorageEvent) {
     if (pending.length) return;
     if ((event.key === storageKey || event.key === null) && !current.issue) {
-      const latest = readSnapshot();
+      const latest = readSnapshot(current);
+      if (latest === current) return;
+      // After Web Locks hands off, another renderer can still see the old
+      // localStorage value. Two distinct writes of the same revision are
+      // siblings. Reapply only this tab's note edits through the normal merge.
+      const lost = latest.revision && latest.revision === current.revision ? current.localNotes : undefined;
       publish(latest.issue ? { ...current, issue: latest.issue } : latest);
+      lost?.forEach(update);
     }
+  }
+  function update(change: Change) {
+    if (!current.issue && typeof window !== "undefined" && window.navigator.locks) {
+      pending.push(change);
+      publish({progress:apply(current.progress,change)});
+      if (pending.length === 1) void window.navigator.locks.request(storageKey,flush).catch(flush);
+      return;
+    }
+    const latest = current.issue ? current : readSnapshot(current);
+    const base = latest.issue ? current.progress : latest.progress;
+    const progress = apply(base, change);
+    if (latest.issue) publish({ progress, issue: latest.issue });
+    else publish(progress === base ? latest : persist(progress,latest,[change]));
   }
   return {
     getSnapshot: () => current,
@@ -153,18 +177,6 @@ export function createProgressStore() {
         }
       };
     },
-    update(change: Change) {
-      if (!current.issue && typeof window !== "undefined" && window.navigator.locks) {
-        pending.push(change);
-        publish({progress:apply(current.progress,change)});
-        if (pending.length === 1) void window.navigator.locks.request(storageKey,flush).catch(flush);
-        return;
-      }
-      const latest = current.issue ? current : readSnapshot(current);
-      const base = latest.issue ? current.progress : latest.progress;
-      const progress = apply(base, change);
-      if (latest.issue) publish({ progress, issue: latest.issue });
-      else publish(progress === base ? latest : persist(progress));
-    },
+    update,
   };
 }
