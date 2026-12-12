@@ -354,3 +354,49 @@ test("目录使用宋体小节标题，悬停时文字滑动而行宽和点击�
   await link.click();
   await expect(page).toHaveURL(/#lab\/introduction$/);
 });
+
+test("明暗主题先跟随系统，手动选择保持到刷新后，切换不重置实验", async ({page}) => {
+  await page.emulateMedia({ colorScheme:"dark", reducedMotion:"reduce" });
+  await page.goto("./#read/introduction/purpose");
+  const root = page.locator("html");
+  const toggle = page.getByRole("button", {name:"深色模式"});
+  await expect(toggle).toHaveAttribute("aria-pressed","true");
+  await expect(root).toHaveCSS("color-scheme","dark");
+  await page.emulateMedia({ colorScheme:"light" });
+  await expect(toggle).toHaveAttribute("aria-pressed","false");
+  const dial = page.getByRole("slider", {name:"转动手轮"});
+  await dial.press("End");
+  const value = await dial.inputValue();
+  await toggle.press("Enter");
+  await expect(root).toHaveAttribute("data-theme","dark");
+  await expect(root).not.toHaveAttribute("data-theme-transition",/.+/);
+  await expect(dial).toHaveValue(value);
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("link",{name:"习题册",exact:true}).first().click();
+  await expect(page.locator(".problem-preview img").first()).toHaveCSS("mix-blend-mode","screen");
+  await toggle.click();
+  await page.emulateMedia({ colorScheme:"dark" });
+  await expect(root).toHaveAttribute("data-theme","light");
+  await expect(page.locator(".problem-preview img").first()).toHaveCSS("mix-blend-mode","multiply");
+});
+
+test("快速切换主题后恢复页面转场，禁用存储仍可切换", async ({page}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {get() { throw new DOMException("Blocked", "SecurityError"); }});
+  });
+  await page.emulateMedia({ colorScheme:"light", reducedMotion:"no-preference" });
+  await page.goto("./#library");
+  const root = page.locator("html");
+  const toggle = page.getByRole("button",{name:"深色模式"});
+  await toggle.click();
+  await expect(root).toHaveAttribute("data-theme","dark");
+  await toggle.evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
+  await expect(root).not.toHaveAttribute("data-theme-transition",/.+/);
+  await expect(toggle).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("link",{name:"考前速览",exact:true}).click();
+  await expect(page.locator(".chapter-picker")).toBeVisible();
+  await expect(root).toHaveAttribute("data-theme","dark");
+  await toggle.click();
+  await expect(root).toHaveAttribute("data-theme","light");
+});

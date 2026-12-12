@@ -57,7 +57,7 @@ export function Moment() {
     <svg ref={svg} viewBox="0 0 560 278" role="img" aria-label={"力 "+force+" 牛，力臂 "+cm+" 厘米，关于 O 的力矩为 "+moment/10+" 牛米"}>
       <path d="M82 33V249M82 175H488" stroke="currentColor" strokeDasharray="9 5 2 5"/>
       <rect x="60" y="164" width="435" height="26" rx="3" fill="var(--board)"/>
-      {Array.from({length:51},(_,i)=><path key={i} d={'M'+(82+8*i)+' 190v-'+(i%5?6:15)} stroke="white"/>)}
+      {Array.from({length:51},(_,i)=><path key={i} d={'M'+(82+8*i)+' 190v-'+(i%5?6:15)} stroke="var(--on-solid, white)"/>)}
       <circle cx="82" cy="177" r="12" stroke="var(--ink)" strokeWidth="3" fill="var(--paper)"/>
       <text x="51" y="219" style={{font:"italic 25px var(--serif)"}}>O</text>
       <g className="rotor" opacity={moment===0?0:1}>
@@ -78,8 +78,8 @@ export function Moment() {
           <circle cy={y} r="33" fill="transparent"/>
         </g>
         <g {...drag("d")} className="moment-handle">
-          <circle cy="177" r="14" fill="var(--vermilion)" stroke="#fff" strokeWidth="3"/>
-          <path d="M-3 172v10M3 172v10" stroke="white" strokeWidth="2"/>
+          <circle cy="177" r="14" fill="var(--vermilion)" stroke="var(--on-solid, #fff)" strokeWidth="3"/>
+          <path d="M-3 172v10M3 172v10" stroke="var(--on-solid, white)" strokeWidth="2"/>
           <rect x="-34" y="157" width="68" height="60" fill="transparent"/>
         </g>
       </g>

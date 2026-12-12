@@ -73,4 +73,4 @@ npm run build &&
 USE_BUILT_COURSE=1 npm run test:browser
 ```
 
-每项独立改动验证后单独提交，推送到对应工作分支。**只有站点所有者明确确认发布时才合入 `main`。** GitHub Actions 在主线检查通过后，将浏览器刚验证过的同一份 `dist/` 发布到 GitHub Pages。部署后还要验证公开网址、学习记录、关键资源和中国大陆网络访问，详见[上线操作手册](docs/verification-release.md)。
+每项独立改动验证后单独提交，推送到对应工作分支。**本站默认在任务验证通过后直接合入 `main` 并上线。** 若站点所有者要求仅预览或暂缓上线，则按该次要求执行。 GitHub Actions 在主线检查通过后，将浏览器刚验证过的同一份 `dist/` 发布到 GitHub Pages。部署后还要验证公开网址、学习记录、关键资源和中国大陆网络访问，详见[上线操作手册](docs/verification-release.md)。

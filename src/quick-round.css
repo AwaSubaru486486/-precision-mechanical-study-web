@@ -15,12 +15,12 @@
   --gutter:clamp(18px,4vw,42px);
   width:min(91vw,620px); max-height:90dvh; padding:0; border:none; overscroll-behavior:contain;
   background:var(--paper); color:var(--ink); border-radius:5px;
-  box-shadow:0 4px 0 -1px #b9bfce,0 10px 0 -3px #fffdf6,0 45px 110px #10163450;
+  box-shadow:0 4px 0 -1px var(--subtle-line, #b9bfce),0 10px 0 -3px var(--underlay, #fffdf6),0 45px 110px #10163450;
 }
 .quick-round::backdrop { backdrop-filter:blur(8px); background:#091e5c87; }
 .quick-round header {
   position:sticky; top:0; z-index:1;
-  background:var(--board); color:white; padding:9px var(--gutter); justify-content:space-between;
+  background:var(--band, var(--board)); color:white; padding:9px var(--gutter); justify-content:space-between;
   font-size:14px; font-weight:500; letter-spacing:.04em;
 }
 .quick-round header button {
@@ -29,7 +29,7 @@
 .quick-round header button:hover { background:#fff2; }
 .quick-round header button:focus-visible { outline-color:white; }
 .round-meter { display:flex; gap:4px; margin:24px var(--gutter) 0; }
-.round-meter i { flex:1; background:#d8dee8; height:4px; }
+.round-meter i { flex:1; background:var(--subtle-line, #d8dee8); height:4px; }
 .round-meter [data-status=active] { background:var(--board); }
 .round-meter [data-status=correct] { background:#368368; }
 .round-meter [data-status=wrong] { background:var(--vermilion); }
@@ -51,8 +51,8 @@
   min-height:44px; border:1px solid var(--line); padding:0 17px; border-radius:40px;
   color:var(--ink); background:none; font-size:14px; justify-content:center;
 }
-.round-actions button:last-child { background:var(--board); color:white; border-color:var(--board); }
-.round-actions button:hover { background:var(--ink); color:white; }
+.round-actions button:last-child { background:var(--board); color:var(--on-solid, white); border-color:var(--board); }
+.round-actions button:hover { background:var(--ink); color:var(--on-solid, white); }
 .folio-desk .quick-round a { color:var(--board); padding:8px 0; }
 .folio-desk .quick-round a:hover { color:var(--ink); }
 .round-end em { color:var(--board); font:italic 2.8em/1 var(--serif); vertical-align:middle; }

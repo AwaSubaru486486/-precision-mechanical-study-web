@@ -29,11 +29,11 @@
 .force-controls label span { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px; font-size:14px; }
 .force-controls b { margin-left:auto; min-width:10ch; text-align:right; color:#ffbf91; font:clamp(14px,4.5cqw,17px) var(--mono); }
 .force-controls input { display: block; width: 100%; margin: 0; height: 44px; accent-color: #ffae76; }
-.force-result, .force-bench .force-note { background: #e8edf2; color: #20334c; padding: 14px clamp(12px, 3%, 24px); }
+.force-result, .force-bench .force-note { background: var(--panel, #e8edf2); color: var(--option-ink, #20334c); padding: 14px clamp(12px, 3%, 24px); }
 .force-bench .force-note, .force-result p { font-size: 14px; margin: 0; }
 .force-result dl { margin: 0 0 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .force-result dt { font-size: 13px; }
-.force-result dd { margin:4px 0 0; color:#194e67; width:min(9ch, 100%); text-align:right; font:500 clamp(13px,4.6cqw,28px)/1.2 var(--mono); overflow-wrap:anywhere; }
+.force-result dd { margin:4px 0 0; color:var(--formula, #194e67); width:min(9ch, 100%); text-align:right; font:500 clamp(13px,4.6cqw,28px)/1.2 var(--mono); overflow-wrap:anywhere; }
 @media (prefers-reduced-motion: no-preference) {
   .force-layer { animation: force-reveal 160ms cubic-bezier(.23,1,.32,1); }
   @keyframes force-reveal { from { opacity: 0; } to { opacity: 1; } }

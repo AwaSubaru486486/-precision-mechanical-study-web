@@ -4,9 +4,9 @@
   display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 14px; font-size:14px;
 }
 .ink-tools button:last-child { margin-left:auto; }
-.drawing-dialog .ink-tools button[aria-pressed=true] { background:var(--ink); color:white; }
+.drawing-dialog .ink-tools button[aria-pressed=true] { background:var(--ink); color:var(--on-solid, white); }
 .drawing-dialog .ink-tools button:disabled { opacity:.4; cursor:default; }
-.drawing-dialog .ink-tools button:hover:not([aria-pressed=true],:disabled) { background:#e6ecff; }
+.drawing-dialog .ink-tools button:hover:not([aria-pressed=true],:disabled) { background:var(--tint, #e6ecff); }
 .drawing-dialog .ink-paper {
   position:relative; width:fit-content; max-width:100%; margin:auto; user-select:none; -webkit-user-select:none;
 }

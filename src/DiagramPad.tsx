@@ -147,11 +147,11 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
       <svg ref={surface} aria-hidden="true" data-visible={visible || undefined} data-pan={zoom && (pan || !visible) || undefined}
         onPointerDown={start} onPointerMove={trace} onPointerUp={trace} onLostPointerCapture={release} onPointerCancel={release}>
         <defs><marker id={arrow} markerWidth="6" markerHeight="6" orient="auto" refX="5.8" refY="3">
-          <path d="M0 0L6 3L0 6L1.5 3Z" fill="#df4012"/>
+          <path d="M0 0L6 3L0 6L1.5 3Z" fill="var(--force-ink, #df4012)"/>
         </marker></defs>
         {visible && (draft ? [...marks,draft] : marks).map(({tool,points},i)=>
           <polyline key={i} points={points.map(([x,y])=>[x*size.w,y*size.h].join(",")).join(" ")}
-            stroke={tool==="arrow"?"#df4012":"#1643ef"} fill="none" strokeLinecap="round" strokeLinejoin="round"
+            stroke={tool==="arrow"?"var(--force-ink, #df4012)":"var(--note-ink, #1643ef)"} fill="none" strokeLinecap="round" strokeLinejoin="round"
             strokeWidth={tool==="arrow"?3:2.5} markerEnd={tool==="arrow"?'url(#'+arrow+')':undefined}/>
         )}
       </svg>

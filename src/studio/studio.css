@@ -19,7 +19,7 @@ body:has(.studio) :is(.mast,footer,.scroll-edges) { display:none; }
 .step-narrative p { font-size:clamp(16px,1.32vw,20px); margin-top:14px; max-width:24em; text-wrap:pretty; }
 .studio-object { position:relative; min-width:0; }
 .studio-glyph {
-  position:absolute; inset:0; display:grid; place-items:center; color:#e7e5de;
+  position:absolute; inset:0; display:grid; place-items:center; color:var(--folio-under, #e7e5de);
   font:italic min(47vw,64vh)/.7 "Newsreader",Georgia,serif; pointer-events:none;
 }
 .projection { aspect-ratio:720/440; width:min(100%,83svh); position:relative; margin:auto; }
@@ -31,7 +31,7 @@ body:has(.studio) :is(.mast,footer,.scroll-edges) { display:none; }
 .studio-keys { gap:6px; padding-top:8px; }
 .studio-keys span { font-size:14px; gap:4px; min-width:96px; margin-inline:5px; }
 .studio-page button { border:0; background:none; min-width:44px; min-height:44px; justify-content:center; }
-.studio-page .studio-play { background:var(--ink); border-radius:50%; color:white; }
+.studio-page .studio-play { background:var(--ink); border-radius:50%; color:var(--on-solid, white); }
 .studio-page button:disabled { opacity:.28; cursor:default; }
 .studio-steps { flex:1; justify-content:space-between; }
 .studio-steps button { position:relative; text-align:left; color:var(--mute); font:13px var(--mono); padding:18px 0 0; }

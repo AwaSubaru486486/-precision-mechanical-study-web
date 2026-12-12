@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software">
+<html lang="zh-CN" data-type="software" data-theme-key="precision-theme:%BASE_URL%">
   <head>
     <link rel="icon" type="image/svg+xml" href="/src/wheel.svg" />
     <link rel="license" href="/src/fonts/noto-sc-OFL.txt" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#113fdd" />
+    <script>
+      // Select the first paint before the application or its styles load.
+      (() => {
+        const root = document.documentElement;
+        let saved;
+        try { saved = localStorage.getItem(root.dataset.themeKey); } catch {}
+        const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        root.dataset.theme = dark ? "dark" : "light";
+        if (dark) document.querySelector('meta[name="theme-color"]').content = "#101621";
+      })();
+    </script>
+    <style>
+      html { color-scheme: light; background: #f7f6f2; }
+      html[data-theme="dark"] { color-scheme: dark; background: #14171d; }
+    </style>
     <meta
       name="description"
       content="拆开两级行星减速器，观察传动与受力，按教材章节学习《精密机械设计》并练习课后题。"
