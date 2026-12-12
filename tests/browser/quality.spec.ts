@@ -95,7 +95,15 @@ test("全书习题册只下载靠近视窗的章节，预览失败后能就地�
   });
   await page.goto("./#exercises");
   const first = page.locator(".sheet").first();
-  await first.getByRole("button", {name:"重新读取"}).click();
+  await expect(first.getByRole("alert")).toHaveCount(1);
+  await expect(first.locator(".entry").first()).toContainText("习题 1-1");
+  await expect(first.locator(".entry").first().getByText("平面一般力系的简化",{exact:true})).toHaveCount(1);
+  await page.getByRole("button",{name:/待作答/}).click();
+  await page.getByRole("button",{name:"展开题干"}).click();
+  await first.getByRole("button", {name:"重新读取"}).press("Enter");
+  await expect(first.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("button",{name:/待作答/})).toHaveAttribute("aria-pressed","true");
+  await expect(first.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
   await expect(first.locator("img").first()).toBeAttached();
   expect(downloads).toEqual(["part-0", "part-0"]);
   const last = page.locator(".sheet").last();

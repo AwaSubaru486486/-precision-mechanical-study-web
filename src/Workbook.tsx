@@ -32,7 +32,9 @@ function Sheet({ chapter, filter, progress, expanded }: { chapter: ChapterSummar
   if (!shown) return null;
   return <section className="sheet" ref={sheet}>
     <h2>{chapterLabel(chapter,true)}</h2>
-    {data.error && <p role="alert">本章题目预览读取失败。<button onClick={data.retry}>重新读取</button></p>}
+    {data.error && <p className="sheet-error" role="alert">
+      本章题目暂未加载。<button type="button" onClick={data.retry}>重新读取</button>
+    </p>}
     <div className="sheet-grid" data-expanded={expanded || undefined} key={String(expanded)}>
       {exercises.map(q => {
         const full = questions.get(q.id);
@@ -43,12 +45,14 @@ function Sheet({ chapter, filter, progress, expanded }: { chapter: ChapterSummar
         const topic = topics.get(q.sectionId);
         return <a key={q.id} className="entry" href={"#"+exercisePath(chapter.id,q.id)}>
           <div><strong>习题 {q.number}</strong><small>{done && <Check size={14}/>}{done ? "已有记录" : "待作答"}</small></div>
-          <div className="problem-preview">
+          <div className="problem-preview" aria-busy={!full && !data.error}>
             {expanded && figure && text && <p><InlineMath text={text.text}/></p>}
             {figure ? <img src={assetUrl(figure.asset)} loading="lazy" alt={figure.alt}/> :
-              <p><InlineMath text={text?.text ?? topic ?? ""}/></p>}
+              text ? <p><InlineMath text={text.text}/></p> :
+              full ? <p>请对照教材作答</p> :
+              data.error ? <p>{topic}</p> : null}
           </div>
-          <div>{topic}<ArrowUpRight size={20}/></div>
+          <div>{data.error ? "打开习题" : topic}<ArrowUpRight size={20}/></div>
         </a>;
       })}
     </div>
