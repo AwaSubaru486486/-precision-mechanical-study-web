@@ -1,0 +1,37 @@
+::highlight(study-mark) { background-color:#ffdc809c; }
+:root[data-theme="dark"] ::highlight(study-mark) { background-color:#895f23a8; }
+.selection-tools,.selection-message {
+  position:fixed; z-index:30; background:var(--panel,#fff); border:1px solid var(--line);
+  border-radius:9px; padding:3px; box-shadow:var(--lift-shadow); color:var(--ink); font-size:14px;
+  max-width:calc(100vw - 16px); max-height:calc(100dvh - 16px); overflow:auto;
+}
+.selection-tools > div,.reading-marks > div { display:flex; align-items:center; }
+.selection-tools button,.reading-marks button {
+  background:none; color:inherit; border:0; padding:0 11px; border-radius:6px;
+  display:inline-flex; align-items:center; gap:6px; min-height:38px;
+}
+.selection-tools button:is(:hover,:focus-visible),.reading-marks button:is(:hover,:focus-visible) {
+  color:var(--board); background:var(--tint);
+}
+.selection-tools form { width:min(316px,calc(100vw - 30px)); padding:10px; text-align:right; }
+.selection-tools blockquote {
+  margin:0 0 12px; border-left:2px solid var(--board); padding-inline:10px;
+  text-align:left; max-height:4.8em; line-height:1.6; color:var(--mute); overflow:auto; overflow-wrap:anywhere;
+}
+.selection-tools textarea {
+  width:100%; display:block; min-height:5em; margin:0 0 6px; resize:vertical;
+  font-size:16px; padding:8px; background:var(--paper); color:inherit; border:1px solid var(--line); border-radius:5px;
+}
+.selection-tools button[type=submit],.reading-marks summary { color:var(--board); }
+.reading-marks { margin:25px 0; }
+.reading-marks > div { border-top:1px solid var(--line); justify-content:space-between; padding-block:6px; }
+.reading-marks button { text-align:left; font-size:15px; line-height:1.8; overflow-wrap:anywhere; }
+.reading-marks button:last-child { color:var(--mute); flex:none; }
+.selection-message { bottom:12vh; left:50%; transform:translateX(-50%); padding:8px 16px; pointer-events:none; }
+@media(pointer:coarse) {
+  .selection-tools button,.reading-marks button { min-height:44px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .selection-tools { animation:selection-in .14s ease-out; }
+  @keyframes selection-in { from { opacity:0; transform:translateY(3px); } }
+}

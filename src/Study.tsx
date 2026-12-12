@@ -4,6 +4,7 @@ import { Blocks } from "./Blocks";
 import { exercisePath, readingPath, type Lesson } from "./courseIndex";
 import { planFor } from "./studio/plans";
 import { Principle, experimentFor } from "./Principle";
+import { ReadingSelection } from "./ReadingSelection";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
@@ -61,7 +62,7 @@ function LessonNotes({noteKey,progress,update}: {noteKey:string; progress:Progre
   return <details className="lesson-notes">
     <summary>{saved.trim() || copies ? "我的笔记" : "写一条笔记"}{copies && " · 有其他版本"}</summary>
     <textarea aria-label="小节笔记" placeholder="记下这节最容易忘的一点"
-      value={draft ?? saved} onFocus={()=>setDraft(saved)}
+      value={draft ?? saved} onFocus={()=>{previous.current=saved;setDraft(saved);}}
       onBlur={()=>setDraft(undefined)} onChange={e=>edit(e.target.value)}/>
     {copies && <div className="note-copies">
       <p role="status">另一标签页也编辑了这条笔记。选择后只保留选中的版本。</p>
@@ -90,6 +91,7 @@ export function Study({
   update: UpdateProgress;
 }) {
   const { saved } = useRoundSession();
+  const pages = useRef<HTMLDivElement>(null);
   const [guide, setGuide] = useState<GuideState>();
   const [focus, setFocus] = useState(false);
   const question = exercise
@@ -206,7 +208,7 @@ export function Study({
         ) : (
           <div className="reading-desk">
             <ReadingMap focus={focus} toggle={() => setFocus(value => !value)}/>
-            <div className="lesson-pages">
+            <div className="lesson-pages" ref={pages}>
             <Blocks items={section.blocks} afterFirstEquation={experiment?.afterFirstEquation} />
             {section.learning && (
               <>
@@ -218,6 +220,7 @@ export function Study({
                 {marked && <p className="flagged">已记入本机错题，答对后自动移出。</p>}
               </>
             )}
+            <ReadingSelection key={key} pages={pages} noteKey={key} progress={progress} update={update}/>
             <LessonNotes noteKey={key} progress={progress} update={update}/>
             {questions.length > 0 && (
               <div className="related">

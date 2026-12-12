@@ -98,3 +98,13 @@ it("标签页获得写锁后仍读到旧副本时，迟到的存储事件可以�
   expect(loadProgress().noteCopies).toBeUndefined();
   stop();
 });
+
+it("摘录标记可独立恢复和删除，损坏的标记不影响已有笔记",()=>{
+  let raw=JSON.stringify({...old,notes:{"a/b":"验算"},highlights:{bad:"x",one:true}});
+  vi.stubGlobal("localStorage",{getItem:()=>raw,setItem:(_:string,v:string)=>{raw=v;}});
+  const a=createProgressStore(),b=createProgressStore();
+  a.update({type:"highlights",key:"two",checked:true});
+  b.update({type:"highlights",key:"one",checked:false});
+  expect(loadProgress()).toMatchObject({...old,notes:{"a/b":"验算"},highlights:{two:true}});
+  expect(loadProgress().highlights).toEqual({two:true});
+});

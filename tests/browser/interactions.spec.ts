@@ -105,3 +105,50 @@ test("搜索显示真实段落，方向键切换预览，回车打开所选段�
   await input.press("Enter");
   await expect(page.locator(".lesson-heading").nth(1)).toBeFocused();
 });
+
+test("选字可复制、追加到已有笔记，标记跨刷新保留并能撤销",async({page,isMobile})=>{
+  await page.goto("./#read/statics/rigid-body");
+  const open=page.locator(".lesson-notes summary");
+  const notes=page.getByRole("textbox",{name:"小节笔记"});
+  await open.click();
+  await notes.fill("旧笔记");
+  await open.click();
+  const tools=page.locator(".selection-tools");
+  const select=async()=>{
+    const p=page.locator(".lesson-pages > p").first();
+    await p.evaluate(el=>{
+      el.scrollIntoView({block:"center",behavior:"instant"});
+      const sel=window.getSelection()!;
+      sel.setBaseAndExtent(el.firstChild!,0,el.firstChild!,7);
+    });
+    await expect(tools).toBeInViewport();
+  };
+  await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{
+    writeText:async (text:string)=>{document.body.dataset.copied=text;},
+  }}));
+  await select();
+  await tools.getByText("复制").click();
+  await expect(page.locator("body")).toHaveAttribute("data-copied","机械零件受力时");
+  await select();
+  if(isMobile) await tools.getByText("记笔记").tap();
+  else {
+    await page.keyboard.press("Tab");
+    await expect(tools.getByText("记笔记")).toBeFocused();
+    await page.keyboard.press("Enter");
+  }
+  await page.getByRole("textbox",{name:"摘录笔记"}).fill("先检查假设");
+  await tools.getByText("保存到笔记").click();
+  await select();
+  await tools.getByText("标记").click();
+  await expect(page.locator(".reading-marks summary")).toContainText("1");
+  await page.reload();
+  await page.locator(".reading-marks summary").click();
+  await expect.poll(()=>page.evaluate(()=>String(Array.from(CSS.highlights.get("study-mark")!)[0]))).toBe("机械零件受力时");
+  await open.click();
+  await expect(notes).toHaveValue("旧笔记\n「机械零件受力时」\n先检查假设");
+  await notes.selectText();
+  await expect(tools).toHaveCount(0);
+  await page.getByRole("button",{name:"删除标记"}).click();
+  await expect(page.locator(".reading-marks")).toHaveCount(0);
+  await expect(notes).toHaveValue(/先检查假设/);
+});

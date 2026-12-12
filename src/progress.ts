@@ -3,6 +3,7 @@ export interface Progress {
   completed: Record<string, boolean>;
   answers: Record<string, string>;
   mistakes?: Record<string, boolean>;
+  highlights?: Record<string, boolean>;
   notes?: Record<string, string>;
   noteCopies?: Record<string, string[]>;
 }
@@ -46,6 +47,7 @@ function readSnapshot(previous?: Snapshot): Snapshot {
         answers: dictionary(parsed.answers, "string"),
         mistakes: dictionary(parsed.mistakes, "boolean"),
         notes: dictionary(parsed.notes, "string"),
+        ...(parsed.highlights ? {highlights:dictionary(parsed.highlights, "boolean")} : {}),
         ...copies(parsed.noteCopies),
       } };
     }
@@ -78,7 +80,7 @@ type Change =
   | { type: "visit"; path: string }
   | { type: "notes"; key: string; text: string; previous?: string; resolved?: string[] }
   | { type: "answers"; key: string; text: string }
-  | { type: "completed" | "mistakes"; key: string; checked: boolean };
+  | { type: "completed" | "mistakes" | "highlights"; key: string; checked: boolean };
 export type UpdateProgress = (change: Change) => void;
 
 function apply(progress: Progress, change: Change): Progress {
