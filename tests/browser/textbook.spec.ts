@@ -813,3 +813,26 @@ test("验证后交换简支梁定格，区分预测位置与当前验算位置",
   await expect(forecast).toContainText("随图验算 · 距 A 2.0 m");
   await expect(forecast).toContainText("120 × 2.0 ÷ 6 = 40 N");
 });
+
+test("目录缺项和缓存串章可重试，错误页面不会成为继续学习的位置", async ({page}) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("**/catalog.json", route => route.fulfill({json:{version:1, chapters:[{}]}}), { times:1 });
+  await page.goto("./");
+  await expect(page.locator("main h1")).toHaveText("课程文件读取失败");
+  await page.getByRole("button", {name:"重新读取"}).click();
+  await page.getByRole("link",{name:"开始研读"}).click();
+  await expect(page.locator(".reading h1")).toHaveText("精密机械设计课程的地位和作用");
+  await page.route("**/chapters/statics.json", async route => {
+    const json = await (await route.fetch()).json();
+    await route.fulfill({json:{...json, id:"another-chapter"}});
+  }, { times:1 });
+  await page.getByRole("link", {name:"章节目录",exact:true}).click();
+  await page.locator('a[href="#read/statics/rigid-body"]').click();
+  await expect(page.locator("main h1")).toHaveText("课程文件读取失败");
+  await page.getByRole("link", {name:"学习总览"}).click();
+  await expect(page.getByRole("link", {name:"继续学习"})).toHaveAttribute("href","#read/introduction/purpose");
+  await page.locator('a[href="#read/statics/rigid-body"]').click();
+  await expect(page.locator(".reading h1")).toHaveText("刚体的概念");
+  expect(errors).toEqual([]);
+});

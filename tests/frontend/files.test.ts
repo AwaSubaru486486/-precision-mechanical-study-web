@@ -41,3 +41,20 @@ it("所有读者离开后停止传输，再次进入可以重试", async () => {
   await expect(first).rejects.toMatchObject({ name: "AbortError" });
   await expect(second).resolves.toMatchObject({ id: "test" });
 });
+
+it("相同章号下的旧小节清单和错误题号不能混入缓存", async () => {
+  const entry = { ...summary, questions: [{id:"q1",number:"1-1",sectionId:"first"}] };
+  const payload = {
+    ...chapter, questions: [{...entry.questions[0], publication:"reference-only",
+      hints:[{type:"text",text:"提示"}], solution:[{type:"text",text:"解答"}]}],
+  };
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(Response.json({...payload, sections:[]}))
+    .mockResolvedValueOnce(Response.json({...payload, questions:[{...payload.questions[0],number:"1-3"}]}))
+    .mockResolvedValueOnce(Response.json(payload));
+  vi.stubGlobal("fetch", fetch);
+  const signal = new AbortController().signal;
+  await expect(readChapter(entry, signal)).rejects.toThrow("章节与课程目录不一致");
+  await expect(readChapter(entry, signal)).rejects.toThrow("章节与课程目录不一致");
+  await expect(readChapter(entry, signal)).resolves.toMatchObject(payload);
+});
