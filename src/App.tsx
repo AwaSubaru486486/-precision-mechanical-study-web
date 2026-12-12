@@ -1,13 +1,12 @@
+import { Navigation } from "./Navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Compass,
   LibraryBig,
   NotebookPen,
   Check,
-  HardDrive,
 } from "lucide-react";
 import {
   chapterLabel,
@@ -43,39 +42,7 @@ function useFile<T extends CourseCatalog | ChapterData>(path?: string) {
   return result?.file === path ? result : undefined;
 }
 const sample = import.meta.env.MODE === "sample";
-function Header({ page }: { page: string }) {
-  return (
-    <header className="mast">
-      <div className="wrap mast-inner">
-        <a className="brand" href="#home">
-          <Compass size={26} />
-          机械研习室
-        </a>
-        <nav aria-label="主导航">
-          {(
-            [
-              ["home", "学习总览"],
-              ["library", "章节目录"],
-              ["exercises", "习题册"],
-            ] as const
-          ).map(([link, title]) => (
-            <a
-              key={link}
-              aria-current={page === link ? "page" : undefined}
-              href={"#" + link}
-            >
-              {title}
-            </a>
-          ))}
-        </nav>
-        <span className="device">
-          <HardDrive size={15} />
-          本机学习
-        </span>
-      </div>
-    </header>
-  );
-}
+
 function App() {
   const catalogState = useFile<CourseCatalog>("catalog.json");
   const catalog = catalogState?.value;
@@ -304,7 +271,7 @@ function App() {
       >
         跳到正文
       </a>
-      <Header
+      <Navigation chapters={chapters} progress={progress}
         page={
           (page === "read" || reviewPage) ? "library" : page === "exercise" ? "exercises" : page
         }
