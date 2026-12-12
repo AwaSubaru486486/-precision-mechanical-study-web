@@ -226,6 +226,9 @@
   .check-options button:active { transform: translateY(1px); }
 }
 
+.review-jump, .review-jump a { display:flex; align-items:center; gap:8px; }
+.review-jump { justify-content:space-between; }
+.review-jump a:last-child { font-size:14px; color:var(--board); min-height:44px; }
 .chapter-review { max-width:1080px; padding-block:28px 64px; }
 .review-head { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:6%; align-items:center; margin:20px 0 44px; border-block:1px solid var(--ink); padding:30px 0; }
 .review-head > div:only-child { grid-column:1/-1; }

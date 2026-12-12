@@ -42,7 +42,6 @@ body:has(.studio) :is(.mast,footer,.scroll-edges) { display:none; }
 .studio-steps button[aria-current]::before { border:0; background:var(--vermilion); height:12px; width:12px; top:-7px; border-radius:50%; }
 @media(hover:hover) and (pointer:fine) { .studio-page .studio-play:hover { background:var(--board); } }
 @media(prefers-reduced-motion:no-preference) { .step-narrative { animation:register .28s var(--ease); }
-  @keyframes register { from { opacity:.5; transform:translateY(5px); } }
 }
 @media(max-width:1120px) { .studio-steps button span { display:none; } }
 @media(max-width:800px) and (orientation:portrait), (max-width:630px) {
@@ -79,9 +78,6 @@ body:has(.studio) :is(.mast,footer,.scroll-edges) { display:none; }
   :root:has(.studio)::view-transition-new(root) { animation:studio-fade .34s ease-out; }
   @keyframes studio-fade { from { opacity:0; } }
 }
-.principle-page { min-width:0; }
-.play-lesson { color:var(--board); display:flex; align-items:center; gap:8px; width:fit-content; min-height:44px; margin-top:4px; font-size:14px; }
-.play-lesson:hover { text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:630px) and (orientation:landscape) {
   .studio-content { grid-template-rows:1fr; }
   .studio-text { display:block; }

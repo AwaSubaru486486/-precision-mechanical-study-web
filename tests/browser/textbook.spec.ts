@@ -858,3 +858,12 @@ test("新章有很多小节但没有配套实验时，长目录不撑宽页面�
   await expect(page.locator(".reading h1")).toHaveText("测试小节 24");
   await expect(page.getByRole("link",{name:/下一节/})).toHaveCount(0);
 });
+
+test("直接访问复习或正文网址时，导航与演示入口无需先访问其他页面", async ({page}) => {
+  await page.goto("./#review/statics");
+  await expect(page.locator(".review-jump")).toHaveCSS("justify-content", "space-between");
+  await page.goto("./#read/statics/equilibrium");
+  const demo = page.locator(".reading").getByRole("link", { name:/简支梁演示/ });
+  await expect(demo).toHaveCSS("display", "flex");
+  expect((await demo.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});

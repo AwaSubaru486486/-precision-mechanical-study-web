@@ -1,9 +1,8 @@
-.review-jump, .review-jump a, .cram > header, .cram > header label, .cram aside a, .folio-column nav,
+.cram > header, .cram > header label, .cram aside a, .folio-column nav,
 .cram-focus > a, .personal > a, .cram .review-method a, .cram details a {
   display:flex; align-items:center; gap:8px;
 }
-.review-jump, .cram > header, .personal > a { justify-content:space-between; }
-.review-jump a:last-child { font-size:14px; color:var(--board); }
+.cram > header, .personal > a { justify-content:space-between; }
 .cram { padding:clamp(26px,4vw,64px) 0 80px; }
 .cram > header { margin-bottom:clamp(26px,3.4vw,56px); align-items:end; }
 .cram > header h1 { margin:0; font:870 clamp(42px,6.5vw,110px)/1.1 var(--display); letter-spacing:-.045em; }

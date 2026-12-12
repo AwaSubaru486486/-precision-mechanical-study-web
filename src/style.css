@@ -545,6 +545,7 @@ body:has(.cover-mast) .scroll-edges::after { opacity: .10; }
   @keyframes page-note { from { opacity:0; transform:translateY(12px); } }
   .lesson-check .check-feedback { animation:reveal-detail .26s var(--ease); }
   .check-options .correct svg { animation:stamp .34s var(--ease); }
+  @keyframes register { from { opacity:.5; transform:translateY(5px); } }
   @keyframes reveal-detail { from { opacity:0; transform:translateY(-10px); } }
   .sheet-grid .entry { animation:reveal-detail .27s var(--ease); }
   .focus-switch:active { transform:scale(.94); }
