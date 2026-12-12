@@ -56,14 +56,30 @@ async function prepare(film: ImageBitmap, depth?: ImageBitmap) {
 
 function createRenderer(width: number, z: Uint8Array, scales: Uint32Array[], shift: number) {
   const projection = createProjection();
-  let buffer = new Uint16Array(0);
+  // A rigid translation never changes a part's silhouette in the atlas.
+  // Cache its occupied columns per row so the inner loop skips empty margins.
+  const bounds = projection(0).poses.map(({rect: [sx, sy, sw, sh]}) => {
+    const rows = new Uint16Array(2*sh);
+    for (let y=0; y<sh; y++) {
+      const row = ((sy+y) >> shift)*width;
+      let begin = 0, end = sw;
+      while (begin < end && !z[row + ((sx+begin) >> shift)]) begin++;
+      while (end > begin && !z[row + ((sx+end-1) >> shift)]) end--;
+      rows[2*y] = begin;
+      rows[2*y+1] = end;
+    }
+    return rows;
+  });
+  const buffers = [new Uint16Array(0), new Uint16Array(0)];
   return ({ t, width: w, fine, image }: Frame) => {
     const h = Math.round(w / aspect);
     const frame = image ?? new ImageData(w, h);
     const pixels = new Uint32Array(frame.data.buffer);
     if (image) pixels.fill(0);
-    if (buffer.length !== w*h) buffer = new Uint16Array(w*h);
-    else buffer.fill(0);
+    const slot = fine ? 1 : 0;
+    if (buffers[slot].length !== w*h) buffers[slot] = new Uint16Array(w*h);
+    else buffers[slot].fill(0);
+    const buffer = buffers[slot];
     const { poses, scale } = projection(t);
     const ratio = w*unitsPerPixel/scale;
     const lod = shift || Math.max(0, Math.min(2, Math.floor(.2-Math.log2(ratio))));
@@ -72,22 +88,24 @@ function createRenderer(width: number, z: Uint8Array, scales: Uint32Array[], shi
     const shade = 1 - Math.min(1, t/.48);
     const texel = 1 / (1 << lod);
     const step = 1 / ratio;
-    for (const p of poses) {
+    for (let index=0; index<poses.length; index++) {
+      const p = poses[index];
+      const rows = bounds[index];
       const [sx, sy, sw, sh] = p.rect;
       const x0 = (w*(1+p.x) - sw*ratio)/2;
       const y0 = (h*(1-p.y) - sh*ratio)/2;
-      const left = Math.round(x0);
-      const right = Math.round(x0 + sw*ratio);
       const bottom = Math.round(y0 + sh*ratio);
-      const xStart = sx + (left + .5 - x0)*step;
       const dz = Math.round(p.z*32) + 256;
       for (let y = Math.round(y0); y < bottom; y++) {
         const v = sy + (y + .5 - y0)*step;
+        const line = 2*((v|0)-sy);
+        const left = Math.round(x0 + rows[line]*ratio);
+        const right = Math.round(x0 + rows[line+1]*ratio);
         const depthRow = (v >> shift)*width;
         const row = v*texel - .5;
         const sample = (row|0)*stride;
         const fy = (row*256) & 255;
-        let u = xStart;
+        let u = sx + (left + .5 - x0)*step;
         for (let x = left, i = y*w + left; x < right; x++, i++, u += step) {
           const d = z[depthRow + (u >> shift)];
           if (!d || d + dz < buffer[i]) continue;

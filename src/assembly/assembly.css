@@ -202,7 +202,7 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .assembly-pin h1 span { animation: plate-title .72s var(--ease) backwards; }
-  .assembly-window img { animation: settle-model 1.1s var(--ease) both; }
+  .assembly-window img { animation: settle-model .55s var(--ease) backwards; }
   .vernier { animation: calibrate 1.5s var(--ease) backwards; }
   .locator path { animation: plot-guide .72s .38s var(--ease) backwards; }
   .locator button, .locator b, .cover-start, .cover-model { animation: ink-in .58s .45s var(--ease) backwards; }
@@ -210,14 +210,14 @@
   .assembly-hint svg { animation: nudge 1.65s ease-in-out 3; }
   @keyframes nudge { 50% { transform:translateY(5px); } }
   @keyframes plate-title { from { transform: translateY(32%); clip-path: inset(0 0 100%); } to { clip-path: inset(0 -8% -8%); } }
-  @keyframes settle-model { from { opacity:0; transform: translateY(-10%) scale(.91); } }
+  @keyframes settle-model { from { opacity:.35; transform: translateY(-2%) scale(.985); } }
   @keyframes calibrate { from { transform: rotate(-32deg); } }
   @keyframes plot-guide { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 100; } }
   @keyframes ink-in { from { opacity:0; transform: translateY(9px); } }
 }
 
 /* Registered study views share the cover's camera, so a tooth stays in place on change. */
-.assembly-pin:not([data-view="0"]) .assembly-window img,
+.assembly-pin:not([data-view="0"]) .assembly-window :is(img, canvas),
 .assembly-pin[data-zoom] .locators, .assembly-pin[data-view="1"] .locators { visibility:hidden; }
 .inspection-pass, .inspection-pass span, .loupe {
   position:absolute; width:100%; height:100%; inset:0;

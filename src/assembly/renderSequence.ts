@@ -21,7 +21,7 @@ export function renderSequence(
   let images: string[], reduced = false;
   let photo = -1, decoded = false, revision = 0;
   let displayed = 0;
-  let spare: ImageData | undefined;
+  const spares: (ImageData | undefined)[] = [];
 
   function selectPhoto(index: number) {
     const src = images[index];
@@ -71,9 +71,12 @@ export function renderSequence(
     if (!worker || !available || busy || usePhoto()) return;
     const width = frameWidth();
     busy = true;
-    const image = spare?.width === width ? spare : undefined;
-    worker.postMessage({ t: target, width, fine: width === detailWidth, image }, image ? [image.data.buffer] : []);
-    spare = undefined;
+    // Keep the interactive buffer when a pause requests a larger still.
+    const fine = width === detailWidth;
+    const slot = fine ? 1 : 0;
+    const image = spares[slot]?.width === width ? spares[slot] : undefined;
+    spares[slot] = undefined;
+    worker.postMessage({ t: target, width, fine, image }, image ? [image.data.buffer] : []);
   }
 
   async function read(url: string) {
@@ -98,7 +101,7 @@ export function renderSequence(
         }
         busy = false;
         const width = frameWidth();
-        spare = data.image;
+        spares[data.image.width === detailWidth ? 1 : 0] = data.image;
         if (usePhoto()) return;
         // Only present frames still on the path to the latest scroll position.
         // A reply from before a reversal must never pull the model back.
@@ -128,8 +131,9 @@ export function renderSequence(
   return {
     size(cssWidth: number, photos: string[]) {
       images = photos;
-      const pixels = Math.round(cssWidth * Math.max(1.16, window.devicePixelRatio));
-      motionWidth = Math.min(960, Math.max(864, pixels));
+      // Match display pixels during motion. Reserve supersampling for stills.
+      const pixels = Math.round(cssWidth * window.devicePixelRatio);
+      motionWidth = Math.min(960, Math.max(720, pixels));
       detailWidth = Math.min(1920, Math.max(1536, pixels));
     },
     draw(t: number, reduceMotion: boolean) {
@@ -138,13 +142,15 @@ export function renderSequence(
       target = t;
       if (!reduced && !worker && !failed) start();
       if (reduced || failed) selectPhoto(Math.round(t * (images.length - 1)));
-      else if (t < .35 || t > .65 || (photo !== 0 && photo !== images.length - 1)) selectPhoto(t > .5 ? images.length - 1 : 0);
+      else if (t < .35 || t > .65 || (photo !== 0 && photo !== images.length - 1)) {
+        selectPhoto(t > .5 ? images.length - 1 : 0);
+      }
       if (usePhoto()) return showPhoto();
       resting = false;
       request();
       timer = window.setTimeout(() => {
         resting = true;
-        request();
+        if (full) request();
       }, 100);
     },
     dispose() {
