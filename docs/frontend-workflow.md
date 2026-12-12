@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 比较定义、推导公式、看题图 | [Blocks](../src/Blocks.tsx) 的现有内容块 | 正文、习题、公式排版和替代文本 |
 | 在某段正文中操作机构 | `interaction` 内容块与同章 `fallback` 图 | 参数有效、无效、缺失三种输入 |
-| 在节首试验、定格和预测 | [Principle](../src/Principle.tsx) 的 `experiments` 和 [trials](../src/studio/trials.ts) | 两次读数、预测条件、当前工况、单位与复位 |
+| 在节首试验、定格和预测 | [Principle](../src/Principle.tsx) 的 `experiments` 和 [trials](../src/studio/trials.tsx) | 两次读数、预测条件、当前工况、单位与复位 |
 | 在首个独立公式后验证 | 实验配置的 `afterFirstEquation` | 当前小节确有 `equation` 内容块，前文顺序变更后位置仍合理 |
 | 从整机过渡到受力图或原理图 | [分镜](../src/studio/plans.ts)、[投影](../src/studio/Projection.tsx)、[目录图](../src/ChapterPlate.tsx) | 图与模型同机位、章节及小节 ID、暂停和倒放、无演示章节 |
 | 全新的独立学习板块 | [页面分发](../src/pages.ts)、[应用入口](../src/App.tsx)和相关导航 | 直达、刷新、后退、按需加载、空数据及错误重试 |
@@ -29,7 +29,8 @@
 
 - **正文**使用 `component`、`parameters` 和 `fallback`。参考 [readBeam](../src/FreeBodyBench.tsx)，先验证参数的数值、量纲与范围。跨度必须大于零，载荷位置要在两支点之间或端点上。识别失败就展示可放大、有说明的回退图。不要猜一个默认值，避免显示一道与原题不同的题。
 - **节首**在 `experiments` 用 `章 ID/节 ID` 登记 `initial`、`Drawing` 及可选的 `trial`。绘图接收 `value` 与 `set`。沿用 `Board` 的控制和定格层，叠图只读，箭头、标注和读数由同一组变量生成。没有配置的章节保留完整宽度。
-- **预测**在 `trials.ts` 定义选项、正确索引、目标量、理由、工况文字和计算过程。预测反馈保留题设条件。验证后拖动或交换读数时，随图验算使用当前工况。不要把题设的结论直接套到新工况。
+- **拖动读数**先按量程给符号、整数和小数留位。用 [Digits](../src/Digits.tsx) 固定变长数值的列宽，单位、运算符、标签留在外面。小数精度固定时保留末尾的零。图内标注用独立的 SVG 锚点。用最小值、零、最大值和跨位数的中间值来回拖动，验证滑杆两端、文字和单位全程原位。
+- **预测**在 `trials.tsx` 定义选项、正确索引、目标量、理由、工况文字和计算过程。预测反馈保留题设条件。验证后拖动或交换读数时，随图验算使用当前工况。不要把题设的结论直接套到新工况。
 - **数值**优先共用 [mechanics.ts](../src/mechanics.ts) 的纯函数。统一正方向、单位、作用点和模型假设，显示时再取舍小数。验证端点、中点、临界值两侧、反向与一个独立算例。配套测试见 [mechanics.test.ts](../tests/frontend/mechanics.test.ts) 和 [quality.spec.ts](../tests/browser/quality.spec.ts)。
 
 ## 目录演示与开屏拆解

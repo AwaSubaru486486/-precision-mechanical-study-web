@@ -1,3 +1,4 @@
+import { Digits } from "../Digits";
 import { useRef, useState, type PointerEvent } from "react";
 import { RotateCcw, ChevronDown } from "lucide-react";
 import "./moment.css";
@@ -10,11 +11,6 @@ const symbols = {
 type Part = keyof typeof symbols;
 const signed=(tenths:number) => (tenths<0?"−":tenths>0?"+":"")+Math.abs(tenths/10).toFixed(1);
 
-export function Readout({text}: {text:string}) {
-  return <span className="readout">{Array.from(text,(n,i)=>
-    <span key={text.length-i}><span key={n}>{n}</span></span>)}</span>;
-}
-
 // With 10 N and 1 cm detents, all moments are integer tenths of N·m.
 export function Moment() {
   const [part,select]=useState<Part>("d");
@@ -23,13 +19,17 @@ export function Moment() {
   const svg=useRef<SVGSVGElement>(null);
   const moment=-force*cm/10;
   const x=82+cm*8;
-  const y=160-force*1.32;
+  const y=160-force*1.15;
+  const arm=(cm/100).toFixed(2);
+  const negativeForce=<Digits columns={4}>{"−"+force}</Digits>;
+  const torque=<Digits columns={5}>{signed(moment)}</Digits>;
+  const total=<Digits columns={5}>{signed(moment+50)}</Digits>;
   function move(e:PointerEvent<SVGGElement>, which:"F"|"d"){
     if(!e.isPrimary || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
     const matrix=svg.current?.getScreenCTM();
     if (!matrix) return;
     const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
-    if(which==="F") setForce(Math.min(100,Math.max(10,Math.round((160-pt.y)/13.2)*10)));
+    if(which==="F") setForce(Math.min(100,Math.max(10,Math.round((160-pt.y)/11.5)*10)));
     else setCm(Math.min(50, Math.max(0,Math.round((pt.x-82)/8))));
   }
   function drag(which:"F"|"d"){
@@ -52,7 +52,7 @@ export function Moment() {
     </header>
     <div className="moment-focus">
       <div className="moment-formula">|{symbol("M")}| = {symbol("F")}·{symbol("d")}</div>
-      <output aria-label="对 O 的力矩"><small>M<sub>O</sub> = </small><Readout text={signed(moment)}/><small> N·m</small></output>
+      <output aria-label="对 O 的力矩"><small>M<sub>O</sub> = </small>{torque}<small> N·m</small></output>
     </div>
     <svg ref={svg} viewBox="0 0 560 278" role="img" aria-label={"力 "+force+" 牛，力臂 "+cm+" 厘米，关于 O 的力矩为 "+moment/10+" 牛米"}>
       <path d="M82 33V249M82 175H488" stroke="currentColor" strokeDasharray="9 5 2 5"/>
@@ -66,15 +66,15 @@ export function Moment() {
       </g>
       <g className="moment-d">
         <path d={'M82 221V245M82 234H'+x+'M'+x+' 208V245'} stroke="currentColor" strokeWidth="2"/>
-        <text x={Math.max(100,(82+x)/2)} y="269" textAnchor="middle">d = {(cm/100).toFixed(2)} m</text>
+        <text x="282" y="269" textAnchor="middle">d = {arm} m</text>
       </g>
+      <text x="215" y="22" className="moment-F">F = <tspan x="311" textAnchor="end">{force}</tspan><tspan x="311"> N</tspan></text>
       <g transform={'translate('+x+' 0)'}>
-        <path d="M0 14V235" stroke="var(--vermilion)" strokeWidth="1.5" strokeDasharray="4 4"/>
+        <path d="M0 31V235" stroke="var(--vermilion)" strokeWidth="1.5" strokeDasharray="4 4"/>
         <g {...drag("F")} className="moment-F">
           <path d={'M0 '+y+'V153'} stroke="currentColor" strokeWidth="5"/>
           <path d="M-10 146L0 164L10 146Z" fill="currentColor"/>
           <circle cy={y} r="9" fill="var(--paper)" stroke="currentColor" strokeWidth="4"/>
-          <text x={x>355?-23:23} y={y+6} textAnchor={x>355?"end":"start"}>F = {force} N</text>
           <circle cy={y} r="33" fill="transparent"/>
         </g>
         <g {...drag("d")} className="moment-handle">
@@ -93,9 +93,9 @@ export function Moment() {
     <p key={part}>{!moment && part==="M"?"力的作用线穿过 O，垂距为零。此时力仍存在，对 O 的力矩却为零。":symbols[part]}</p>
     <details><summary>再加一个逆时针的 5 N·m 力偶<ChevronDown size={18}/></summary>
       <ol>
-        <li>先算力对 O 的矩，向下的分力取负。<b>−{force} × {(cm/100).toFixed(2)} = {signed(moment)} N·m</b></li>
-        <li>再加已有力偶，力偶矩无需再乘力臂。<b>{signed(moment)} + 5 = {signed(moment+50)} N·m</b></li>
-        <li>让等效的向下合力产生同样的总矩，向右为正。<b>x = {signed(moment+50)} ÷ (−{force}) {50000%force===0?"=":"≈"} {Number((-(moment+50)/(force*10)).toFixed(4))} m</b>
+        <li>先算力对 O 的矩，向下的分力取负。<b>{negativeForce} × {arm} = {torque} N·m</b></li>
+        <li>再加已有力偶，力偶矩无需再乘力臂。<b>{torque} + 5 = {total} N·m</b></li>
+        <li>让等效的向下合力产生同样的总矩，向右为正。<b>x = {total} ÷ ({negativeForce}) <Digits columns={1}>{50000%force===0?"=":"≈"}</Digits> <span className="distance"><Digits columns={7}>{Number((-(moment+50)/(force*10)).toFixed(4))}</Digits> m</span></b>
           {moment+50===0?"合力的作用线穿过 O。":moment+50>0?"负号说明合力移到了 O 的左侧。":"合力仍在 O 的右侧，比原来更靠近 O。"}</li>
       </ol>
     </details>

@@ -210,3 +210,41 @@ test("学习记录中的笔记与正文标题可以分别打开，同页也有�
     await expect(page.locator(".paper-title")).toBeInViewport();
   }
 });
+
+test("连续拖动跨过零点和数位边界时，滑杆和单位留在原位", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for (const [route, unit, values] of [
+    ["introduction/purpose", "圈", [0, 4, 4.05, 4.1, 4.65, 6]],
+    ["introduction/requirements", "μm", [-12, -8, 0, 9, 12]],
+    ["statics/force-properties", "°", [0, 9, 10, 90, 110, 180]],
+    ["statics/friction", "°", [0, 0.1, 9.9, 10, 18, 30]],
+  ] as const) {
+    await page.goto("./#read/" + route);
+    const line = page.locator(".experiment-line");
+    await expect(line.locator("input")).toBeVisible();
+    const readings = await line.evaluate(async (el, {unit, values}) => {
+      await document.fonts.ready;
+      const input = el.querySelector("input")!;
+      const output = el.querySelector("output")!;
+      const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+      return values.map(value => {
+        setValue.call(input, String(value));
+        input.dispatchEvent(new Event("input", {bubbles:true}));
+        const track = input.getBoundingClientRect();
+        const text = document.createTreeWalker(output, NodeFilter.SHOW_TEXT);
+        for (let node = text.nextNode(); node; node = text.nextNode()) {
+          const start = node.textContent!.indexOf(unit);
+          if (start < 0) continue;
+          const range = new Range();
+          range.setStart(node, start);
+          range.setEnd(node, start + unit.length);
+          const marker = range.getBoundingClientRect();
+          return {value:output.textContent, positions:[track.left,track.right,marker.x,marker.y]};
+        }
+        throw new Error("缺少单位 " + unit);
+      });
+    }, {unit,values});
+    expect(readings.map(r=>r.value).at(-1)).not.toBe(readings[0].value);
+    for (const reading of readings) expect(reading.positions,route+" "+reading.value).toEqual(readings[0].positions);
+  }
+});

@@ -80,7 +80,7 @@
   max-width: 50%;
   font-size: 12px;
 }
-.bench-controls label span {
+.bench-controls label > span {
   display: flex;
   justify-content: space-between;
   gap: 4px;

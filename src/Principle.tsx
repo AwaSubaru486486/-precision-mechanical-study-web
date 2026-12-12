@@ -1,3 +1,4 @@
+import { Digits } from "./Digits";
 import { beamReactions, direction, exampleBeam, inclineForces } from "./mechanics";
 import { trials, type Trial } from "./studio/trials";
 import { Moment } from "./studio/Moment";
@@ -13,12 +14,12 @@ const sequence = (n: number) => Array.from({length:n}, (_,i) => i);
 const Layer = createContext<"solo" | "current" | "reference">("solo");
 
 function Board({ children, result, control, record = result }: {
-  children: ReactNode; result: string; control: ReactNode; record?: string;
+  children: ReactNode; result: ReactNode; control: ReactNode; record?: ReactNode;
 }) {
   const layer = useContext(Layer);
   if (layer === "reference") return <>
     <svg viewBox="0 0 440 212" fill="none" stroke={ink} aria-hidden="true">{children}</svg>
-    <div className="tracing-value"><span>定格</span>{record}</div>
+    <div className="tracing-value"><span>定格</span><div>{record}</div></div>
   </>;
   return <div className="principle" role="group" aria-label="动手验证">
     <svg viewBox="0 0 440 212" fill="none" stroke={ink} aria-hidden="true">
@@ -33,7 +34,7 @@ function Board({ children, result, control, record = result }: {
       </defs>
       {children}
     </svg>
-    <div className="experiment-line">{control}<output>{layer === "current" && <span>当前 </span>}{result}</output></div>
+    <div className="experiment-line">{control}<output>{layer === "current" && <span className="live-label">当前 </span>}{result}</output></div>
   </div>;
 }
 
@@ -55,7 +56,7 @@ function Screw({value, set}: Setting) {
   // Schematic single-start lead screw. One revolution advances the nut by one pitch.
   const dx = 20*value;
   return <Board control={<Dial {...{value,set}} name="转动手轮" min={0} max={6} step={.05} unit=" 圈"/>}
-    result={Number(value.toFixed(2))+" 圈 · "+Number(value.toFixed(2))+" 个导程"}>
+    result={<>{value.toFixed(2)} 圈 · {value.toFixed(2)} 个导程</>}>
     <path d="M6 123H434" strokeDasharray="20 4 2 4" opacity=".6"/>
     <path fill={ink} d="M26 173H375V186H26Z"/>
     <path d="M27 187H375V197H27Z" fill="url(#section-hatch)" stroke="none"/>
@@ -90,7 +91,7 @@ function Screw({value, set}: Setting) {
 function ErrorScale({value,set}: Setting) {
   const x = 220+value*14;
   return <Board control={<Dial {...{value,set}} name="调整偏差" min={-12} max={12} unit=" 微米" />}
-    result={"误差 "+(value>0?"+":"")+value+" μm"}>
+    result={<>误差 <Digits columns={3}>{(value>0?"+":"")+value}</Digits> μm</>}>
     <text x="220" y="26" textAnchor="middle">指令 10.000 mm</text>
     <path d="M220 34V42M220 67V151" strokeDasharray="5 4"/>
     <path d="M24 104H416" strokeWidth="2"/>
@@ -103,7 +104,7 @@ function ErrorScale({value,set}: Setting) {
       <path d="M0 0L-10 24H10Z" fill={hot} stroke="none"/>
       <path d="M0 24V43" stroke={hot} strokeWidth="2"/>
     </g>
-    <text x="220" y="195" className="display-value" textAnchor="middle">{(10+value/1000).toFixed(3)} mm</text>
+    <text x="243" y="195" className="display-value" textAnchor="end">{(10+value/1000).toFixed(3)}<tspan x="243" textAnchor="start"> mm</tspan></text>
   </Board>;
 }
 
@@ -151,7 +152,8 @@ function Projection({value,set}: Setting) {
   const { x: cx, y: sy } = direction(value);
   const x = 212+158*cx, y = 189-158*sy;
   return <Board control={<Dial {...{value,set}} name="改变方向" min={0} max={180} unit="°"/>}
-    result={'θ = '+value+'°'} record={value+"°　Fₓ / F = "+cx.toFixed(2)+"　Fᵧ / F = "+sy.toFixed(2)}>
+    result={<>θ = <Digits columns={3}>{value}</Digits>°</>}
+    record={<><Digits columns={3}>{value}</Digits>°　Fₓ / F = <Digits columns={5}>{cx.toFixed(2)}</Digits>　Fᵧ / F = {sy.toFixed(2)}</>}>
     <path d="M16 189H405M212 203V12" strokeWidth="1.5" markerEnd="url(#axis-tip)"/>
     <text x="413" y="196" className="variable">x</text><text x="222" y="22" className="variable">y</text>
     <path d={'M212 '+y+'H'+x+'V189'} stroke={blue} strokeDasharray="4 4"/>
@@ -159,7 +161,7 @@ function Projection({value,set}: Setting) {
     <path d={'M256 189A44 44 0 0 0 '+(212+44*cx)+' '+(189-44*sy)} stroke={hot} strokeWidth="2"/>
     <path d={'M212 189L'+x+' '+y} stroke={ink} strokeWidth="3" markerEnd="url(#axis-tip)"/>
     <circle cx={x} cy={y} r="5" fill={hot} stroke="none"/>
-    <text x="18" y="24">Fₓ / F = {cx.toFixed(2)}</text>
+    <text x="18" y="24">Fₓ / F = <tspan x="130" textAnchor="end">{cx.toFixed(2)}</tspan></text>
     <text x="317" y="24">Fᵧ / F = {sy.toFixed(2)}</text>
   </Board>;
 }
@@ -199,7 +201,7 @@ function Support({x, roller}: {x:number; roller?: boolean}) {
 function Reaction({x,force}: {x:number;force:number}) {
   return <g transform={'translate('+x+' 102)'}>
     {force>0 && <path d={'M0 '+(force*.6)+'V0'} strokeWidth={Math.min(3.4,force*.1)} stroke={ink} markerEnd="url(#axis-tip)"/>}
-    <text y="103" textAnchor="middle" className="reaction-value">{Number(force.toFixed(1))} N</text>
+    <text x="8" y="103" textAnchor="end" className="reaction-value">{Number(force.toFixed(1))}<tspan x="8" textAnchor="start"> N</tspan></text>
   </g>;
 }
 
@@ -229,7 +231,7 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
     }} onPointerMove={move}>
     <Board control={control} result={balance?'距 A '+arm.toFixed(1)+' / '+spanMeters+' m':'跨度 '+spanMeters+' m'}
       record={balance
-        ? arm.toFixed(1)+" m　Aᵧ "+Math.round(left)+" N　Bᵧ "+Math.round(right)+" N"
+        ? <>{arm.toFixed(1)} m　Aᵧ <Digits columns={3}>{Math.round(left)}</Digits> N　Bᵧ <Digits columns={3}>{Math.round(right)}</Digits> N</>
         : value ? "支座反力" : "原始支座"}>
       <path d="M58 95H382" stroke={blue} strokeWidth="14"/>
       {sequence(31).map(i=><path d={'M'+(58+i*10.8)+' 88v'+(i%5?4:8)} key={i} stroke={paper}/>)}
@@ -239,9 +241,10 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
       <g className="support-pair" opacity={balance?1:value}>
         <Reaction x={58} force={left}/><Reaction x={382} force={right}/>
       </g>
+      <text x="220" y="24" textAnchor="middle" className="load-title">{loadNewtons} N</text>
+      <path d={`M220 30V37H${x}`} stroke={hot}/>
       <g transform={'translate('+x+' 0)'}>
-        <path d="M0 11V83" stroke={hot} strokeWidth="4" markerEnd="url(#force-tip)"/>
-        <text x={arm>4? -15:15} y="34" textAnchor={arm>4?"end":"start"} className="load-title">{loadNewtons} N</text>
+        <path d="M0 37V83" stroke={hot} strokeWidth="4" markerEnd="url(#force-tip)"/>
         {balance && <circle cy="95" r="18" fill={hot} fillOpacity=".15" stroke={hot} strokeDasharray="2 3"/>}
         <circle cy="95" r="8" fill={hot} stroke={paper} strokeWidth="2"/>
       </g>
@@ -254,8 +257,8 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
 function Incline({value,set}: Setting) {
   const { demand, limit, safe } = inclineForces(value);
   return <Board control={<Dial {...{value,set}} name="抬高斜面" min={0} max={30} step={.1} unit="°"/>}
-    result={value.toFixed(1)+"° · "+(safe?"能静止":"将下滑")}
-    record={value.toFixed(1)+"°　所需 "+demand.toFixed(2)+" N　上限 "+limit.toFixed(2)+" N"}>
+    result={<><Digits columns={4}>{value.toFixed(1)}</Digits>° · {safe?"能静止":"将下滑"}</>}
+    record={<><Digits columns={4}>{value.toFixed(1)}</Digits>°　所需 <Digits columns={5}>{demand.toFixed(2)}</Digits> N　上限 {limit.toFixed(2)} N</>}>
     <path d="M12 162H248" strokeDasharray="8 4"/>
     <g transform={'translate(14 162) rotate('+(-value)+')'}>
       <path d="M0 0H228" stroke={blue} strokeWidth="4"/>
@@ -267,8 +270,8 @@ function Incline({value,set}: Setting) {
       </g>
     </g>
     <text x="14" y="29">重 100 N</text>
-    <text x="258" y="63">所需 {demand.toFixed(2)} N</text>
-    <text x="258" y="141">上限 {limit.toFixed(2)} N</text>
+    <text x="258" y="63">所需 <tspan x="353" textAnchor="end">{demand.toFixed(2)}</tspan><tspan x="353"> N</tspan></text>
+    <text x="258" y="141">上限 <tspan x="353" textAnchor="end">{limit.toFixed(2)}</tspan><tspan x="353"> N</tspan></text>
     <path d={'M258 86h'+demand*3.4} strokeWidth="14" stroke={safe?blue:hot}/>
     <path d={'M258 164h'+limit*3.4} strokeWidth="14" stroke={ink}/>
     <path d={'M'+(258+limit*3.4)+' 73v45m0 34v24'} strokeDasharray="3 3"/>

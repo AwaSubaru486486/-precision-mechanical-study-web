@@ -1,7 +1,6 @@
 import type { Trial } from "./trials";
 import { useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
-import { Readout } from "./Moment";
 
 export function Forecast({trial,value,set,initial}: {trial:Trial;value:number;set:(n:number)=>void;initial:number}) {
   const [answer,pick]=useState<number>();
@@ -15,7 +14,7 @@ export function Forecast({trial,value,set,initial}: {trial:Trial;value:number;se
       <small>预测结果 · {trial.setting(trial.target)}</small>
       <p><b>{answer===trial.correct?"猜对了。":"再看一眼。"} </b>{trial.reason}</p>
       <small>随图验算 · {trial.setting(value)}</small>
-      {trial.calculate(value).map((line,i)=><div key={i}><Readout text={line}/></div>)}
+      {trial.calculate(value).map((line,i)=><div key={i} className="readout">{line}</div>)}
       <button onClick={()=>{pick(undefined);verify(false);set(initial);}}><RotateCcw size={14}/>再试一次</button>
     </div>}
   </section>;

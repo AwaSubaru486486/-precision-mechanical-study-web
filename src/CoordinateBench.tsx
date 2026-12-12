@@ -1,3 +1,4 @@
+import { Digits } from "./Digits";
 import { useEffect, useId, useRef, useState } from "react";
 import { Layers, Pause, Play, RotateCcw } from "lucide-react";
 import "./bench.css";
@@ -299,12 +300,12 @@ export function CoordinateBench({
         <div className="readout">
           <span>AB 距离</span>
           <strong>
-            {Math.abs(position - start).toFixed(2)} <small>mm</small>
+            <Digits columns={span.toFixed(2).length}>{Math.abs(position - start).toFixed(2)}</Digits> <small>mm</small>
           </strong>
         </div>
         <label>
           <span>
-            B 点坐标 <output>{position.toFixed(2)} mm</output>
+            B 点坐标 <output><Digits columns={Math.max(min.toFixed(2).length, max.toFixed(2).length)}>{position.toFixed(2)}</Digits> mm</output>
           </span>
           <input
             aria-label="B 点坐标"

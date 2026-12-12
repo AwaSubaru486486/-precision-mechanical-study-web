@@ -77,7 +77,8 @@ export function FreeBodyBench({ title, spanMeters, loadPositionMeters, loadNewto
         <text x="43" y="97" textAnchor="end">A</text>
         <text x="437" y="97">B</text>
         <ForceArrow x={x} tip={100} length={-59} color="#ffae76" />
-        <text x={x} y="31" textAnchor="middle" fill="#ffbf91">P = {format(loadNewtons)} N</text>
+        <path d={`M240 29V37H${x}V41`} stroke="#ffae76" fill="none"/>
+        <text x="240" y="23" textAnchor="middle" fill="#ffbf91">P = {format(loadNewtons)} N</text>
         {isolated ? (
           <g key="forces" className="force-layer">
             <ForceArrow x={54} tip={113} length={59 * (1 - fraction)} color="#8ae0d3" />

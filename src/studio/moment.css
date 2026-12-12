@@ -13,13 +13,11 @@
 }
 .moment-focus output { font:500 clamp(29px,4vw,52px)/1 Inter,sans-serif; letter-spacing:-.06em; white-space:nowrap; }
 .moment-focus small { font:500 17px Inter,sans-serif; letter-spacing:0; }
-.readout { font-variant-numeric:tabular-nums; }
-.readout > span { display:inline-block; overflow:hidden; vertical-align:bottom; }
-.readout > span > span { display:inline-block; }
+.moment .distance { white-space:nowrap; }
 .moment > svg { width:100%; max-width:590px; display:block; margin:6px auto; user-select:none; }
 .moment > svg text { fill:currentColor; font:500 21px var(--mono); }
 .moment-d, .moment-F, .rotor { transition:color .24s; }
-.moment-F, .moment-handle { touch-action:none; cursor:ns-resize; }
+g.moment-F, .moment-handle { touch-action:none; cursor:ns-resize; }
 .moment-handle { cursor:ew-resize; }
 .moment-F { color:var(--copper); }
 .moment[data-part="M"] .rotor, .moment[data-part="d"] .moment-d, .moment[data-part="F"] .moment-F { color:var(--board); }
@@ -42,8 +40,6 @@
   .moment > svg text { font-size:23px; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .readout > span > span { animation:digit-roll .2s var(--ease); }
-  @keyframes digit-roll { from { transform:translateY(80%); } }
   .moment[data-part="M"] .rotor path:first-child { animation:show-couple .54s var(--ease); stroke-dasharray:142; }
   @keyframes show-couple { from { stroke-dashoffset:142; } }
   .moment > p,.moment details[open] li { animation:register .24s var(--ease) both; }

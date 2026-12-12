@@ -31,7 +31,7 @@
 .drive-values span { font-size:13px; }
 .drive-values em { font-style:normal; }
 .drive-values b { font:500 clamp(20px,3.2vw,30px) var(--mono); display:inline-block; margin:0 5px; }
-.drive-values span:first-child b { color:var(--brass); }
+.drive-values span:first-child b { color:var(--brass); width:5ch; text-align:right; }
 .drive-scale { position:relative; padding:6px 9px 0; }
 .drive-scale::before {
   content:""; position:absolute; inset:17px 9px auto; height:21px; pointer-events:none;

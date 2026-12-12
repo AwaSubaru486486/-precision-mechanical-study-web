@@ -12,6 +12,7 @@
 .principle .reaction-value { font:500 23px Inter,sans-serif; letter-spacing:-1px; }
 .principle .load-title { font:600 24px Inter,sans-serif; letter-spacing:-1px; }
 .principle .display-value { font:600 40px Inter,sans-serif; letter-spacing:-2px; fill:var(--board); }
+.principle > svg text { font-variant-numeric:tabular-nums; }
 .principle .step-number { font:italic 74px var(--serif); }
 .principle .active-label { font-size:22px; fill:var(--board); }
 .deflection, .support-pair { transition:opacity .3s; }
@@ -58,7 +59,7 @@
 .forecast-result { margin-top:12px; border-left:2px solid var(--board); padding-left:16px; }
 .forecast-result b { color:var(--board); }
 .forecast-result small { font-size:13px; display:block; color:var(--mute); margin:10px 0 3px; }
-.forecast-result .readout { font:500 clamp(14px,1.35vw,17px)/1.6 Inter,"Study Hei",sans-serif; white-space:pre-wrap; }
+.forecast-result .readout { font:500 clamp(14px,1.35vw,17px)/1.6 Inter,"Study Hei",sans-serif; font-variant-numeric:tabular-nums; }
 .forecast-result button { border:0; padding:0; color:var(--board); }
 @media(max-width:520px) {
   .forecast button { padding-inline:8px; font-size:13px; }
@@ -89,7 +90,7 @@
   .tracing-tools button:enabled:hover .lucide-x { transform:rotate(12deg); }
 }
 .tracing-tools button:disabled { color:var(--mute); opacity:.67; cursor:default; }
-.tracing-table { position:relative; isolation:isolate; }
+.tracing-table { position:relative; isolation:isolate; container-type:inline-size; }
 .tracing-table .principle > svg {
   background-image:linear-gradient(#2543850b 1px,transparent 1px), linear-gradient(90deg,#2543850b 1px,transparent 1px);
   background-size:22px 22px;
@@ -106,10 +107,15 @@
   font:13px/1.55 var(--mono),"Study Hei",sans-serif;
 }
 .tracing-value span { white-space:nowrap; }
-.experiment-line output span { color:var(--board); }
+.experiment-line .live-label { color:var(--board); }
 .tracing-table:has(.tracing) .experiment-line { flex-wrap:wrap; row-gap:0; }
 .tracing-table:has(.tracing) .experiment-line output { margin-left:auto; padding:8px 0; }
-@media(max-width:470px) {
+@container (max-width:375px) {
+  .experiment-line:has(.dial) { flex-wrap:wrap; row-gap:0; }
+  .experiment-line .dial { min-width:100%; }
+  .experiment-line:has(.dial) output { margin-left:auto; padding-bottom:10px; }
+}
+@container (max-width:470px) {
   .tracing-value { font-size:clamp(11px,3vw,13px); }
 }
 @media(prefers-reduced-motion:no-preference) {
