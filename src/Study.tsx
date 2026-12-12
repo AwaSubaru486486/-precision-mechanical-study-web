@@ -1,3 +1,4 @@
+import { Solution, type GuideState } from "./Solution";
 import { useSectionTurn } from "./useSectionTurn";
 import { Blocks } from "./Blocks";
 import { exercisePath, readingPath, type Lesson } from "./courseIndex";
@@ -89,6 +90,7 @@ export function Study({
   update: UpdateProgress;
 }) {
   const { saved } = useRoundSession();
+  const [guide, setGuide] = useState<GuideState>();
   const [focus, setFocus] = useState(false);
   const question = exercise
     ? data.questions.find((q) => q.id === id)
@@ -161,7 +163,7 @@ export function Study({
               <>
                 <section className="exercise-statement" aria-label="题目">
                   <div className="exercise-copy"><Blocks items={question.statement.filter(block => block.type !== "figure")} /></div>
-                  <div className="exercise-figures"><Blocks items={question.statement.filter(block => block.type === "figure")} /></div>
+                  <div className="exercise-figures"><Blocks step={guide && !guide.original ? guide.step : undefined} items={question.statement.filter(block => block.type === "figure")} /></div>
                 </section>
                 {question.given && (
                   <>
@@ -194,10 +196,8 @@ export function Study({
               <summary>解题提示</summary>
               <Blocks items={question.hints} />
             </details>
-            <details>
-              <summary>查看分步解析</summary>
-              <Blocks items={question.solution} />
-            </details>
+            <Solution items={question.solution} state={guide} set={setGuide}
+              figure={question.publication==="authorized" ? question.statement.find(b=>b.type==="figure") : undefined}/>
             <a className="action" href={"#" + readingPath(data.id, section.id)}>
               回到小节 <ChevronRight size={16} />
             </a>

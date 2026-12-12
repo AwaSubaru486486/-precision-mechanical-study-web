@@ -14,3 +14,23 @@ test("换取矩点只改变力臂与所求量，定格和极限位置仍正确",
   await page.getByRole("button",{name:"交换读数"}).click();
   await expect(terms).toContainText("120 × 4.0 ÷ 6 = 80 N");
 });
+
+test("有图习题可逐步对照原图，返回上一步不会改动解答",async({page})=>{
+  for(const n of [3,4,5,6,7,8,9,10,11]) {
+    await page.goto("./#exercise/statics/exercise-"+n);
+    await page.getByText("查看分步解析",{exact:true}).click();
+    const overlay=page.locator(".solution-layer:visible");
+    await expect(overlay).toHaveCount(1);
+    await page.getByRole("button",{name:"下一步图解"}).click();
+    await expect(page.locator(".solution-row[data-active]")).toContainText("02");
+    if(n===9){
+      await expect(overlay).toContainText("0.6 m");
+      await page.getByRole("button",{name:"对照原图"}).click();
+      await expect(overlay).toHaveCount(0);
+      await page.getByRole("button",{name:"恢复辅助线"}).click();
+      await expect(overlay).toContainText("0.2 m");
+    }
+    await page.getByRole("button",{name:"上一步图解"}).click();
+    await expect(page.locator(".solution-row[data-active]")).toContainText("01");
+  }
+});
