@@ -80,7 +80,7 @@ test("首页行星减速器只随原生滚动分级展开，快速回滚可复�
   await scrollAssembly(track, .44);
   await expect(pin).toHaveAttribute("data-pose", "axial");
   await expect(pin).toHaveAttribute("data-renderer", "sequence");
-  const tile = () => track.locator("canvas").evaluate(canvas => canvas.toDataURL());
+  const tile = () => track.locator("canvas").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
   const initial = await tile();
   await scrollAssembly(track, .46);
   await expect.poll(async () => (await tile()) !== initial).toBe(true);

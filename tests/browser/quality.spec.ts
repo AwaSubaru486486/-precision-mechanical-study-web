@@ -1,0 +1,198 @@
+import { expect, test } from "@playwright/test";
+
+test("封面与目录无需公式库，进入正文后才加载公式并保留可读数学标记", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => {
+    if (/\/assets\/katex-.*\.js$/i.test(request.url())) requests.push(request.url());
+  });
+  await page.goto("./");
+  await page.getByRole("link", { name: "章节目录", exact: true }).click();
+  await expect(page.locator(".listing h1")).toHaveText("章节目录");
+  expect(requests).toHaveLength(0);
+  await page.locator('a[href="#read/statics/equilibrium"]').click();
+  await expect(page.locator("main math").first()).toBeAttached();
+  expect(requests).toHaveLength(1);
+});
+
+test("同一帧内连续拨动输入轮也能累计整圈，转轴与齿轮中心重合", async ({page}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", {name:"传动演示"}).click();
+  const gear = page.locator(".hand-wheel svg");
+  const {x,y,width} = (await gear.boundingBox())!;
+  await page.mouse.move(x + width * .8, y + width / 2);
+  await gear.evaluate(el => {
+    window.addEventListener("pointerdown", event => {
+      const box = el.getBoundingClientRect();
+      for (const [x,y] of [[.5,.8],[.2,.5],[.5,.2],[.8,.5]]) {
+        el.dispatchEvent(new PointerEvent("pointermove", {
+          bubbles:true, isPrimary:true, pointerId:event.pointerId, buttons:1,
+          clientX:box.left + box.width*x, clientY:box.top + box.height*y,
+        }));
+      }
+    }, {once:true});
+  });
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page.locator(".drive-values b")).toHaveText(["1.00","0.25","0.06"]);
+});
+
+test("速览、正文、习题册共用章节，浏览同一章只需要一次下载", async ({page}) => {
+  let requests = 0;
+  await page.route("**/chapters/statics.json", route => {
+    requests++;
+    return route.continue();
+  });
+  await page.goto("./#cram/statics");
+  await page.locator('.cram-focus a[href="#read/statics/rigid-body"]').click();
+  await expect(page.locator(".reading h1")).toHaveText("刚体的概念");
+  await page.getByRole("link", { name: "习题册", exact: true }).click();
+  await expect(page.locator(".sheet img").first()).toBeAttached();
+  expect(requests).toBe(1);
+});
+
+test("全书习题册只下载靠近视窗的章节，预览失败后能就地重试", async ({page}) => {
+  const downloads: string[] = [];
+  await page.route("**/catalog.json", async route => {
+    const catalog = await (await route.fetch()).json();
+    const chapter = catalog.chapters.find((c: {id:string}) => c.id === "statics");
+    catalog.chapters = Array.from({length: 8}, (_,i) => ({
+      ...chapter, number:i+1, id:"part-"+i, file:"chapters/part-"+i+".json",
+    }));
+    await route.fulfill({json:catalog});
+  });
+  await page.route("**/chapters/part-*.json", async route => {
+    const url = route.request().url();
+    const id = url.split("/").pop()!.split(".")[0];
+    downloads.push(id);
+    if (downloads.length === 1) return route.fulfill({status:503});
+    const original = await (await route.fetch({url: new URL("statics.json", url).href})).json();
+    await route.fulfill({json:{...original, id, number:Number(id.split("-")[1])+1}});
+  });
+  await page.goto("./#exercises");
+  const first = page.locator(".sheet").first();
+  await first.getByRole("button", {name:"重新读取"}).click();
+  await expect(first.locator("img").first()).toBeAttached();
+  expect(downloads).toEqual(["part-0", "part-0"]);
+  const last = page.locator(".sheet").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last.locator("img").first()).toBeAttached();
+  expect(downloads).toContain("part-7");
+});
+
+test("打开两个标签页交替写笔记和习题记录，互相可见且刷新后均保留", async ({page, context}) => {
+  await page.goto("./#read/statics/rigid-body");
+  await page.locator(".lesson-notes summary").click();
+  const other = await context.newPage();
+  await other.goto("./#exercise/statics/exercise-9");
+  const draft = other.getByRole("textbox", {name:"我的解题记录"});
+  await expect(draft).toBeVisible();
+  await page.getByLabel("小节笔记").fill("考虑刚体假设");
+  await other.getByRole("button", {name:"学习记录"}).click();
+  await expect(other.getByRole("dialog").getByText("刚体的概念")).toBeVisible();
+  await other.keyboard.press("Escape");
+  await draft.fill("先取矩");
+  await page.getByRole("button", {name:"标记本节已学完"}).click();
+  await other.reload();
+  await expect(draft).toHaveValue("先取矩");
+  await page.reload();
+  await page.locator(".lesson-notes summary").click();
+  await expect(page.getByLabel("小节笔记")).toHaveValue("考虑刚体假设");
+});
+
+test("快测回看正文后可原题续答，浏览器后退也会恢复答案，显式关闭才重开", async ({page}) => {
+  await page.goto("./#cram/statics/checks");
+  const start = page.getByRole("button",{name:/本章快测/});
+  const quiz = page.getByRole("dialog",{name:"本章快测"});
+  await start.click();
+  await quiz.getByRole("heading").press("A");
+  await quiz.getByRole("button",{name:"下一题"}).click();
+  await quiz.getByRole("heading").press("B");
+  const feedback = await quiz.locator(".round-feedback").innerText();
+  const read = quiz.getByRole("link",{name:"回看本节"});
+  await read.click();
+  await expect(page.locator(".reading h1")).toHaveText("力的性质");
+  const resume = page.getByRole("link",{name:/返回快测.*2.*6/});
+  await expect(resume).toBeVisible();
+  await page.goBack();
+  await expect(quiz.locator(".round-index")).toContainText("02 / 06");
+  await expect(quiz.locator(".round-feedback")).toHaveText(feedback, {useInnerText:true});
+  await read.click();
+  await resume.click();
+  await expect(page).toHaveURL(/#cram\/statics\/checks$/);
+  await expect(quiz.getByRole("button",{name:"下一题"})).toBeFocused();
+  await quiz.getByRole("button",{name:"下一题"}).click();
+  await expect(quiz.locator(".round-index")).toContainText("03 / 06");
+  await page.keyboard.press("Escape");
+  await start.click();
+  await expect(quiz.locator(".round-index")).toContainText("01 / 06");
+});
+
+test("验证后交换简支梁定格，区分预测位置与当前验算位置", async ({page}) => {
+  await page.goto("./#read/statics/equilibrium");
+  await page.getByRole("button",{name:"定格对照"}).click();
+  await page.getByRole("button",{name:"B 端"}).click();
+  await page.getByRole("button",{name:"验证", exact:true}).click();
+  const forecast = page.getByRole("region",{name:"先猜再验证"});
+  await expect(forecast).toContainText("预测结果 · 距 A 5.0 m");
+  await page.getByRole("button",{name:"交换读数"}).click();
+  await expect(page.getByRole("group",{name:"定格读数"})).toContainText("5.0 m");
+  await expect(page.locator(".experiment-line output")).toContainText("当前");
+  await expect(forecast).toContainText("预测结果 · 距 A 5.0 m");
+  await expect(forecast).toContainText("随图验算 · 距 A 2.0 m");
+  await expect(forecast).toContainText("120 × 2.0 ÷ 6 = 40 N");
+});
+
+test("目录缺项和缓存串章可重试，错误页面不会成为继续学习的位置", async ({page}) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("**/catalog.json", route => route.fulfill({json:{version:1, chapters:[{}]}}), { times:1 });
+  await page.goto("./");
+  await expect(page.locator("main h1")).toHaveText("课程文件读取失败");
+  await page.getByRole("button", {name:"重新读取"}).click();
+  await page.getByRole("link",{name:"开始研读"}).click();
+  await expect(page.locator(".reading h1")).toHaveText("精密机械设计课程的地位和作用");
+  await page.route("**/chapters/statics.json", async route => {
+    const json = await (await route.fetch()).json();
+    await route.fulfill({json:{...json, id:"another-chapter"}});
+  }, { times:1 });
+  await page.getByRole("link", {name:"章节目录",exact:true}).click();
+  await page.locator('a[href="#read/statics/rigid-body"]').click();
+  await expect(page.locator("main h1")).toHaveText("课程文件读取失败");
+  await page.getByRole("link", {name:"学习总览"}).click();
+  await expect(page.getByRole("link", {name:"继续学习"})).toHaveAttribute("href","#read/introduction/purpose");
+  await page.locator('a[href="#read/statics/rigid-body"]').click();
+  await expect(page.locator(".reading h1")).toHaveText("刚体的概念");
+  expect(errors).toEqual([]);
+});
+
+test("新章有很多小节但没有配套实验时，长目录不撑宽页面且标题用满版心", async ({page}, info) => {
+  await page.setViewportSize({width:info.project.use.hasTouch ? 360 : 1024, height:800});
+  const sections = Array.from({length:24}, (_,i) => ({id:"unit-"+i, title:"测试小节 "+(i+1)}));
+  const chapter = {id:"long", editionId:"edition", number:10, title:"测试长章", sections, questions:[]};
+  await page.route("**/catalog.json", route => route.fulfill({json:{
+    version:1, title:"测试", editions:[{id:"edition",title:"示例",edition:"第 1 版"}],
+    chapters:[{...chapter,file:"chapters/long.json"}],
+  }}));
+  await page.route("**/chapters/long.json", route => route.fulfill({json:{
+    version:1, ...chapter, sections:sections.map(s=>({...s, blocks:[{type:"text",text:"示例正文"}]})),
+  }}));
+  await page.goto("./#read/long/unit-17");
+  await expect(page.locator(".reading h1")).toHaveText("测试小节 18");
+  await expect(page.locator(".paper-title")).not.toHaveText("");
+  expect(await page.locator(".paper-intro").evaluate(el =>
+    el.clientWidth / el.parentElement!.clientWidth)).toBeGreaterThan(.95);
+  expect(await page.evaluate(()=>document.body.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole("combobox", {name:"切换小节"}).selectOption("read/long/unit-23");
+  await expect(page.locator(".reading h1")).toHaveText("测试小节 24");
+  await expect(page.getByRole("link",{name:/下一节/})).toHaveCount(0);
+});
+
+test("直接访问复习或正文网址时，导航与演示入口无需先访问其他页面", async ({page}) => {
+  await page.goto("./#review/statics");
+  await expect(page.locator(".review-jump")).toHaveCSS("justify-content", "space-between");
+  await page.goto("./#read/statics/equilibrium");
+  const demo = page.locator(".reading").getByRole("link", { name:/简支梁演示/ });
+  await expect(demo).toHaveCSS("display", "flex");
+  expect((await demo.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
