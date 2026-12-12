@@ -21,7 +21,6 @@ export function ChapterPlate({ chapter, ink = false }: { chapter: string; ink?: 
     solid.current!.style.clipPath="inset(0 "+(100-value)+"% 0 0)";
     const indicator=seam.current!;
     indicator.style.left=value+"%";
-    indicator.style.setProperty("--cut",value+"%");
     indicator.style.opacity=value>0 && value<100?"1":"0";
     label.current!.textContent=value>=50?"看线稿":"看实物";
   };
@@ -52,7 +51,7 @@ export function ChapterPlate({ chapter, ink = false }: { chapter: string; ink?: 
       <a href={"#lab/"+chapter}>{name}演示<ArrowUpRight size={17}/></a>
       <button aria-label={name+"，切换实物与线稿"} {...gestures}
         onClick={e=>{if (!e.detail || !dragged.current) show(cut.current>=50?0:100);}}>
-        <i ref={seam} style={{left:cut.current+"%",opacity:0}}/>
+        <span aria-hidden="true" className="cut-track"><i ref={seam} style={{left:cut.current+"%",opacity:0}}/></span>
         <ScanLine size={16}/><span ref={label}>{ink?"看实物":"看线稿"}</span>
       </button>
     </div>

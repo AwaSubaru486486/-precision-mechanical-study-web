@@ -25,7 +25,7 @@
 .volume:nth-of-type(even) .folio-print > span { color:var(--board); }
 .folio-print .plate { padding-top:14%; }
 .folio-print .plate-art { width:89%; margin-left:auto; }
-.folio-print .plate-label i { margin-left:calc((100% - var(--cut,0%)) * .11); }
+.folio-print .cut-track { width:89%; }
 .plate { position:relative; user-select:none; min-width:0; }
 .plate-art { display:grid; position:relative; isolation:isolate; touch-action:pan-y pinch-zoom; cursor:zoom-in; }
 .plate-art img { grid-area:1/1; display:block; width:100%; height:auto; pointer-events:none; }
@@ -37,7 +37,8 @@
 .plate-label::before { content:""; flex:1; height:1px; background:var(--line); order:1; }
 .plate-label button { order:2; }
 .plate-label button:active { transform:none; }
-.plate-label i { position:absolute; top:12%; height:72%; width:1px; background:var(--vermilion); pointer-events:none; }
+.cut-track { position:absolute; top:12%; height:72%; width:100%; right:0; pointer-events:none; }
+.plate-label i { position:absolute; top:0; height:100%; width:1px; background:var(--vermilion); pointer-events:none; }
 .plate-label i::before,.plate-label i::after { content:""; position:absolute; left:-4px; border:solid transparent; border-width:7px 4.5px 0; border-top-color:var(--vermilion); }
 .plate-label i::after { bottom:0; transform:rotate(180deg); }
 .plate:not(:has(:active)) .plate-art img { transition:clip-path .68s var(--ease); }
@@ -145,7 +146,7 @@
   .jacket:has(.plate) h3 { position:absolute; z-index:1; top:0; right:0; width:44%; text-align:right; pointer-events:none; }
   .jacket h3 span { margin:0 0 4px; }
   .folio-print .plate-art { margin:auto; width:74%; }
-  .folio-print .plate-label i { margin-left:calc((50% - var(--cut,0%)) * .26); }
+  .folio-print .cut-track { width:74%; right:13%; }
   .folio-print .plate { padding-top:23%; }
   .folio-print > span { font-size:40cqw; top:4%; }
   .plate-label { font-size:13px; }

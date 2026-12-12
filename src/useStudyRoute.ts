@@ -87,7 +87,9 @@ export function useStudyRoute(catalog?: CourseCatalog) {
         });
         // A second click can cancel the snapshot before the browser paints it.
         void turn.ready.catch(error => {
-          if (error.name !== "AbortError") throw error;
+          // Rotating a phone or resizing the viewport may invalidate the snapshot.
+          // The route has already updated, so the ordinary DOM remains interactive.
+          if (error.name !== "AbortError" && error.name !== "InvalidStateError") throw error;
         });
       } else enter();
     }

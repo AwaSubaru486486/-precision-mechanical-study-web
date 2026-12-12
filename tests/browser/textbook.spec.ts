@@ -537,3 +537,32 @@ test("手机从标题横滑翻节，双指缩放题图不会误画，退出后�
   await open.click();
   await expect(surface).toBeVisible();
 });
+
+test("真实移动视口切换线稿、目录与演示时没有被撑宽，转场按时完成",async({browser,baseURL})=>{
+  const page=await browser.newPage({baseURL,isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
+  try {
+    await page.addInitScript(()=>{
+      const start=document.startViewTransition?.bind(document);
+      if(!start)return;
+      document.startViewTransition=(callback)=>{
+        const transition=start(callback);
+        transition.ready.then(()=>document.body.dataset.transition="ready",()=>document.body.dataset.transition="cancel");
+        return transition;
+      };
+    });
+    await page.goto("./#library");
+    const plate=page.getByRole("button",{name:/丝杠滑台，切换/});
+    await expect(plate).toBeVisible();
+    const width=()=>page.evaluate(()=>Math.max(innerWidth,document.body.scrollWidth));
+    expect(await width()).toBe(390);
+    await plate.tap();
+    await page.waitForTimeout(90);
+    expect(await width()).toBe(390);
+    await page.getByRole("link",{name:/^演示丝杠/}).tap();
+    await expect(page.locator("body")).toHaveAttribute("data-transition","ready");
+    await expect(page.locator(".studio")).toBeVisible();
+    expect(await width()).toBe(390);
+  }finally{
+    await page.close();
+  }
+});
