@@ -1,3 +1,5 @@
+import { Studio } from "./studio/Studio";
+import { planFor } from "./studio/plans";
 import { Navigation } from "./Navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LibraryBig } from "lucide-react";
@@ -45,6 +47,7 @@ function App() {
   const chapters = catalog?.chapters ?? [];
   const detail = page === "read" || page === "exercise";
   const chapter = chapters.find((c) => c.id === cid);
+  const plan = page==="lab" && !id && chapter ? planFor(chapter.id) : undefined;
   const reviewPage = route === "review/" + cid;
   const fetchChapter = detail || reviewPage;
   const lessons = chapters.flatMap((c) =>
@@ -78,7 +81,7 @@ function App() {
     if (!from || focused.current === navigation) return;
     const heading = surface.current?.querySelector("main h1");
     if (heading instanceof HTMLElement) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo({ top: navigation.offset ?? 0, behavior: "instant" });
       const label = heading.querySelector<HTMLElement>(".route-title");
       if (label && origin && origin.text === label.textContent?.trim() &&
           !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -112,6 +115,9 @@ function App() {
         正在读取课程…
       </main>
     );
+  else if (plan && chapter)
+    body = <Studio chapter={chapter} key={route} plan={plan}
+      back={from==="home" || from.startsWith("read/") || from.startsWith("review/") ? from : "library"}/>;
   else if (reviewPage && chapterState?.value?.review)
     body = <ChapterReview key={route} chapter={chapterState.value} review={chapterState.value.review} />;
   else if (detail && validDetail && chapterState?.value && chapter) {

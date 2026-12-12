@@ -12,38 +12,42 @@
 .progress-readout progress::-webkit-progress-bar { background:#d8dde2; }
 .progress-readout progress::-webkit-progress-value { background:var(--blue); }
 .progress-readout progress::-moz-progress-bar { background:var(--blue); }
-.volume { display:grid; grid-template-columns:minmax(220px,35%) 1fr; gap:8%; border-bottom:1px solid var(--ink); padding:clamp(26px,3.2vw,51px) 0; }
+.volume { display:grid; grid-template-columns:39% 1fr; gap:7%; border-bottom:1px solid var(--ink); padding:clamp(26px,3.2vw,51px) 0; }
 .jacket { position:sticky; align-self:start; top:22px; }
-.jacket h3 { font:600 clamp(26px,2.55vw,42px)/1.35 var(--serif); text-wrap:balance; }
-.jacket h3 span { display:block; color:var(--copper); font:500 14px "Study Hei",sans-serif; margin-bottom:10px; }
-.plate {
-  width:100%; display:block; border:0; padding:0; user-select:none; touch-action:pan-y pinch-zoom;
-  cursor:ew-resize; background:none; color:var(--mute); margin-top:10px;
+.jacket h3 { font:600 clamp(24px,2.45vw,40px)/1.32 var(--serif); text-wrap:balance; }
+.jacket h3 span { color:var(--copper); font:500 14px "Study Hei",sans-serif; display:block; margin-bottom:8px; }
+.folio-print { position:relative; isolation:isolate; container-type:inline-size; }
+.folio-print:not(:has(.plate)) { display:none; }
+.folio-print > span {
+  position:absolute; top:8%; left:-.05em; font:600 46cqw/.78 Inter,sans-serif; letter-spacing:-.11em; z-index:-1;
+  color:var(--ink); pointer-events:none;
 }
-.plate:active { transform:none; }
-.plate-art { display:grid; position:relative; margin:0 auto; isolation:isolate; }
+.volume:nth-of-type(even) .folio-print > span { color:var(--board); }
+.folio-print .plate { padding-top:14%; }
+.folio-print .plate-art { width:89%; margin-left:auto; }
+.folio-print .plate-label i { margin-left:calc((100% - var(--cut,0%)) * .11); }
+.plate { position:relative; user-select:none; min-width:0; }
+.plate-art { display:grid; position:relative; isolation:isolate; touch-action:pan-y pinch-zoom; cursor:zoom-in; }
 .plate-art img { grid-area:1/1; display:block; width:100%; height:auto; pointer-events:none; }
-.plate-art img:first-child { mix-blend-mode:multiply; }
-.plate-art img:nth-child(2) { filter:drop-shadow(0 10px 4px #00174814); }
-.plate-art i { position:absolute; top:0; height:100%; width:1px; background:var(--copper); }
-.plate-art i::before, .plate-art i::after {
-  content:""; position:absolute; left:-4px; border:solid transparent; border-width:6px 4.5px 0; border-top-color:var(--copper);
+.plate-art img:nth-child(2) { filter:drop-shadow(0 10px 5px #0c18322b); }
+.plate-label, .plate-label a, .plate-label button { display:flex; align-items:center; gap:8px; }
+.plate-label { justify-content:space-between; font-size:14px; }
+.plate-label a,.plate-label button { min-height:44px; color:var(--board); font-weight:500; }
+.plate-label button { color:var(--mute); background:none; border:none; padding:0; touch-action:pan-y pinch-zoom; }
+.plate-label::before { content:""; flex:1; height:1px; background:var(--line); order:1; }
+.plate-label button { order:2; }
+.plate-label button:active { transform:none; }
+.plate-label i { position:absolute; top:12%; height:72%; width:1px; background:var(--vermilion); pointer-events:none; }
+.plate-label i::before,.plate-label i::after { content:""; position:absolute; left:-4px; border:solid transparent; border-width:7px 4.5px 0; border-top-color:var(--vermilion); }
+.plate-label i::after { bottom:0; transform:rotate(180deg); }
+.plate:not(:has(:active)) .plate-art img { transition:clip-path .68s var(--ease); }
+.plate:not(:has(:active)) i { transition:left .68s var(--ease),opacity .32s; }
+@media(hover:hover) and (pointer:fine) {
+  .plate-art,.plate-label svg { transition:transform .44s var(--ease); }
+  .plate-art:hover { transform:translateY(-3px) rotate(-2deg) scale(1.045); }
+  .plate:has(a:hover) .plate-label a svg { transform:translate(3px,-3px); }
+  .plate-label button:hover { color:var(--board); }
 }
-.plate-art i::after { bottom:0; transform:rotate(180deg); }
-.plate-art::before, .plate-art::after {
-  content:""; width:12px; height:12px; position:absolute; opacity:.65;
-  background:linear-gradient(currentColor 0 0) center/100% 1px no-repeat,linear-gradient(currentColor 0 0) center/1px 100% no-repeat;
-}
-.plate-art::before { top:6%; left:0; }
-.plate-art::after { bottom:6%; right:0; }
-.plate-label, .plate-label span { display:flex; align-items:center; gap:7px; }
-.plate-label { margin-top:10px; justify-content:space-between; font-size:13px; }
-.plate-label span { color:var(--blue); }
-.plate-label::after { content:""; flex:1; height:1px; background:var(--line); }
-.plate-label span { order:1; }
-.plate:hover .plate-label span { text-decoration:underline; text-underline-offset:4px; }
-.plate:not(:active) .plate-art img { transition:clip-path .72s var(--ease); }
-.plate:not(:active) .plate-art i { transition:left .72s var(--ease),opacity .32s; }
 .contents { align-self:start; }
 .contents a {
   display:grid; grid-template-columns:48px 1fr auto; gap:16px; align-items:center; min-height:68px; padding:21px 0;
@@ -134,12 +138,17 @@
   .collection-title { padding-bottom:20px; }
   .directory .collection-title h2, .collection-title h1 { font-size:clamp(32px,9vw,46px); }
   .volume { display:block; padding-bottom:8px; }
-  .jacket { position:relative; top:0; display:flex; align-items:center; gap:4%; margin:0 0 22px; }
+  .jacket { position:relative; top:0; margin:0 0 16px; }
   .jacket h3 { flex:1; font-size:clamp(21px,5.5vw,29px); }
   .jacket h3 span { font-size:13px; }
   .jacket h3:not(:has(span)) { font-size:clamp(30px,8vw,42px); }
-  .jacket .plate { width:54%; margin:0; }
-  .plate-label { font-size:12px; }
+  .jacket:has(.plate) h3 { position:absolute; z-index:1; top:0; right:0; width:44%; text-align:right; pointer-events:none; }
+  .jacket h3 span { margin:0 0 4px; }
+  .folio-print .plate-art { margin:auto; width:74%; }
+  .folio-print .plate-label i { margin-left:calc((50% - var(--cut,0%)) * .26); }
+  .folio-print .plate { padding-top:23%; }
+  .folio-print > span { font-size:40cqw; top:4%; }
+  .plate-label { font-size:13px; }
   .contents strong { font-size:clamp(15px,4.45vw,17px); text-wrap:balance; }
   .contents .folio { font-size:19px; }
   .contents a { padding-block:15px; min-height:58px; }

@@ -281,7 +281,7 @@ test("目录对齐模型与线稿，支持点按、拖动和键盘", async ({ pa
   await page.goto("./#library");
   const plate = page.getByRole("button", { name: /丝杠滑台，切换/ });
   await plate.scrollIntoViewIfNeeded();
-  await plate.locator("img").evaluateAll(images => Promise.all(images.map(i => (i as HTMLImageElement).decode())));
+  await page.locator(".plate-art").first().locator("img").evaluateAll(images => Promise.all(images.map(i => (i as HTMLImageElement).decode())));
   await plate.click();
   await expect(plate).toContainText("看实物");
   await plate.press("Enter");
@@ -390,4 +390,40 @@ test("习题册可把题干与配图并排展开，并保留题号筛选", async
   expect(await page.evaluate(()=>document.body.scrollWidth<=innerWidth)).toBe(true);
   await page.getByRole("button",{name:"按图浏览"}).click();
   await expect(row.locator("p")).toHaveCount(0);
+});
+
+test("简支梁从目录进入演示，暂停、跳步、回滚和进入研读", async ({ page }) => {
+  await page.goto("./#library");
+  const model = page.getByRole("link", { name: /^演示简支梁/ });
+  await model.scrollIntoViewIfNeeded();
+  const original = await page.evaluate(() => scrollY);
+  await model.click();
+  const step = page.locator(".studio-steps [aria-current]");
+  await expect(step).toHaveAccessibleName("观察整机");
+  await page.getByRole("button", {name:"自动演示"}).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(20);
+  await page.getByRole("button", {name:"暂停演示"}).click();
+  const paused = await page.evaluate(() => scrollY);
+  await page.waitForTimeout(180);
+  expect(await page.evaluate(() => scrollY)).toBe(paused);
+  await page.getByRole("button", { name:"检查平衡" }).click();
+  await expect(step).toHaveAccessibleName("检查平衡");
+  await page.getByRole("button", { name:"上一步" }).click();
+  await expect(step).toHaveAccessibleName("对 A 取矩");
+  await page.getByRole("link", {name:"返回章节目录"}).click();
+  await expect(model).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(original,0);
+  await model.click();
+  await page.getByRole("link", {name:"进入研读"}).click();
+  await expect(page).toHaveURL(/#read\/statics\/equilibrium$/);
+  await expect(page.locator(".reaction-value")).toHaveText(["80 N","40 N"]);
+});
+
+test("减少动态时滑台可逐步读出指令和误差，手动滚回起点", async ({ page }) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("./#lab/introduction");
+  await page.getByRole("button", {name:"核对误差"}).click();
+  await expect(page.locator(".step-narrative")).toContainText("8 μm");
+  await page.evaluate(() => scrollTo(0,0));
+  await expect(page.locator(".step-narrative")).toContainText("观察整机");
 });

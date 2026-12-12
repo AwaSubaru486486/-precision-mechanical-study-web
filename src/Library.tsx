@@ -26,7 +26,10 @@ export function Directory({ chapters, progress, home }: IndexProps & { home: boo
         <h3 aria-label={chapterLabel(c,true)}>
           {c.number !== null && <span>第 {c.number} 章</span>}{c.title}
         </h3>
-        <ChapterPlate chapter={c.id}/>
+        <div className="folio-print">
+          <span aria-hidden="true">{String(c.number??0).padStart(2,"0")}</span>
+          <ChapterPlate chapter={c.id}/>
+        </div>
       </div>
       <div className="contents">
         {c.sections.map((s, i) => {

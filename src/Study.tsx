@@ -1,5 +1,6 @@
 import { DiagramPad } from "./DiagramPad";
 import { Comparison } from "./Recall";
+import { planFor } from "./studio/plans";
 import { Principle } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
@@ -10,6 +11,7 @@ import { FreeBodyBench, readBeam } from "./FreeBodyBench";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import {
+  PlayCircle,
   PenLine,
   Check,
   ChevronRight,
@@ -178,6 +180,7 @@ export function Study({
   const previous = data.questions[questionIndex - 1];
   const next = data.questions[questionIndex + 1];
   const current = data.sections.indexOf(section);
+  const plan = planFor(data.id);
   return (
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
       <article>
@@ -209,7 +212,14 @@ export function Study({
               </div>
             </>}
           </div>
-          {!question && <Principle path={data.id+"/"+section.id}/>}
+          {!question && <div className="principle-page">
+            <div style={{viewTransitionName:plan?.lesson===section.id?"specimen-"+plan.model:undefined}}>
+              <Principle path={data.id+"/"+section.id}/>
+            </div>
+            {plan?.lesson===section.id && <a className="play-lesson" href={"#lab/"+data.id}>
+              <PlayCircle size={18}/>{plan.name}演示 · {plan.subtitle}
+            </a>}
+          </div>}
         </div>
         {question ? (
           <div className="workpad">

@@ -7,6 +7,7 @@ type Navigation = {
   route: string;
   from: string;
   origin?: Origin;
+  offset?: number;
   chapterState?: { value?: ChapterData; error?: boolean };
 };
 const currentRoute = () => location.hash.slice(1) || "home";
@@ -15,6 +16,10 @@ export function useStudyRoute(catalog?: CourseCatalog) {
   const [navigation, setNavigation] = useState<Navigation>(() => ({ route: currentRoute(), from: "" }));
   const chapters = useRef(new Map<string, ChapterData>());
   useEffect(() => {
+    const restore=window.history.scrollRestoration;
+    window.history.scrollRestoration="manual";
+    let visible=currentRoute();
+    const positions = new Map<string,number>();
     let turn: ViewTransition | undefined;
     let controller: AbortController | undefined;
     let clicked: HTMLAnchorElement | null = null;
@@ -59,11 +64,18 @@ export function useStudyRoute(catalog?: CourseCatalog) {
         text: label.textContent?.trim() ?? "",
       } : undefined;
       clicked = null;
-      const enter = () => setNavigation(old => ({
-        route, from: old.route === route ? old.from : old.route, chapterState, origin,
-      }));
+      const target=route.split("/")[0];
+      const source=visible.split("/")[0];
+      const returning=source==="lab" || source==="cram" ||
+        (["read","review","exercise"].includes(source) && ["library","exercises"].includes(target));
+      const offset=returning && !link?.closest(".mast") ? positions.get(route) : 0;
+      const enter = () => {
+        positions.set(visible, scrollY);
+        visible=route;
+        setNavigation(old => ({route,from:old.route===route?old.from:old.route,chapterState,origin,offset}));
+      };
       // Snapshot only after the chapter is ready. Repeated navigation supersedes a pending turn.
-      if (link && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if ((link || source==="lab") && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         // Pointer entries open at the press. Keyboard entries originate at the selected title.
         const x = point?.x ?? origin?.x ?? innerWidth/2;
         const y = point?.y ?? origin?.y ?? innerHeight/2;
@@ -83,6 +95,7 @@ export function useStudyRoute(catalog?: CourseCatalog) {
     return () => {
       turn?.skipTransition();
       controller?.abort();
+      window.history.scrollRestoration=restore;
       document.removeEventListener("click", remember, true);
       window.removeEventListener("hashchange", change);
     };
