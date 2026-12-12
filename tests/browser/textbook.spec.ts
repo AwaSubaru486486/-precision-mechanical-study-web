@@ -444,3 +444,19 @@ test("点选力矩符号，改变力或垂距后推导与等效作用线一起�
   await expect(bench.locator("output")).toContainText("−30.0 N·m");
   await expect(bench.locator("ol")).toContainText("0.25 m");
 });
+
+test("先预测再验证，拖动后继续用当前图的数值验算", async ({page})=>{
+  await page.goto("./#read/statics/equilibrium");
+  const forecast=page.getByRole("region",{name:"先猜再验证"});
+  const verify=forecast.getByRole("button",{name:"验证"});
+  await expect(verify).toBeDisabled();
+  await forecast.getByRole("button",{name:"A 端"}).click();
+  await expect(page.locator(".reaction-value")).toHaveText(["80 N","40 N"]);
+  await verify.click();
+  await expect(page.locator(".reaction-value")).toHaveText(["20 N","100 N"]);
+  await expect(forecast.getByRole("status")).toContainText("再看一眼");
+  await page.getByRole("slider",{name:"移动载荷",exact:true}).press("End");
+  await expect(forecast).toContainText("120 × 6.0 ÷ 6 = 120 N");
+  await forecast.getByRole("button",{name:"再试一次"}).click();
+  await expect(page.locator(".reaction-value")).toHaveText(["80 N","40 N"]);
+});

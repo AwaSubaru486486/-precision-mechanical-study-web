@@ -1,3 +1,4 @@
+import { Forecast } from "./studio/Forecast";
 import { useState, type PointerEvent, type ReactNode } from "react";
 import { ArrowRight, MoveHorizontal } from "lucide-react";
 import "./principle.css";
@@ -272,5 +273,8 @@ export function Principle({ path }: {path:string}) {
   const [value,set]=useState(experiment?.[0] ?? 0);
   if (!experiment) return null;
   const Drawing=experiment[1];
-  return <Drawing value={value} set={set}/>;
+  return <>
+    <Drawing value={value} set={set}/>
+    <Forecast path={path} value={value} set={set} initial={experiment[0]}/>
+  </>;
 }
