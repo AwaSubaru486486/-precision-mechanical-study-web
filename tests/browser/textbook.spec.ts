@@ -649,9 +649,15 @@ test("本章快测沿用小节题，错题可单独重练并同步订正记录",
   }
   await expect(quiz.getByRole("heading")).toHaveText("本轮答对 2 / 3 题");
   await expect(quiz.locator(".round-end > a")).toHaveCount(1);
+  await quiz.locator(".round-end > a").click();
+  await page.getByRole("link",{name:"返回快测结果"}).click();
+  await expect(quiz.getByRole("heading")).toHaveText("本轮答对 2 / 3 题");
   await quiz.getByRole("button",{name:"只练错题"}).click();
   await expect(quiz.getByRole("heading")).toHaveText(data.sections[0].learning.check.question);
   await page.keyboard.press(String.fromCharCode(65+data.sections[0].learning.check.correct));
+  await quiz.getByRole("link",{name:"回看本节"}).click();
+  await page.getByRole("link",{name:/返回快测.*1.*1/}).click();
+  await expect(quiz.locator(".round-index")).toContainText("01 / 01");
   await quiz.getByRole("button",{name:"查看结果"}).click();
   await expect(quiz).toContainText("本轮全部答对");
   await page.keyboard.press("Escape");
@@ -763,4 +769,32 @@ test("打开两个标签页交替写笔记和习题记录，互相可见且刷�
   await page.reload();
   await page.locator(".lesson-notes summary").click();
   await expect(page.getByLabel("小节笔记")).toHaveValue("考虑刚体假设");
+});
+
+test("快测回看正文后可原题续答，浏览器后退也会恢复答案，显式关闭才重开", async ({page}) => {
+  await page.goto("./#cram/statics/checks");
+  const start = page.getByRole("button",{name:/本章快测/});
+  const quiz = page.getByRole("dialog",{name:"本章快测"});
+  await start.click();
+  await quiz.getByRole("heading").press("A");
+  await quiz.getByRole("button",{name:"下一题"}).click();
+  await quiz.getByRole("heading").press("B");
+  const feedback = await quiz.locator(".round-feedback").innerText();
+  const read = quiz.getByRole("link",{name:"回看本节"});
+  await read.click();
+  await expect(page.locator(".reading h1")).toHaveText("力的性质");
+  const resume = page.getByRole("link",{name:/返回快测.*2.*6/});
+  await expect(resume).toBeVisible();
+  await page.goBack();
+  await expect(quiz.locator(".round-index")).toContainText("02 / 06");
+  await expect(quiz.locator(".round-feedback")).toHaveText(feedback, {useInnerText:true});
+  await read.click();
+  await resume.click();
+  await expect(page).toHaveURL(/#cram\/statics\/checks$/);
+  await expect(quiz.getByRole("button",{name:"下一题"})).toBeFocused();
+  await quiz.getByRole("button",{name:"下一题"}).click();
+  await expect(quiz.locator(".round-index")).toContainText("03 / 06");
+  await page.keyboard.press("Escape");
+  await start.click();
+  await expect(quiz.locator(".round-index")).toContainText("01 / 06");
 });

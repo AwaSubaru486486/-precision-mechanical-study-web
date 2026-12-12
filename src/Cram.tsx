@@ -4,6 +4,7 @@ import { chapterLabel, type ChapterData, type ChapterSummary, type Progress, typ
 import { exercisePath, readingPath } from "./courseIndex";
 import { useChapter } from "./useFile";
 import { Equation, InlineMath } from "./InlineMath";
+import { useRoundSession } from "./RoundSession";
 import { QuickRound } from "./QuickRound";
 import { Formulas } from "./Recall";
 import "./cram.css";
@@ -161,7 +162,8 @@ function Folio({data,progress,update,section}:Records & {data:ChapterData;sectio
 }
 
 export function Cram({chapters,progress,update,id,section}:Records & {chapters:ChapterSummary[];id?:string;section?:string}){
-  const [initial] = useState(() => progress.last.split("/")[1]);
+  const { saved } = useRoundSession();
+  const [initial] = useState(() => saved?.origin === location.hash ? saved.chapterId : progress.last.split("/")[1]);
   const current=chapters.find(c=>c.id===(id||initial))??chapters.find(c=>c.number!==null)??chapters[0];
   const state=useChapter(current);
   return <main id="main" className="wrap cram">

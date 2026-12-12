@@ -1,8 +1,9 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { type MouseEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Layers, RotateCcw, X } from "lucide-react";
 import { chapterLabel, type ChapterData, type UpdateProgress } from "./data";
 import { InlineMath } from "./InlineMath";
 import { CheckOptions } from "./LessonCheck";
+import { useRoundSession, type Card, type RoundState } from "./RoundSession";
 import { readingPath } from "./courseIndex";
 import "./quick-round.css";
 
@@ -12,31 +13,41 @@ export function QuickRound({data, update}: Props) {
   const cards = data.sections.flatMap(s => s.learning ? [{
     title:s.title, path:readingPath(data.id, s.id), check:s.learning.check,
   }] : []);
-  const [open, setOpen] = useState(false);
+  const { saved, save } = useRoundSession();
+  const [resume, setResume] = useState(() => saved?.chapterId === data.id && saved.origin === location.hash ? saved : undefined);
+  const [open, setOpen] = useState(!!resume);
+  const start = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (resume) window.scrollTo({top: resume.offset, behavior: "instant"});
+  }, [resume]);
   if (!cards.length) return null;
   return <>
-    <button className="quick-start" onClick={() => setOpen(true)}>
+    <button className="quick-start" ref={start} onClick={() => {
+      save();
+      setResume(undefined);
+      setOpen(true);
+    }}>
       <Layers size={17}/>本章快测<span>{cards.length} 题</span>
     </button>
-    {open && <Round cards={cards} chapter={chapterLabel(data)} close={() => setOpen(false)}
+    {open && <Round cards={cards} chapter={chapterLabel(data)} initial={resume}
+      pause={(state,lesson) => save({...state, lesson, chapterId:data.id, origin:location.hash, offset:scrollY})}
+      close={() => { save(); setOpen(false); start.current?.focus({preventScroll:true}); }}
       mark={(path,wrong) => update({ type: "mistakes", key: path, checked: wrong })}/>}
   </>;
 }
 
-type Card = {
-  title: string; path: string;
-  check: NonNullable<ChapterData["sections"][number]["learning"]>["check"];
-};
-function Round({cards, chapter, close, mark}: {
+function Round({cards, chapter, close, mark, initial, pause}: {
+  initial?: RoundState;
+  pause: (state: RoundState, lesson: string) => void;
   cards: Card[]; chapter: string; close: () => void; mark: (path:string, wrong:boolean) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const advance = useRef<HTMLButtonElement>(null);
   const feedback = useId();
-  const [deck, setDeck] = useState(cards);
-  const [answers, setAnswers] = useState<number[]>([]);
-  const [index, setIndex] = useState(0);
+  const [deck, setDeck] = useState(initial?.deck ?? cards);
+  const [answers, setAnswers] = useState(initial?.answers ?? []);
+  const [index, setIndex] = useState(initial?.index ?? 0);
   const current = deck[index];
   const choice = answers[index] ?? null;
   const misses = deck.filter(({check}, i) => i < answers.length && answers[i] !== check.correct);
@@ -51,6 +62,10 @@ function Round({cards, chapter, close, mark}: {
     if (!current || choice !== null || n < 0 || n >= current.check.options.length) return;
     setAnswers([...answers,n]);
     mark(current.path,n !== current.check.correct);
+  }
+  function review(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    pause({deck, answers, index}, event.currentTarget.hash.slice(1));
   }
   function restart(next: Card[]) {
     setDeck(next);
@@ -84,7 +99,7 @@ function Round({cards, chapter, close, mark}: {
           </div>}
       </div>
       {choice !== null && <div className="round-actions">
-        <a href={"#"+current.path}>回看本节<ArrowUpRight size={16}/></a>
+        <a href={"#"+current.path} onClick={review}>回看本节<ArrowUpRight size={16}/></a>
         <button ref={advance} onClick={() => setIndex(index+1)}>
           {index+1 === deck.length ? "查看结果" : "下一题"}<ArrowRight size={18}/>
         </button>
@@ -93,7 +108,7 @@ function Round({cards, chapter, close, mark}: {
       <h2 ref={heading} tabIndex={-1}>本轮答对 <em>{deck.length-misses.length}</em> / {deck.length} 题</h2>
       {misses.length === 0 ? <p><Check size={19}/>本轮全部答对</p> :
         <><p>还可以回看这些小节</p>
-          {misses.map(c => <a key={c.path} href={"#"+c.path}>{c.title}<ArrowUpRight size={18}/></a>)}</>}
+          {misses.map(c => <a key={c.path} href={"#"+c.path} onClick={review}>{c.title}<ArrowUpRight size={18}/></a>)}</>}
       <div className="round-actions">
         <button onClick={() => restart(cards)}><RotateCcw size={16}/>重测全章</button>
         {misses.length > 0 && <button onClick={() => restart(misses)}>只练错题<ArrowRight size={17}/></button>}

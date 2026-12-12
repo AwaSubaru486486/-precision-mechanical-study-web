@@ -9,6 +9,7 @@ import { InlineMath } from "./InlineMath";
 import { useState } from "react";
 import { PlayCircle, PenLine, Bookmark, Check, ChevronRight, ChevronLeft } from "lucide-react";
 import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "./data";
+import { useRoundSession } from "./RoundSession";
 import { Missing } from "./Missing";
 
 // Give the title break opportunities between words, including in the mobile spread.
@@ -35,6 +36,7 @@ export function Study({
   progress: Progress;
   update: UpdateProgress;
 }) {
+  const { saved } = useRoundSession();
   const [focus, setFocus] = useState(false);
   const question = exercise
     ? data.questions.find((q) => q.id === id)
@@ -62,9 +64,14 @@ export function Study({
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
       <article>
         <nav className="paper-bar" aria-label={question ? "习题导航" : "章节导航"}>
-          <a href={question ? "#exercises" : "#library"}>
+          {saved?.lesson === mistakeKey ? (
+            <a className="return-round" href={saved.origin}>
+              <ChevronLeft size={17}/>{saved.index === saved.deck.length
+                ? "返回快测结果" : "返回快测 · " + (saved.index+1) + "/" + saved.deck.length}
+            </a>
+          ) : <a href={question ? "#exercises" : "#library"}>
             <ChevronLeft size={17}/>{question ? "返回习题册" : "返回章节目录"}
-          </a>
+          </a>}
           {question ? <div>
             {previous && <a href={"#" + exercisePath(data.id, previous.id)}><ChevronLeft size={16}/>上一题</a>}
             {next && <a href={"#" + exercisePath(data.id, next.id)}>下一题<ChevronRight size={16}/></a>}

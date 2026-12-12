@@ -5,6 +5,7 @@ import "@fontsource/newsreader/latin-400.css";
 import "@fontsource/newsreader/latin-400-italic.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import App from "./App";
+import { RoundSession } from "./RoundSession";
 import "./style.css";
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<RoundSession><App /></RoundSession>);
 import "./learning.css";
