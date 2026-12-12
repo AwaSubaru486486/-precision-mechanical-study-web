@@ -46,3 +46,20 @@ test("矮窗口的阅读导览跟随当前项，不移动正文", async ({page})
   await expect(current).toContainText("力的三要素");
   await expect(current).toBeInViewport({ratio:0.99});
 });
+
+test("习题 1-9 在手机上整行显示最终结果，宽屏仍并排", async ({page}) => {
+  await page.goto("./#exercise/statics/exercise-9");
+  await page.getByText("查看分步解析",{exact:true}).click();
+  const equation=page.locator(".answer-page .equation");
+  await expect(equation.locator("math")).toHaveCount(2);
+  await page.evaluate(()=>document.fonts.ready);
+  for(const width of [320,360,390,1440]) {
+    await page.setViewportSize({width,height:844});
+    const {extra,stacked}=await equation.evaluate(el=>{
+      const [a,b]=[...el.querySelectorAll(".katex-display")].map(x=>x.getBoundingClientRect());
+      return {extra:el.scrollWidth-el.clientWidth,stacked:b.top>=a.bottom};
+    });
+    expect(extra,String(width)).toBeLessThanOrEqual(1);
+    expect(stacked).toBe(width<400);
+  }
+});

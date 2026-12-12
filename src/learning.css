@@ -78,6 +78,18 @@
 [data-focus] .focus-switch { background:var(--ink); color:white; border:none; }
 [data-focus] .reading-map { position:sticky; float:right; z-index:2; }
 .reading .equation { margin:24px 0; padding:4px 8px; border-block:1px solid var(--line); background:none; color:#0b379d; }
+/* Local backgrounds travel with the scrollable content, covering the
+   corresponding edge cue when the first or last character is visible. */
+.reading .equation, .review-formulas .equation {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:safe center;
+  column-gap:1.6em; row-gap:.6em; padding-block:1em;
+  background:
+    linear-gradient(var(--paper),var(--paper)) left / 18px 100% no-repeat local,
+    linear-gradient(var(--paper),var(--paper)) right / 18px 100% no-repeat local,
+    linear-gradient(to right,#173fe825,transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(to left,#173fe825,transparent) right / 14px 100% no-repeat scroll;
+}
+.equation .katex-display { flex:none; margin:0; }
 .lesson-pages .equation .katex { font-size:1.32em; }
 .reading .drawing { border-radius:0; border:0; background:transparent; }
 .reading .drawing > button { padding:44px 4px 10px; }
@@ -156,6 +168,7 @@
   .reading[data-focus] .reading-map { justify-content:flex-end; }
   .lesson-heading { gap:10px; }
   .lesson-pages .equation .katex { font-size:1.14em; }
+  .reading .equation { padding-inline:2px; }
   .adjacent a { font-size:17px; border-bottom:1px solid var(--line); padding-bottom:16px; }
   .reading-map label { display:flex; align-items:center; gap:5px; min-width:0; }
   .reading-map select { font:500 14px "Study Hei",sans-serif; min-width:0; width:auto; max-width:100%; background:transparent; color:var(--ink); border:none; height:44px; text-overflow:ellipsis; }
@@ -260,7 +273,7 @@
 .review-roadmap a:hover svg, .review-method a:hover svg { transform:rotate(45deg); }
 .chapter-review section p { margin:5px 0; line-height:1.75; font-size:16px; }
 .review-formulas > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); gap:5%; align-items:center; border-top:1px solid var(--line); padding:18px 0; }
-.review-formulas .equation { margin:8px 0; background:none; padding:0; border:0; color:#0b379d; }
+.review-formulas .equation { margin:8px 0; padding:8px 0; border:0; color:#0b379d; }
 .review-formulas .recall-line { min-height:54px; }
 .review-method { padding:18px 0; border-top:1px solid var(--line); }
 .review-method a { margin-right:20px; }
