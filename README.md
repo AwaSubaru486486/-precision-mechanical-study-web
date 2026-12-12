@@ -12,9 +12,11 @@
 
 ## 开发与发布
 
+[V4 工程导览](docs/architecture.md)列出数据流、维护入口、浏览器存储、故障处理和回归测试。
+
 在独立 Git worktree 的工作分支开发。每完成一项可验证的改动，运行相关检查，提交该项改动并推送工作分支。正式发布由站点所有者确认，发布分支使用 `main`。
 
-GitHub Actions 在分支推送和拉取请求时执行内容校验、类型检查、测试和构建。Pages 来源设为 GitHub Actions，推送至 `main` 后构建并部署 `dist/`。上线范围由 `content/course.json` 中的课程目录决定。其他开发分支仅运行检查。
+GitHub Actions 在分支推送和拉取请求时执行内容校验、类型检查、测试和构建。Pages 来源设为 GitHub Actions，推送至 `main` 后构建并部署经过浏览器验证的同一份 `dist/`。上线范围由 `content/course.json` 中的课程目录决定。其他开发分支仅运行检查。
 
 ## 运行前端
 

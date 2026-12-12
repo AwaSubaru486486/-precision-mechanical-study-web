@@ -42,6 +42,8 @@
 
 两类 JSON 都声明 `version: 1`。前端可用 `CourseCatalog`、`ChapterData` 作为 TypeScript 类型，通过 `import type` 引入。分步提示与解析按数组原顺序展示。前端应支持空课程目录和互动静态回退图，带章节数据的合成样例用于开发和回归测试。
 
+构建时会用 KaTeX 试排正文、习题与复习中的独立公式和行内公式。行内公式用成对的单个 `$` 包裹，独立公式直接填写 `tex`。报错路径中的数组下标从 0 起算，例如 `solution.0.text` 指解析第一项的文字。修复后重新生成。公式的数学含义、单位、图文对应关系仍需对照教材核实。
+
 契约的字段定义见 [contract.ts](../scripts/course/contract.ts)。
 
 ## 生成和验证

@@ -1,0 +1,55 @@
+# V4 工程导览
+
+用这份导览定位改动。课程取舍、授权和逐页核对遵循[课程建设约定](learning-guide.md)，字段和路径遵循[课程数据契约](course-data.md)。
+
+## 从源文件到网页
+
+1. 维护者在 `content/course.json` 登记可公开章节，按稳定 ID 维护小节、题目和同章配图。原书、原始 PPT、导出页和私有核对材料留在仓库外。
+2. `scripts/course/contract.ts` 定义源文件结构及输出类型。`build.ts` 沿目录引用读取，检查版本、重复标识、题目归属、复习索引和文件路径。`formulas.ts` 用 KaTeX 试排文字中的行内公式、独立公式和复习公式。错误包含相对路径和字段位置。
+3. 生成程序在临时目录完成检查后替换 `generated/course`。样例使用 `generated/sample`。两个目录都能独立构建，勿手改。
+4. Vite 只将所选生成目录作为公共目录。`scripts/verify-site.ts` 在写入后核对打包器文件清单、扩展名与课程文件的字节内容。新增媒体格式或更改资源命名时，同步调整清单检查和测试。它无法判断授权范围，也无法识别合法格式文件中包含的隐私信息，提交前仍需核对。
+5. 浏览器读取目录，按需请求章节。运行时无独立服务器、鉴权或同步接口。站内地址使用 URL 片段，资源路径相对 Vite 部署基路径。
+
+## 改动入口
+
+| 需要改变的行为 | 优先查看 | 需要保持的约定 |
+| --- | --- | --- |
+| 加章、改题、替换题图 | `content/chapters/<章 ID>/` | 每题单独一份 JSON。沿用题号、章节和稳定 ID，复核题目、条件、图、解答及原题授权 |
+| 目录、上下节、继续学习 | `src/courseIndex.ts`、`src/Library.tsx`、`src/Study.tsx` | 小节顺序来自同一份课程索引，撤下的内容不再作为继续学习目标 |
+| 页面加载、动画与焦点 | `src/pages.ts`、`src/useStudyRoute.ts`、`src/usePageEffects.ts` | 页面代码与正文数据并行准备，最新导航生效。保持直接打开、后退、键盘操作和减少动态效果可用 |
+| 数据读取、重试与缓存 | `src/courseFiles.ts`、`src/useFile.ts` | 校验章节与目录对应关系。同一章共用请求，最后一位读取者离开才中止，最近六章保留内存缓存 |
+| 题目预览与批注 | `src/Workbook.tsx`、`src/Blocks.tsx`、`src/DiagramPad.tsx` | 先提供全书题号和链接，接近视窗再读取预览。画笔记录按配图路径保存在本机 |
+| 公式与复习 | `shared/formulas.ts`、`src/InlineMath.tsx`、`src/Recall.tsx` | 构建和阅读共用行内分隔规则。章末复习与考前速览共用公式、题型和自检。试排成功仍需核对单位和推导 |
+| 实验、验证与演示 | `src/Principle.tsx`、`src/mechanics.ts`、`src/studio/` | 实验按章与小节 ID 登记，普通章节自动采用完整宽度。图、预测和验算共用物理量，显示时才取舍小数 |
+| 开屏拆解和手动传动 | `src/assembly/`、`scripts/assembly/` | 沿用同机位装配、轮系、线稿和原生滚动。手拨输入轴须在快速拖动和跨越整圈时保持减速比 |
+| 持久进度与临时快测 | `src/progress.ts`、`src/RoundSession.tsx`、`src/QuickRound.tsx` | 进度只提交当次动作。快测回看暂存题组、答案和位置，主动关闭或刷新后清除本轮，错题仍按进度规则保存 |
+
+## 存储和失败处理
+
+- 旧版 `precision-study/v1` 键保持不变，按站点子路径与模式隔离。多个标签页通过浏览器存储事件刷新，写入前读取最新记录。交替编辑不同字段可保留双方改动。同一字段的并发编辑没有冲突合并功能。
+- 单条记录字段类型异常时，保留其他有效条目。整段 JSON 无法解析时保留原值并提示。存储被禁用或写入失败后，本次改动留在当前页内存，刷新会丢失这些改动。
+- 章节读取超时、请求失败或与目录对不上时，失败数据不会写入缓存。检查实际部署目录中的目录文件和章节文件是否属于同一批产物。
+- 新页面应把专用样式随页面载入。通用样式与跨页动效放在共同入口。直接粘贴网址与从其他页面跳转两种路径都应检查。
+
+## 本地校验
+
+使用 Node.js 22.18 以上版本。浏览器测试可安装 Playwright 的 Chromium，也可以设置 `CHROMIUM_PATH` 指向本机浏览器。
+
+```sh
+npm ci
+npm test
+npm run build
+npm run test:browser
+```
+
+`npm test` 检查生成规则、静态资源、公式、进度、共享请求和力学计算。`npm run build` 包含前端、课程处理、浏览器测试及配置的类型检查。`tests/browser/study.spec.ts` 验证合成样例，`textbook.spec.ts` 验证教材流程，`quality.spec.ts` 覆盖慢加载、直达链接、长章节、快测回看和多标签页等情形。
+
+Actions 从仓库名得出 `VITE_BASE_PATH`。构建出的 `dist/` 直接用于正式教材测试，样例单独构建在 `.browser-build/sample`。正式发布沿用浏览器验证过的 `dist/`，中途不再重建。要在本地复现本仓库这一路径，按顺序运行以下命令。未设 `USE_BUILT_COURSE` 时，Playwright 会在独立目录自动构建两套课程。
+
+```sh
+export VITE_BASE_PATH=/-precision-mechanical-study-web/
+npm run build
+USE_BUILT_COURSE=1 npm run test:browser
+```
+
+开发分支只同步代码和运行检查。合入 `main` 由站点所有者决定。发布后单独核对公开页面、资源路径、学习记录恢复与中国大陆网络访问。
