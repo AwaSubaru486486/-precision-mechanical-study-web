@@ -1,3 +1,4 @@
+import { beamReactions, direction, exampleBeam, inclineForces } from "../mechanics";
 import { useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { Readout } from "./Moment";
@@ -17,20 +18,27 @@ const trials:Record<string,Trial>={
     options:["A 端","B 端","都不变"],correct:1,target:5,
     reason:"对 A 取矩，载荷的力臂变长。B 端的力臂仍是 6 m，反力就要从 40 N 增到 100 N。",
     setting: x => "距 A "+x.toFixed(1)+" m",
-    calculate: x=>[
-      "Bᵧ = 120 × "+x.toFixed(1)+" ÷ 6 = "+Math.round(20*x)+" N",
-      "Aᵧ = 120 − "+Math.round(20*x)+" = "+Math.round(120-20*x)+" N",
-    ],
+    calculate: x => {
+      const { spanMeters, loadNewtons } = exampleBeam;
+      const { left, right } = beamReactions(exampleBeam, x);
+      return [
+        "Bᵧ = "+loadNewtons+" × "+x.toFixed(1)+" ÷ "+spanMeters+" = "+Math.round(right)+" N",
+        "Aᵧ = "+loadNewtons+" − "+Math.round(right)+" = "+Math.round(left)+" N",
+      ];
+    },
   },
   "statics/friction": {
     prompt:"静摩擦因数为 0.30。把斜面从 15° 抬到 18°，物块还能静止吗？",
     options:["能静止","会下滑"],correct:1,target:18,
     reason:"18° 时需要约 30.90 N 的摩擦力，超过 28.53 N 的上限。物块将沿斜面下滑。",
     setting: x => "倾角 "+x.toFixed(1)+"°",
-    calculate:value=>[
-      "所需 = 100 sin "+value.toFixed(1)+"° ≈ "+(100*Math.sin(value*Math.PI/180)).toFixed(2)+" N",
-      "上限 = 30 cos "+value.toFixed(1)+"° ≈ "+(30*Math.cos(value*Math.PI/180)).toFixed(2)+" N",
-    ],
+    calculate: value => {
+      const { demand, limit } = inclineForces(value);
+      return [
+        "所需 = 100 sin "+value.toFixed(1)+"° ≈ "+demand.toFixed(2)+" N",
+        "上限 = 30 cos "+value.toFixed(1)+"° ≈ "+limit.toFixed(2)+" N",
+      ];
+    },
   },
   "statics/force-properties": {
     prompt:"力与 x 轴正向的夹角变成 120°，哪个投影为负？",
@@ -38,8 +46,8 @@ const trials:Record<string,Trial>={
     reason:"120° 指向左上方，水平分量向左，竖直分量仍向上。",
     setting: x => "方向角 "+x+"°",
     calculate:value=>[
-      "Fₓ / F = cos "+value+"° ≈ "+Math.cos(value*Math.PI/180).toFixed(2),
-      "Fᵧ / F = sin "+value+"° ≈ "+Math.sin(value*Math.PI/180).toFixed(2),
+      "Fₓ / F = cos "+value+"° ≈ "+direction(value).x.toFixed(2),
+      "Fᵧ / F = sin "+value+"° ≈ "+direction(value).y.toFixed(2),
     ],
   },
   "introduction/requirements": {

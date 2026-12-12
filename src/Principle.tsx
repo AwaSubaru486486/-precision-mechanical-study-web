@@ -1,3 +1,4 @@
+import { beamReactions, direction, exampleBeam, inclineForces } from "./mechanics";
 import { Forecast } from "./studio/Forecast";
 import { createContext, useContext, useState, type PointerEvent, type ReactNode } from "react";
 import { ArrowRight, ArrowLeftRight, DraftingCompass, MoveHorizontal, Pin, X } from "lucide-react";
@@ -145,7 +146,7 @@ function Cantilever({ value, set }: Setting) {
 }
 
 function Projection({value,set}: Setting) {
-  const a = value*Math.PI/180, cx = Math.cos(a), sy = Math.sin(a);
+  const { x: cx, y: sy } = direction(value);
   const x = 212+158*cx, y = 189-158*sy;
   return <Board control={<Dial {...{value,set}} name="改变方向" min={0} max={180} unit="°"/>}
     result={'θ = '+value+'°'} record={value+"°　Fₓ / F = "+cx.toFixed(2)+"　Fᵧ / F = "+sy.toFixed(2)}>
@@ -156,7 +157,7 @@ function Projection({value,set}: Setting) {
     <path d={'M256 189A44 44 0 0 0 '+(212+44*cx)+' '+(189-44*sy)} stroke={hot} strokeWidth="2"/>
     <path d={'M212 189L'+x+' '+y} stroke={ink} strokeWidth="3" markerEnd="url(#axis-tip)"/>
     <circle cx={x} cy={y} r="5" fill={hot} stroke="none"/>
-    <text x="18" y="24">Fₓ / F = {(Math.abs(cx)<.005?0:cx).toFixed(2)}</text>
+    <text x="18" y="24">Fₓ / F = {cx.toFixed(2)}</text>
     <text x="317" y="24">Fᵧ / F = {sy.toFixed(2)}</text>
   </Board>;
 }
@@ -201,19 +202,22 @@ function Reaction({x,force}: {x:number;force:number}) {
 }
 
 function Beam({ value, set, balance }: Setting & {balance:boolean}) {
-  const arm = balance ? value : 2, x = 58 + arm*54;
+  const { spanMeters, loadNewtons, loadPositionMeters } = exampleBeam;
+  const arm = balance ? value : loadPositionMeters;
+  const { fraction, left, right } = beamReactions(exampleBeam, arm);
+  const x = 58 + fraction * 324;
   const control = balance
     ? <label className="beam-handle"><MoveHorizontal size={18}/>移动载荷
-      <input type="range" aria-label="移动载荷" aria-valuetext={'距 A '+arm+' 米，A 点 '+(120-arm*20)+' 牛，B 点 '+(arm*20)+' 牛'}
-        min="0" max="6" step=".1" value={arm} onChange={e=>set(e.target.valueAsNumber)}/>
+      <input type="range" aria-label="移动载荷" aria-valuetext={'距 A '+arm+' 米，A 点 '+Math.round(left)+' 牛，B 点 '+Math.round(right)+' 牛'}
+        min="0" max={spanMeters} step=".1" value={arm} onChange={e=>set(e.target.valueAsNumber)}/>
       </label>
     : <Switch action={value?"放回支座":"用反力替换支座"} run={()=>set(1-value)}/>;
   // The input spans the actual diagram. Convert pointer coordinates to the 6 m span.
   function move(e: PointerEvent<HTMLDivElement>) {
     if (!balance || !e.isPrimary || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
     const r=e.currentTarget.querySelector("svg")!.getBoundingClientRect();
-    const pos=((e.clientX-r.left)/r.width*440-58)/54;
-    set(Math.max(0, Math.min(6, Math.round(pos*10)/10)));
+    const pos=((e.clientX-r.left)/r.width*440-58)/324*spanMeters;
+    set(Math.max(0, Math.min(spanMeters, Math.round(pos*10)/10)));
   }
   return <div className={balance?"beam-direct":undefined}
     onPointerDown={e=>{
@@ -221,9 +225,9 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
       e.currentTarget.setPointerCapture(e.pointerId);
       move(e);
     }} onPointerMove={move}>
-    <Board control={control} result={balance?'距 A '+arm.toFixed(1)+' / 6 m':'跨度 6 m'}
+    <Board control={control} result={balance?'距 A '+arm.toFixed(1)+' / '+spanMeters+' m':'跨度 '+spanMeters+' m'}
       record={balance
-        ? arm.toFixed(1)+" m　Aᵧ "+Math.round(120-arm*20)+" N　Bᵧ "+Math.round(arm*20)+" N"
+        ? arm.toFixed(1)+" m　Aᵧ "+Math.round(left)+" N　Bᵧ "+Math.round(right)+" N"
         : value ? "支座反力" : "原始支座"}>
       <path d="M58 95H382" stroke={blue} strokeWidth="14"/>
       {sequence(31).map(i=><path d={'M'+(58+i*10.8)+' 88v'+(i%5?4:8)} key={i} stroke={paper}/>)}
@@ -231,11 +235,11 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
       <text x="400" y="103" className="variable">B</text>
       {!balance && <g className="support-pair" opacity={1-value}><Support x={58}/><Support x={382} roller/></g>}
       <g className="support-pair" opacity={balance?1:value}>
-        <Reaction x={58} force={120-arm*20}/><Reaction x={382} force={arm*20}/>
+        <Reaction x={58} force={left}/><Reaction x={382} force={right}/>
       </g>
       <g transform={'translate('+x+' 0)'}>
         <path d="M0 11V83" stroke={hot} strokeWidth="4" markerEnd="url(#force-tip)"/>
-        <text x={arm>4? -15:15} y="34" textAnchor={arm>4?"end":"start"} className="load-title">120 N</text>
+        <text x={arm>4? -15:15} y="34" textAnchor={arm>4?"end":"start"} className="load-title">{loadNewtons} N</text>
         {balance && <circle cy="95" r="18" fill={hot} fillOpacity=".15" stroke={hot} strokeDasharray="2 3"/>}
         <circle cy="95" r="8" fill={hot} stroke={paper} strokeWidth="2"/>
       </g>
@@ -246,8 +250,7 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
 }
 
 function Incline({value,set}: Setting) {
-  const a=value*Math.PI/180, demand=100*Math.sin(a), limit=30*Math.cos(a);
-  const safe=demand<=limit;
+  const { demand, limit, safe } = inclineForces(value);
   return <Board control={<Dial {...{value,set}} name="抬高斜面" min={0} max={30} step={.1} unit="°"/>}
     result={value.toFixed(1)+"° · "+(safe?"能静止":"将下滑")}
     record={value.toFixed(1)+"°　所需 "+demand.toFixed(2)+" N　上限 "+limit.toFixed(2)+" N"}>
@@ -278,7 +281,7 @@ const experiments: Record<string, [number, (settings: Setting) => ReactNode]> = 
   "statics/force-properties": [42, Projection],
   "statics/force-system": [0, Translation],
   "statics/free-body": [0, settings => <Beam {...settings} balance={false}/>],
-  "statics/equilibrium": [2, settings => <Beam {...settings} balance/>],
+  "statics/equilibrium": [exampleBeam.loadPositionMeters, settings => <Beam {...settings} balance/>],
   "statics/friction": [15, Incline],
 };
 

@@ -1,3 +1,4 @@
+import { beamReactions } from "./mechanics";
 import { useId, useState } from "react";
 import "./free-body.css";
 
@@ -50,9 +51,7 @@ export function FreeBodyBench({ title, spanMeters, loadPositionMeters, loadNewto
   const [isolated, setIsolated] = useState(false);
   const [position, setPosition] = useState(loadPositionMeters);
   const grid = useId();
-  const fraction = position / spanMeters;
-  const right = loadNewtons * fraction;
-  const left = loadNewtons - right;
+  const { fraction, left, right } = beamReactions({ spanMeters, loadNewtons }, position);
   const x = 54 + 372 * fraction;
 
   return (
