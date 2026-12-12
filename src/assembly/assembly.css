@@ -238,7 +238,7 @@ button.assembly-hint { background:transparent; border:0; padding:0; width:fit-co
   .inspection-pass { animation:expose .53s var(--ease); }
   @keyframes expose { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
 }
-@media(max-width:760px) and (min-height:541px) {
+@media(max-width:760px) and (min-height:541px), (max-width:760px) and (orientation:portrait) {
   /* Centre the image between the switch and the two actions, even on short phones. */
   .assembly-window {
     top:calc(52.5% + var(--title)*.5 - 60px);
