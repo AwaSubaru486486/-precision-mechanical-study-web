@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48">
+  <rect x="-24" y="-24" width="48" height="48" rx="10" fill="#113fdd"/>
+  <g fill="#fff">
+    <path id="fin" d="M-3.9-19H1L4-8H.1Z"/>
+    <use href="#fin" transform="rotate(25.714)"/>
+    <use href="#fin" transform="rotate(51.429)"/>
+    <use href="#fin" transform="rotate(77.143)"/>
+    <use href="#fin" transform="rotate(102.857)"/>
+    <use href="#fin" transform="rotate(128.571)"/>
+    <use href="#fin" transform="rotate(154.286)"/>
+    <use href="#fin" transform="rotate(180.000)"/>
+    <use href="#fin" transform="rotate(205.714)"/>
+    <use href="#fin" transform="rotate(231.429)"/>
+    <use href="#fin" transform="rotate(257.143)"/>
+    <use href="#fin" transform="rotate(282.857)"/>
+    <use href="#fin" transform="rotate(308.571)"/>
+    <use href="#fin" transform="rotate(334.286)"/>
+    <circle r="4.6"/>
+  </g>
+</svg>
