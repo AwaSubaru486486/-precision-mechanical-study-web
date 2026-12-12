@@ -89,9 +89,16 @@ test("首页行星减速器只随原生滚动分级展开，快速回滚可复�
   await expect(track.getByText("展开 · 看清两级轮系")).toBeVisible();
   await scrollAssembly(track, 0);
   await expect(pin).toHaveAttribute("data-pose", "assembled");
+  // Chromium can combine opposite keyboard scrolls before PageDown has landed.
+  // Test the two native scrolls separately. The abrupt reversal is exercised above.
+  const landed = page.evaluate(() => new Promise<void>(resolve => {
+    window.addEventListener("scrollend", () => resolve(), { once: true });
+  }));
   await page.keyboard.press("PageDown");
   await expect(pin).toHaveAttribute("data-pose", "radial");
+  await landed;
   await page.keyboard.press("Control+Home");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(pin).toHaveAttribute("data-pose", "assembled");
   await expect(track.getByRole("link", { name: "章节目录", exact: true })).toHaveCount(0);
   await directory.scrollIntoViewIfNeeded();
