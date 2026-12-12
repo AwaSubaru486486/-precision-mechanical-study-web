@@ -34,7 +34,7 @@ function Stage({ turns }: { turns: number }) {
       <circle r="9" fill="var(--board)" stroke="white" strokeWidth="2"/>
     </g>)}
     <g transform={`rotate(${input})`}>
-      <polygon points={small} fill="var(--acid)" />
+      <polygon points={small} fill="var(--brass)" />
       <circle r="12" fill="var(--board)" />
       <path d="M16 0H29" stroke="var(--board)" strokeWidth="4" />
     </g>

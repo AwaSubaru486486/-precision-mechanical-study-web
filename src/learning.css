@@ -22,7 +22,7 @@
   border-color:#adc3ff var(--paper) var(--paper) #adc3ff; transform-origin:right bottom; transition:transform .24s var(--ease);
 }
 .key-idea:hover::after { transform:scale(1.28); }
-.key-idea strong { color:var(--acid); font-size:14px; }
+.key-idea strong { color:var(--brass); font-size:14px; }
 .key-idea p { font:500 clamp(21px,1.8vw,28px)/1.6 var(--serif); margin:12px 0 0; }
 .reading-desk { display:grid; grid-template-columns:minmax(185px,22%) minmax(0,780px); gap:8%; align-items:start; padding-top:40px; }
 .lesson-pages { min-width:0; }
@@ -208,11 +208,11 @@
 
 .concept-comparison, .check-options button, .check-feedback, .review-formulas > div { border-radius:12px; }
 .lesson-recap { border-radius:16px; }
-.lesson-recap svg { color:var(--acid); }
+.lesson-recap svg { color:var(--brass); }
 .check-options button.correct { background:#e3f8e8; }
 .check-options button.reconsider { background:#fff0df; }
 .review-head { border:0; background:var(--board); padding:clamp(24px,4vw,48px); color:white; border-radius:18px; }
-.review-head p { color:var(--acid); }
+.review-head p { color:var(--brass); }
 .review-head h1 { font-family:var(--display); font-weight:870; }
 .review-roadmap a:hover { color:var(--blue); }
 .review-formulas > div { border:1px solid var(--line); padding:24px; }

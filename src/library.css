@@ -16,7 +16,7 @@
   position:sticky; align-self:start; top:22px; min-height:316px; overflow:hidden;
   padding:clamp(18px,2.4vw,36px); background:var(--board); color:white; border-radius:5px 18px 18px 5px;
 }
-.jacket.preface { background:var(--acid); color:#102354; }
+.jacket.preface { background:var(--brass); color:#102354; }
 .jacket h3 { font: 600 clamp(24px,2.2vw,33px)/1.3 "Study Hei",sans-serif; position:relative; z-index:1; text-wrap:balance; }
 .jacket h3 span { display:block; margin-bottom:16px; font-size:15px; }
 .chapter-print { overflow:visible; position:absolute; width:106%; bottom:-9%; left:0; stroke-width:1.25; transition:transform .9s var(--ease); }

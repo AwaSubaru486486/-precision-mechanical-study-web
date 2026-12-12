@@ -12,11 +12,11 @@
   font-display: swap;
 }
 :root {
-  --paper: #f6f8fc;
+  --paper: #f8f8f5;
   --ink: #101a31;
-  --line: #cdd5e1;
+  --line: #ced3d7;
   --green: var(--blue);
-  --mute: #51617b;
+  --mute: #515f72;
   --accent: #1030a0;
   --serif: Newsreader, "Study Song", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
   --mono: "JetBrains Mono", monospace;

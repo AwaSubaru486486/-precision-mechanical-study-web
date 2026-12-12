@@ -70,7 +70,7 @@
 }
 .locator button::before, .locator button::after {
   content:""; position: absolute; border-radius: 50%; width: 26px; height: 26px;
-  background: var(--acid); border: 1px solid var(--acid); transition: transform 220ms var(--ease);
+  background: var(--brass); border: 1px solid var(--brass); transition: transform 220ms var(--ease);
 }
 .locator button::after { background: none; width: 36px; height: 36px; }
 .locator button:hover::before, .locator button[aria-expanded="true"]::before { transform: scale(1.24); }
@@ -78,9 +78,9 @@
 .locator button span { position: absolute; clip-path: inset(50%); }
 .locator > b { position: absolute; font-size: 15px; font-weight: 500; transform: translate(-115%,-52%); }
 .side-1 > b { transform: translate(16%,-52%); }
-.locator:has(button:is(:hover,[aria-expanded="true"])) b { color: var(--acid); }
+.locator:has(button:is(:hover,[aria-expanded="true"])) b { color: var(--brass); }
 .locator > p {
-  pointer-events: auto; position: absolute; z-index: 3; width: min(235px,33vw); background: var(--acid);
+  pointer-events: auto; position: absolute; z-index: 3; width: min(235px,33vw); background: var(--brass);
   color: #0b2451; font-size: 14px; line-height: 1.65; padding: 15px 17px; border-radius: 12px;
   box-shadow: 0 12px 42px #00104850; cursor:pointer;
 }
@@ -99,8 +99,8 @@
   border-radius: 99px; min-height: 54px; padding: 0 24px;
   font-size: 16px; font-weight: 600; gap: 22px; margin-top: 24px;
 }
-.assembly-story .begin { background: var(--acid); border: 0; color: #121e34; }
-.assembly-story .begin:hover { background: white; transform: translateY(-2px); }
+.assembly-story .begin { background: var(--porcelain); border: 0; color: #121e34; }
+.assembly-story .begin:hover { background: var(--brass); transform: translateY(-2px); }
 .assembly-story .begin:hover svg { transform: translate(2px,-2px); }
 .assembly-story .begin:active { transform: scale(.96); }
 .cover-model { justify-self: end; text-align: right; }
@@ -113,7 +113,7 @@
 }
 .assembly-hint, .gear-ratio, .assembly-caption { font-size: 14px; }
 .assembly-hint { white-space: nowrap; display: flex; align-items: center; gap: 11px; }
-.assembly-hint svg { color: var(--acid); }
+.assembly-hint svg { color: var(--brass); }
 .gear-ratio { font-family: var(--mono); justify-self: end; }
 .assembly-caption { display: grid; text-align: center; }
 .assembly-caption > div { grid-area: 1/1; visibility: hidden; }

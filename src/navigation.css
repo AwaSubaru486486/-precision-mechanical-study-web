@@ -6,7 +6,9 @@
 }
 :root {
   --blue: #1547ea;
-  --acid: #dcff47;
+  --brass: #ffd098;
+  --porcelain: #fff8ea;
+  --copper: #a3441a;
   --board: #113fdd;
   --display: "Plate", "Study Hei", sans-serif;
   --ease: cubic-bezier(.18,.82,.23,1);
@@ -33,7 +35,9 @@
 .cover-mast { color: white; background: var(--board); }
 .cover-mast .mast-inner { border-color: #ffffff45; }
 .cover-mast .brand svg { color: white; }
-.cover-mast nav a:is([aria-current],:hover), .cover-mast .tools button:hover { color: var(--acid); }
+.cover-mast nav a[aria-current] { color: white; }
+.cover-mast nav a[aria-current]::after { background: var(--brass); }
+.cover-mast nav a:hover, .cover-mast .tools button:hover { color: var(--brass); }
 .cover-mast :focus-visible { outline-color: white; }
 body:has(dialog[open]) { overflow: hidden; }
 .finder { width: min(92vw,610px); border: none; padding: 0; background: var(--paper); color: var(--ink); border-radius: 16px; margin: 12svh auto auto; }
