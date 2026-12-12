@@ -63,3 +63,41 @@ test("习题 1-9 在手机上整行显示最终结果，宽屏仍并排", async 
     expect(stacked).toBe(width<400);
   }
 });
+
+test("局部放大保留半开、展开和低动效状态，不回到顶部", async ({page}, info) => {
+  await page.goto("./");
+  const panel = page.locator(".assembly-pin");
+  const toggle = panel.getByRole("button",{name:"局部放大"});
+  await expect(toggle).toBeVisible();
+  // Playwright's locator.click may first scroll the target to the center.
+  // Tap the actual on-screen control so only the app can move the viewport.
+  const press = async () => {
+    const rect = (await toggle.boundingBox())!;
+    const x=rect.x+rect.width/2, y=rect.y+rect.height/2;
+    if (info.project.use.hasTouch) await page.touchscreen.tap(x,y);
+    else await page.mouse.click(x,y);
+  };
+  const distance = await panel.locator(".assembly-window").evaluate(el=>Math.ceil(el.getBoundingClientRect().top));
+  for (const t of [.5,1,0,1]) {
+    if (t===0) await page.emulateMedia({reducedMotion:"reduce"});
+    const y = Math.round(distance*t);
+    await page.evaluate(pos=>scrollTo(0,pos),y);
+    await expect(panel).toHaveAttribute("data-pose",t===1?"radial":t?"axial":"assembled");
+    await expect(panel).toHaveAttribute("data-renderer",t===.5?"sequence":"poster");
+    await expect(toggle).toBeInViewport({ratio:.95});
+    await press();
+    await expect(toggle).toHaveAttribute("aria-pressed","true");
+    expect(await page.evaluate(()=>scrollY)).toBe(y);
+    if (t===.5) {
+      const lens = panel.locator(".loupe canvas");
+      await expect(lens).toBeVisible();
+      await expect.poll(()=>lens.evaluate((c:HTMLCanvasElement)=>
+        c.getContext("2d")!.getImageData(0,0,c.width,c.height).data.some(x=>x>0))).toBe(true);
+    } else {
+      await expect(panel.locator(".loupe span")).toHaveCSS("background-image",t ? /exploded-detail-/ : /cover-detail-/);
+    }
+    await press();
+    await expect(panel.locator(".loupe")).toHaveCount(0);
+    expect(await page.evaluate(()=>scrollY)).toBe(y);
+  }
+});
