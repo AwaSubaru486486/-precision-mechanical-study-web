@@ -320,15 +320,28 @@ test("导览浮层跟随鼠标和键盘，阅读标记只跟正文移动",async 
   await expect(rows.nth(3)).toHaveAttribute("aria-current","location");
 });
 
-test("目录使用宋体小节标题，悬停不改行宽，演示入口没有文字下划线",async({page},info)=>{
+test("目录使用宋体小节标题，悬停时文字滑动而行宽和点击范围不变，演示入口没有文字下划线",async({page},info)=>{
   await page.goto("./#library");
   const row = page.locator(".contents a").nth(1);
   await expect(row.locator("strong")).toHaveCSS("font-family",/Study Song/);
   await page.evaluate(()=>document.fonts.ready);
-  const text = row.locator("strong").locator("..");
-  const width = await text.evaluate(el=>el.getBoundingClientRect().width);
-  if (!info.project.use.hasTouch) await row.hover();
-  expect(await text.evaluate(el=>el.getBoundingClientRect().width)).toBe(width);
+  if (!info.project.use.hasTouch) {
+    const measure = () => row.evaluate(async el => {
+      await Promise.all(el.getAnimations({subtree:true}).map(animation=>animation.finished));
+      const {x, y, width, height} = el.querySelector("strong")!.parentElement!.getBoundingClientRect();
+      return {x, layout:[y, width, height, el.getBoundingClientRect().toJSON()]};
+    });
+    const start = await measure();
+    await row.hover();
+    const over = await measure();
+    expect(over.x).toBeGreaterThan(start.x);
+    expect(over.layout).toEqual(start.layout);
+    await page.mouse.move(0,0);
+    expect(await measure()).toEqual(start);
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await row.hover();
+    expect(await measure()).toEqual(start);
+  }
   await row.click();
   const link = page.locator(".play-lesson");
   await expect(link).toBeVisible();
