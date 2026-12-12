@@ -631,3 +631,36 @@ test("原理实验定格旧受力图，交换 A/B 后可以继续调节并清除
   await expect(trace).toHaveCount(0);
   await expect(live.getByRole("slider")).toHaveValue("2");
 });
+
+test("本章快测沿用小节题，错题可单独重练并同步订正记录", async ({page})=>{
+  await page.goto("./#cram/introduction");
+  const catalog = await (await page.request.get("catalog.json")).json();
+  const data = await (await page.request.get(catalog.chapters.find((c:{id:string})=>c.id==="introduction").file)).json();
+  await page.getByRole("button",{name:/本章快测/}).click();
+  const quiz = page.getByRole("dialog",{name:"本章快测"});
+  const options = quiz.locator(".check-options button");
+  for (const [i,section] of data.sections.entries()) {
+    const check = section.learning.check;
+    await expect(quiz.getByRole("heading")).toHaveText(check.question);
+    await options.nth(i===0 ? (check.correct+1) % check.options.length : check.correct).click();
+    await expect(options.first()).toBeDisabled();
+    await expect(quiz.locator(".round-feedback")).toContainText(check.explanation);
+    await quiz.getByRole("button",{name:i===data.sections.length-1?"查看结果":"下一题"}).click();
+  }
+  await expect(quiz.getByRole("heading")).toHaveText("本轮答对 2 / 3 题");
+  await expect(quiz.locator(".round-end > a")).toHaveCount(1);
+  await quiz.getByRole("button",{name:"只练错题"}).click();
+  await expect(quiz.getByRole("heading")).toHaveText(data.sections[0].learning.check.question);
+  await page.keyboard.press(String.fromCharCode(65+data.sections[0].learning.check.correct));
+  await quiz.getByRole("button",{name:"查看结果"}).click();
+  await expect(quiz).toContainText("本轮全部答对");
+  await page.keyboard.press("Escape");
+  await expect(quiz).not.toBeVisible();
+  await page.getByRole("button",{name:/本章快测/}).click();
+  await options.nth((data.sections[0].learning.check.correct+1) % 3).click();
+  await quiz.getByRole("button",{name:"关闭快测"}).click();
+  await page.reload();
+  await page.getByRole("link",{name:"我的",exact:true}).click();
+  await expect(page.locator('[data-bookmark="check"]')).toHaveCount(1);
+  await expect(page.locator('[data-bookmark="check"]')).toContainText(data.sections[0].title);
+});

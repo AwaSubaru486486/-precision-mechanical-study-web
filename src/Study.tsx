@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import {
   assetUrl,
+  recordMistake,
   chapterLabel,
   type ContentBlock,
   type ChapterData,
@@ -183,10 +184,7 @@ export function Study({
   const mistakeKey = exercise ? exercisePath(data.id,id) : readingPath(data.id,id);
   const marked=!!progress.mistakes?.[mistakeKey];
   function mark(wrong:boolean) {
-    const mistakes={...progress.mistakes};
-    if(wrong) mistakes[mistakeKey]=true;
-    else delete mistakes[mistakeKey];
-    update({...progress,mistakes});
+    update(recordMistake(progress, mistakeKey, wrong));
   }
   const questions = data.questions.filter((q) => q.sectionId === section.id);
   const questionIndex = data.questions.findIndex(q => q.id === id);

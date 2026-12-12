@@ -131,7 +131,7 @@ function App() {
       </main>
     );
   else if (page==="cram" && !extra && (!cid || chapter))
-    body = <Cram chapters={chapters} progress={progress} id={cid} section={id}/>;
+    body = <Cram chapters={chapters} progress={progress} update={setProgress} id={cid} section={id}/>;
   else if (plan && chapter)
     body = <Studio chapter={chapter} key={route} plan={plan}
       back={from==="home" || from.startsWith("read/") || from.startsWith("review/") ? from : "library"}/>;
@@ -194,7 +194,7 @@ function App() {
           <LibraryBig size={15} />
           精密机械设计
         </span>
-        {sample && <span>试用样例 · 合成数据</span>}
+        {sample ? <span>试用样例 · 合成数据</span> : <span className="edition-stamp">V4</span>}
       </footer>
       <div ref={edges} className="scroll-edges" aria-hidden="true" />
     </>

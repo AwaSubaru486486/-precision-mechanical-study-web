@@ -4,6 +4,7 @@ import { chapterLabel, type ChapterData, type ChapterSummary, type Progress } fr
 import { Blocks, exercisePath, readingPath } from "./Study";
 import { useFile } from "./useFile";
 import { InlineMath } from "./InlineMath";
+import { QuickRound } from "./QuickRound";
 import { Formulas } from "./Recall";
 import "./cram.css";
 
@@ -130,7 +131,9 @@ function Sheet({data,tab,progress}:{data:ChapterData;tab:Tab;progress:Progress})
   </section>;
 }
 
-function Folio({data,progress,section}:{data:ChapterData;progress:Progress;section?:string}){
+type Records = {progress: Progress; update: (next: Progress) => void};
+
+function Folio({data,progress,update,section}:Records & {data:ChapterData;section?:string}){
   const tabs:Tab[]=["focus"];
   if(data.review?.formulas) tabs.push("formulas");
   if(data.review?.practice) tabs.push("types");
@@ -142,7 +145,10 @@ function Folio({data,progress,section}:{data:ChapterData;progress:Progress;secti
     <aside>
       <Selector tabs={tabs} selected={tab} base={base}/>
       <div><p>{chapterLabel(data)}</p>{data.number!==null && <h2>{data.title}</h2>}
-        {data.review && <a href={"#review/"+data.id}><CornerDownRight size={15}/>章末复习</a>}
+        <div className="cram-links">
+          {data.review && <a href={"#review/"+data.id}><CornerDownRight size={15}/>章末复习</a>}
+          <QuickRound data={data} progress={progress} update={update}/>
+        </div>
       </div>
     </aside>
     <div className="folio-column">
@@ -154,7 +160,7 @@ function Folio({data,progress,section}:{data:ChapterData;progress:Progress;secti
   </div>;
 }
 
-export function Cram({chapters,progress,id,section}:{chapters:ChapterSummary[];progress:Progress;id?:string;section?:string}){
+export function Cram({chapters,progress,update,id,section}:Records & {chapters:ChapterSummary[];id?:string;section?:string}){
   const current=chapters.find(c=>c.id===(id||progress.last.split("/")[1]))??chapters.find(c=>c.number!==null)??chapters[0];
   const state=useFile<ChapterData>(current?.file);
   return <main id="main" className="wrap cram">
@@ -166,7 +172,7 @@ export function Cram({chapters,progress,id,section}:{chapters:ChapterSummary[];p
       </label>}
     </header>
     {!current?<p>当前还没有可复习的章节。</p>:state?.value?
-      <Folio key={current.id} data={state.value} progress={progress} section={section}/>:
+      <Folio key={current.id} data={state.value} progress={progress} update={update} section={section}/>:
       state?.error?<p role="alert">本章读取失败。<button onClick={()=>location.reload()}>重新读取</button></p>:<p role="status">正在读取本章…</p>}
   </main>;
 }

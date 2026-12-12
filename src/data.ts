@@ -34,6 +34,13 @@ export interface Progress {
   mistakes?: Record<string, boolean>;
   notes?: Record<string, string>;
 }
+export function recordMistake(progress: Progress, path: string, wrong: boolean): Progress {
+  const mistakes = {...progress.mistakes};
+  if (wrong) mistakes[path] = true;
+  else delete mistakes[path];
+  return {...progress, mistakes};
+}
+
 const storageKey =
   "precision-study/v1/" + import.meta.env.BASE_URL + "/" + import.meta.env.MODE;
 export function loadProgress(): Progress {
