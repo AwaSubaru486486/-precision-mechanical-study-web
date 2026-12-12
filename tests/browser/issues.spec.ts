@@ -326,6 +326,10 @@ test("目录使用宋体小节标题，悬停时文字滑动而行宽和点击�
   await expect(row.locator("strong")).toHaveCSS("font-family",/Study Song/);
   await page.evaluate(()=>document.fonts.ready);
   if (!info.project.use.hasTouch) {
+    // Wait for the directory's own 8px entrance before measuring the row's hover.
+    await page.locator(".listing").evaluate(async el => {
+      await Promise.all(el.getAnimations().map(animation=>animation.finished));
+    });
     const measure = () => row.evaluate(async el => {
       await Promise.all(el.getAnimations({subtree:true}).map(animation=>animation.finished));
       const {x, y, width, height} = el.querySelector("strong")!.parentElement!.getBoundingClientRect();
