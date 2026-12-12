@@ -433,9 +433,14 @@ test("考前速览随章节调整栏目，切换表盘、默记公式、按题�
   await page.getByRole("button",{name:"遮住公式"}).click();
   await page.getByRole("button",{name:"揭开力对点的矩"}).click();
   await expect(page.getByRole("button",{name:"重新遮住力对点的矩"})).toBeVisible();
-  await page.getByLabel("选择速览章节").selectOption("introduction");
+  const picker=page.getByRole("button",{name:/选择速览章节/});
+  const menu=page.getByRole("navigation",{name:"速览章节"});
+  await picker.click();
+  await expect(menu.getByRole("link",{name:/第 1 章/})).toHaveAttribute("aria-current","page");
+  await menu.getByRole("link",{name:"绪论"}).click();
   await expect(tabs.getByRole("link")).toHaveCount(3);
-  await page.getByLabel("选择速览章节").selectOption("statics");
+  await picker.click();
+  await menu.getByRole("link",{name:/第 1 章/}).click();
   await tabs.getByText("题型").click();
   await page.locator(".review-method a").first().click();
   await expect(page).toHaveURL(/#exercise\/statics\/exercise-1$/);

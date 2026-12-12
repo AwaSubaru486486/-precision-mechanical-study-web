@@ -1,5 +1,5 @@
-import { useRef, useState, type PointerEvent } from "react";
-import { ArrowUpRight, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
+import { useId, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { ArrowUpRight, Check, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
 import { chapterLabel, type ChapterData, type ChapterSummary, type Progress, type UpdateProgress } from "./data";
 import { exercisePath, readingPath } from "./courseIndex";
 import { useChapter } from "./useFile";
@@ -12,6 +12,68 @@ import "./cram.css";
 const titles={focus:"重点",formulas:"公式",types:"题型",checks:"易错",mine:"我的"};
 type Tab = keyof typeof titles;
 const two=(n:number)=>String(n).padStart(2,"0");
+
+function ChapterPicker({chapters,current}:{chapters:ChapterSummary[];current:ChapterSummary}) {
+  const [open,setOpen]=useState(false);
+  const panelId=useId();
+  const trigger=useRef<HTMLButtonElement>(null);
+  const panel=useRef<HTMLElement>(null);
+  function dismiss() {
+    setOpen(false);
+    trigger.current?.focus({preventScroll:true});
+  }
+  useLayoutEffect(()=>{
+    if(!open) return;
+    const list=panel.current!;
+    const active=list.querySelector<HTMLAnchorElement>("[aria-current]")!;
+    list.scrollTop=active.offsetTop-(list.clientHeight-active.offsetHeight)/2;
+    active.focus({preventScroll:true});
+    function outside(event:Event) {
+      if(event.target instanceof Node && !list.parentElement?.contains(event.target)) setOpen(false);
+    }
+    const close=()=>setOpen(false);
+    document.addEventListener("pointerdown",outside);
+    window.addEventListener("hashchange",close);
+    return ()=>{
+      document.removeEventListener("pointerdown",outside);
+      window.removeEventListener("hashchange",close);
+    };
+  },[open]);
+  return <div className="chapter-picker"
+    onBlur={e=>{if(e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);}}
+    onKeyDown={e=>{
+      if(open && e.key==="Escape") { e.preventDefault(); dismiss(); return; }
+      if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key)) return;
+      if(!open && (e.key==="Home" || e.key==="End")) return;
+      e.preventDefault();
+      if(!open) { setOpen(true); return; }
+      const links=Array.from(panel.current!.querySelectorAll("a"));
+      const i=links.findIndex(link=>link===document.activeElement);
+      const next=e.key==="Home"?0:e.key==="End"?links.length-1:i+(e.key==="ArrowDown"?1:-1);
+      links[(next+links.length)%links.length].focus();
+    }}>
+    <button ref={trigger} type="button" aria-expanded={open} aria-controls={open?panelId:undefined}
+      aria-label={"选择速览章节，当前为"+chapterLabel(current,true)} onClick={()=>setOpen(!open)}>
+      <span>{chapterLabel(current)}</span><ChevronDown size={17} aria-hidden="true"/>
+    </button>
+    {open && <nav id={panelId} ref={panel} aria-label="速览章节">
+      {chapters.map(c=>{
+        const selected=c.id===current.id;
+        return <a key={c.id} href={"#cram/"+c.id} aria-label={chapterLabel(c,true)}
+          aria-current={selected?"page":undefined}
+          onClick={event=>{
+            if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if(selected) event.preventDefault();
+            dismiss();
+          }}>
+          <em aria-hidden="true">{two(c.number??0)}</em>
+          <span>{c.title}</span>
+          {selected && <Check size={19} strokeWidth={2.5} aria-hidden="true"/>}
+        </a>;
+      })}
+    </nav>}
+  </div>;
+}
 
 function Selector({tabs,selected,base}:{tabs:Tab[];selected:Tab;base:string}) {
   const held=useRef<{x:number;index:number}>();
@@ -156,11 +218,7 @@ export function Cram({chapters,progress,update,id,section}:Records & {chapters:C
   const state=useChapter(current);
   return <main id="main" className="wrap cram">
     <header><h1><span className="route-title">考前速览</span></h1>
-      {current && <label>{chapterLabel(current)}<ChevronDown size={17}/>
-        <select aria-label="选择速览章节" value={current.id} onChange={e=>location.hash="cram/"+e.target.value}>
-          {chapters.map(c=><option key={c.id} value={c.id}>{chapterLabel(c,true)}</option>)}
-        </select>
-      </label>}
+      {current && <ChapterPicker chapters={chapters} current={current}/>}
     </header>
     {!current?<p>当前还没有可复习的章节。</p>:state.value?
       <Folio key={current.id} data={state.value} progress={progress} update={update} section={section}/>:

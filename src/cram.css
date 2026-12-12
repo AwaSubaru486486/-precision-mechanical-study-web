@@ -1,4 +1,4 @@
-.cram > header, .cram > header label, .cram aside a, .folio-column nav,
+.cram > header, .chapter-picker > button, .cram aside a, .folio-column nav,
 .cram-focus > a, .personal > a, .cram .review-method a, .cram details a {
   display:flex; align-items:center; gap:8px;
 }
@@ -6,10 +6,50 @@
 .cram { padding:clamp(26px,4vw,64px) 0 80px; }
 .cram > header { margin-bottom:clamp(26px,3.4vw,56px); align-items:end; }
 .cram > header h1 { margin:0; font:870 clamp(42px,6.5vw,110px)/1.1 var(--display); letter-spacing:-.045em; }
-.cram > header label { position:relative; min-width:116px; justify-content:space-between; padding:8px 13px; border:1px solid var(--line); border-radius:23px; min-height:44px; }
-.cram > header label:is(:hover,:focus-within) { color:var(--board); border-color:#bccaff; background:var(--lifted); box-shadow:var(--lift-shadow); }
-.cram select { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; font:inherit; }
-.cram > header label:has(:focus-visible) { outline:3px solid var(--board); outline-offset:3px; }
+.chapter-picker { position:relative; z-index:3; width:116px; min-width:0; max-width:42%; }
+.chapter-picker > button {
+  width:100%; justify-content:space-between; min-height:44px;
+  padding:8px 13px 8px 16px; border:1px solid var(--line); border-radius:23px; background:transparent;
+}
+.chapter-picker > button span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.chapter-picker > button svg { flex:none; }
+.chapter-picker > button:is(:focus-visible,[aria-expanded=true]) {
+  color:var(--board); border-color:#bccaff; background:var(--lifted); box-shadow:var(--lift-shadow);
+}
+.chapter-picker > button[aria-expanded=true] svg { transform:rotate(180deg); }
+.chapter-picker nav {
+  position:absolute; right:0; top:calc(100% + 9px); width:min(354px,90vw);
+  max-height:min(420px,52dvh); overflow-y:auto; overscroll-behavior:contain; scroll-padding:7px;
+  padding:7px; border-radius:19px; background:var(--paper);
+  box-shadow:var(--rim),0 3px 6px #102a600c,0 16px 36px -10px #102a603b;
+  transform-origin:calc(100% - 26px) 0;
+}
+.chapter-picker nav a {
+  display:grid; grid-template-columns:2em minmax(0,1fr) 20px; align-items:center; gap:9px;
+  padding:13px 12px; min-height:54px; border-radius:13px; outline-offset:-3px;
+  font:500 clamp(16px,1.25vw,18px)/1.45 var(--serif); overflow-wrap:anywhere;
+}
+.chapter-picker nav em { font:italic 24px/1 var(--serif); color:var(--mute); }
+.chapter-picker nav a[aria-current] {
+  color:var(--board); background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow);
+}
+.chapter-picker nav a[aria-current] em { color:inherit; }
+.chapter-picker nav svg { color:white; background:var(--board); padding:3px; border-radius:50%; }
+@media(hover:hover) and (pointer:fine) {
+  .chapter-picker > button:hover { color:var(--board); border-color:#bccaff; box-shadow:var(--lift-shadow); }
+  .chapter-picker nav a:not([aria-current]):hover { color:var(--board); background:#e9edf8; }
+  .chapter-picker nav a:hover em { color:var(--board); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .chapter-picker nav { animation:open-chapters .2s var(--ease); }
+  @keyframes open-chapters { from { opacity:0; transform:translateY(-5px) scale(.965); } }
+  .chapter-picker > button svg, .chapter-picker nav a span { transition:transform .23s var(--ease); }
+  .chapter-picker > button, .chapter-picker nav a { transition:color .16s, background-color .16s, box-shadow .18s, transform .2s var(--spring); }
+  .chapter-picker :is(button,a):active { transform:scale(.968); transition-duration:70ms; }
+  @media(hover:hover) and (pointer:fine) {
+    .chapter-picker nav a:hover span { transform:translateX(4px); }
+  }
+}
 .folio-desk { display:grid; grid-template-columns:30% 64%; gap:6%; align-items:start; }
 .folio-desk aside {
   position:sticky; top:22px; padding:clamp(20px,2.25vw,44px); min-width:0;
@@ -74,7 +114,7 @@
   .folio-desk aside p { font-size:13px; }
   .folio-column nav a { font-size:15px; padding-block:13px; }
   .folio-column h2 { font-size:23px; }
-  .cram > header label { min-width:90px; }
+  .chapter-picker { width:90px; }
 }
 @media(max-width:410px) {
   .folio-desk aside { gap:4vw; padding:12px; }
