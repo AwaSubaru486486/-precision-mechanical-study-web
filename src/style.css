@@ -506,3 +506,32 @@ button:active, .action:active { transform: scale(.965); }
 
 body:has(.cover-mast) .scroll-edges { --edge-color: #edf2ff; }
 body:has(.cover-mast) .scroll-edges::after { opacity: .10; }
+/* The new spread opens from the binding. Section turns follow reading direction. */
+@media(prefers-reduced-motion:no-preference) {
+  ::view-transition { pointer-events:none; }
+  ::view-transition-group(root) { animation-duration:380ms; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode:normal; }
+  ::view-transition-old(root) { animation:close-spread 380ms var(--ease) both; }
+  ::view-transition-new(root) { animation:open-spread 380ms var(--ease) both; }
+  :root:has([data-entry="next"])::view-transition-new(root) { animation-name:turn-next; }
+  :root:has([data-entry="previous"])::view-transition-new(root) { animation-name:turn-back; }
+  @keyframes close-spread { to { transform:scale(.97); opacity:.6; } }
+  @keyframes open-spread {
+    from { clip-path:polygon(0 0,100% 0,100% -15%,0 0); }
+    to { clip-path:polygon(0 0,100% 0,100% 100%,0 115%); }
+  }
+  @keyframes turn-next { from { transform:translateX(100%); } }
+  @keyframes turn-back { from { transform:translateX(-100%); } }
+  .route-content[data-entry="open"] .key-idea { animation:page-note 500ms .06s var(--ease) backwards; }
+  @keyframes page-note { from { opacity:.2; transform:translateY(20px); } }
+  .lesson-check .check-feedback { animation:reveal-detail .26s var(--ease); }
+  .check-options .correct svg { animation:stamp .34s var(--ease); }
+  @keyframes reveal-detail { from { opacity:0; transform:translateY(-10px); } }
+  .sheet-grid .entry { animation:reveal-detail .27s var(--ease); }
+  .focus-switch:active { transform:scale(.94); }
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size:allow-keywords; }
+    details::details-content { height:0; overflow:clip; transition:height .26s var(--ease),content-visibility .26s allow-discrete; }
+    details[open]::details-content { height:auto; }
+  }
+}

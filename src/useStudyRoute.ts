@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { readData, type ChapterData, type CourseCatalog } from "./data";
 
@@ -14,6 +15,7 @@ export function useStudyRoute(catalog?: CourseCatalog) {
   const [navigation, setNavigation] = useState<Navigation>(() => ({ route: currentRoute(), from: "" }));
   const chapters = useRef(new Map<string, ChapterData>());
   useEffect(() => {
+    let turn: ViewTransition | undefined;
     let controller: AbortController | undefined;
     let clicked: HTMLAnchorElement | null = null;
     function remember(event: MouseEvent) {
@@ -22,6 +24,7 @@ export function useStudyRoute(catalog?: CourseCatalog) {
       clicked = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
     }
     async function change() {
+      turn?.skipTransition();
       controller?.abort();
       const request = new AbortController();
       controller = request;
@@ -54,12 +57,21 @@ export function useStudyRoute(catalog?: CourseCatalog) {
         text: label.textContent?.trim() ?? "",
       } : undefined;
       clicked = null;
-      setNavigation(old => ({ route, from: old.route === route ? old.from : old.route, chapterState, origin }));
+      const enter = () => setNavigation(old => ({
+        route, from: old.route === route ? old.from : old.route, chapterState, origin,
+      }));
+      // Snapshot only after the chapter is ready. Repeated navigation supersedes a pending turn.
+      if (link && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        turn = document.startViewTransition(() => {
+          if (!request.signal.aborted) flushSync(enter);
+        });
+      } else enter();
     }
     document.addEventListener("click", remember, true);
     window.addEventListener("hashchange", change);
     void change();
     return () => {
+      turn?.skipTransition();
       controller?.abort();
       document.removeEventListener("click", remember, true);
       window.removeEventListener("hashchange", change);
