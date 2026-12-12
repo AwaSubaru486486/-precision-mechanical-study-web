@@ -163,3 +163,31 @@
 @media(prefers-reduced-motion:no-preference) {
   .tracing-value { animation:register .28s var(--ease); }
 }
+
+.beam-solve { padding:10px 0; }
+.beam-solve [role=group], .beam-terms { display:flex; align-items:center; gap:4px; }
+.beam-solve button { border:0; padding:4px 10px; min-height:36px; border-radius:6px; background:none; color:var(--mute); font-size:14px; }
+.beam-solve button:is(:hover,:focus-visible,[aria-pressed=true]) { background:var(--tint,#e4ebff); color:var(--blue); }
+.beam-terms { justify-content:space-between; flex-wrap:wrap; margin-block:4px; font:italic 21px Georgia,serif; }
+.beam-terms > div,.beam-terms span { white-space:nowrap; }
+.beam-terms .beam-symbol { font:inherit; padding:3px 5px; min-width:28px; color:var(--blue); }
+.beam-terms span { color:var(--ink); font:14px var(--mono),monospace; }
+.beam-terms b { color:var(--blue); }
+.beam-terms [data-part=arm],.beam-terms [data-part=force] { color:var(--copper); }
+.beam-solve p { margin:5px 0 0; color:var(--mute); font:13px/1.7 "Study Hei",sans-serif; }
+.beam-solve p span { display:inline-block; }
+.beam-direct .beam-arm text { fill:var(--copper); }
+.beam-direct .beam-span { opacity:0; }
+.beam-direct .beam-span text { fill:var(--blue); }
+.beam-direct[data-pivot=A] .support-pair > g:last-child text,
+.beam-direct[data-pivot=B] .support-pair > g:first-child text { fill:var(--board); }
+.tracing-table:has([data-part=span]:is(:hover,:focus-visible,[aria-pressed=true])) .beam-span { opacity:1; }
+.tracing-table:has([data-part=arm]:is(:hover,:focus-visible,[aria-pressed=true])) .beam-arm,
+.tracing-table:has([data-part=force]:is(:hover,:focus-visible,[aria-pressed=true])) .beam-force,
+.tracing-table:has([data-part=reaction]:is(:hover,:focus-visible,[aria-pressed=true])) .beam-direct[data-pivot=A] .support-pair > g:last-child,
+.tracing-table:has([data-part=reaction]:is(:hover,:focus-visible,[aria-pressed=true])) .beam-direct[data-pivot=B] .support-pair > g:first-child { filter:drop-shadow(0 1px 4px var(--vermilion)); }
+@media (prefers-reduced-motion:no-preference) {
+  .beam-direct :is(.beam-arm,.beam-span,.beam-force,.support-pair > g),.beam-symbol { transition:opacity .17s,filter .17s,background-color .17s; }
+  .beam-direct .beam-arm path { transition:d .23s var(--ease); }
+  .beam-direct:active .beam-arm path { transition:none; }
+}

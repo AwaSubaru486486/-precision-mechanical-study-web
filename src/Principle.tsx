@@ -1,3 +1,4 @@
+import { BeamEquation, type Pivot } from "./BeamEquation";
 import { Digits } from "./Digits";
 import { beamReactions, direction, exampleBeam, inclineForces } from "./mechanics";
 import { trials, type Trial } from "./studio/trials";
@@ -207,9 +208,13 @@ function Reaction({x,force}: {x:number;force:number}) {
 
 function Beam({ value, set, balance }: Setting & {balance:boolean}) {
   const { spanMeters, loadNewtons, loadPositionMeters } = exampleBeam;
+  const [pivot, setPivot] = useState<Pivot>("A");
+  const live = useContext(Layer) !== "reference" && balance;
   const arm = balance ? value : loadPositionMeters;
   const { fraction, left, right } = beamReactions(exampleBeam, arm);
   const x = 58 + fraction * 324;
+  const origin = pivot === "A" ? 58 : 382;
+  const distance = pivot === "A" ? arm : spanMeters-arm;
   const control = balance
     ? <label className="beam-handle"><MoveHorizontal size={18}/>移动载荷
       <input type="range" aria-label="移动载荷" aria-valuetext={'距 A '+arm+' 米，A 点 '+Math.round(left)+' 牛，B 点 '+Math.round(right)+' 牛'}
@@ -223,7 +228,7 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
     const pos=((e.clientX-r.left)/r.width*440-58)/324*spanMeters;
     set(Math.max(0, Math.min(spanMeters, Math.round(pos*10)/10)));
   }
-  return <div className={balance?"beam-direct":undefined}
+  return <><div data-pivot={pivot} className={balance?"beam-direct":undefined}
     onPointerDown={e=>{
       if (!balance || !e.isPrimary || e.button !== 0) return;
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -241,17 +246,35 @@ function Beam({ value, set, balance }: Setting & {balance:boolean}) {
       <g className="support-pair" opacity={balance?1:value}>
         <Reaction x={58} force={left}/><Reaction x={382} force={right}/>
       </g>
-      <text x="220" y="24" textAnchor="middle" className="load-title">{loadNewtons} N</text>
-      <path d={`M220 30V37H${x}`} stroke={hot}/>
+      {live && <>
+        <g className="beam-dimension beam-arm" stroke={hot}>
+          <path d={'M'+origin+' 33v11m0-5H'+x+'m0-6v11'} strokeWidth="1.6"/>
+          <path d={'M'+origin+' 46V83'} strokeDasharray="3 3"/>
+          <text x={(origin+x)/2} y="25" textAnchor="middle">{pivot==="A"?"x":"L − x"} = {distance.toFixed(1)} m</text>
+        </g>
+        <g className="beam-dimension beam-span" stroke={blue}>
+          <path d="M58 122V134M58 128H382M382 122V134"/>
+          <rect x="173" y="114" width="94" height="28" fill={paper} stroke="none"/>
+          <text x="220" y="134" textAnchor="middle">L = {spanMeters} m</text>
+        </g>
+        <circle cx={pivot==="A"?30:410} cy="95" r="19" stroke={blue} strokeWidth="1.2" fill={blue} fillOpacity=".09"/>
+      </>}
+      <g className="beam-force">
+      <text x={live?(x>220?x-15:x+15):220} y={live?68:24}
+        textAnchor={live?(x>220?"end":"start"):"middle"} className="load-title">{loadNewtons} N</text>
+      {!balance && <path d={'M220 30V37H'+x} stroke={hot}/>}
       <g transform={'translate('+x+' 0)'}>
-        <path d="M0 37V83" stroke={hot} strokeWidth="4" markerEnd="url(#force-tip)"/>
+        <path d={balance?"M0 44V83":"M0 37V83"} stroke={hot} strokeWidth="4" markerEnd="url(#force-tip)"/>
         {balance && <circle cy="95" r="18" fill={hot} fillOpacity=".15" stroke={hot} strokeDasharray="2 3"/>}
         <circle cy="95" r="8" fill={hot} stroke={paper} strokeWidth="2"/>
+      </g>
       </g>
       {!balance && !value && <><text x="58" y="191" textAnchor="middle">固定铰</text>
         <text x="382" y="191" textAnchor="middle">滚支</text></>}
     </Board>
-  </div>;
+  </div>
+    {live && <BeamEquation position={arm} pivot={pivot} setPivot={setPivot} reaction={pivot==="A"?right:left}/>}
+  </>;
 }
 
 function Incline({value,set}: Setting) {
