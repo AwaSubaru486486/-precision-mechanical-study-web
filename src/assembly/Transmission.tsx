@@ -46,8 +46,7 @@ function Stage({ turns }: { turns: number }) {
   </svg>;
 }
 
-function dialAngle(event: PointerEvent) {
-  const box = event.currentTarget.getBoundingClientRect();
+function dialAngle(event: PointerEvent, box: DOMRect) {
   const x = event.clientX - box.left - box.width / 2;
   const y = event.clientY - box.top - box.height / 2;
   return Math.hypot(x, y) < box.width * .06 ? null : Math.atan2(y, x);
@@ -57,7 +56,7 @@ export function Transmission({ close }: { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [turns, setTurns] = useState(0);
   const [target, setTarget] = useState(0);
-  const angle = useRef<number | null>(null);
+  const drag = useRef<{ pointerId: number; box: DOMRect; angle: number | null } | null>(null);
   const playing = turns < target;
   useLayoutEffect(() => { dialog.current?.showModal(); }, []);
   useLayoutEffect(() => {
@@ -77,16 +76,17 @@ export function Transmission({ close }: { close: () => void }) {
     setTurns(Math.min(16, Math.max(0, value)));
   }
   function crank(event: PointerEvent<HTMLDivElement>) {
-    if (!event.isPrimary || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-    const next = dialAngle(event);
-    if (angle.current !== null && next !== null) {
+    const grip = drag.current;
+    if (!grip || grip.pointerId !== event.pointerId || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    const next = dialAngle(event, grip.box);
+    if (grip.angle !== null && next !== null) {
       // Cross the ±π seam by the shorter arc. Position is measured in turns.
-      const delta = (next - angle.current) / (2 * Math.PI);
+      const delta = (next - grip.angle) / (2 * Math.PI);
       const arc = delta - Math.round(delta);
       // Several pointer events can share one React render. Accumulate every arc.
       setTurns(previous => Math.min(16, Math.max(0, previous + arc)));
     }
-    angle.current = next;
+    grip.angle = next;
   }
   function run(step: boolean) {
     if (playing && !step) { setTarget(turns); return; }
@@ -104,11 +104,15 @@ export function Transmission({ close }: { close: () => void }) {
       <div className="drive-plans">
         <div>
           <div className="hand-wheel" onPointerDown={event => {
-            if (!event.isPrimary || event.button !== 0) return;
+            if (!event.isPrimary || event.button !== 0 || drag.current) return;
             event.currentTarget.setPointerCapture(event.pointerId);
-            angle.current = dialAngle(event);
+            // The dialog can still be moving. Keep the axle fixed for this gesture.
+            const box = event.currentTarget.getBoundingClientRect();
+            drag.current = { pointerId: event.pointerId, box, angle: dialAngle(event, box) };
             seek(turns);
-          }} onPointerMove={crank}>
+          }} onPointerMove={crank} onLostPointerCapture={event => {
+            if (event.pointerId === drag.current?.pointerId) drag.current = null;
+          }}>
             <Stage turns={turns}/>
           </div>
           <span>Ⅰ　4 ∶ 1</span>

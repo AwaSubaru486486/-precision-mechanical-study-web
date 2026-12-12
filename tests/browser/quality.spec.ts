@@ -37,6 +37,30 @@ test("同一帧内连续拨动输入轮也能累计整圈，转轴与齿轮中�
   await expect(page.locator(".drive-values b")).toHaveText(["1.00","0.25","0.06"]);
 });
 
+test("按住输入轮时弹窗完成入场，四分之一圈仍以按下时的轴心计算", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", { name: "传动演示" }).click();
+  await page.getByRole("slider", { name: "输入轴圈数" }).click();
+  const dialog = page.getByRole("dialog", { name: "两级传动演示" });
+  // Set both poses explicitly so the test does not depend on the browser's frame rate.
+  await dialog.evaluate(el => { el.style.transform = "translateY(18px) scale(.96)"; });
+  async function quarterTurn(clockwise: boolean) {
+    const { x, y, width, height } = (await dialog.locator(".hand-wheel").boundingBox())!;
+    const right = [x + width * .8, y + height / 2] as const;
+    const bottom = [x + width / 2, y + height * .8] as const;
+    await page.mouse.move(...(clockwise ? right : bottom));
+    await page.mouse.down();
+    await dialog.evaluate(el => el.style.removeProperty("transform"));
+    await page.mouse.move(...(clockwise ? bottom : right), { steps: 6 });
+    await page.mouse.up();
+  }
+  await quarterTurn(true);
+  await expect(dialog.locator(".drive-values b")).toHaveText(["8.25", "2.06", "0.52"]);
+  await quarterTurn(false);
+  await expect(dialog.locator(".drive-values b")).toHaveText(["8.00", "2.00", "0.50"]);
+});
+
 test("速览、正文、习题册共用章节，浏览同一章只需要一次下载", async ({page}) => {
   let requests = 0;
   await page.route("**/chapters/statics.json", route => {

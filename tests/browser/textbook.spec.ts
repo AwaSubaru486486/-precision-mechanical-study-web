@@ -598,6 +598,7 @@ test("拨动输入轮、拖动刻度和键盘步进保持两级减速比", async
   await page.getByRole("button",{name:"传动演示"}).click();
   const dial = page.getByRole("slider",{name:"输入轴圈数"});
   const values = page.locator(".drive-values b");
+  await expect(page.getByRole("dialog", { name: "两级传动演示" })).toHaveCSS("transform", "none");
   await dial.click();
   await expect(values).toHaveText(["8.00","2.00","0.50"]);
   const wheel = (await page.locator(".hand-wheel").boundingBox())!;
