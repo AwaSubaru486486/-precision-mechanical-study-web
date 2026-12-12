@@ -1,0 +1,57 @@
+import { useEffect, useLayoutEffect, useRef } from "react";
+import type { Navigation } from "./useStudyRoute";
+
+export function usePageEffects(navigation: Navigation) {
+  const { from, origin } = navigation;
+  const surface = useRef<HTMLDivElement>(null);
+  const edges = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const overlay = edges.current!;
+    const mast = document.querySelector(".mast")!;
+    const footer = document.querySelector("footer")!;
+    const observer = new IntersectionObserver(entries => {
+      for (const item of entries) {
+        overlay.toggleAttribute(item.target === mast ? "data-above" : "data-below", !item.isIntersecting);
+      }
+    });
+    observer.observe(mast);
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+  const focused = useRef<Navigation>();
+  useLayoutEffect(() => {
+    if (!from || focused.current === navigation) return;
+    if(from.startsWith("cram") && navigation.route.startsWith("cram")){
+      const nav=surface.current?.querySelector(".folio-column nav");
+      if(nav && nav.getBoundingClientRect().top<=0)
+        surface.current?.querySelector(".folio-desk")?.scrollIntoView({block:"start",behavior:"instant"});
+      return;
+    }
+    const heading = surface.current?.querySelector("main h1");
+    if (heading instanceof HTMLElement) {
+      window.scrollTo({ top: navigation.offset ?? 0, behavior: "instant" });
+      const label = heading.querySelector<HTMLElement>(".route-title");
+      if (label && origin && origin.text === label.textContent?.trim() &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const rect = label.getBoundingClientRect();
+        const scale = origin.fontSize / parseFloat(getComputedStyle(label).fontSize);
+        label.animate([
+          { transform: `translate(${origin.x - rect.left}px, ${origin.y - rect.top}px) scale(${scale})` },
+          { transform: "none" },
+        ], { id: "directory-title-arrives", duration: 480, easing: "cubic-bezier(.22,.75,.22,1)" });
+      }
+      const bookmark=navigation.bookmark;
+      const target=bookmark && surface.current?.querySelector<HTMLElement>(bookmark==="note"?".lesson-notes":
+        bookmark==="check"?".lesson-check":".answer-page");
+      if (target) {
+        if(target instanceof HTMLDetailsElement) target.open=true;
+        target.scrollIntoView({block:"center",behavior:"instant"});
+      }
+      const focus=target||heading;
+      focus.tabIndex = -1;
+      focus.focus({ preventScroll: true });
+      focused.current = navigation;
+    }
+  }, [navigation, from, origin]);
+  return { surface, edges };
+}

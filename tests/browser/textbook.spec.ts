@@ -664,3 +664,17 @@ test("本章快测沿用小节题，错题可单独重练并同步订正记录",
   await expect(page.locator('[data-bookmark="check"]')).toHaveCount(1);
   await expect(page.locator('[data-bookmark="check"]')).toContainText(data.sections[0].title);
 });
+
+test("封面与目录无需公式库，进入正文后才加载公式并保留可读数学标记", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => {
+    if (/\/assets\/katex-.*\.js$/i.test(request.url())) requests.push(request.url());
+  });
+  await page.goto("./");
+  await page.getByRole("link", { name: "章节目录", exact: true }).click();
+  await expect(page.locator(".listing h1")).toHaveText("章节目录");
+  expect(requests).toHaveLength(0);
+  await page.locator('a[href="#read/statics/equilibrium"]').click();
+  await expect(page.locator("main math").first()).toBeAttached();
+  expect(requests).toHaveLength(1);
+});

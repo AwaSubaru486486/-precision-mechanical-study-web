@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Check, Layers, RotateCcw, X } from "lucide-re
 import { chapterLabel, recordMistake, type ChapterData, type Progress } from "./data";
 import { InlineMath } from "./InlineMath";
 import { CheckOptions } from "./LessonCheck";
-import { readingPath } from "./Study";
+import { readingPath } from "./courseIndex";
 import "./quick-round.css";
 
 type Props = { data: ChapterData; progress: Progress; update: (next: Progress) => void };

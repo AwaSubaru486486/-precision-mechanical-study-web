@@ -1,7 +1,7 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Check, History, NotebookPen, Search, X } from "lucide-react";
 import { chapterLabel, type ChapterSummary, type Progress } from "./data";
-import { exercisePath, readingPath } from "./Study";
+import { exercisePath, readingPath } from "./courseIndex";
 import "./navigation.css";
 
 function Wheel() {

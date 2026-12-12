@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { Blocks } from "../../src/Study";
+import { Blocks } from "../../src/Blocks";
 
 it("uses the verified fallback when an interaction is unavailable", () => {
   const html = renderToStaticMarkup(

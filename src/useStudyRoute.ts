@@ -1,22 +1,26 @@
 import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
-import { readData, type ChapterData, type CourseCatalog } from "./data";
+import { readData, type ChapterData } from "./data";
+import type { CourseIndex } from "./courseIndex";
+import { loadPage, type Page } from "./pages";
 
 type Origin = { x: number; y: number; fontSize: number; text: string };
-type Navigation = {
+export type Navigation = {
   route: string;
   from: string;
   origin?: Origin;
   offset?: number;
   bookmark?:string;
-  chapterState?: { value?: ChapterData; error?: boolean };
+  view?: Page;
 };
 const currentRoute = () => location.hash.slice(1) || "home";
 
-export function useStudyRoute(catalog?: CourseCatalog) {
+export function useStudyRoute(index?: CourseIndex) {
   const [navigation, setNavigation] = useState<Navigation>(() => ({ route: currentRoute(), from: "" }));
   const chapters = useRef(new Map<string, ChapterData>());
   useEffect(() => {
+    if (!index) return;
+    const course = index;
     const restore=window.history.scrollRestoration;
     window.history.scrollRestoration="manual";
     let visible=currentRoute();
@@ -38,24 +42,20 @@ export function useStudyRoute(catalog?: CourseCatalog) {
       controller = request;
       const route = currentRoute();
       const link = clicked?.hash.slice(1) === route ? clicked : null;
-      const [page, cid] = route.split("/");
-      const file = ["review", "exercise", "read"].includes(page)
-        ? catalog?.chapters.find(chapter => chapter.id === cid)?.file : undefined;
-      let chapterState: Navigation["chapterState"];
-      if (file) {
-        try {
-          link?.setAttribute("data-opening", "");
+      let view: Page;
+      try {
+        link?.setAttribute("data-opening", "");
+        view = await loadPage(route, course, async ({file}) => {
           const value = chapters.current.get(file) ?? await readData<ChapterData>(file, request.signal);
-          if (request.signal.aborted) return;
-          chapters.current.set(file, value);
-          chapterState = { value };
-        } catch {
-          if (request.signal.aborted) return;
-          chapterState = { error: true };
-        } finally {
-          link?.removeAttribute("data-opening");
-        }
+          if (!request.signal.aborted) chapters.current.set(file, value);
+          return value;
+        });
+      } catch {
+        view = {kind: "error"};
+      } finally {
+        link?.removeAttribute("data-opening");
       }
+      if (request.signal.aborted) return;
       const bookmark=link?.dataset.bookmark;
       const label = link?.querySelector("strong") ?? (link?.closest(".mast nav") ? link : null);
       const range = document.createRange();
@@ -74,7 +74,7 @@ export function useStudyRoute(catalog?: CourseCatalog) {
       const enter = () => {
         positions.set(visible, scrollY);
         visible=route;
-        setNavigation(old => ({route,from:old.route===route?old.from:old.route,chapterState,origin,offset,bookmark}));
+        setNavigation(old => ({route,from:old.route===route?old.from:old.route,view,origin,offset,bookmark}));
       };
       // Snapshot only after the chapter is ready. Repeated navigation supersedes a pending turn.
       if (!(source==="cram" && target==="cram") && (link || source==="lab") && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -103,6 +103,6 @@ export function useStudyRoute(catalog?: CourseCatalog) {
       document.removeEventListener("click", remember, true);
       window.removeEventListener("hashchange", change);
     };
-  }, [catalog]);
+  }, [index]);
   return navigation;
 }

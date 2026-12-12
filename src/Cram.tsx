@@ -1,9 +1,9 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
 import { chapterLabel, type ChapterData, type ChapterSummary, type Progress } from "./data";
-import { Blocks, exercisePath, readingPath } from "./Study";
+import { exercisePath, readingPath } from "./courseIndex";
 import { useFile } from "./useFile";
-import { InlineMath } from "./InlineMath";
+import { Equation, InlineMath } from "./InlineMath";
 import { QuickRound } from "./QuickRound";
 import { Formulas } from "./Recall";
 import "./cram.css";
@@ -92,7 +92,7 @@ function Sheet({data,tab,progress}:{data:ChapterData;tab:Tab;progress:Progress})
   const review=data.review;
   if(tab==="mine")return <Personal data={data} progress={progress}/>;
   if(tab==="formulas" && review?.formulas) return <Formulas items={review.formulas.map(f=>({
-    name:f.name,expression:<Blocks items={[{type:"equation",tex:f.tex}]}/>, conditions:<InlineMath text={f.conditions}/>,
+    name:f.name,expression:<Equation tex={f.tex}/>, conditions:<InlineMath text={f.conditions}/>,
   }))}/>;
   if(tab==="types" && review?.practice)return <section>
     <h2>按题型练习</h2>

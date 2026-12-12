@@ -1,37 +1,15 @@
-import { useFigureZoom } from "./useFigureZoom";
 import { useSectionTurn } from "./useSectionTurn";
-import { DiagramPad } from "./DiagramPad";
-import { Comparison } from "./Recall";
-import { Moment } from "./studio/Moment";
+import { Blocks } from "./Blocks";
+import { exercisePath, readingPath, type Lesson } from "./courseIndex";
 import { planFor } from "./studio/plans";
 import { Principle } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
-import { Fragment, useState } from "react";
-import { CoordinateBench } from "./CoordinateBench";
-import { FreeBodyBench, readBeam } from "./FreeBodyBench";
-import katex from "katex";
-import "katex/dist/katex.min.css";
-import {
-  PlayCircle,
-  PenLine,
-  Bookmark,
-  Check,
-  ChevronRight,
-  ChevronLeft,
-  Maximize2,
-  X,
-} from "lucide-react";
-import {
-  assetUrl,
-  recordMistake,
-  chapterLabel,
-  type ContentBlock,
-  type ChapterData,
-  type Progress,
-  type ChapterSummary,
-} from "./data";
+import { useState } from "react";
+import { PlayCircle, PenLine, Bookmark, Check, ChevronRight, ChevronLeft } from "lucide-react";
+import { recordMistake, chapterLabel, type ChapterData, type Progress } from "./data";
+import { Missing } from "./Missing";
 
 // Give the title break opportunities between words, including in the mobile spread.
 function LessonTitle({ text }: { text: string }) {
@@ -40,118 +18,9 @@ function LessonTitle({ text }: { text: string }) {
   return <>{Array.from(words, ({segment, index}) => <span key={index} style={{whiteSpace:"nowrap"}}>{segment}</span>)}</>;
 }
 
-type Figure = Extract<ContentBlock, { type: "figure" }>;
-function Diagram({ block }: { block: Figure }) {
-  const { dialog,thumbnail,open,close,interrupt }=useFigureZoom();
-  return (
-    <figure className="drawing">
-      <button
-        type="button"
-        aria-label={"放大图示：" + block.alt}
-        ref={thumbnail} onClick={open}
-      >
-        <img src={assetUrl(block.asset)} alt={block.alt} />
-        <span className="zoom-icon">
-          <Maximize2 size={17} />放大标记
-        </span>
-      </button>
-      {block.caption && <figcaption>{block.caption}</figcaption>}
-      <dialog
-        ref={dialog}
-        onPointerDown={interrupt}
-        onCancel={e=>{e.preventDefault();close();}}
-        aria-label={block.alt}
-        className="drawing-dialog"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) close();
-        }}
-      >
-        <header>
-          <strong>{block.caption ?? block.alt}</strong>
-          <button aria-label="关闭大图" onClick={close}>
-            <X size={20} />
-          </button>
-        </header>
-        <DiagramPad asset={block.asset} alt={block.alt}/>
-      </dialog>
-    </figure>
-  );
-}
-
-export function Blocks({ items, moment=false }: { items: ContentBlock[]; moment?:boolean }) {
-  const firstFormula=moment?items.findIndex(b=>b.type==="equation"):-1;
-  return (
-    <>
-      {items.map((block, index) => {
-        switch (block.type) {
-          case "heading":
-            return <h2 className="lesson-heading" key={index}>{block.text}</h2>;
-          case "comparison":
-            return <Comparison block={block} key={index}/>;
-          case "text":
-            return <p key={index}><InlineMath text={block.text} /></p>;
-          case "equation":
-            return (
-              <Fragment key={index}>
-              <div
-                className="equation"
-                dangerouslySetInnerHTML={{
-                  __html: katex.renderToString(block.tex, {
-                    displayMode: true,
-                    throwOnError: false,
-                    trust: false,
-                  }),
-                }}
-              />
-              {index===firstFormula && <Moment/>}
-              </Fragment>
-            );
-          case "figure":
-            return <Diagram key={index} block={block} />;
-          case "interaction": {
-            if (block.component === "statics-free-body") {
-              const beam = readBeam(block.parameters);
-              if (beam) return (
-                <div key={index}>
-                  <FreeBodyBench {...beam} title={block.title} />
-                  <details>
-                    <summary>对照静态受力图</summary>
-                    <Diagram block={block.fallback} />
-                  </details>
-                </div>
-              );
-            }
-            const { start, end } = block.parameters;
-            return block.component === "distance-demo" &&
-              typeof start === "number" &&
-              typeof end === "number" ? (
-              <CoordinateBench
-                key={index}
-                start={start}
-                end={end}
-                title={block.title}
-              />
-            ) : (
-              <div key={index}>
-                <h3>{block.title}</h3>
-                <Diagram block={block.fallback} />
-              </div>
-            );
-          }
-        }
-      })}
-    </>
-  );
-}
-export function readingPath(ch: string, sec: string) {
-  return "read/" + ch + "/" + sec;
-}
-export function exercisePath(ch: string, id: string) {
-  return "exercise/" + ch + "/" + id;
-}
 export function Study({
   data,
-  chapters,
+  sections,
   id,
   exercise,
   edition,
@@ -159,7 +28,7 @@ export function Study({
   update,
 }: {
   data: ChapterData;
-  chapters: ChapterSummary[];
+  sections: Lesson[];
   id: string;
   exercise: boolean;
   edition: string;
@@ -173,9 +42,6 @@ export function Study({
   const section = data.sections.find(
     (s) => s.id === (exercise ? question?.sectionId : id),
   );
-  const sections = chapters.flatMap(ch => ch.sections.map(s => ({
-    title:s.title, path:readingPath(ch.id,s.id),
-  })));
   const pos=sections.findIndex(s=>s.path===readingPath(data.id,id));
   const swipe=useSectionTurn(sections[pos-1]?.path,sections[pos+1]?.path);
   if (!section || (exercise && !question)) return <Missing />;
@@ -354,16 +220,6 @@ export function Study({
           </div>
         )}
       </article>
-    </main>
-  );
-}
-export function Missing() {
-  return (
-    <main className="wrap notice" id="main">
-      <h1>这项内容暂未收录</h1>
-      <a className="action" href="#library">
-        返回章节目录
-      </a>
     </main>
   );
 }

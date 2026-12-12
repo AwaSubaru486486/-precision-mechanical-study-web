@@ -1,0 +1,105 @@
+import { Fragment, memo } from "react";
+import { Maximize2, X } from "lucide-react";
+import { useFigureZoom } from "./useFigureZoom";
+import { DiagramPad } from "./DiagramPad";
+import { Comparison } from "./Recall";
+import { Moment } from "./studio/Moment";
+import { CoordinateBench } from "./CoordinateBench";
+import { FreeBodyBench, readBeam } from "./FreeBodyBench";
+import { InlineMath, Equation } from "./InlineMath";
+import { assetUrl, type ContentBlock } from "./data";
+
+type Figure = Extract<ContentBlock, { type: "figure" }>;
+function Diagram({ block }: { block: Figure }) {
+  const { dialog,thumbnail,open,close,interrupt }=useFigureZoom();
+  return (
+    <figure className="drawing">
+      <button
+        type="button"
+        aria-label={"放大图示：" + block.alt}
+        ref={thumbnail} onClick={open}
+      >
+        <img src={assetUrl(block.asset)} alt={block.alt} />
+        <span className="zoom-icon">
+          <Maximize2 size={17} />放大标记
+        </span>
+      </button>
+      {block.caption && <figcaption>{block.caption}</figcaption>}
+      <dialog
+        ref={dialog}
+        onPointerDown={interrupt}
+        onCancel={e=>{e.preventDefault();close();}}
+        aria-label={block.alt}
+        className="drawing-dialog"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) close();
+        }}
+      >
+        <header>
+          <strong>{block.caption ?? block.alt}</strong>
+          <button aria-label="关闭大图" onClick={close}>
+            <X size={20} />
+          </button>
+        </header>
+        <DiagramPad asset={block.asset} alt={block.alt}/>
+      </dialog>
+    </figure>
+  );
+}
+
+export const Blocks = memo(function Blocks({ items, moment=false }: { items: ContentBlock[]; moment?:boolean }) {
+  const firstFormula=moment?items.findIndex(b=>b.type==="equation"):-1;
+  return (
+    <>
+      {items.map((block, index) => {
+        switch (block.type) {
+          case "heading":
+            return <h2 className="lesson-heading" key={index}>{block.text}</h2>;
+          case "comparison":
+            return <Comparison block={block} key={index}/>;
+          case "text":
+            return <p key={index}><InlineMath text={block.text} /></p>;
+          case "equation":
+            return (
+              <Fragment key={index}>
+                <Equation tex={block.tex}/>
+                {index===firstFormula && <Moment/>}
+              </Fragment>
+            );
+          case "figure":
+            return <Diagram key={index} block={block} />;
+          case "interaction": {
+            if (block.component === "statics-free-body") {
+              const beam = readBeam(block.parameters);
+              if (beam) return (
+                <div key={index}>
+                  <FreeBodyBench {...beam} title={block.title} />
+                  <details>
+                    <summary>对照静态受力图</summary>
+                    <Diagram block={block.fallback} />
+                  </details>
+                </div>
+              );
+            }
+            const { start, end } = block.parameters;
+            return block.component === "distance-demo" &&
+              typeof start === "number" &&
+              typeof end === "number" ? (
+              <CoordinateBench
+                key={index}
+                start={start}
+                end={end}
+                title={block.title}
+              />
+            ) : (
+              <div key={index}>
+                <h3>{block.title}</h3>
+                <Diagram block={block.fallback} />
+              </div>
+            );
+          }
+        }
+      })}
+    </>
+  );
+});

@@ -1,9 +1,9 @@
 import { ChapterPlate } from "./ChapterPlate";
 import { Formulas } from "./Recall";
 import { ArrowUpRight, ChevronLeft } from "lucide-react";
-import { Blocks, exercisePath, readingPath } from "./Study";
+import { exercisePath, readingPath } from "./courseIndex";
 import { chapterLabel, type ChapterData } from "./data";
-import { InlineMath } from "./InlineMath";
+import { Equation, InlineMath } from "./InlineMath";
 
 export function ChapterReview({ chapter, review }: {
   chapter: ChapterData; review: NonNullable<ChapterData["review"]>;
@@ -32,7 +32,7 @@ export function ChapterReview({ chapter, review }: {
       </section>
       {review.formulas && <Formulas items={review.formulas.map(formula => ({
         name:formula.name,
-        expression:<Blocks items={[{ type: "equation", tex: formula.tex }]}/>,
+        expression:<Equation tex={formula.tex}/>,
         conditions:<InlineMath text={formula.conditions}/>,
       }))}/>}
       {review.practice && <section><h2>按题型练习</h2>
