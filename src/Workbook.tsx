@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, GalleryHorizontalEnd, List } from "lucide-react";
 import { useState } from "react";
-import { assetUrl, chapterLabel, type ChapterData, type ChapterSummary, type Progress } from "./data";
-import { useFile } from "./useFile";
+import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "./data";
+import { useChapter } from "./useFile";
 import { exercisePath } from "./courseIndex";
 import { InlineMath } from "./InlineMath";
 
@@ -11,15 +11,16 @@ const filters = ["全部", "待作答", "已有记录"] as const;
 type Filter = typeof filters[number];
 const answered = (progress: Progress, key: string) => !!progress.answers[key]?.trim();
 function Sheet({ chapter, filter, progress, expanded }: { chapter: ChapterSummary; filter: Filter; progress: Progress; expanded:boolean }) {
-  const data = useFile<ChapterData>(chapter.file);
+  const data = useChapter(chapter);
   const exercises = chapter.questions.filter(q => filter === "全部" ||
     answered(progress, chapter.id + "/" + q.id) === (filter === "已有记录"));
   if (!exercises.length) return null;
   return <section className="sheet">
     <h2>{chapterLabel(chapter,true)}</h2>
+    {data.error && <p role="alert">本章题目预览读取失败。<button onClick={data.retry}>重新读取</button></p>}
     <div className="sheet-grid" data-expanded={expanded || undefined} key={String(expanded)}>
       {exercises.map(q => {
-        const full = data?.value?.questions.find(item => item.id === q.id);
+        const full = data.value?.questions.find(item => item.id === q.id);
         const statement = full?.publication === "authorized" ? full.statement : [];
         const figure = statement.find(block => block.type === "figure");
         const text = statement.find(block => block.type === "text");

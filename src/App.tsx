@@ -5,11 +5,10 @@ import { Navigation } from "./Navigation";
 import { Missing } from "./Missing";
 import { LibraryBig } from "lucide-react";
 import { Directory } from "./Library";
-import { useFile } from "./useFile";
+import { useCatalog } from "./useFile";
 import {
   loadProgress,
   saveProgress,
-  type CourseCatalog,
 } from "./data";
 import { useStudyRoute } from "./useStudyRoute";
 import { AssemblyHero } from "./assembly/AssemblyHero";
@@ -17,8 +16,8 @@ import { AssemblyHero } from "./assembly/AssemblyHero";
 const sample = import.meta.env.MODE === "sample";
 
 function App() {
-  const catalogState = useFile<CourseCatalog>("catalog.json");
-  const catalog = catalogState?.value;
+  const catalogState = useCatalog();
+  const catalog = catalogState.value;
   const index = useMemo(() => catalog && indexCourse(catalog), [catalog]);
   const navigation = useStudyRoute(index);
   const { route, from, view } = navigation;
@@ -44,11 +43,11 @@ function App() {
   const last = index?.resumable.has(progress.last) ? progress.last : undefined;
   const directory = <Directory chapters={chapters} progress={progress} home={page === "home"}/>;
   let body;
-  if (catalogState?.error || view?.kind === "error")
+  if (catalogState.error || view?.kind === "error")
     body = (
       <main id="main" className="wrap notice">
         <h1>课程文件读取失败</h1>
-        <button className="action" onClick={() => window.location.reload()}>
+        <button className="action" onClick={catalogState.error ? catalogState.retry : () => window.location.reload()}>
           重新读取
         </button>
       </main>

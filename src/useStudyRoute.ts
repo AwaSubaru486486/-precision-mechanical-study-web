@@ -1,6 +1,6 @@
 import { flushSync } from "react-dom";
-import { useEffect, useRef, useState } from "react";
-import { readData, type ChapterData } from "./data";
+import { useEffect, useState } from "react";
+import { readChapter } from "./courseFiles";
 import type { CourseIndex } from "./courseIndex";
 import { loadPage, type Page } from "./pages";
 
@@ -17,7 +17,6 @@ const currentRoute = () => location.hash.slice(1) || "home";
 
 export function useStudyRoute(index?: CourseIndex) {
   const [navigation, setNavigation] = useState<Navigation>(() => ({ route: currentRoute(), from: "" }));
-  const chapters = useRef(new Map<string, ChapterData>());
   useEffect(() => {
     if (!index) return;
     const course = index;
@@ -45,11 +44,7 @@ export function useStudyRoute(index?: CourseIndex) {
       let view: Page;
       try {
         link?.setAttribute("data-opening", "");
-        view = await loadPage(route, course, async ({file}) => {
-          const value = chapters.current.get(file) ?? await readData<ChapterData>(file, request.signal);
-          if (!request.signal.aborted) chapters.current.set(file, value);
-          return value;
-        });
+        view = await loadPage(route, course, chapter => readChapter(chapter, request.signal));
       } catch {
         view = {kind: "error"};
       } finally {

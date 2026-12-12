@@ -1,4 +1,4 @@
-import type { CourseCatalog, ChapterData } from "../scripts/course/contract";
+import type { ChapterData } from "../scripts/course/contract";
 export type {
   CourseCatalog,
   ChapterData,
@@ -14,17 +14,6 @@ export function chapterLabel(chapter: Pick<ChapterData, "number" | "title">, inc
 
 export function assetUrl(path: string) {
   return import.meta.env.BASE_URL + path;
-}
-
-export async function readData<T extends CourseCatalog | ChapterData>(
-  file: string,
-  signal: AbortSignal,
-): Promise<T> {
-  const response = await fetch(assetUrl(file), { signal });
-  if (!response.ok) throw new Error("读取课程文件失败");
-  const data = await response.json();
-  if (data?.version !== 1) throw new Error("课程数据版本需要更新");
-  return data;
 }
 
 export interface Progress {

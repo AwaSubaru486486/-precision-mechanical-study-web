@@ -701,3 +701,17 @@ test("同一帧内连续拨动输入轮也能累计整圈，转轴与齿轮中�
   await page.mouse.up();
   await expect(page.locator(".drive-values b")).toHaveText(["1.00","0.25","0.06"]);
 });
+
+test("速览、正文、习题册共用章节，浏览同一章只需要一次下载", async ({page}) => {
+  let requests = 0;
+  await page.route("**/chapters/statics.json", route => {
+    requests++;
+    return route.continue();
+  });
+  await page.goto("./#cram/statics");
+  await page.locator('.cram-focus a[href="#read/statics/rigid-body"]').click();
+  await expect(page.locator(".reading h1")).toHaveText("刚体的概念");
+  await page.getByRole("link", { name: "习题册", exact: true }).click();
+  await expect(page.locator(".sheet img").first()).toBeAttached();
+  expect(requests).toBe(1);
+});

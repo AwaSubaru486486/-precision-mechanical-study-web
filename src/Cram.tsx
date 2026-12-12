@@ -2,7 +2,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
 import { chapterLabel, type ChapterData, type ChapterSummary, type Progress } from "./data";
 import { exercisePath, readingPath } from "./courseIndex";
-import { useFile } from "./useFile";
+import { useChapter } from "./useFile";
 import { Equation, InlineMath } from "./InlineMath";
 import { QuickRound } from "./QuickRound";
 import { Formulas } from "./Recall";
@@ -162,7 +162,7 @@ function Folio({data,progress,update,section}:Records & {data:ChapterData;sectio
 
 export function Cram({chapters,progress,update,id,section}:Records & {chapters:ChapterSummary[];id?:string;section?:string}){
   const current=chapters.find(c=>c.id===(id||progress.last.split("/")[1]))??chapters.find(c=>c.number!==null)??chapters[0];
-  const state=useFile<ChapterData>(current?.file);
+  const state=useChapter(current);
   return <main id="main" className="wrap cram">
     <header><h1><span className="route-title">考前速览</span></h1>
       {current && <label>{chapterLabel(current)}<ChevronDown size={17}/>
@@ -171,8 +171,8 @@ export function Cram({chapters,progress,update,id,section}:Records & {chapters:C
         </select>
       </label>}
     </header>
-    {!current?<p>当前还没有可复习的章节。</p>:state?.value?
+    {!current?<p>当前还没有可复习的章节。</p>:state.value?
       <Folio key={current.id} data={state.value} progress={progress} update={update} section={section}/>:
-      state?.error?<p role="alert">本章读取失败。<button onClick={()=>location.reload()}>重新读取</button></p>:<p role="status">正在读取本章…</p>}
+      state.error?<p role="alert">本章读取失败。<button onClick={state.retry}>重新读取</button></p>:<p role="status">正在读取本章…</p>}
   </main>;
 }

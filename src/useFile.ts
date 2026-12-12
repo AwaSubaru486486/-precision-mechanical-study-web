@@ -1,23 +1,29 @@
 import { useEffect, useState } from "react";
-import { readData, type CourseCatalog, type ChapterData } from "./data";
+import { readCatalog, readChapter } from "./courseFiles";
+import type { ChapterSummary } from "./data";
 
-export function useFile<T extends CourseCatalog | ChapterData>(path?: string) {
-  const [result, setResult] = useState<{
-    file: string;
-    value?: T;
-    error?: boolean;
-  }>();
+function useFile<K, T>(key: K | undefined, load: (key: K, signal: AbortSignal) => Promise<T>) {
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{ key: K; value?: T; error?: boolean }>();
   useEffect(() => {
-    if (!path) return;
+    if (key === undefined) return;
     const ctrl = new AbortController();
-    readData<T>(path, ctrl.signal)
-      .then((value) => {
-        if (!ctrl.signal.aborted) setResult({ file: path, value });
-      })
-      .catch(() => {
-        if (!ctrl.signal.aborted) setResult({ file: path, error: true });
-      });
+    load(key, ctrl.signal).then(
+      value => { if (!ctrl.signal.aborted) setResult({ key, value }); },
+      () => { if (!ctrl.signal.aborted) setResult({ key, error: true }); },
+    );
     return () => ctrl.abort();
-  }, [path]);
-  return result?.file === path ? result : undefined;
+  }, [key, load, attempt]);
+  return {
+    ...(result?.key === key ? result : undefined),
+    retry() { setResult(undefined); setAttempt(n => n + 1); },
+  };
+}
+
+const catalog = (_: string, signal: AbortSignal) => readCatalog(signal);
+export function useCatalog() {
+  return useFile("catalog", catalog);
+}
+export function useChapter(chapter?: ChapterSummary) {
+  return useFile(chapter, readChapter);
 }
