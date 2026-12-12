@@ -515,6 +515,14 @@ body:has(.cover-mast) .scroll-edges::after { opacity: .10; }
   ::view-transition-new(root) { animation:open-spread 380ms var(--ease) both; }
   :root:has([data-entry="next"])::view-transition-new(root) { animation-name:turn-next; }
   :root:has([data-entry="previous"])::view-transition-new(root) { animation-name:turn-back; }
+  :root:has([data-entry="open"] :is(.lesson-reading,.exercise-reading,.chapter-review))::view-transition-new(root) {
+    background:var(--paper);
+    animation: open-at-point 460ms cubic-bezier(.46,.02,.18,1) both;
+  }
+  @keyframes open-at-point {
+    from { clip-path:circle(6px at var(--entry-point)); }
+    to { clip-path:circle(143vmax at var(--entry-point)); }
+  }
   @keyframes close-spread { to { transform:scale(.97); opacity:.6; } }
   @keyframes open-spread {
     from { clip-path:polygon(0 0,100% 0,100% -15%,0 0); }
@@ -522,8 +530,11 @@ body:has(.cover-mast) .scroll-edges::after { opacity: .10; }
   }
   @keyframes turn-next { from { transform:translateX(100%); } }
   @keyframes turn-back { from { transform:translateX(-100%); } }
-  .route-content[data-entry="open"] .key-idea { animation:page-note 500ms .06s var(--ease) backwards; }
-  @keyframes page-note { from { opacity:.2; transform:translateY(20px); } }
+  /* Keep the moving title clear until it has crossed the first paragraph. */
+  .route-content[data-entry="open"] :is(.learning-goal,.key-idea,.experiment-line,.workpad,.reading-desk,.review-head > div > div) {
+    animation:page-note 310ms 200ms var(--ease) backwards;
+  }
+  @keyframes page-note { from { opacity:0; transform:translateY(12px); } }
   .lesson-check .check-feedback { animation:reveal-detail .26s var(--ease); }
   .check-options .correct svg { animation:stamp .34s var(--ease); }
   @keyframes reveal-detail { from { opacity:0; transform:translateY(-10px); } }

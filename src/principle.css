@@ -39,5 +39,6 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .principle > svg { animation:plate-arrives .72s var(--ease) both; }
+  .route-content[data-entry="open"] .principle > svg { animation-delay:.12s; }
   @keyframes plate-arrives { from { clip-path:inset(-3% 100% -3% -3%); } to { clip-path:inset(-3%); } }
 }

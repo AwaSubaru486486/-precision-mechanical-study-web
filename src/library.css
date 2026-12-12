@@ -53,7 +53,12 @@
 .contents a:last-child { border-bottom:0; }
 .contents strong { font:600 clamp(19px,1.6vw,25px)/1.5 "Study Hei",sans-serif; }
 .contents small { display:block; font-size:15px; line-height:1.7; color:var(--mute); margin-top:5px; }
-.contents .folio { font:italic 29px/1 var(--serif); color:var(--blue); }
+.contents .folio { font:italic 29px/1 var(--serif); color:var(--blue); position:relative; }
+.contents .folio::before {
+  content:""; width:8px; height:8px; position:absolute; background:#e74e1d; top:25%; left:-14px;
+  border-radius:50%; transform:scale(0); transition:transform .23s var(--ease);
+}
+.contents a:is(:focus-visible,[data-opening]) .folio::before { transform:scale(1); }
 .contents svg { width:21px; stroke-width:1.65; transition:transform .25s var(--ease); }
 .contents .review-entry { color:var(--blue); }
 .contents .review-entry strong { font-size:16px; }
@@ -105,6 +110,7 @@
 .blank-sheet { padding-block:60px; text-align:center; }
 @media(hover:hover) {
   .contents a:hover { color:var(--blue); padding-inline:12px; }
+  .contents a:hover .folio::before { transform:scale(1); }
   .contents a:hover svg:last-child { transform:rotate(45deg); }
   .sheet-grid .entry:hover { background:none; color:var(--board); }
   .sheet-grid .entry:hover svg:last-child { transform:rotate(45deg); }
