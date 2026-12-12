@@ -139,3 +139,31 @@ body:has(dialog[open]) { overflow: hidden; }
   .mast .brand svg { width:22px; }
   .mast nav { gap:5px; }
 }
+
+.finder:has(.finder-content[data-preview]) { width:min(92vw,880px); }
+.finder-content[data-preview] { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); }
+.finder-content mark { color:var(--accent); border-radius:3px; background:var(--match,#ffe5ae); }
+.finder-content [data-active] { background:var(--tint,#e6eeff); color:var(--blue); }
+.finder-row a > span { min-width:0; overflow-wrap:anywhere; }
+.finder-hint { float:right; color:var(--mute); font:12px/1.8 var(--mono),"Study Hei",sans-serif; }
+.finder-preview { padding:24px; border-left:1px solid var(--line); min-width:0; background:var(--panel,white); }
+.finder-preview b { color:var(--board); font-size:15px; }
+.finder-preview p {
+  font:500 16px/1.88 var(--serif); display:-webkit-box; -webkit-box-orient:vertical;
+  -webkit-line-clamp:6; margin:12px 0 0; overflow:hidden; overflow-wrap:anywhere;
+}
+.finder-preview button { margin:12px 0; font-size:14px; color:var(--blue); width:auto; }
+.finder-preview .inline-math { font-size:.91em; }
+:root[data-theme=dark] .finder { --match:#603c1c; }
+@media(max-width:740px) {
+  .finder:has(.finder-content[data-preview]) { margin-top:5dvh; }
+  .finder-content[data-preview] { display:flex; flex-direction:column; }
+  .finder-content[data-preview] .finder-list { max-height:39dvh; padding:6px 10px 9px; }
+  .finder-preview { padding:13px 18px 16px; border-left:0; border-top:1px solid var(--line); }
+  .finder-preview p { -webkit-line-clamp:3; margin-top:6px; font-size:14px; }
+}
+@media(pointer:coarse) { .finder-hint { display:none; } }
+@media(max-height:500px) {
+  .finder { margin-top:3dvh; }
+  .finder-preview p { -webkit-line-clamp:2; }
+}

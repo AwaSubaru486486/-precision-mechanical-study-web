@@ -83,3 +83,25 @@ test("题图从原位展开，缩放后关闭保持阅读位置和焦点，深�
   await expect(page.locator(".solution-layer:visible")).toBeVisible();
   await expect(page.locator(".solution-mobile img")).toHaveCSS("filter",/invert/);
 });
+
+test("搜索显示真实段落，方向键切换预览，回车打开所选段落",async({page})=>{
+  await page.goto("./#library");
+  await page.getByRole("button",{name:"搜索课程"}).click();
+  const input=page.getByRole("searchbox");
+  await input.fill("力矩");
+  const pane=page.locator(".finder-preview");
+  await expect(pane).toContainText("逆时针");
+  await expect(page.locator(".finder-list mark").first()).toHaveText("力矩");
+  await input.press("ArrowUp");
+  await expect(page.locator(".finder-row [data-active]")).toHaveAttribute("id","match-1");
+  await expect(pane.locator("b")).toContainText("合力的作用线");
+  await input.press("ArrowDown");
+  await expect(pane).toContainText("逆时针");
+  await input.fill("１－９");
+  await expect(page.locator(".finder-list mark").first()).toHaveText("1-9");
+  await expect(pane).toContainText("水平梁");
+  await input.fill("力矩");
+  await input.press("ArrowDown");
+  await input.press("Enter");
+  await expect(page.locator(".lesson-heading").nth(1)).toBeFocused();
+});

@@ -1,3 +1,4 @@
+import { Match, normalize, SearchPreview } from "./SearchPreview";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Check, History, NotebookPen, Search, X } from "lucide-react";
 import { chapterLabel, type ChapterSummary, type Progress } from "./data";
@@ -18,10 +19,6 @@ type Result = {
   path: string; title: string; context: string; detail?: string; status?: string;
   bookmark?: string; hasNote?: boolean;
 };
-
-function normalize(text: string) {
-  return text.normalize("NFKC").replace(/\s+/g,"").replace(/[−–—]/g,"-").toLowerCase();
-}
 
 function entries(chapters: ChapterSummary[], progress: Progress, query: string): Result[] {
   return chapters.flatMap(ch => {
@@ -91,10 +88,12 @@ export function Navigation({ page, chapters, progress }: {
   const [mode, setMode] = useState<"history" | "search" | null>(null);
   const history = mode === "history";
   const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
   const home = page === "home";
   function open(records: boolean) {
     setMode(records ? "history" : "search");
     setQuery("");
+    setActive(0);
   }
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -128,6 +127,15 @@ export function Navigation({ page, chapters, progress }: {
       Number(b.path === progress.last) - Number(a.path === progress.last))
     : all.filter(s => [s.title, s.context, s.detail].some(text=>text && normalize(text).includes(term)))
       .sort((a,b)=>rank(a)-rank(b));
+  const current = matches[active];
+  const preview = !history && !!term && current;
+  useLayoutEffect(()=>{
+    if (mode==="search") panel.current?.querySelector<HTMLElement>(".finder-list")?.scrollTo(0,0);
+  },[mode,term]);
+  function move(index:number) {
+    setActive(index);
+    panel.current?.querySelectorAll(".finder-row")[index]?.scrollIntoView({block:"nearest"});
+  }
   return <>
     <header className={"mast" + (home ? " cover-mast" : "")}>
       <div className="wrap mast-inner">
@@ -155,24 +163,35 @@ export function Navigation({ page, chapters, progress }: {
       {mode && <div>
         <header>
           {history ? <><History/><h2>学习记录</h2></> : <><Search/><input autoFocus ref={input} type="search" aria-label="搜索课程"
-            value={query} placeholder="搜索小节、知识点或题号" onChange={e => setQuery(e.target.value)}
+            value={query} placeholder="搜索小节、知识点或题号" onChange={e => {setQuery(e.target.value);setActive(0);}}
+            aria-controls="finder-results" aria-activedescendant={current ? "match-"+active : undefined}
             onKeyDown={e => {
-              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              if (e.nativeEvent.isComposing || !matches.length || e.altKey || e.metaKey || e.ctrlKey) return;
+              if (e.key === "Enter") {
                 e.preventDefault();
-                panel.current?.querySelector("a")?.click();
+                panel.current?.querySelector<HTMLAnchorElement>("#match-"+active)?.click();
+              } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                move((active+(e.key==="ArrowDown"?1:-1)+matches.length)%matches.length);
               }
             }}/></>}
           <button aria-label="关闭" onClick={() => panel.current?.close()}><X size={20}/></button>
         </header>
-        <div className="finder-list">
-          <p role="status">{history ? "本机保存的学习进度与解题记录" : matches.length + " 个结果"}</p>
-          {matches.map(item => {
+        <div className="finder-content" data-preview={preview?true:undefined}>
+        <div className="finder-list" id="finder-results">
+          <p role="status">{history ? "本机保存的学习进度与解题记录" : matches.length + " 个结果"}{!history && matches.length>0 && <span className="finder-hint">↑ ↓ 选择　↵ 打开</span>}</p>
+          {matches.map((item,i) => {
             const note = history && item.hasNote;
             const status = item.path === progress.last && !item.bookmark ? "上次学习" : item.status;
             return <div className="finder-row" key={item.path + (item.bookmark ?? "")}>
-              <a href={"#" + item.path} data-bookmark={item.bookmark ?? "start"} onClick={() => panel.current?.close()}>
+              <a id={"match-"+i} data-active={!history && i===active || undefined}
+                onPointerMove={e=>{if(!history && e.pointerType==="mouse" && (e.movementY || e.movementX))setActive(i);}}
+                onFocus={()=>{if(!history)setActive(i);}} href={"#" + item.path} data-bookmark={item.bookmark ?? "start"} onClick={() => panel.current?.close()}>
                 {item.path.startsWith("exercise/") ? <NotebookPen size={18}/> : <BookOpen size={18}/>}
-                <span><strong>{item.title}</strong><small>{item.context}</small></span>
+                <span><strong><Match text={item.title} term={term}/></strong><small><Match text={item.context} term={term}/></small>
+                  {term && item.detail && normalize(item.detail).includes(term) &&
+                    <small><Match text={item.detail} term={term}/></small>}
+                </span>
                 {status && !(note && status === "有笔记") && <em><Check size={14}/>{status}</em>}
                 {!note && <ArrowUpRight size={17}/>}
               </a>
@@ -181,6 +200,8 @@ export function Navigation({ page, chapters, progress }: {
             </div>;
           })}
           {!matches.length && <p>{history ? "开始研读后，可以从这里回到上次的位置。" : "没有找到相关内容，试试「力」或「1-3」。"}</p>}
+        </div>
+        {preview && <SearchPreview hit={preview} chapters={chapters} term={term}/>}
         </div>
       </div>}
     </dialog>
