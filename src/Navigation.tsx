@@ -99,7 +99,7 @@ export function Navigation({ page, chapters, progress }: {
       <div className="wrap mast-inner">
         <a className="brand" href="#home"><Wheel/><span>机械研习室</span></a>
         <nav aria-label="主导航">
-          {[["home","学习总览"],["library","章节目录"],["exercises","习题册"]].map(([link,title]) =>
+          {[["home","学习总览"],["library","章节目录"],["exercises","习题册"],["cram","考前速览"]].map(([link,title]) =>
             <a key={link} aria-current={page === link ? "page" : undefined} href={"#" + link}>{title}</a>)}
           <i ref={index} aria-hidden="true" className="nav-index"/>
         </nav>

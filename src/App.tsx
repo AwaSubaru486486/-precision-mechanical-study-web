@@ -1,3 +1,4 @@
+import { Cram } from "./Cram";
 import { Studio } from "./studio/Studio";
 import { planFor } from "./studio/plans";
 import { Navigation } from "./Navigation";
@@ -79,6 +80,12 @@ function App() {
   }
   useLayoutEffect(() => {
     if (!from || focused.current === navigation) return;
+    if(from.startsWith("cram") && navigation.route.startsWith("cram")){
+      const nav=surface.current?.querySelector(".folio-column nav");
+      if(nav && nav.getBoundingClientRect().top<=0)
+        surface.current?.querySelector(".folio-desk")?.scrollIntoView({block:"start",behavior:"instant"});
+      return;
+    }
     const heading = surface.current?.querySelector("main h1");
     if (heading instanceof HTMLElement) {
       window.scrollTo({ top: navigation.offset ?? 0, behavior: "instant" });
@@ -92,8 +99,16 @@ function App() {
           { transform: "none" },
         ], { id: "directory-title-arrives", duration: 480, easing: "cubic-bezier(.22,.75,.22,1)" });
       }
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
+      const bookmark=navigation.bookmark;
+      const target=bookmark && surface.current?.querySelector<HTMLElement>(bookmark==="note"?".lesson-notes":
+        bookmark==="check"?".lesson-check":".answer-page");
+      if (target) {
+        if(target instanceof HTMLDetailsElement) target.open=true;
+        target.scrollIntoView({block:"center",behavior:"instant"});
+      }
+      const focus=target||heading;
+      focus.tabIndex = -1;
+      focus.focus({ preventScroll: true });
       focused.current = navigation;
     }
   }, [navigation, from, origin, chapterState, catalogState]);
@@ -115,6 +130,8 @@ function App() {
         正在读取课程…
       </main>
     );
+  else if (page==="cram" && !extra && (!cid || chapter))
+    body = <Cram chapters={chapters} progress={progress} id={cid} section={id}/>;
   else if (plan && chapter)
     body = <Studio chapter={chapter} key={route} plan={plan}
       back={from==="home" || from.startsWith("read/") || from.startsWith("review/") ? from : "library"}/>;

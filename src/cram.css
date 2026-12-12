@@ -1,0 +1,80 @@
+.review-jump, .review-jump a, .cram > header, .cram > header label, .cram aside a, .folio-column nav,
+.cram-focus > a, .personal > a, .cram .review-method a, .cram details a {
+  display:flex; align-items:center; gap:8px;
+}
+.review-jump, .cram > header, .personal > a { justify-content:space-between; }
+.review-jump a:last-child { font-size:14px; color:var(--board); }
+.cram { padding:clamp(26px,4vw,64px) 0 80px; }
+.cram > header { margin-bottom:clamp(26px,3.4vw,56px); align-items:end; }
+.cram > header h1 { margin:0; font:870 clamp(42px,6.5vw,110px)/1.1 var(--display); letter-spacing:-.045em; }
+.cram > header label { position:relative; min-width:116px; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--ink); min-height:44px; }
+.cram > header label:is(:hover,:focus-within) { color:var(--board); border-bottom-color:currentColor; }
+.cram select { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; font:inherit; }
+.cram select:focus-visible { outline:none; }
+.folio-desk { display:grid; grid-template-columns:30% 64%; gap:6%; align-items:start; }
+.folio-desk aside {
+  position:sticky; top:22px; padding:clamp(20px,2.25vw,44px); min-width:0;
+  color:white; background:var(--board); display:grid; gap:3vw;
+}
+.selector { width:100%; aspect-ratio:1; position:relative; border:0; padding:0; margin:0 auto; background:none; color:inherit; touch-action:pan-y pinch-zoom; user-select:none; }
+.selector svg { width:100%; height:100%; display:block; }
+.selector span {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; position:absolute; inset:0;
+  font:500 min(8.8vw,140px)/.96 Inter,sans-serif; letter-spacing:-.08em;
+}
+.selector small { font:500 clamp(14px,1.25vw,20px)/1.7 "Study Hei",sans-serif; letter-spacing:0; }
+.selector:focus-visible { outline-color:white; }
+.folio-desk aside p { font-size:15px; margin:0; }
+.folio-desk aside h2 { font:600 clamp(21px,2.1vw,32px)/1.46 var(--serif); margin:6px 0 8px; text-wrap:balance; }
+.folio-desk aside a { padding-top:6px; font-size:14px; min-height:44px; }
+.folio-column { min-width:0; }
+.folio-column nav { position:sticky; top:0; z-index:2; justify-content:space-between; background:var(--paper); border-block:1px solid var(--ink); }
+.folio-column nav a { position:relative; padding:15px 5px; min-width:44px; text-align:center; font-size:17px; font-weight:500; }
+.folio-column nav a i { position:absolute; right:-3px; top:15px; width:7px; height:7px; border-radius:50%; background:var(--vermilion); }
+.folio-column nav a[aria-current]::after { content:""; position:absolute; bottom:-1px; left:0; right:0; border-bottom:4px solid; }
+.folio-column article { margin-top:clamp(26px,3vw,56px); }
+.folio-column h2 { font:600 clamp(23px,2.2vw,37px)/1.4 var(--serif); margin:32px 0 14px; text-wrap:balance; }
+.folio-column h2:first-child { margin-top:0; }
+.folio-column h3 { font-size:18px; margin:0; }
+.folio-column p, .cram-focus > a > span > span, .personal > a > span > span {
+  display:block; margin:6px 0 0; color:var(--mute); font-size:16px; line-height:1.75;
+}
+.cram-focus > a,.personal > a { gap:clamp(12px,1.8vw,26px); border-top:1px solid var(--line); padding-block:19px; }
+.cram-focus em, .personal em { font:italic clamp(21px,2.5vw,36px)/1 var(--serif); color:var(--board); }
+.cram-focus > a > span { flex:1; }
+.cram-focus strong, .personal strong { font-size:clamp(17px,1.4vw,21px); font-weight:600; }
+.cram-focus b { margin-left:10px; font-weight:500; font-size:13px; color:var(--copper); white-space:nowrap; }
+.cram .review-method a,.cram details a { display:inline-flex; font-size:15px; min-height:44px; color:var(--board); }
+.folio-column a:is(:hover,[aria-current]) { color:var(--board); }
+.folio-column .formula-title { margin-bottom:12px; }
+.folio-column .formula-title h2 { margin:0; }
+.personal > a > span { min-width:0; }
+.personal .note-preview { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.personal > a svg { flex-shrink:0; }
+@media(hover:hover) and (pointer:fine) {
+  .selector { cursor:ew-resize; }
+  .selector:hover svg { transform:scale(1.03); }
+  .cram-focus > a:hover svg { transform:translate(2px,-2px); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .selector svg g { transition:transform .44s cubic-bezier(.22,.9,.23,1.1); }
+  .selector svg, .cram-focus > a svg { transition:transform .24s var(--ease); }
+  .selector span, .folio-column article { animation:register .32s var(--ease); }
+}
+@media(max-width:920px) {
+  .folio-desk { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .folio-desk aside { position:static; grid-template-columns:min(36vw,195px) 1fr; align-items:center; padding:15px; gap:6vw; }
+  .selector span { font-size:min(13vw,72px); }
+  .folio-desk aside h2 { font-size:clamp(19px,4.7vw,27px); margin-bottom:0; }
+  .folio-desk aside p { font-size:13px; }
+  .folio-column nav a { font-size:15px; padding-block:13px; }
+  .folio-column h2 { font-size:23px; }
+  .cram > header label { min-width:90px; }
+}
+@media(max-width:410px) {
+  .folio-desk aside { gap:4vw; padding:12px; }
+  .selector small { font-size:12px; }
+  .folio-column .formula-title h2 { font-size:19px; }
+  .cram-focus em { align-self:flex-start; margin-top:4px; }
+  .cram-focus > a { gap:10px; }
+}

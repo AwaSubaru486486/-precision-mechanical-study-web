@@ -460,3 +460,49 @@ test("先预测再验证，拖动后继续用当前图的数值验算", async ({
   await forecast.getByRole("button",{name:"再试一次"}).click();
   await expect(page.locator(".reaction-value")).toHaveText(["80 N","40 N"]);
 });
+
+test("考前速览随章节调整栏目，切换表盘、默记公式、按题型回到原题",async({page})=>{
+  await page.goto("./#cram/statics");
+  const tabs=page.getByRole("navigation",{name:"速览栏目"});
+  await expect(tabs.getByRole("link")).toHaveCount(5);
+  const dial=page.getByRole("button",{name:/切换速览栏目/});
+  await dial.click();
+  await expect(page).toHaveURL(/cram\/statics\/formulas$/);
+  await page.getByRole("button",{name:"遮住公式"}).click();
+  await page.getByRole("button",{name:"揭开力对点的矩"}).click();
+  await expect(page.getByRole("button",{name:"重新遮住力对点的矩"})).toBeVisible();
+  await page.getByLabel("选择速览章节").selectOption("introduction");
+  await expect(tabs.getByRole("link")).toHaveCount(3);
+  await page.getByLabel("选择速览章节").selectOption("statics");
+  await tabs.getByText("题型").click();
+  await page.locator(".review-method a").first().click();
+  await expect(page).toHaveURL(/#exercise\/statics\/exercise-1$/);
+});
+
+test("自测错项、手动错题和笔记可从我的速览回看，订正后不丢笔记",async({page})=>{
+  await page.goto("./#read/statics/equilibrium");
+  const catalog=await (await page.request.get("catalog.json")).json();
+  const data=await (await page.request.get(catalog.chapters.find((c:{id:string})=>c.id==="statics").file)).json();
+  const correct=data.sections.find((s:{id:string})=>s.id==="equilibrium").learning.check.correct;
+  await page.locator(".lesson-notes summary").click();
+  await page.getByLabel("小节笔记").fill("对 A 取矩");
+  const choices=page.locator(".check-options button");
+  await choices.nth((correct+1)%3).click();
+  await expect(page.locator(".flagged")).toBeVisible();
+  await page.goto("./#exercise/statics/exercise-9");
+  await page.getByRole("button",{name:"加入错题"}).click();
+  await page.getByLabel("我的解题记录").fill("先画自由体");
+  await page.reload();
+  await page.getByRole("link",{name:"考前速览"}).click();
+  await page.getByRole("link",{name:"我的",exact:true}).click();
+  await expect(page.locator(".personal h2").first()).toHaveText("待订正 2");
+  await expect(page.locator(".personal")).toContainText("先画自由体");
+  await page.locator('[data-bookmark="check"]').click();
+  await expect(page.locator(".lesson-check")).toBeInViewport();
+  await choices.nth(correct).click();
+  await page.goto("./#cram/statics/mine");
+  await expect(page.locator(".personal h2").first()).toHaveText("待订正 1");
+  await page.locator('[data-bookmark="note"]').click();
+  await expect(page.getByLabel("小节笔记")).toHaveValue("对 A 取矩");
+  await expect(page.getByLabel("小节笔记")).toBeInViewport();
+});

@@ -1,0 +1,172 @@
+import { useRef, useState, type PointerEvent } from "react";
+import { ArrowUpRight, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
+import { chapterLabel, type ChapterData, type ChapterSummary, type Progress } from "./data";
+import { Blocks, exercisePath, readingPath } from "./Study";
+import { useFile } from "./useFile";
+import { InlineMath } from "./InlineMath";
+import { Formulas } from "./Recall";
+import "./cram.css";
+
+const titles={focus:"重点",formulas:"公式",types:"题型",checks:"易错",mine:"我的"};
+type Tab = keyof typeof titles;
+const two=(n:number)=>String(n).padStart(2,"0");
+
+function Selector({tabs,selected,base}:{tabs:Tab[];selected:Tab;base:string}) {
+  const held=useRef<{x:number;index:number}>();
+  const [preview,set]=useState<number>();
+  const active=tabs.indexOf(selected);
+  const showing=preview??active;
+  function move(e:PointerEvent<HTMLButtonElement>){
+    if(!held.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const from=held.current;
+    const step=e.currentTarget.clientWidth/(tabs.length+1);
+    set(Math.min(tabs.length-1,Math.max(0,from.index+Math.round((e.clientX-from.x)/step))));
+  }
+  function go(i:number){
+    location.hash=base+tabs[(i+tabs.length)%tabs.length];
+  }
+  return <button className="selector" aria-label={"切换速览栏目，当前为"+titles[selected]+"，点击下一栏或左右拖动"}
+    onKeyDown={e=>{
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        e.preventDefault();
+        go(active+(e.key==="ArrowRight"?1:-1));
+      }
+    }}
+    onPointerDown={e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      held.current={x:e.clientX,index:active};
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }}
+    onPointerMove={move}
+    onPointerCancel={()=>{held.current=undefined;set(undefined);}}
+    onClick={e=>{
+      const dragged=held.current && e.detail && Math.abs(held.current.x-e.clientX)>7;
+      go(dragged?showing:active+1);
+      held.current=undefined;
+      set(undefined);
+    }}>
+    <svg viewBox="-120 -120 240 240" aria-hidden="true">
+      <g style={{transform:"rotate("+((showing-(tabs.length-1)/2)*48)+"deg)"}}>
+        {Array.from({length:120},(_,i)=><path key={i} transform={"rotate("+i*3+")"}
+          d={"M0 -112v"+(i%8===0?19:i%2===0?11:5)} stroke="currentColor" strokeWidth={i%8===0?2:1}/>)}
+        <circle r="83" stroke="currentColor" strokeOpacity=".4" strokeWidth=".7" fill="none"/>
+        <path d="M-6 -116L0 -90L6 -116Z" fill="#ffd394"/>
+      </g>
+    </svg>
+    <span key={showing}>{two(showing+1)}<small>{titles[tabs[showing]]}</small></span>
+  </button>;
+}
+
+function Personal({data,progress}:{data:ChapterData;progress:Progress}) {
+  const lessons=data.sections.map(s=>({
+    title:s.title, path:readingPath(data.id,s.id), note:progress.notes?.[data.id+"/"+s.id],
+    complete:progress.completed[data.id+"/"+s.id], check:s.learning?.check.question,
+  }));
+  const exercises=data.questions.map(q=>({
+    title:"习题 "+q.number, path:exercisePath(data.id,q.id), note:progress.answers[data.id+"/"+q.id],
+    check:undefined,
+  }));
+  const all=[...lessons,...exercises];
+  const mistakes=all.filter(r=>progress.mistakes?.[r.path]);
+  const notes=all.filter(r=>r.note?.trim());
+  const unfinished=lessons.filter(r=>!r.complete);
+  return <section className="personal">
+    <h2>待订正 <em>{mistakes.length}</em></h2>
+    {mistakes.length===0 && <p>本章没有待订正的题。自测答错或在习题里点「加入错题」后，就能从这里回看。</p>}
+    {mistakes.map(row=><a data-bookmark={row.check?"check":"answer"} href={"#"+row.path} key={row.path}>
+      <span><strong>{row.title}</strong>{row.check && <span><InlineMath text={row.check}/></span>}</span><ArrowUpRight size={17}/>
+    </a>)}
+    <h2>笔记与解题记录 <em>{notes.length}</em></h2>
+    {!notes.length && <p>你在本机写的笔记和解题记录会按小节与题号排列。</p>}
+    {notes.map(row=><a data-bookmark={row.path.startsWith("read/")?"note":"answer"} href={"#"+row.path} key={row.path}>
+      <span><strong>{row.title}</strong><span className="note-preview">{row.note}</span></span><ArrowUpRight size={17}/>
+    </a>)}
+    <h2>尚未标记学完 <em>{unfinished.length}</em></h2>
+    {!unfinished.length && <p>本章各节都已标记学完。</p>}
+    {unfinished.map(row=><a href={"#"+row.path} key={row.path}>{row.title}<ChevronRight size={17}/></a>)}
+  </section>;
+}
+
+function Sheet({data,tab,progress}:{data:ChapterData;tab:Tab;progress:Progress}){
+  const review=data.review;
+  if(tab==="mine")return <Personal data={data} progress={progress}/>;
+  if(tab==="formulas" && review?.formulas) return <Formulas items={review.formulas.map(f=>({
+    name:f.name,expression:<Blocks items={[{type:"equation",tex:f.tex}]}/>, conditions:<InlineMath text={f.conditions}/>,
+  }))}/>;
+  if(tab==="types" && review?.practice)return <section>
+    <h2>按题型练习</h2>
+    {review.practice.map(group=><div className="review-method" key={group.title}>
+      <h3>{group.title}</h3><p><InlineMath text={group.method}/></p>
+      <div>{group.questionIds.map(id=><a key={id} href={"#"+exercisePath(data.id,id)}>
+        习题 {data.questions.find(q=>q.id===id)?.number}<ArrowUpRight size={15}/>
+      </a>)}</div>
+    </div>)}
+  </section>;
+  if(tab==="checks")return <section>
+    <h2>易错点自检</h2>
+    {review?.checks.map(check=><details key={check.prompt}><summary><InlineMath text={check.prompt}/></summary>
+      <p><InlineMath text={check.answer}/></p></details>)}
+    <h2>逐节辨析</h2>
+    {data.sections.map(s=>s.learning && <details key={s.id}>
+      <summary><InlineMath text={s.learning.check.question}/></summary>
+      <p><InlineMath text={s.learning.check.explanation}/></p>
+      <a href={"#"+readingPath(data.id,s.id)}>回到{s.title}<ArrowUpRight size={15}/></a>
+    </details>)}
+  </section>;
+  return <section className="cram-focus">
+    <h2>这一章，抓住什么？</h2>
+    {data.sections.map((s,i)=>{
+      const item=review?.roadmap.find(r=>r.sectionId===s.id);
+      const core=item?.emphasis==="core";
+      return <a href={"#"+readingPath(data.id,s.id)} key={s.id}>
+        <em>{two(i+1)}</em>
+        <span><strong>{s.title}</strong>
+          {core && <b>重点</b>}
+          <span><InlineMath text={item?.takeaway??s.learning?.keyIdea??s.learning?.goal??""}/></span>
+        </span>
+        <ArrowUpRight size={18}/>
+      </a>;
+    })}
+  </section>;
+}
+
+function Folio({data,progress,section}:{data:ChapterData;progress:Progress;section?:string}){
+  const tabs:Tab[]=["focus"];
+  if(data.review?.formulas) tabs.push("formulas");
+  if(data.review?.practice) tabs.push("types");
+  if(data.review?.checks || data.sections.some(s=>s.learning)) tabs.push("checks");
+  tabs.push("mine");
+  const tab=tabs.find(t=>t===section)??"focus";
+  const base="cram/"+data.id+"/";
+  return <div className="folio-desk">
+    <aside>
+      <Selector tabs={tabs} selected={tab} base={base}/>
+      <div><p>{chapterLabel(data)}</p>{data.number!==null && <h2>{data.title}</h2>}
+        {data.review && <a href={"#review/"+data.id}><CornerDownRight size={15}/>章末复习</a>}
+      </div>
+    </aside>
+    <div className="folio-column">
+      <nav aria-label="速览栏目">{tabs.map(t=><a href={"#"+base+t} key={t} aria-current={tab===t?"page":undefined}>
+        {titles[t]}{t==="mine" && Object.keys(progress.mistakes??{}).some(k=>k.split("/")[1]===data.id) && <i/>}
+      </a>)}</nav>
+      <article key={tab}><Sheet data={data} progress={progress} tab={tab}/></article>
+    </div>
+  </div>;
+}
+
+export function Cram({chapters,progress,id,section}:{chapters:ChapterSummary[];progress:Progress;id?:string;section?:string}){
+  const current=chapters.find(c=>c.id===(id||progress.last.split("/")[1]))??chapters.find(c=>c.number!==null)??chapters[0];
+  const state=useFile<ChapterData>(current?.file);
+  return <main id="main" className="wrap cram">
+    <header><h1><span className="route-title">考前速览</span></h1>
+      {current && <label>{chapterLabel(current)}<ChevronDown size={17}/>
+        <select aria-label="选择速览章节" value={current.id} onChange={e=>location.hash="cram/"+e.target.value}>
+          {chapters.map(c=><option key={c.id} value={c.id}>{chapterLabel(c,true)}</option>)}
+        </select>
+      </label>}
+    </header>
+    {!current?<p>当前还没有可复习的章节。</p>:state?.value?
+      <Folio key={current.id} data={state.value} progress={progress} section={section}/>:
+      state?.error?<p role="alert">本章读取失败。<button onClick={()=>location.reload()}>重新读取</button></p>:<p role="status">正在读取本章…</p>}
+  </main>;
+}

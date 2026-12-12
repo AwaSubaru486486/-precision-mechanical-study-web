@@ -8,6 +8,7 @@ type Navigation = {
   from: string;
   origin?: Origin;
   offset?: number;
+  bookmark?:string;
   chapterState?: { value?: ChapterData; error?: boolean };
 };
 const currentRoute = () => location.hash.slice(1) || "home";
@@ -55,6 +56,7 @@ export function useStudyRoute(catalog?: CourseCatalog) {
           link?.removeAttribute("data-opening");
         }
       }
+      const bookmark=link?.dataset.bookmark;
       const label = link?.querySelector("strong") ?? (link?.closest(".mast nav") ? link : null);
       const range = document.createRange();
       if (label) range.selectNodeContents(label);
@@ -66,16 +68,16 @@ export function useStudyRoute(catalog?: CourseCatalog) {
       clicked = null;
       const target=route.split("/")[0];
       const source=visible.split("/")[0];
-      const returning=source==="lab" || source==="cram" ||
+      const returning=source==="lab" ||
         (["read","review","exercise"].includes(source) && ["library","exercises"].includes(target));
       const offset=returning && !link?.closest(".mast") ? positions.get(route) : 0;
       const enter = () => {
         positions.set(visible, scrollY);
         visible=route;
-        setNavigation(old => ({route,from:old.route===route?old.from:old.route,chapterState,origin,offset}));
+        setNavigation(old => ({route,from:old.route===route?old.from:old.route,chapterState,origin,offset,bookmark}));
       };
       // Snapshot only after the chapter is ready. Repeated navigation supersedes a pending turn.
-      if ((link || source==="lab") && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!(source==="cram" && target==="cram") && (link || source==="lab") && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         // Pointer entries open at the press. Keyboard entries originate at the selected title.
         const x = point?.x ?? origin?.x ?? innerWidth/2;
         const y = point?.y ?? origin?.y ?? innerHeight/2;

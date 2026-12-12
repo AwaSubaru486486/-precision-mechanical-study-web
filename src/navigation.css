@@ -74,3 +74,12 @@ body:has(dialog[open]) { overflow: hidden; }
   .mast-inner { grid-template-columns: auto 1fr auto; justify-items: center; gap: 4px; }
   .finder-list a { padding-inline: 6px; gap: 8px; font-size: 14px; }
 }
+@media(max-width:540px) {
+  .mast nav { gap:clamp(8px,3vw,16px); }
+  .mast nav a { white-space:nowrap; font-size:clamp(12px,3.3vw,14px); }
+}
+@media(max-width:370px) {
+  .mast .brand { display:none; }
+  .mast-inner { grid-template-columns:auto auto; justify-content:space-between; }
+  .mast nav { gap:7px; }
+}
