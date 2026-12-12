@@ -259,3 +259,20 @@ test("检索小节、节内跳读与专注模式，按解题记录找题", async
   await expect(page.locator(".sheet .entry")).toHaveCount(1);
   await expect(page.locator(".sheet .entry")).toContainText("习题 1-9");
 });
+
+test("连续切换导航时只保留最后选择的页面", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("./");
+  await page.locator(".assembly-pin").waitFor();
+  await page.evaluate(async () => {
+    const click = (hash: string) => document.querySelector<HTMLAnchorElement>('.mast a[href="#' + hash + '"]')!.click();
+    for (const hash of ["library", "exercises", "home", "library", "exercises"]) {
+      click(hash);
+      await new Promise(requestAnimationFrame);
+    }
+  });
+  await expect(page.locator("main h1")).toHaveText("习题册");
+  await expect(page.locator(".workbook .entry")).toHaveCount(11);
+  expect(errors).toEqual([]);
+});

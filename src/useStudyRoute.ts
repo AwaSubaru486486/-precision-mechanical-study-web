@@ -65,6 +65,10 @@ export function useStudyRoute(catalog?: CourseCatalog) {
         turn = document.startViewTransition(() => {
           if (!request.signal.aborted) flushSync(enter);
         });
+        // A second click can cancel the snapshot before the browser paints it.
+        void turn.ready.catch(error => {
+          if (error.name !== "AbortError") throw error;
+        });
       } else enter();
     }
     document.addEventListener("click", remember, true);
