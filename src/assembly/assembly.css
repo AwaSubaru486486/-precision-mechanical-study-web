@@ -1,65 +1,183 @@
 .assembly-story {
-  --engraving: var(--mute);
-  --plate: #e1eaf2;
-  color: var(--ink);
-  background: var(--plate);
-  border-bottom: 1px solid var(--line);
+  --guide: #ffffff5c;
+  color: white;
+  background: var(--board);
+  position: relative;
+  overflow: clip;
+}
+.assembly-story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right,#ecf4ff12 1px,transparent 1px),linear-gradient(to bottom,#ecf4ff12 1px,transparent 1px);
+  background-position: center;
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 62% 66% at 50% 57%,black 10%, transparent 97%);
 }
 .assembly-pin {
+  --height: clamp(600px, calc(100svh - var(--header)), 1000px);
+  --foot: 76px;
+  --title: min(13.6vw, calc(var(--height) * .215),235px);
+  height: var(--height);
   position: relative;
-  display: grid; grid-template-columns: minmax(0, .67fr) minmax(0, 1.33fr);
-  gap: 5%; align-content: center; align-items: center;
-  padding-block: clamp(20px, 3vw, 44px) 22px;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr var(--foot);
+  align-items: end;
 }
-.assembly-intro h1 { font-size: clamp(54px, 7.2vw, 105px); line-height: 1.13; font-weight: 500; letter-spacing: -.055em; }
-.assembly-intro h1 span { display: block; }
-.assembly-translation { font: italic clamp(23px, 2.4vw, 38px)/1.1 Newsreader, serif; color: var(--mute); margin-top: 16px; max-width: 12em; }
-.assembly-hint { display: flex; align-items: center; gap: 7px; margin-top: 30px; font-size: 14px; color: var(--mute); }
-.assembly-intro .action { background: var(--green); border-color: var(--green); }
-.assembly-intro .action:hover { background: #0b2c86; }
-.assembly-figure { min-width: 0; border-block: 1px solid #8390a1; }
-.assembly-figure figcaption { padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 9px; }
-.assembly-figure figcaption h2 { font-size: clamp(19px, 1.9vw, 27px); }
-.assembly-figure figcaption > span { margin-left: auto; color: var(--engraving); font-size: 12px; }
-.assembly-window { aspect-ratio: 960/620; position: relative; isolation: isolate; }
-.assembly-window::before {
-  content: ""; position: absolute; inset: 0;
-  background-image: radial-gradient(#98a8bc 0.7px, transparent 0.8px); background-size: 19px 19px;
-  opacity: .55; pointer-events: none;
+.assembly-pin h1 {
+  display: flex;
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 870 var(--title)/1 var(--display);
+  letter-spacing: -.038em;
+  padding-right: .038em;
+  color: #f6f9ff;
+  pointer-events: none;
+  white-space: nowrap;
 }
-.assembly-window canvas, .assembly-window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.assembly-window {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(4% + var(--title) * .84);
+  height: min(51vw, calc(92% - var(--title) * .84 - var(--foot)));
+  aspect-ratio: 768/496;
+  z-index: 1;
+  pointer-events: none;
+}
+.assembly-window img, .assembly-window canvas, .locators, .locator > svg {
+  position: absolute; width: 100%; height: 100%; inset: 0;
+}
+.assembly-window img { filter: drop-shadow(0 18px 15px #00135b52); }
 .assembly-window canvas, [data-renderer="sequence"] .assembly-window img { visibility: hidden; }
 [data-renderer="sequence"] .assembly-window canvas { visibility: visible; }
-.assembly-controls { border-top: 1px solid var(--line); padding: 11px 0 4px; }
-.assembly-caption { min-height: 62px; }
-.assembly-caption strong { font-family: var(--serif); font-size: 19px; font-weight: 600; }
-.assembly-caption p { color: var(--mute); font-size: 14px; line-height: 1.65; margin-top: 3px; }
-@media (max-width: 720px) {
-  .assembly-pin { grid-template-columns: 1fr; min-height: auto; gap: 14px; padding: 18px 0; }
-  .assembly-intro { position: relative; }
-  .assembly-intro h1 { font-size: clamp(35px, 8.6vw, 56px); }
-  .assembly-intro h1 span { display: inline; }
-  .assembly-translation { max-width: none; font-size: 20px; margin-top: 5px; }
-  .assembly-hint { margin-top: 9px; font-size: 12px; }
-  .assembly-intro .action { margin-top: 12px; min-height: 38px; padding: 7px 12px; font-size: 13px; }
-  .assembly-caption { min-height: 71px; }
-  .assembly-caption strong { font-size: 17px; }
-  .assembly-caption p { font-size: 13px; }
+.reticle {
+  height: 118%; width: auto; position: absolute; top: -9%; left: 50%; transform: translateX(-50%);
+  opacity: calc(.35 + var(--guides, 1) * .55);
+  mask-image: linear-gradient(transparent, black 24%, black 85%, transparent 99%);
 }
-@media (prefers-reduced-motion: reduce) {
-  .assembly-hint { display: none; }
+.vernier { transform: rotate(var(--turn,0deg)); }
+.locators { opacity: var(--guides,1); }
+.assembly-pin:not([data-pose="assembled"]) .locators, .assembly-pin[data-hide-guides] .locators { visibility:hidden; }
+.locator > svg path { stroke: white; fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.locator > button {
+  position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px;
+  padding: 0; border: none; background: none; color: var(--ink); pointer-events: auto;
 }
-/* Reserve the tallest caption so changing pose cannot shift the scroll endpoint. */
-.assembly-caption { display: grid; }
+.locator button::before, .locator button::after {
+  content:""; position: absolute; border-radius: 50%; width: 26px; height: 26px;
+  background: var(--acid); border: 1px solid var(--acid); transition: transform 220ms var(--ease);
+}
+.locator button::after { background: none; width: 36px; height: 36px; }
+.locator button:hover::before, .locator button[aria-expanded="true"]::before { transform: scale(1.24); }
+.locator button svg { z-index: 1; stroke-width: 2.5; }
+.locator button span { position: absolute; clip-path: inset(50%); }
+.locator > b { position: absolute; font-size: 15px; font-weight: 500; transform: translate(-115%,-52%); }
+.side-1 > b { transform: translate(16%,-52%); }
+.locator:has(button:is(:hover,[aria-expanded="true"])) b { color: var(--acid); }
+.locator > p {
+  pointer-events: auto; position: absolute; z-index: 3; width: min(235px,33vw); background: var(--acid);
+  color: #0b2451; font-size: 14px; line-height: 1.65; padding: 15px 17px; border-radius: 12px;
+  box-shadow: 0 12px 42px #00104850; cursor:pointer;
+}
+.side-0 > p { top: 24%; right: 68%; }
+.side-1 > p { top: 50%; left: 74%; }
+.assembly-story :focus-visible { outline-color: white; }
+.cover-start,.cover-model {
+  position: relative; z-index: 2; justify-self: start; padding-bottom: clamp(36px,6svh,90px);
+}
+.cover-start p {
+  font: 500 clamp(21px,2.1vw,36px)/1.04 Inter,sans-serif;
+  letter-spacing: -.036em;
+}
+.assembly-story .begin, .demo-trigger {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 99px; min-height: 54px; padding: 0 24px;
+  font-size: 16px; font-weight: 600; gap: 22px; margin-top: 24px;
+}
+.assembly-story .begin { background: var(--acid); border: 0; color: #121e34; }
+.assembly-story .begin:hover { background: white; transform: translateY(-2px); }
+.assembly-story .begin:hover svg { transform: translate(2px,-2px); }
+.assembly-story .begin:active { transform: scale(.96); }
+.cover-model { justify-self: end; text-align: right; }
+.cover-model h2 { font: 500 clamp(18px,1.6vw,28px)/1.3 "Study Hei", sans-serif; }
+.demo-trigger { background: transparent; border: 1px solid #fff9; gap: 12px; }
+.demo-trigger:hover { background: white; color: var(--board); }
+.cover-foot {
+  grid-column: 1/-1; width: 100%; display: grid; grid-template-columns: minmax(90px,1fr) auto minmax(90px,1fr); gap: 14px;
+  height: var(--foot); align-items:center; border-top: 1px solid var(--guide); position: relative;
+}
+.assembly-hint, .gear-ratio, .assembly-caption { font-size: 14px; }
+.assembly-hint { white-space: nowrap; display: flex; align-items: center; gap: 11px; }
+.assembly-hint svg { color: var(--acid); }
+.gear-ratio { font-family: var(--mono); justify-self: end; }
+.assembly-caption { display: grid; text-align: center; }
 .assembly-caption > div { grid-area: 1/1; visibility: hidden; }
 .assembly-caption > [data-active] { visibility: visible; }
-@media (orientation: landscape) and (max-height: 540px) {
-  .assembly-pin { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 4%; padding-block: 8px; }
-  .assembly-intro h1 { font-size: clamp(29px, 5.6vw, 56px); }
-  .assembly-hint { margin-top: 10px; }
-  .assembly-translation { font-size: 20px; margin-top: 6px; }
-  .assembly-window { height: clamp(110px, calc(100svh - 197px), 305px); aspect-ratio: auto; }
-  .assembly-figure figcaption { padding: 4px 0; }
-  .assembly-controls { padding-top: 4px; }
+.assembly-caption strong { font-weight: 500; }
+.assembly-caption p { font-size: 13px; line-height: 1.5; color: #dae7ff; margin-top: 3px; }
+.assembly-story + .dashboard { padding-top: 30px; }
+.cover-foot h2 { display:none; }
+@media (min-width: 761px) and (max-aspect-ratio: 11/10) {
+  .assembly-pin { --height: min(85vw, 980px); }
+  .assembly-window { top: 18%; height: min(49vw, 510px); }
+  .cover-start, .cover-model { padding-bottom: 3.5vw; }
 }
-.assembly-story + .dashboard { padding-top: clamp(16px, 2.3vw, 30px); }
+@media (max-width: 760px) {
+  .assembly-pin {
+    --height: clamp(610px, calc(100svh - var(--header)), 180vw);
+    --title: 15.3vw; --foot: 100px;
+  }
+  .assembly-pin h1 { top: 5%; }
+  .assembly-window { top: calc(50% - 38px); height: auto; width: min(109%, calc(var(--height) * .65)); transform: translate(-50%,-50%); }
+  .assembly-window img, .assembly-window canvas, .reticle { scale: calc(1 + .16 * var(--guides, 1)); }
+  .reticle { transform-origin: left center; }
+  .cover-start, .cover-model { padding-bottom: 26px; }
+  .cover-start p { display: none; }
+  .cover-model h2 { display: none; }
+  .assembly-story .begin,.demo-trigger { min-height: 48px; font-size: 15px; margin: 0; padding-inline: clamp(16px, 5.6vw, 32px); gap: 12px; }
+  .cover-foot { grid-template-columns: 1fr auto; align-content: center; gap: 4px; }
+  .assembly-caption { text-align: left; grid-area: 2/1/3/3; }
+  .assembly-caption p { font-size: 12px; }
+  .assembly-hint { grid-area: 1/2; font-size: 12px; gap: 4px; }
+  .gear-ratio { display: none; }
+  .locator > b { font-size: 12px; transform: translate(-70%, -128%); }
+  .side-1 > b { transform: translate(-30%,-128%); }
+  .locator > p { font-size: 13px; width: 57%; }
+  .side-0 > p { top: 38%; right: 34%; }
+  .side-1 > p { top: 0; left: 26%; }
+  .cover-foot h2 { font: 600 15px/1.4 "Study Hei", sans-serif; display:block; }
+  .assembly-caption strong { position:absolute; clip-path:inset(50%); }
+}
+@media (max-width: 370px) {
+  .assembly-story .begin,.demo-trigger { font-size: 14px; gap: 6px; padding-inline: 14px; }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .assembly-pin { --height: 385px; --title: 72px; --foot: 78px; }
+  .assembly-window { top: 20%; height: 50%; width: auto; transform: translateX(-50%); }
+  .cover-start p, .cover-model h2 { font-size: 14px; }
+  .cover-start,.cover-model { padding-bottom: 12px; }
+  .assembly-story .begin,.demo-trigger { min-height: 40px; margin-top: 8px; font-size: 13px; padding-inline: 12px; }
+  .assembly-caption { max-width: 430px; }
+  .locator > b { font-size: 12px; }
+  .cover-start, .cover-model { z-index:0; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .assembly-pin h1 span { animation: plate-title .72s var(--ease) backwards; }
+  .assembly-window img { animation: settle-model 1.1s var(--ease) both; }
+  .vernier { animation: calibrate 1.5s var(--ease) backwards; }
+  .locator path { animation: plot-guide .72s .38s var(--ease) backwards; }
+  .locator button, .locator b, .cover-start, .cover-model { animation: ink-in .58s .45s var(--ease) backwards; }
+  .locator > p, .assembly-caption [data-active] { animation: ink-in .3s var(--ease) backwards; }
+  .assembly-hint svg { animation: nudge 1.65s ease-in-out 3; }
+  @keyframes nudge { 50% { transform:translateY(5px); } }
+  @keyframes plate-title { from { transform: translateY(32%); clip-path: inset(0 0 100%); } to { clip-path: inset(0 -8% -8%); } }
+  @keyframes settle-model { from { opacity:0; transform: translateY(-10%) scale(.91); } }
+  @keyframes calibrate { from { transform: rotate(-32deg); } }
+  @keyframes plot-guide { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 100; } }
+  @keyframes ink-in { from { opacity:0; transform: translateY(9px); } }
+}

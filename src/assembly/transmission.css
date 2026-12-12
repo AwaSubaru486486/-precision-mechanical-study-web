@@ -1,0 +1,42 @@
+.transmission { width: min(92vw, 730px); max-height: 93dvh; overflow: auto; padding: 0; border: none; border-radius: 16px; color: white; background: var(--board); }
+.transmission::backdrop { background: #030f36c7; backdrop-filter: blur(7px); }
+.transmission > div { padding: clamp(18px, 4vw, 42px); }
+.transmission header, .drive-plans, .drive-buttons, .drive-values, .transmission button { display: flex; align-items: center; justify-content: space-between; }
+.transmission h2 { font-family: inherit; font-weight: 600; }
+.transmission p { font-size: 15px; margin-top: 14px; line-height: 1.75; }
+.transmission button { font-size: 14px; background: none; border: 1px solid #ffffff70; min-width: 44px; min-height: 44px; border-radius: 30px; justify-content: center; gap: 7px; }
+.transmission button:focus-visible { outline-color: white; }
+.transmission button:hover { background: #fff2; }
+.transmission button:disabled { opacity: .6; cursor: default; }
+.transmission button svg { width: 18px; }
+.drive-plans { margin: 24px 0; justify-content: space-evenly; }
+.gear-plan { width: 41%; }
+.drive-values { border-block: 1px solid #fff5; padding: 16px 0; }
+.drive-values span { font-size: 13px; }
+.drive-values b { font: 500 clamp(20px,3.2vw,30px) var(--mono); display: inline-block; margin: 0 5px; }
+.drive-values span:first-child b { color: var(--acid); }
+.drive-buttons { margin: 20px 0; gap: 7px; }
+.drive-buttons button:first-child { color: var(--ink); background: var(--acid); border: none; flex: 1; }
+.drive-buttons button:nth-child(2) { flex: 1.5; }
+@media(max-width:500px) {
+  .transmission p { font-size: 13px; }
+  .transmission button { font-size: 12px; gap: 3px; }
+  .drive-values span { font-size: 12px; }
+  .drive-buttons button:nth-child(2) svg { display: none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .transmission[open] { animation: raise-drive .34s var(--ease); }
+  @keyframes raise-drive { from { opacity:.2; transform: translateY(28px) scale(.95); } }
+}
+
+@media(max-width:600px) {
+  .drive-values b { margin: 4px 2px 0 0; }
+  .drive-values span { max-width: 30%; }
+  .drive-values span::first-line { line-height: 1.5; }
+}
+@media(max-height:800px) {
+  .transmission > div { padding-block: 16px; }
+  .drive-plans { margin: 15px 0; }
+  .gear-plan { max-height: 30svh; }
+  .drive-buttons { margin: 12px 0; }
+}

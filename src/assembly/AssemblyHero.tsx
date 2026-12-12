@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from "react";
-import { ArrowDown, ArrowRight, Box } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, Play, Plus, X } from "lucide-react";
 import { renderSequence } from "./renderSequence";
+import { Transmission } from "./Transmission";
 import "./assembly.css";
 
 const images = import.meta.glob<string>("./assets/planetary-*.webp", { eager: true, import: "default" });
@@ -12,7 +13,28 @@ const poses = [
 ];
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
+const points = [
+  { name: "行星轮", description: "每级有三颗行星轮。它们一边自转，一边绕着太阳轮公转。", x: 37.6, y: 29, end: 15, rise: -11 },
+  { name: "输出轴", description: "与第二级行星架相连。内齿圈固定时，输出轴的转速是输入轴的 1/16。", x: 69, y: 59, end: 86, rise: -13 },
+];
+
+function Reticle() {
+  return <svg className="reticle" viewBox="-360 -360 720 720" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle r="297" opacity=".32"/>
+    <circle r="321" opacity=".5" strokeDasharray="2 9"/>
+    <circle r="339" opacity=".16"/>
+    <g className="vernier">{Array.from({ length: 180 }, (_, i) =>
+      <path key={i} d={i % 15 ? (i % 5 ? "M0 -297v-6" : "M0 -297v-12") : "M0 -297v-21"}
+        transform={`rotate(${i * 2})`} opacity={i % 5 ? ".42" : ".78"}/>
+    )}</g>
+    <path opacity=".52" strokeDasharray="12 5 2 5" d="M-360 0H360 M0-360V360" />
+    <path d="M-344 -5v10m-5 -5h10M344 -5v10m-5 -5h10"/>
+  </svg>;
+}
+
 export function AssemblyHero({ href, action }: { href: string; action: string }) {
+  const [part, setPart] = useState<number | null>(null);
+  const [demo, setDemo] = useState(false);
   const track = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -37,9 +59,13 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
         labels.children[pose]?.removeAttribute("data-active");
         labels.children[index].setAttribute("data-active", "");
         panel.dataset.pose = poses[index].id;
+        if (index !== 0) setPart(null);
         pose = index;
       }
       if (!visible) return;
+      panel.toggleAttribute("data-hide-guides", value > .15);
+      panel.style.setProperty("--turn", value * 40 + "deg");
+      panel.style.setProperty("--guides", String(clamp(1 - value * 6)));
       if (preference.matches || !sequence.draw(value * 64)) {
         const next = Math.round(value * (frames.length - 1));
         if (next !== imageIndex) fallback.src = frames[next];
@@ -51,7 +77,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     }
     function geometry() {
       // Finish opening as the illustration reaches the top and the directory enters below.
-      distance = Math.max(1, surface.getBoundingClientRect().top + window.scrollY);
+      distance = Math.max(1, surface.parentElement!.getBoundingClientRect().top + window.scrollY);
       follow(true);
     }
     function queue() {
@@ -82,27 +108,50 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     };
   }, []);
   return <section className="assembly-story" ref={track} aria-label="两级行星减速器拆解">
-    <div className="assembly-pin wrap" ref={pin}>
-      <div className="assembly-intro">
-        <h1 aria-label="精密机械设计"><span>精密机械</span><span>设计</span></h1>
-        <p className="assembly-translation" lang="en">Precision Mechanical Design</p>
-        <p className="assembly-hint"><ArrowDown size={16} /><span>向下滚动，拆开减速器。</span></p>
-        <a className="action" href={href}>{action}<ArrowRight size={18} /></a>
-      </div>
-      <figure className="assembly-figure">
-        <figcaption><Box size={19}/><h2>两级行星减速器</h2><span>局部剖视</span></figcaption>
-        <div className="assembly-window" role="img" aria-label="两级同轴行星减速器局部剖视。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。">
-          <img src={frames[0]} alt="" ref={poster} width="960" height="620" />
-          <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
-        </div>
-        <div className="assembly-controls">
-          <div className="assembly-caption" ref={captions}>
-            {poses.map((pose, index) => <div key={pose.title} data-active={index === 0 ? "" : undefined}>
-              <strong>{pose.title}</strong><p>{pose.text}</p>
+    <div className="assembly-pin wrap" ref={pin} data-enter>
+      <h1 aria-label="精密机械设计">
+        {Array.from("精密机械设计").map((letter, i) => <span aria-hidden="true" key={letter}
+          style={{animationDelay: i * 45 + "ms"}}>{letter}</span>)}
+      </h1>
+      <div className="assembly-window" role="group" aria-label="两级同轴行星减速器局部剖视">
+        <Reticle/>
+        <img src={frames[0]} alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
+        <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
+        <div className="locators" onKeyDown={e => { if (e.key === "Escape") setPart(null); }}>
+          {points.map(({ name, description, x, y, end, rise }, i) =>
+            <div className={"locator side-"+i} key={name}>
+              <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d={`M${x} ${y} l${(i ? 1 : -1) * 8} ${rise} H${end}`} />
+              </svg>
+              <button type="button" aria-expanded={part === i} style={{left: x+"%", top: y+"%"}}
+                onClick={() => setPart(old => old === i ? null : i)}>
+                {part === i ? <X size={15}/> : <Plus size={15}/>}
+                <span>{name}</span>
+              </button>
+              <b aria-hidden="true" style={{ left: end+"%", top: y+rise+"%" }}>{name}</b>
+              {part === i && <p onClick={() => setPart(null)}>{description}</p>}
             </div>)}
-          </div>
         </div>
-      </figure>
+      </div>
+      <div className="cover-start">
+        <p lang="en">Precision<br/>Mechanical<br/>Design</p>
+        <a className="action begin" href={href}>{action}<ArrowUpRight size={22}/></a>
+      </div>
+      <div className="cover-model">
+        <h2>两级行星减速器</h2>
+        <button className="demo-trigger" onClick={() => setDemo(true)}><Play size={16} fill="currentColor"/>传动演示</button>
+      </div>
+      <div className="cover-foot">
+        <h2>两级行星减速器</h2>
+        <div className="assembly-hint"><ArrowDown size={18}/>滚动拆解</div>
+        <div className="assembly-caption" ref={captions}>
+          {poses.map((pose, index) => <div key={pose.id} data-active={index === 0 ? "" : undefined}>
+            <strong>{pose.title}</strong><p>{pose.text}</p>
+          </div>)}
+        </div>
+        <span className="gear-ratio">i = 16∶1</span>
+      </div>
     </div>
+    {demo && <Transmission close={() => setDemo(false)}/>}
   </section>;
 }

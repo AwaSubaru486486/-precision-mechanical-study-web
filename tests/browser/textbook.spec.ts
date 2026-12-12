@@ -209,3 +209,22 @@ test("从拆解后的首页目录进入正文，滚回页首不会触发已卸�
   await expect(page.locator(".listing h1")).toHaveText("章节目录");
   expect(errors).toEqual([]);
 });
+
+test("查看行星轮与两级减速传动，输入 16 圈后输出 1 圈", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", { name: "行星轮" }).click();
+  await expect(page.getByText(/它们一边自转/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "传动演示" }).click();
+  const drive = page.getByRole("dialog", { name: "两级传动演示" });
+  const step = drive.getByRole("button", { name: "转到下一整圈" });
+  for (let i = 0; i < 16; i++) await step.click();
+  await expect(drive.locator("b")).toHaveText(["16.00", "4.00", "1.00"]);
+  await drive.getByRole("button", { name: "复位" }).click();
+  await expect(drive.locator("b")).toHaveText(["0.00", "0.00", "0.00"]);
+  await drive.getByRole("button", { name: "播放" }).click();
+  await drive.getByRole("button", { name: "暂停" }).click();
+  await page.keyboard.press("Escape");
+  await expect(drive).not.toBeVisible();
+});
