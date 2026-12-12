@@ -281,3 +281,38 @@ test("端盖与壳体随两个方向独立反光，触屏和低动效无需光�
   await move(.4,.4);
   await expect(layer).toBeHidden();
 });
+
+test("导览浮层跟随鼠标和键盘，阅读标记只跟正文移动",async ({page},info)=>{
+  test.skip(!!info.project.use.hasTouch,"触屏沿用原生段落选择器");
+  await page.setViewportSize({width:1024,height:800});
+  await page.goto("./#read/introduction/requirements");
+  const rail = page.locator(".reading-map");
+  const rows = rail.locator("li button");
+  await page.locator(".lesson-pages h2").nth(2).evaluate(async el=>{
+    await document.fonts.ready;
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  });
+  await expect(rows.nth(2)).toHaveAttribute("aria-current","location");
+  const active = rail.locator("li [aria-current]");
+  const before = await active.textContent();
+  const originalY = await page.evaluate(()=>scrollY);
+  const target = rows.nth(4);
+  const rect = (await target.boundingBox())!;
+  await page.mouse.move(rect.x+30,rect.y+15);
+  await expect(target).toHaveAttribute("data-preview","true");
+  await expect.poll(()=>target.evaluate(button=>{
+    const plate = getComputedStyle(button.closest("ol")!, "::after");
+    return Math.abs(new DOMMatrix(plate.transform).m42 - button.offsetTop) < .5 &&
+      Math.abs(parseFloat(plate.height) + 4 - button.offsetHeight) < 1;
+  })).toBe(true);
+  expect(await active.textContent()).toBe(before);
+  expect(await page.evaluate(()=>scrollY)).toBe(originalY);
+  await page.mouse.move(0,0);
+  await expect(rail.locator("[data-preview]")).toHaveCount(0);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await rows.nth(2).focus();
+  await page.keyboard.press("Tab");
+  await expect(rows.nth(3)).toHaveAttribute("data-preview","true");
+  await page.keyboard.press("Enter");
+  await expect(rows.nth(3)).toHaveAttribute("aria-current","location");
+});
