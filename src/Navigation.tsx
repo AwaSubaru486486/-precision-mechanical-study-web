@@ -55,9 +55,16 @@ export function Navigation({ page, chapters, progress }: {
     const cursor = index.current!;
     const nav = cursor.parentElement!;
     const position = (el: HTMLElement | null) => {
-      cursor.style.transform = el ? `translateX(${el.offsetLeft}px) scaleX(${el.offsetWidth/100})` : "scaleX(0)";
+      cursor.style.opacity = el ? "1" : "0";
+      if (el) {
+        cursor.style.width = el.offsetWidth + "px";
+        cursor.style.transform = `translateX(${el.offsetLeft}px)`;
+      }
     };
-    const reset = () => position(nav.querySelector("[aria-current]"));
+    const reset = () => position(nav.querySelector("a:focus-visible") ?? nav.querySelector("[aria-current]"));
+    const focus = (event: FocusEvent) => {
+      if (event.target instanceof HTMLAnchorElement) position(event.target);
+    };
     const hover = (event:PointerEvent) => {
       if (event.pointerType === "mouse" && event.target instanceof HTMLAnchorElement) position(event.target);
     };
@@ -65,11 +72,15 @@ export function Navigation({ page, chapters, progress }: {
     const frame = requestAnimationFrame(() => cursor.setAttribute("data-ready",""));
     const size = new ResizeObserver(reset);
     size.observe(nav);
+    nav.addEventListener("focusin",focus);
+    nav.addEventListener("focusout",reset);
     nav.addEventListener("pointerover",hover);
     nav.addEventListener("pointerleave",reset);
     return () => {
       cancelAnimationFrame(frame);
       size.disconnect();
+      nav.removeEventListener("focusin",focus);
+      nav.removeEventListener("focusout",reset);
       nav.removeEventListener("pointerover",hover);
       nav.removeEventListener("pointerleave",reset);
     };

@@ -317,3 +317,21 @@ test("导览浮层跟随鼠标和键盘，阅读标记只跟正文移动",async 
   await page.keyboard.press("Enter");
   await expect(rows.nth(3)).toHaveAttribute("aria-current","location");
 });
+
+test("目录使用宋体小节标题，悬停不改行宽，演示入口没有文字下划线",async({page},info)=>{
+  await page.goto("./#library");
+  const row = page.locator(".contents a").nth(1);
+  await expect(row.locator("strong")).toHaveCSS("font-family",/Study Song/);
+  await page.evaluate(()=>document.fonts.ready);
+  const text = row.locator("strong").locator("..");
+  const width = await text.evaluate(el=>el.getBoundingClientRect().width);
+  if (!info.project.use.hasTouch) await row.hover();
+  expect(await text.evaluate(el=>el.getBoundingClientRect().width)).toBe(width);
+  await row.click();
+  const link = page.locator(".play-lesson");
+  await expect(link).toBeVisible();
+  if (!info.project.use.hasTouch) await link.hover();
+  await expect(link).toHaveCSS("text-decoration-line","none");
+  await link.click();
+  await expect(page).toHaveURL(/#lab\/introduction$/);
+});

@@ -18,6 +18,10 @@
   --green: var(--blue);
   --mute: #515f72;
   --accent: #1030a0;
+  --lifted: linear-gradient(120deg, #ffffff, #f2f6ff);
+  --rim: inset 0 0 0 1px #fff, inset 0 0 0 2px #10399706;
+  --lift-shadow: 0 2px 3px #102a600c, 0 6px 16px -6px #14367c36;
+  --spring: cubic-bezier(.2,.82,.24,1.12);
   --serif: Newsreader, "Study Song", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
   --mono: "JetBrains Mono", monospace;
   font-family:

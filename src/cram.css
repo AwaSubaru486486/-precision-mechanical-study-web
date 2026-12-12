@@ -6,10 +6,10 @@
 .cram { padding:clamp(26px,4vw,64px) 0 80px; }
 .cram > header { margin-bottom:clamp(26px,3.4vw,56px); align-items:end; }
 .cram > header h1 { margin:0; font:870 clamp(42px,6.5vw,110px)/1.1 var(--display); letter-spacing:-.045em; }
-.cram > header label { position:relative; min-width:116px; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--ink); min-height:44px; }
-.cram > header label:is(:hover,:focus-within) { color:var(--board); border-bottom-color:currentColor; }
+.cram > header label { position:relative; min-width:116px; justify-content:space-between; padding:8px 13px; border:1px solid var(--line); border-radius:23px; min-height:44px; }
+.cram > header label:is(:hover,:focus-within) { color:var(--board); border-color:#bccaff; background:var(--lifted); box-shadow:var(--lift-shadow); }
 .cram select { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; font:inherit; }
-.cram select:focus-visible { outline:none; }
+.cram > header label:has(:focus-visible) { outline:3px solid var(--board); outline-offset:3px; }
 .folio-desk { display:grid; grid-template-columns:30% 64%; gap:6%; align-items:start; }
 .folio-desk aside {
   position:sticky; top:22px; padding:clamp(20px,2.25vw,44px); min-width:0;
@@ -30,7 +30,13 @@
 .folio-column nav { position:sticky; top:0; z-index:2; justify-content:space-between; background:var(--paper); border-block:1px solid var(--ink); }
 .folio-column nav a { position:relative; padding:15px 5px; min-width:44px; text-align:center; font-size:17px; font-weight:500; }
 .folio-column nav a i { position:absolute; right:-3px; top:15px; width:7px; height:7px; border-radius:50%; background:var(--vermilion); }
-.folio-column nav a[aria-current]::after { content:""; position:absolute; bottom:-1px; left:0; right:0; border-bottom:4px solid; }
+.folio-column nav a { isolation:isolate; }
+.folio-column nav a::before {
+  content:""; position:absolute; inset:8px -3px; border-radius:20px; z-index:-1;
+  background:#e2ebff; opacity:0; transform:scale(.92); transition:opacity .16s,transform .23s var(--spring);
+}
+.folio-column nav a[aria-current]::before { background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow); }
+.folio-column nav a:is([aria-current],:focus-visible,:hover)::before { opacity:1; transform:none; }
 .folio-column article { margin-top:clamp(26px,3vw,56px); }
 .folio-column h2 { font:600 clamp(23px,2.2vw,37px)/1.4 var(--serif); margin:32px 0 14px; text-wrap:balance; }
 .folio-column h2:first-child { margin-top:0; }

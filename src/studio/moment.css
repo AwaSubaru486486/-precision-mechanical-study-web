@@ -6,11 +6,14 @@
 .moment button { background:none; border:none; min-width:44px; min-height:44px; padding:0; }
 .moment header button { font-size:14px; color:var(--board); white-space:nowrap; }
 .moment-focus { margin-top:20px; font:italic clamp(36px,5vw,64px)/1 var(--serif); }
-.moment-formula button { position:relative; font:inherit; line-height:1.2; }
+.moment-formula button { position:relative; isolation:isolate; font:inherit; line-height:1.2; }
 .moment-formula button[aria-pressed=true], .moment-formula button:hover { color:var(--board); }
-.moment-formula button[aria-pressed=true]::after {
-  content:""; position:absolute; bottom:0; left:15%; width:70%; border-bottom:2px solid var(--board);
+.moment-formula button::before {
+  content:""; position:absolute; inset:6% 0 7%; border-radius:13px; z-index:-1;
+  background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow);
+  transform:scale(.84); opacity:0; transition:transform .24s var(--spring), opacity .15s;
 }
+.moment-formula button[aria-pressed=true]::before { opacity:1; transform:none; }
 .moment-focus output { font:500 clamp(29px,4vw,52px)/1 Inter,sans-serif; letter-spacing:-.06em; white-space:nowrap; }
 .moment-focus small { font:500 17px Inter,sans-serif; letter-spacing:0; }
 .moment .distance { white-space:nowrap; }

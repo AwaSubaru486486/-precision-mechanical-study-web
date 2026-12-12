@@ -69,7 +69,8 @@
 .contents { align-self:start; }
 .contents a {
   display:grid; grid-template-columns:48px 1fr auto; gap:16px; align-items:center; min-height:68px; padding:21px 0;
-  border-bottom:1px solid var(--line); transition:color .2s, padding .25s var(--ease),background-color .2s;
+  border-bottom:1px solid var(--line); position:relative; isolation:isolate;
+  transition:color .17s, transform .22s var(--spring);
 }
 .contents a:first-child { padding-top:6px; }
 .contents a:last-child { border-bottom:0; }
@@ -77,15 +78,28 @@
 .contents small { display:block; font-size:15px; line-height:1.7; color:var(--mute); margin-top:5px; }
 .contents .folio { font:italic 29px/1 var(--serif); color:var(--blue); position:relative; }
 .contents .folio::before {
-  content:""; width:8px; height:8px; position:absolute; background:var(--vermilion); top:25%; left:-14px;
+  content:""; width:8px; height:8px; position:absolute; background:var(--vermilion); top:25%; left:-10px;
   border-radius:50%; transform:scale(0); transition:transform .23s var(--ease);
 }
 .contents a:is(:focus-visible,[data-opening]) .folio::before { transform:scale(1); }
 .contents svg { width:21px; stroke-width:1.65; transition:transform .25s var(--ease); }
 .contents .review-entry { color:var(--blue); }
 .contents .review-entry strong { font:600 16px/1.5 "Study Hei",sans-serif; }
-.contents a:active, .contents a[data-opening] { background:#e2ebff; color:var(--blue); }
-.contents a:active span, .contents a:active strong { transform:translateX(4px); }
+.contents a:active, .contents a[data-opening] { color:var(--blue); }
+.contents a::before, .sheet-grid .entry::after {
+  content:""; position:absolute; z-index:-1; inset:3px -12px; pointer-events:none;
+  border-radius:14px; background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow);
+  opacity:0; transform:scale(.98); transition:transform .25s var(--spring),opacity .16s;
+}
+.contents a:first-child::before { top:-8px; }
+.contents a:is(:focus-visible,:active,[data-opening])::before,
+.sheet-grid .entry:is(:focus-visible,:active)::after { opacity:1; transform:none; }
+@media (hover:hover) and (pointer:fine) {
+  .contents a:hover::before, .sheet-grid .entry:hover::after { opacity:1; transform:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .contents a:active,.sheet-grid .entry:active { transform:scale(.984); transition-duration:70ms; }
+}
 .to-workbook { justify-content:center; margin:42px auto 0; background:var(--ink); color:white; width:fit-content; border-radius:32px; padding:15px 24px; }
 .to-workbook:hover { background:var(--blue); }
 .to-workbook svg { width:19px; }
@@ -100,25 +114,22 @@
   .filter-switch button:not([aria-pressed=true]):hover { color:var(--board); transform:translateY(-1px); }
 }
 .filter-switch { gap:20px; border-left:1px solid var(--line); padding-left:30px; }
-.filter-switch button { color:var(--mute); position:relative; }
+.filter-switch button { color:var(--mute); position:relative; isolation:isolate; }
 .filter-switch button::before {
-  content:""; position:absolute; inset:auto 0 0; height:2px; background:currentColor; transform:scaleX(0); transition:transform .26s var(--ease);
+  content:""; position:absolute; inset:3px -9px; z-index:-1; border-radius:18px;
+  background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow); opacity:0; transform:scale(.92);
+  transition:opacity .16s, transform .24s var(--spring);
 }
-.filter-switch button[aria-pressed=true] { color:var(--ink); font-weight:600; }
-.filter-switch button[aria-pressed=true]::before { transform:scaleX(1); }
+.filter-switch button[aria-pressed=true] { color:var(--board); }
+.filter-switch button[aria-pressed=true]::before { opacity:1; transform:none; }
 .filter-switch span { font:13px var(--mono); margin-left:3px; }
 .workbook .sheet { margin-top:36px; }
 .sheet h2 { margin-bottom:26px; font:600 clamp(19px,2vw,27px)/1.45 var(--serif); }
 .sheet-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 4%; }
 .sheet-grid .entry {
   display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; padding:16px 0; gap:12px;
-  border:0; border-top:1px solid var(--ink); position:relative;
+  border:0; border-top:1px solid var(--ink); position:relative; isolation:isolate;
 }
-.sheet-grid .entry::after {
-  content:""; position:absolute; inset:-2px 0 auto; height:3px; background:var(--board);
-  transform:scaleX(0); transform-origin:left; transition:transform .36s var(--ease);
-}
-.sheet-grid .entry:focus-visible::after, .sheet-grid .entry:hover::after { transform:scaleX(1); }
 .sheet-grid .entry > div { gap:8px; }
 .sheet-grid .entry strong { font:600 23px/1.3 var(--serif); }
 .sheet-grid:not([data-expanded]) .problem-preview {
@@ -154,9 +165,9 @@
 .sheet-error + .sheet-grid .problem-preview p { color:var(--mute); font:15px/1.7 "Study Hei",sans-serif; }
 .blank-sheet { padding-block:60px; text-align:center; }
 @media(hover:hover) {
-  .contents a:hover { color:var(--blue); padding-inline:12px; }
+  .contents a:hover { color:var(--blue); }
   .contents a:hover .folio::before { transform:scale(1); }
-  .contents a:hover svg:last-child { transform:rotate(45deg); }
+  .contents a:hover svg.lucide-arrow-up-right { transform:translateX(3px) rotate(45deg); }
   .sheet-grid .entry:hover { background:none; color:var(--board); }
   .sheet-grid .entry:hover svg:last-child { transform:rotate(45deg); }
   .sheet-grid .entry:hover img { transform:scale(1.035); }
@@ -197,6 +208,7 @@
   .progress-readout progress { width:110px; }
   .filter-switch { width:100%; gap:0; justify-content:space-between; }
   .filter-switch button { font-size:14px; }
+  .filter-switch button::before { inset-inline:-5px; }
   .filter-switch span { font-size:12px; }
   .sheet-switch { font-size:14px; }
   .workbook .sheet { margin-top:28px; }

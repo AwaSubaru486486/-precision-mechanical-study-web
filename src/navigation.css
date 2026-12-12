@@ -27,11 +27,23 @@
 @media(max-width:900px) { .mast .brand { font-size:14px; gap:7px; } }
 .brand svg { color: var(--blue); transition: transform 650ms var(--ease); }
 .brand:hover svg { transform: rotate(77deg); }
-.mast nav { position:relative; gap: clamp(25px, 3.4vw, 68px); height: 100%; }
+.mast nav { isolation:isolate; position:relative; gap: clamp(25px, 3.4vw, 68px); height: 100%; }
 .mast nav a { position: relative; display: grid; place-items: center; height: 100%; font-weight: 500; font-size: 15px; }
 .mast nav a[aria-current], .mast nav a:hover { color: var(--blue); }
-.nav-index { position:absolute; bottom:-1px; left:0; width:100px; height:3px; pointer-events:none; background:var(--blue); transform-origin:0 50%; transform:scaleX(0); }
-.nav-index[data-ready] { transition:transform .34s cubic-bezier(.23,.95,.25,1.09); }
+.nav-index {
+  --overhang:clamp(4px,1.25vw,15px);
+  position:absolute; left:0; height:38px; pointer-events:none; z-index:-1; opacity:0;
+}
+.nav-index::before {
+  content:""; position:absolute; inset:0 calc(-1 * var(--overhang)); border-radius:24px;
+  background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow);
+}
+.nav-index[data-ready] { transition:transform .28s var(--spring), width .21s var(--ease), opacity .16s; }
+@media (prefers-reduced-motion:no-preference) {
+  .nav-index::before { transition:transform .21s var(--spring); }
+  .mast nav a { transition:color .16s, transform .23s var(--spring); }
+  .mast nav a:active, .mast nav:has(a:active) .nav-index::before { transform:scale(.93); transition-duration:65ms; }
+}
 .tools { justify-self: end; gap: 15px; }
 .tools button, .finder button { border: 0; background: transparent; padding: 0; min-height: 44px; min-width: 36px; justify-content: center; gap: 9px; font-size: 14px; }
 .tools button + button::before { content:""; width: 1px; height: 18px; margin-right: 8px; background: currentColor; opacity: .34; }
@@ -41,7 +53,10 @@
 .cover-mast .mast-inner { border-color: #ffffff45; }
 .cover-mast .brand svg { color: white; }
 .cover-mast nav a[aria-current] { color: white; }
-.cover-mast .nav-index { background: var(--brass); }
+.cover-mast .nav-index::before {
+  background:linear-gradient(135deg,#ffffff30,#ffffff14);
+  box-shadow:inset 0 1px 0 #ffffff66,inset 0 0 0 1px #ffffff2b,0 5px 14px -5px #0215687a;
+}
 .cover-mast nav a:hover, .cover-mast .tools button:hover { color: var(--brass); }
 .cover-mast :focus-visible { outline-color: white; }
 body:has(dialog[open]) { overflow: hidden; }
@@ -75,6 +90,7 @@ body:has(dialog[open]) { overflow: hidden; }
   :root { --header: 64px; }
   .mast .brand span { display:none; }
   .mast nav a { font-size: 13px; }
+  .nav-index { height:32px; }
   .mast nav { position:relative; gap: clamp(12px, 4.5vw, 22px); }
   .mast .brand svg { width: 31px; }
   .tools { gap: 0; }
@@ -90,5 +106,6 @@ body:has(dialog[open]) { overflow: hidden; }
 @media(max-width:370px) {
   .mast .brand svg { width:24px; }
   .mast nav { gap:6px; }
+  .nav-index { --overhang:2px; height:29px; }
   .tools button { min-width:29px; }
 }

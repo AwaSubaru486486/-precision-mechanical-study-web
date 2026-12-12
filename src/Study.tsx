@@ -7,7 +7,7 @@ import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
 import { useRef, useState } from "react";
-import { PlayCircle, PenLine, Bookmark, Check, ChevronDown, ChevronRight, ChevronLeft } from "lucide-react";
+import { Play, ArrowUpRight, PenLine, Bookmark, Check, ChevronDown, ChevronRight, ChevronLeft } from "lucide-react";
 import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "./data";
 import { useRoundSession } from "./RoundSession";
 import { Missing } from "./Missing";
@@ -148,7 +148,9 @@ export function Study({
               {experiment && <Principle experiment={experiment}/>}
             </div>
             {plan?.lesson===section.id && <a className="play-lesson" href={"#lab/"+data.id}>
-              <PlayCircle size={18}/>{plan.name}演示 · {plan.subtitle}
+              <span><Play size={13} fill="currentColor"/></span>
+              {plan.name}演示 · {plan.subtitle}
+              <ArrowUpRight size={16}/>
             </a>}
           </div>}
         </div>
