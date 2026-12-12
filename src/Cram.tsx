@@ -3,10 +3,10 @@ import { ArrowUpRight, ChevronDown, ChevronRight, CornerDownRight } from "lucide
 import { chapterLabel, type ChapterData, type ChapterSummary, type Progress, type UpdateProgress } from "./data";
 import { exercisePath, readingPath } from "./courseIndex";
 import { useChapter } from "./useFile";
-import { Equation, InlineMath } from "./InlineMath";
+import { InlineMath } from "./InlineMath";
 import { useRoundSession } from "./RoundSession";
 import { QuickRound } from "./QuickRound";
-import { Formulas } from "./Recall";
+import { Formulas, Practice, ReviewChecks } from "./Recall";
 import "./cram.css";
 
 const titles={focus:"重点",formulas:"公式",types:"题型",checks:"易错",mine:"我的"};
@@ -92,22 +92,10 @@ function Personal({data,progress}:{data:ChapterData;progress:Progress}) {
 function Sheet({data,tab,progress}:{data:ChapterData;tab:Tab;progress:Progress}){
   const review=data.review;
   if(tab==="mine")return <Personal data={data} progress={progress}/>;
-  if(tab==="formulas" && review?.formulas) return <Formulas items={review.formulas.map(f=>({
-    name:f.name,expression:<Equation tex={f.tex}/>, conditions:<InlineMath text={f.conditions}/>,
-  }))}/>;
-  if(tab==="types" && review?.practice)return <section>
-    <h2>按题型练习</h2>
-    {review.practice.map(group=><div className="review-method" key={group.title}>
-      <h3>{group.title}</h3><p><InlineMath text={group.method}/></p>
-      <div>{group.questionIds.map(id=><a key={id} href={"#"+exercisePath(data.id,id)}>
-        习题 {data.questions.find(q=>q.id===id)?.number}<ArrowUpRight size={15}/>
-      </a>)}</div>
-    </div>)}
-  </section>;
+  if(tab==="formulas" && review?.formulas) return <Formulas items={review.formulas}/>;
+  if(tab==="types") return <Practice chapter={data}/>;
   if(tab==="checks")return <section>
-    <h2>易错点自检</h2>
-    {review?.checks.map(check=><details key={check.prompt}><summary><InlineMath text={check.prompt}/></summary>
-      <p><InlineMath text={check.answer}/></p></details>)}
+    {review && <><h2>易错点自检</h2><ReviewChecks items={review.checks}/></>}
     <h2>逐节辨析</h2>
     {data.sections.map(s=>s.learning && <details key={s.id}>
       <summary><InlineMath text={s.learning.check.question}/></summary>

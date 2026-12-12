@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { Eye, EyeOff } from "lucide-react";
-import { InlineMath } from "./InlineMath";
-import type { ContentBlock } from "./data";
+import { ArrowUpRight, Eye, EyeOff } from "lucide-react";
+import { exercisePath } from "./courseIndex";
+import { Equation, InlineMath } from "./InlineMath";
+import type { ChapterData, ContentBlock } from "./data";
 
 function RecallToggle({active, set, label}: {active:boolean; set:(next:boolean)=>void; label:string}) {
   return <button className="recall-toggle" aria-pressed={active} onClick={()=>set(!active)}>
@@ -34,16 +35,43 @@ export function Comparison({block}: {block:Extract<ContentBlock,{type:"compariso
   </section>;
 }
 
-export function Formulas({items}: {items:{name:string; expression:ReactNode; conditions:ReactNode}[]}) {
-  const [active,set]=useState(false);
+type Review = NonNullable<ChapterData["review"]>;
+
+export function Formulas({items}: {items: NonNullable<Review["formulas"]>}) {
+  const [active, set] = useState(false);
   return <section>
     <header className="formula-title"><h2>公式与适用条件</h2>
       <RecallToggle active={active} set={set} label="遮住公式"/>
     </header>
-    <div className="review-formulas">{items.map(item => (
-      <div key={item.name}><div><h3>{item.name}</h3><p>{item.conditions}</p></div>
-        {active ? <Recall name={item.name}>{item.expression}</Recall> : item.expression}
-      </div>
-    ))}</div>
+    <div className="review-formulas">{items.map(({ name, tex, conditions }) => {
+      const expression = <Equation tex={tex}/>;
+      return <div key={name}>
+        <div><h3>{name}</h3><p><InlineMath text={conditions}/></p></div>
+        {active ? <Recall name={name}>{expression}</Recall> : expression}
+      </div>;
+    })}</div>
   </section>;
+}
+
+export function Practice({ chapter }: { chapter: ChapterData }) {
+  const groups = chapter.review?.practice;
+  if (!groups) return null;
+  const numbers = new Map(chapter.questions.map(q => [q.id, q.number]));
+  return <section>
+    <h2>按题型练习</h2>
+    {groups.map(group => <div className="review-method" key={group.title}>
+      <h3>{group.title}</h3>
+      <p><InlineMath text={group.method}/></p>
+      <div>{group.questionIds.map(id => <a key={id} href={"#" + exercisePath(chapter.id,id)}>
+        习题 {numbers.get(id)}<ArrowUpRight size={15}/>
+      </a>)}</div>
+    </div>)}
+  </section>;
+}
+
+export function ReviewChecks({items}: {items: Review["checks"]}) {
+  return <>{items.map(check => <details key={check.prompt}>
+    <summary><InlineMath text={check.prompt}/></summary>
+    <p><InlineMath text={check.answer}/></p>
+  </details>)}</>;
 }
