@@ -262,3 +262,32 @@ describe("course data build", () => {
     await expect(buildCourse(source, output)).rejects.toThrow("sample-diagram.svg");
   });
 });
+
+describe("公式在替换课程前通过网页渲染检查", () => {
+  it("拒绝解析中的无效行内公式，指出题目文件和字段并保留上次产物", async () => {
+    await buildCourse(source, output);
+    const saved = await readFile(join(output,"chapters/sample-chapter.json"));
+    const question = await readJson<QuestionSource>(source, authorizedQuestionFile);
+    question.solution = [{type:"text", text:"反力为 $\\frac{1}{2$。"}];
+    await writeSource(authorizedQuestionFile, question);
+    await expect(buildCourse(source, output)).rejects.toThrow(/question-b\.json: solution\.0\.text/);
+    expect(await readFile(join(output,"chapters/sample-chapter.json"))).toEqual(saved);
+  });
+});
+
+it("拒绝正文大公式与对照表未配对的定界符，忽略互动内部参数", async () => {
+  const chapter = await readJson<ChapterSource>(source, chapterFile);
+  const blocks = chapter.sections[0].blocks;
+  const interaction = blocks.find(b => b.type === "interaction")!;
+  interaction.parameters = { text:"不作为公式读取 $", tex:"\\unknown" };
+  await writeSource(chapterFile,chapter);
+  await expect(buildCourse(source, output)).resolves.toHaveProperty("version", 1);
+
+  blocks[1] = { type:"equation", tex:"\\notACommand{x}" };
+  await writeSource(chapterFile,chapter);
+  await expect(buildCourse(source,output)).rejects.toThrow(/chapter\.json: sections\.0\.blocks\.1\.tex/);
+
+  blocks[1] = { type:"comparison", title:"表", columns:["力","单位"], rows:[["$F", "N"]] };
+  await writeSource(chapterFile,chapter);
+  await expect(buildCourse(source,output)).rejects.toThrow(/blocks\.1\.rows\.0\.0/);
+});

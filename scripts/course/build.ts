@@ -1,3 +1,4 @@
+import { checkFormulas } from "./formulas.ts";
 import { mkdir, mkdtemp, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { z } from "zod";
@@ -70,6 +71,7 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
     const chapterDirectory = `chapters/${chapterId}`;
     const chapterFile = `${chapterDirectory}/chapter.json`;
     const chapter = await readJson(source, chapterFile, chapterSource);
+    checkFormulas(chapterFile, chapter);
     if (!editions.has(chapter.editionId)) {
       throw new Error(`${chapterFile}: unknown edition ID "${chapter.editionId}"`);
     }
@@ -110,6 +112,7 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
       addUnique(questionIds, questionId, chapterFile, "question ID");
       const questionFile = `${chapterDirectory}/questions/${questionId}.json`;
       const question = await readJson(source, questionFile, questionSource);
+      checkFormulas(questionFile, question);
       addUnique(questionNumbers, question.number, questionFile, "question number");
       if (!sectionIds.has(question.sectionId)) {
         throw new Error(`${questionFile}: unknown section ID "${question.sectionId}"`);

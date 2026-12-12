@@ -45,3 +45,9 @@ it.each([
   expect(html).toContain('alt="梁的静态受力图"');
   expect(html).not.toContain('type="range"');
 });
+
+it("行内与相邻公式按原顺序保留无障碍数学标记和两端文字", () => {
+  const html = renderToStaticMarkup(<Blocks items={[{ type:"text", text:"先看 $F$$x$ 的方向。" }]}/>);
+  expect(html.match(/<math\b/g)).toHaveLength(2);
+  expect(html).toMatch(/先看 .*<mi>F<\/mi>.*<mi>x<\/mi>.*的方向。/);
+});
