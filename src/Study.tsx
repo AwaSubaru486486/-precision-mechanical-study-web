@@ -1,3 +1,4 @@
+import { DiagramPad } from "./DiagramPad";
 import { Comparison } from "./Recall";
 import { Principle } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
@@ -44,7 +45,7 @@ function Diagram({ block }: { block: Figure }) {
       >
         <img src={assetUrl(block.asset)} alt={block.alt} />
         <span className="zoom-icon">
-          <Maximize2 size={17} />
+          <Maximize2 size={17} />放大标记
         </span>
       </button>
       {block.caption && <figcaption>{block.caption}</figcaption>}
@@ -62,7 +63,7 @@ function Diagram({ block }: { block: Figure }) {
             <X size={20} />
           </button>
         </header>
-        <img src={assetUrl(block.asset)} alt={block.alt} />
+        <DiagramPad asset={block.asset} alt={block.alt}/>
       </dialog>
     </figure>
   );

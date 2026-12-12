@@ -59,10 +59,13 @@
 [data-focus] .reading-map { position:sticky; float:right; z-index:2; }
 .reading .equation { margin:24px 0; padding:4px 8px; border-block:1px solid var(--line); background:none; color:#0b379d; }
 .lesson-pages .equation .katex { font-size:1.32em; }
-.reading .drawing { border-radius:12px; border-color:var(--line); }
-.drawing > button:hover .zoom-icon { background:var(--blue); color:white; }
+.reading .drawing { border-radius:0; border:0; background:transparent; }
+.reading .drawing > button { padding:44px 4px 10px; }
+.drawing > button img { mix-blend-mode:multiply; }
+.reading .drawing .zoom-icon { inset:0 0 auto auto; display:flex; align-items:center; gap:5px; width:auto; height:36px; padding-inline:9px; background:none; font-size:13px; border-radius:0; }
+.reading .drawing > button:hover .zoom-icon { background:var(--blue); color:white; }
 .drawing figcaption { color:var(--mute); font-size:14px; line-height:1.65; padding:0 15px 16px; }
-.drawing-dialog { border:none; border-radius:16px; }
+.drawing-dialog { border:none; border-radius:4px; }
 .zoom-icon, .drawing-dialog button { border-radius:50%; color:var(--blue); }
 .reading .action { border-radius:30px; margin-block:26px; }
 .lesson-review-link, .review-back, .review-method a {

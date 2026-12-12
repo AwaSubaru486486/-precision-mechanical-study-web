@@ -1,0 +1,22 @@
+.drawing-dialog .ink-tools { display:flex; flex-wrap:wrap; gap:6px; padding:10px 0; }
+.drawing-dialog .ink-tools button {
+  border:0; width:auto; background:transparent; color:var(--ink); border-radius:0;
+  display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 14px; font-size:14px;
+}
+.ink-tools button:last-child { margin-left:auto; }
+.drawing-dialog .ink-tools button[aria-pressed=true] { background:var(--ink); color:white; }
+.drawing-dialog .ink-tools button:disabled { opacity:.4; cursor:default; }
+.drawing-dialog .ink-tools button:hover:not([aria-pressed=true],:disabled) { background:#e6ecff; }
+.drawing-dialog .ink-paper {
+  position:relative; width:fit-content; max-width:100%; margin:auto; user-select:none; -webkit-user-select:none;
+}
+.reading .drawing-dialog .ink-paper img { display:block; margin:0; height:auto; max-height:none; max-width:100%; }
+.drawing-dialog .ink-paper:has(img[src$=".svg"],img[src^="data:image/svg"]) { width:min(100%,82dvh); }
+.ink-paper svg { position:absolute; inset:0; width:100%; height:100%; }
+.ink-paper svg[data-visible] { touch-action:none; cursor:crosshair; }
+.ink-help { color:var(--mute); padding-top:12px; font-size:13px; }
+@media(max-width:600px) {
+  .drawing-dialog .ink-tools { gap:0; justify-content:space-between; }
+  .drawing-dialog .ink-tools button { font-size:13px; padding:4px; gap:2px; flex:1; }
+  .drawing-dialog header strong { font-size:14px; text-align:left; }
+}

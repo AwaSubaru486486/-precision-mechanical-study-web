@@ -339,3 +339,37 @@ test("对照表与章末公式可逐条默记并恢复原文", async ({ page }) 
     await expect(section).toBeVisible();
   }
 });
+
+test("在题图上画力与笔记，重载后可看原图、撤销且不会串题", async ({ page }) => {
+  const page9="./#exercise/statics/exercise-9";
+  const open=page.getByRole("button", {name:/^放大图示/});
+  const dialog=page.getByRole("dialog");
+  const strokes=dialog.locator("polyline");
+  await page.goto(page9);
+  await open.click();
+  const drawing=dialog.locator(".ink-paper svg");
+  const box=(await drawing.boundingBox())!;
+  const draw=async (start:number,end:number)=>{
+    await page.mouse.move(box.x+box.width*start,box.y+box.height*.45);
+    await page.mouse.down();
+    await page.mouse.move(box.x+box.width*end,box.y+box.height*.81,{steps:8});
+    await page.mouse.up();
+  };
+  await draw(.3,.3);
+  await expect(strokes).toHaveCount(1);
+  await dialog.getByRole("button",{name:"画笔"}).click();
+  await draw(.14,.72);
+  await expect(strokes).toHaveCount(2);
+  await page.reload();
+  await open.click();
+  await expect(strokes).toHaveCount(2);
+  await dialog.getByRole("button",{name:"原图"}).click();
+  await expect(strokes).toHaveCount(0);
+  await dialog.getByRole("button",{name:"标记"}).click();
+  await dialog.getByRole("button",{name:"撤销"}).click();
+  await expect(strokes).toHaveCount(1);
+  await page.goto("./#exercise/statics/exercise-10");
+  await expect(page.locator("h1")).toHaveText("习题 1-10");
+  await open.click();
+  await expect(strokes).toHaveCount(0);
+});
