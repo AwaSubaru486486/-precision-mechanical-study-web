@@ -41,10 +41,10 @@ function Loads({t}: {t:number}) {
       <path d="M99 182V135M273 182V135M621 182V135M99 145H621" stroke={ink} strokeWidth="1.4" fill="none"/>
       <text x="153" y="130">{loadPositionMeters} m</text><text x="418" y="130">{spanMeters-loadPositionMeters} m</text>
       <path d={'M'+force+' 48v136'} stroke={red} strokeWidth="5" markerEnd="url(#ptr0)"/>
-      <circle cx={force} cy="199" r="10" fill={red} stroke="white" strokeWidth="3"/>
-      <text x={force+20} y="81" fill="#b5330d">{loadNewtons} N</text>
+      <circle cx={force} cy="199" r="10" fill={red} stroke="var(--on-solid, white)" strokeWidth="3"/>
+      <text x={force+20} y="81" fill="var(--force-label, #b5330d)">{loadNewtons} N</text>
       {[left,right].map((x,i)=><g key={x}>
-        <circle cx={x} cy="199" r="8" fill="white" stroke={ink} strokeWidth="3"/>
+        <circle cx={x} cy="199" r="8" fill="var(--on-solid, white)" stroke={ink} strokeWidth="3"/>
         <text x={x+(i?35:-55)} y="207">{i?"B":"A"}</text>
         <g opacity={b}>
           <path d={'M'+x+' '+(211+138*(i?reactions.right:reactions.left)/loadNewtons*b)+'V211'} stroke={ink} strokeWidth="4.5" markerEnd="url(#ptr1)"/>
@@ -53,7 +53,7 @@ function Loads({t}: {t:number}) {
       <g opacity={b}>
         <text x="125" y="260">{t<4.55?"Aᵧ":reactions.left+" N"}</text>
         <Label x={540} y={258} toX={175} toY={378} factor={c*(1-d)}>{t<4.55?"Bᵧ":reactions.right+" N"}</Label>
-        <Label x={306} y={48} toX={388} toY={378} factor={c*(1-d)} color="#b5330d">P</Label>
+        <Label x={306} y={48} toX={388} toY={378} factor={c*(1-d)} color="var(--force-label, #b5330d)">P</Label>
       </g>
       <circle cx={left} cy="199" r={19+c*7} fill="none" stroke={red} strokeWidth="3" strokeDasharray="4 5" opacity={c}/>
       <g opacity={c*(1-d)}>
@@ -75,7 +75,7 @@ function Travel({t}:{t:number}) {
     <g opacity={a*(1-c)}>
       <path d="M58 272H614" stroke={ink} strokeWidth="6"/>
       <path d="M79 224H656" stroke={blue} strokeWidth="16"/>
-      <path d="M128 224H584" stroke="white" strokeDasharray="4 12" strokeDashoffset={-b*128} strokeWidth="14"/>
+      <path d="M128 224H584" stroke="var(--on-solid, white)" strokeDasharray="4 12" strokeDashoffset={-b*128} strokeWidth="14"/>
       <rect x="607" y="181" width="63" height="86" fill={ink}/>
       <path d="M616 155C695 118 717 285 659 295" stroke={red} strokeWidth="4" markerEnd="url(#ptr0)" fill="none"/>
       <g transform={'translate('+(-96+128*b)+' 0)'}>
@@ -91,7 +91,7 @@ function Travel({t}:{t:number}) {
       {Array.from({length:19},(_,i)=><path key={i} strokeWidth="2" stroke={ink} d={'M'+(68+30*i)+' 249v-'+(i%2===0?28:14)}/>)}
       <path d="M247 249V123" stroke={red} strokeWidth="4"/>
       <path d="M488 192H250" stroke={red} fill="none" markerEnd="url(#ptr0)" strokeWidth="4"/>
-      <text x="247" y="109" textAnchor="middle" fill="#b5330d">实测 9.992</text><text x="488" y="70" textAnchor="middle">指令 10.000</text>
+      <text x="247" y="109" textAnchor="middle" fill="var(--force-label, #b5330d)">实测 9.992</text><text x="488" y="70" textAnchor="middle">指令 10.000</text>
       <text x="360" y="300" textAnchor="middle">局部放大 · 单位 mm</text>
       <text opacity={d} className="math-line" x="360" y="390" textAnchor="middle">Δ = −0.008 mm = −8 μm</text>
     </g>

@@ -2,6 +2,7 @@ import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Check, History, NotebookPen, Search, X } from "lucide-react";
 import { chapterLabel, type ChapterSummary, type Progress } from "./data";
 import { exercisePath, readingPath } from "./courseIndex";
+import { ThemeToggle } from "./ThemeToggle";
 import "./navigation.css";
 
 function Wheel() {
@@ -145,6 +146,7 @@ export function Navigation({ page, chapters, progress }: {
           <button type="button" aria-label="学习记录" onClick={() => open(true)}>
             <History size={20}/><span>学习记录</span>
           </button>
+          <ThemeToggle />
         </div>
       </div>
     </header>

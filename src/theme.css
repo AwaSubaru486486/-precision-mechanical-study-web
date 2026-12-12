@@ -1,0 +1,82 @@
+/* The cover is a separate surface. Reading controls use --board as a foreground. */
+:root[data-theme="dark"] {
+  --paper: #14171d;
+  --ink: #e9ebef;
+  --mute: #aab6c9;
+  --line: #373f4e;
+  --silver: #485364;
+  --blue: #99baff;
+  --board: var(--blue);
+  --accent: #b2caff;
+  --copper: #efac78;
+  --vermilion: #ff8868;
+  --lifted: linear-gradient(120deg, #2b3444, #1d2532);
+  --rim: inset 0 1px 0 #ffffff1f, inset 0 0 0 1px #a5c1ff1c;
+  --lift-shadow: 0 2px 3px #0002, 0 8px 18px -8px #0009;
+
+  --panel: #1d222b;
+  --tint: #233048;
+  --pressed: #2b3c5a;
+  --on-solid: #101722;
+  --solid-hover: #bcd2ff;
+  --selection: #344e78;
+  --formula: #a8c6ff;
+  --placeholder: var(--mute);
+  --option-ink: var(--ink);
+  --force-label: var(--vermilion);
+  --force-ink: #ff865a;
+  --note-ink: #79aaff;
+  --positive: #173a32;
+  --retry: #462e22;
+  --cover: #101621;
+  --band: #1d3255;
+  --grid: #a4bfff19;
+  --accent-line: #475f89;
+  --underlay: #292f3b;
+  --subtle-line: #4a5360;
+}
+:root[data-theme="dark"] :is(.cover-mast, .assembly-story, .transmission) {
+  --board: var(--cover);
+  --ink: var(--on-solid);
+}
+:root[data-theme="dark"] body:has(.cover-mast) .scroll-edges { --edge-color: var(--cover); }
+:root[data-theme="dark"] .view-options button:is([aria-pressed=true],:focus-visible) { background:#ffffff19; }
+
+/* Only remap drafting ink. Photos, the shaded WebP layer and annotation paths
+   keep their own colors. White paper becomes transparent against the panel. */
+:root[data-theme="dark"] .drawing > button { background:var(--paper); }
+:root[data-theme="dark"] .ink-paper { background:var(--panel); }
+:root[data-theme="dark"] :is(.drawing > button, .problem-preview) img { mix-blend-mode:normal; }
+:root[data-theme="dark"] :is(.drawing > button, .ink-paper, .problem-preview) img:is([src$=".svg"], [src^="data:image/svg"]),
+:root[data-theme="dark"] :is(.plate-art img:first-child, .projection img + img) {
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
+:root[data-theme="dark"] .projection text:not([fill]) { fill:var(--ink); }
+:root[data-theme="dark"] .reading .action[aria-pressed=true] svg { color:var(--on-solid); }
+
+/* The new page is composited over one stationary snapshot, including named course
+   illustrations. The soft edge reaches the furthest corner before cleanup. */
+@property --theme-wave {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: false;
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root[data-theme-transition="reveal"] * { view-transition-name:none !important; }
+  :root[data-theme-transition="reveal"] :not(.theme-toggle svg) { transition-duration:0s !important; }
+  :root[data-theme-transition="reveal"]::view-transition-group(root),
+  :root[data-theme-transition="reveal"]::view-transition-old(root) { animation:none; }
+  :root[data-theme-transition="reveal"]::view-transition-new(root) {
+    mask-image:radial-gradient(circle at var(--theme-origin), #000 calc(var(--theme-wave) - 10vmax), transparent var(--theme-wave));
+    animation:theme-reveal .52s cubic-bezier(.35,0,.18,1) both !important;
+  }
+  @keyframes theme-reveal {
+    to { --theme-wave:calc(var(--theme-radius) + 10vmax); }
+  }
+  /* Browsers without snapshot transitions can interpolate the existing surfaces. */
+  :root[data-theme-transition="fade"],
+  :root[data-theme-transition="fade"] :is(.mast,.assembly-story,button,a,textarea,article,h1,h2,h3,p,li,span,svg *) {
+    transition:background-color .23s, color .23s, border-color .23s, fill .23s, stroke .23s;
+  }
+}

@@ -46,7 +46,7 @@
 }
 .tools { justify-self: end; gap: 15px; }
 .tools button, .finder button { border: 0; background: transparent; padding: 0; min-height: 44px; min-width: 36px; justify-content: center; gap: 9px; font-size: 14px; }
-.tools button + button::before { content:""; width: 1px; height: 18px; margin-right: 8px; background: currentColor; opacity: .34; }
+.tools button + button:not(.theme-toggle)::before { content:""; width: 1px; height: 18px; margin-right: 8px; background: currentColor; opacity: .34; }
 .tools kbd { font: 12px/1 Inter, sans-serif; padding: 4px 5px; border: 1px solid color-mix(in srgb,currentColor 45%, transparent); border-radius: 5px; }
 .tools button:hover, .finder button:hover { color: var(--blue); }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
@@ -87,12 +87,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .finder-list a span { flex: 1; }
 .finder-list small { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
 .finder-list em { font-size: 12px; color: var(--blue); gap: 5px; font-style: normal; }
-.finder-list a:is(:hover,:focus-visible) { background: #e6eeff; color: var(--blue); }
+.finder-list a:is(:hover,:focus-visible) { background: var(--tint, #e6eeff); color: var(--blue); }
 @media (prefers-reduced-motion:no-preference) {
   .finder[open] { animation: open-finder 240ms var(--ease); }
   @keyframes open-finder { from { opacity: .15; transform: translateY(-14px) scale(.97); } }
 }
-@media(max-width:960px) { .tools span, .tools kbd { display:none; } .tools button + button::before { display:none; } .tools { gap: 6px; } }
+@media(max-width:960px) { .tools span, .tools kbd { display:none; } .tools button + button:not(.theme-toggle)::before { display:none; } .tools { gap: 6px; } }
 @media(max-width:710px) {
   :root { --header: 64px; }
   .mast .brand span { display:none; }
@@ -115,4 +115,27 @@ body:has(dialog[open]) { overflow: hidden; }
   .mast nav { gap:6px; }
   .nav-index { --overhang:2px; height:29px; }
   .tools button { min-width:29px; }
+}
+
+.tools .theme-toggle { display:grid; grid-template-columns:1fr; gap:0; border-radius:50%; }
+.theme-toggle svg { grid-area:1 / 1; justify-self:center; }
+.theme-toggle .lucide-sun { color:var(--brass); }
+[data-theme="light"] .theme-toggle .lucide-sun,
+[data-theme="dark"] .theme-toggle .lucide-moon { opacity:0; transform:rotate(-65deg) scale(.35); }
+@media (prefers-reduced-motion:no-preference) {
+  .tools .theme-toggle svg { transition:transform .3s var(--spring), opacity .18s; }
+  .tools .theme-toggle:active svg { scale:.83; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .theme-toggle:hover .lucide-sun { transform:rotate(32deg) scale(1.1); }
+  .theme-toggle:hover .lucide-moon { transform:rotate(-18deg) scale(1.1); }
+}
+@media(max-width:490px) {
+  .mast .mast-inner { width:calc(100% - 20px); gap:2px; }
+  .mast nav { gap:clamp(6px, 2.2vw, 10px); }
+}
+@media(max-width:370px) {
+  .mast .mast-inner { width:calc(100% - 10px); }
+  .mast .brand svg { width:22px; }
+  .mast nav { gap:5px; }
 }

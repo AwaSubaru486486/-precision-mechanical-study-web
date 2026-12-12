@@ -2,11 +2,11 @@
 .play-lesson {
   color:var(--board); display:flex; align-items:center; gap:10px; width:fit-content;
   min-height:46px; margin-top:11px; padding:6px 14px 6px 7px; font-size:14px; font-weight:500;
-  border-radius:24px; background:#e9efff; box-shadow:inset 0 0 0 1px #173fe816;
+  border-radius:24px; background:var(--tint, #e9efff); box-shadow:inset 0 0 0 1px #173fe816;
 }
 .play-lesson > span {
   display:grid; place-items:center; flex:none; width:31px; height:31px; padding-left:2px;
-  border-radius:50%; color:white; background:var(--board);
+  border-radius:50%; color:var(--on-solid, white); background:var(--board);
 }
 .play-lesson > svg { flex:none; }
 .play-lesson:is(:focus-visible,:active) { background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow); }
@@ -74,11 +74,11 @@
 .forecast-actions,.forecast button { display:flex; gap:7px; align-items:center; }
 .forecast-actions { margin-top:11px; flex-wrap:wrap; }
 .forecast button { background:none; border:1px solid var(--line); padding:6px 12px; min-height:44px; font-size:14px; border-radius:12px; }
-.forecast button[aria-pressed=true] { color:var(--board); border-color:#bacaff; background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow); }
+.forecast button[aria-pressed=true] { color:var(--board); border-color:var(--accent-line, #bacaff); background:var(--lifted); box-shadow:var(--rim),var(--lift-shadow); }
 @media (hover:hover) and (pointer:fine) {
-  .forecast button[aria-pressed=false]:hover { background:#e8edff; border-color:#cad5ff; color:var(--board); }
+  .forecast button[aria-pressed=false]:hover { background:var(--tint, #e8edff); border-color:var(--accent-line, #cad5ff); color:var(--board); }
 }
-.forecast-actions button:last-child { background:var(--board); color:white; border-color:transparent; margin-left:auto; }
+.forecast-actions button:last-child { background:var(--board); color:var(--on-solid, white); border-color:transparent; margin-left:auto; }
 .forecast button:disabled { opacity:.4; cursor:default; }
 @media (prefers-reduced-motion:no-preference) {
   .forecast-actions button[aria-pressed=true] { animation:latch .26s var(--ease); }
@@ -119,7 +119,7 @@
 .tracing-tools button { border-radius:12px; }
 .tracing-tools button:enabled:is(:hover,:focus-visible) { color:var(--accent); }
 @media (hover:hover) and (pointer:fine) {
-  .tracing-tools button:enabled:hover { background:#e7edff; }
+  .tracing-tools button:enabled:hover { background:var(--tint, #e7edff); }
 }
 @media (prefers-reduced-motion:no-preference) {
   .tracing-tools:has(.lucide-arrow-left-right) button svg { animation:register .25s var(--ease); }
@@ -134,7 +134,7 @@
 .tracing-tools button:disabled { color:var(--mute); opacity:.67; cursor:default; }
 .tracing-table { position:relative; isolation:isolate; container-type:inline-size; }
 .tracing-table .principle > svg {
-  background-image:linear-gradient(#2543850b 1px,transparent 1px), linear-gradient(90deg,#2543850b 1px,transparent 1px);
+  background-image:linear-gradient(var(--grid, #2543850b) 1px,transparent 1px), linear-gradient(90deg,var(--grid, #2543850b) 1px,transparent 1px);
   background-size:22px 22px;
   background-position:center;
 }

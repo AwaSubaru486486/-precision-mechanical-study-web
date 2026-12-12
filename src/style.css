@@ -67,7 +67,7 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 ::selection {
-  background: #bfdaff;
+  background: var(--selection, #bfdaff);
 }
 h1,
 h2,
@@ -94,7 +94,7 @@ p {
   position: absolute;
   left: 16px;
   top: -90px;
-  background: white;
+  background: var(--panel, white);
   padding: 12px;
   z-index: 4;
 }
@@ -112,7 +112,7 @@ aside a {
 .action {
   border: 1px solid var(--green);
   background: var(--green);
-  color: #fff;
+  color: var(--on-solid, #fff);
   padding: 13px 20px;
   min-height: 46px;
   margin-top: 24px;
@@ -120,7 +120,7 @@ aside a {
   font-weight: 500;
 }
 .action:hover {
-  background: #0b2c86;
+  background: var(--solid-hover, #0b2c86);
 }
 .action:active {
   transform: translateY(1px);
@@ -184,14 +184,14 @@ article p {
 }
 .equation {
   overflow-x: auto;
-  background: #eeeee5;
+  background: var(--tint, #eeeee5);
   padding: 5px 16px;
   margin: 18px 0;
 }
 .reading figure {
   padding: 20px;
   text-align: center;
-  background: #fff;
+  background: var(--panel, #fff);
   border: 1px solid var(--line);
   margin: 18px 0;
 }
@@ -233,7 +233,7 @@ textarea {
   display: block;
   width: 100%;
   min-height: 125px;
-  background: #fffefa;
+  background: var(--panel, #fffefa);
   border: 1px solid #8b978a;
   padding: 12px;
   margin-top: 8px;
@@ -323,11 +323,11 @@ details[open] summary:after {
   transform: rotate(225deg);
 }
 details[open] {
-  background: #e7ebf1;
+  background: var(--panel, #e7ebf1);
   padding-inline: 14px;
 }
 .action[aria-pressed="true"] {
-  background: #e4eafd;
+  background: var(--tint, #e4eafd);
   color: var(--green);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -389,7 +389,7 @@ details[open] {
 }
 .reading .drawing {
   padding: 0;
-  background: #fff;
+  background: var(--panel, #fff);
   border-color: #b7c5d0;
 }
 .drawing > button {
@@ -418,7 +418,7 @@ details[open] {
   padding: 16px;
   border: 1px solid #162f6b;
   color: var(--ink);
-  background: #fff;
+  background: var(--panel, #fff);
 }
 .drawing-dialog::backdrop {
   background: #101b34b8;
@@ -458,11 +458,11 @@ details[open] {
   justify-content: space-between;
 }
 .equation {
-  border-block: 1px solid #c9d1db;
-  background: #eaf0f6;
+  border-block: 1px solid var(--grid, #c9d1db);
+  background: var(--tint, #eaf0f6);
 }
 .entry:hover {
-  background: #e7ecf3;
+  background: var(--panel, #e7ecf3);
 }
 .answer textarea {
   line-height: 1.82;
