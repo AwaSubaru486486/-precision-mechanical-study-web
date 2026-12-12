@@ -276,3 +276,22 @@ test("连续切换导航时只保留最后选择的页面", async ({ page }) => 
   await expect(page.locator(".workbook .entry")).toHaveCount(11);
   expect(errors).toEqual([]);
 });
+
+test("目录对齐模型与线稿，支持点按、拖动和键盘", async ({ page }) => {
+  await page.goto("./#library");
+  const plate = page.getByRole("button", { name: /丝杠滑台，切换/ });
+  await plate.scrollIntoViewIfNeeded();
+  await plate.locator("img").evaluateAll(images => Promise.all(images.map(i => (i as HTMLImageElement).decode())));
+  await plate.click();
+  await expect(plate).toContainText("看实物");
+  await plate.press("Enter");
+  await expect(plate).toContainText("看线稿");
+  const box = (await plate.boundingBox())!;
+  await page.mouse.move(box.x + box.width * .7, box.y + box.height/2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * .3, box.y + box.height/2, { steps: 6 });
+  await page.mouse.up();
+  await expect(plate).toContainText("看实物");
+  const percent = parseFloat(await plate.locator("i").evaluate(i => i.style.left));
+  expect(Math.abs(percent - 30)).toBeLessThan(2);
+});

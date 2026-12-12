@@ -1,3 +1,4 @@
+import { ChapterPlate } from "./ChapterPlate";
 import { ArrowUpRight, Check, Layers3, NotebookPen } from "lucide-react";
 import { useState } from "react";
 import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "./data";
@@ -9,21 +10,6 @@ import "./library.css";
 
 type IndexProps = { chapters: ChapterSummary[]; progress: Progress };
 
-// Covers are prints, separate from the textbook's instructional diagrams.
-function Print({ opening }: { opening: boolean }) {
-  return <svg className="chapter-print" viewBox="0 0 400 200" fill="none" stroke="currentColor" aria-hidden="true">
-    {opening ? <g transform="translate(219 108) rotate(-28)">
-      {Array.from({ length: 28 }, (_, i) =>
-        <ellipse key={i} cx={i*7-94} rx={39} ry={95} transform={`rotate(${(i-14)*2.3} ${i*7-94} 0)`}/>)}
-      <path d="M-256 0H240" strokeDasharray="14 4 2 4"/>
-    </g> : <g transform="translate(210 94)">
-      {Array.from({length: 21}, (_,i) =>
-        <path key={i} d={`M-240 ${i*10-90}H240L${i*12-116} -140Z`}/>)}
-      <circle r="80" strokeDasharray="1 4"/>
-    </g>}
-  </svg>;
-}
-
 export function Directory({ chapters, progress, home }: IndexProps & { home: boolean }) {
   const keys = chapters.flatMap(c => c.sections.map(s => c.id + "/" + s.id));
   const finished = keys.filter(key => progress.completed[key]).length;
@@ -31,16 +17,16 @@ export function Directory({ chapters, progress, home }: IndexProps & { home: boo
     <header className="collection-title">
       {home ? <h2>课程目录</h2> : <h1><span className="route-title">章节目录</span></h1>}
       <div className="progress-readout">
-        <span>已学完 {finished} / {keys.length} 小节</span>
+        <span>已学完 <b>{finished}</b> / {keys.length} 小节</span>
         <progress value={finished} max={keys.length || 1} aria-label="小节完成进度"/>
       </div>
     </header>
     {chapters.map(c => <div className="volume" key={c.id}>
-      <div className={"jacket" + (c.number === null ? " preface" : "")}>
+      <div className="jacket">
         <h3 aria-label={chapterLabel(c,true)}>
           {c.number !== null && <span>第 {c.number} 章</span>}{c.title}
         </h3>
-        <Print opening={c.number === null}/>
+        <ChapterPlate chapter={c.id}/>
       </div>
       <div className="contents">
         {c.sections.map((s, i) => {
