@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { restorePlace } from "./readingPlace";
 import type { Navigation } from "./useStudyRoute";
 
 export function usePageEffects(navigation: Navigation) {
@@ -29,7 +30,8 @@ export function usePageEffects(navigation: Navigation) {
     }
     const heading = surface.current?.querySelector("main h1");
     if (heading instanceof HTMLElement) {
-      window.scrollTo({ top: navigation.offset ?? 0, behavior: "instant" });
+      const place = navigation.place;
+      if (!place) window.scrollTo({ top: 0, behavior: "instant" });
       const label = heading.querySelector<HTMLElement>(".route-title");
       if (label && origin && origin.text === label.textContent?.trim() &&
           !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -51,6 +53,7 @@ export function usePageEffects(navigation: Navigation) {
       focus.tabIndex = -1;
       focus.focus({ preventScroll: true });
       focused.current = navigation;
+      if (place && !target) return restorePlace(surface.current!,place);
     }
   }, [navigation, from, origin]);
   return { surface, edges };

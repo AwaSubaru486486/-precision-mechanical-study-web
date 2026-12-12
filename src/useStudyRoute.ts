@@ -1,3 +1,4 @@
+import { readPlace, type ReadingPlace } from "./readingPlace";
 import { flushSync } from "react-dom";
 import { useEffect, useState } from "react";
 import { readChapter } from "./courseFiles";
@@ -9,7 +10,7 @@ export type Navigation = {
   route: string;
   from: string;
   origin?: Origin;
-  offset?: number;
+  place?: ReadingPlace;
   bookmark?:string;
   view?: Page;
 };
@@ -23,7 +24,9 @@ export function useStudyRoute(index?: CourseIndex) {
     const restore=window.history.scrollRestoration;
     window.history.scrollRestoration="manual";
     let visible=currentRoute();
-    const positions = new Map<string,number>();
+    const positions = new Map<string,ReadingPlace>();
+    const historyPlaces = new Map<number,ReadingPlace>();
+    let visibleKey = 0, serial = Date.now();
     let turn: ViewTransition | undefined;
     let controller: AbortController | undefined;
     let clicked: HTMLAnchorElement | null = null;
@@ -65,11 +68,20 @@ export function useStudyRoute(index?: CourseIndex) {
       const source=visible.split("/")[0];
       const returning=source==="lab" ||
         (["read","review","exercise"].includes(source) && ["library","exercises"].includes(target));
-      const offset=returning && !link?.closest(".mast") ? positions.get(route) : 0;
+      const previousKey = history.state?.studyKey;
+      const key = previousKey ?? ++serial;
+      if (!previousKey) history.replaceState({...history.state, studyKey:key},"");
+      const place = historyPlaces.get(key) ??
+        (returning && !link?.closest(".mast") ? positions.get(route) : undefined);
       const enter = () => {
-        positions.set(visible, scrollY);
+        if (visibleKey) {
+          const last = readPlace(link);
+          positions.set(visible,last);
+          historyPlaces.set(visibleKey,last);
+        }
+        visibleKey=key;
         visible=route;
-        setNavigation(old => ({route,from:old.route===route?old.from:old.route,view,origin,offset,bookmark}));
+        setNavigation(old => ({route,from:old.route===route?old.from:old.route,view,origin,place,bookmark}));
       };
       // Snapshot only after the chapter is ready. Repeated navigation supersedes a pending turn.
       if (!(source==="cram" && target==="cram") && (link || source==="lab") && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

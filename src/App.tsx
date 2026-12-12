@@ -82,7 +82,7 @@ function App() {
       </details>}
     </main>;
   else if (view.kind === "exercises")
-    body = <view.Page chapters={chapters} progress={progress}/>;
+    body = <view.Page chapters={chapters} progress={progress} initial={navigation.place?.workbook}/>;
   else body = <Missing />;
   return (
     <>

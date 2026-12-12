@@ -1,3 +1,4 @@
+import type { ReadingPlace } from "./readingPlace";
 import { ArrowUpRight, Check, GalleryHorizontalEnd, List } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "./data";
@@ -5,7 +6,7 @@ import { useChapter } from "./useFile";
 import { exercisePath } from "./courseIndex";
 import { InlineMath } from "./InlineMath";
 
-type IndexProps = { chapters: ChapterSummary[]; progress: Progress };
+type IndexProps = { chapters: ChapterSummary[]; progress: Progress; initial?: ReadingPlace["workbook"] };
 
 const filters = ["全部", "待作答", "已有记录"] as const;
 type Filter = typeof filters[number];
@@ -59,13 +60,13 @@ function Sheet({ chapter, filter, progress, expanded }: { chapter: ChapterSummar
   </section>;
 }
 
-export function Workbook({ chapters, progress }: IndexProps) {
-  const [filter, setFilter] = useState<Filter>("全部");
-  const [expanded,setExpanded]=useState(false);
+export function Workbook({ chapters, progress, initial }: IndexProps) {
+  const [filter, setFilter] = useState<Filter>(filters.find(f=>f===initial?.filter) ?? "全部");
+  const [expanded,setExpanded]=useState(initial?.expanded ?? false);
   const keys = chapters.flatMap(ch => ch.questions.map(q => ch.id + "/" + q.id));
   const count = keys.filter(key => answered(progress, key)).length;
   const counts = [keys.length, keys.length-count, count];
-  return <main id="main" className="wrap listing workbook">
+  return <main id="main" className="wrap listing workbook" data-filter={filter} data-expanded={expanded || undefined}>
     <header className="collection-title">
       <h1><span className="route-title">习题册</span></h1>
       <button className="sheet-switch" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>

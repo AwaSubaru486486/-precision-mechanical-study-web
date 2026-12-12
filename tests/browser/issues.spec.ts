@@ -101,3 +101,46 @@ test("局部放大保留半开、展开和低动效状态，不回到顶部", as
     expect(await page.evaluate(()=>scrollY)).toBe(y);
   }
 });
+
+test("配套练习后退、旋转屏幕和再次后退仍能回到原题", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("./#read/statics/force-properties");
+  const exercise = page.locator(".related a").first();
+  await exercise.evaluate(el=>el.scrollIntoView({block:"center"}));
+  await exercise.click();
+  await expect(page.locator(".answer-page")).toBeVisible();
+  await page.setViewportSize({width:740,height:420});
+  await page.goBack();
+  await expect(exercise).toBeInViewport();
+  await page.goForward();
+  await expect(page.locator(".answer-page")).toBeVisible();
+  await page.goBack();
+  await expect(exercise).toBeInViewport();
+  await page.getByRole("link",{name:"章节目录",exact:true}).click();
+  await page.locator('.listing a[href="#read/statics/force-properties"]').click();
+  await expect(page.locator(".paper-title")).toBeInViewport();
+});
+
+test("习题册返回后保留筛选与展开状态，已完成的待答题让位给下一题",async({page})=>{
+  await page.goto("./#exercise/statics/exercise-9");
+  const back=page.getByRole("link",{name:"返回习题册"});
+  const draft=page.locator(".answer textarea");
+  await draft.fill("先取矩");
+  await back.click();
+  await page.getByRole("button",{name:/已有记录/}).click();
+  await page.getByRole("button",{name:"展开题干"}).click();
+  const entries=page.locator(".sheet .entry");
+  await entries.first().click();
+  await back.click();
+  await expect(entries).toHaveCount(1);
+  await expect(entries.first()).toContainText("习题 1-9");
+  await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
+  await page.getByRole("button",{name:/待作答/}).click();
+  await entries.nth(5).click();
+  await draft.fill("列方程");
+  await page.goBack();
+  await expect(entries).toHaveCount(9);
+  await expect(entries.nth(5)).toContainText("习题 1-7");
+  await expect(entries.nth(5)).toBeInViewport();
+  await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
+});
