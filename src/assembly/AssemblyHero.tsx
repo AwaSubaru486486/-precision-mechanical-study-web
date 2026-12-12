@@ -18,6 +18,8 @@ const frames = Object.keys(images).sort().map(path => images[path]);
 const banks = ["face", "shell"] as const;
 const reflections = import.meta.glob<string>("./assets/light-*.webp", { eager: true, import: "default" });
 
+const detailedFrames = [coverDetail, ...frames.slice(1, -1), explodedDetail];
+
 const poses = [
   { id: "assembled", title: "合拢 · 动力从轴端输入", text: "壳体局部剖开。透过齿圈，可以看到太阳轮与行星轮的啮合。" },
   { id: "axial", title: "开壳 · 沿主轴分级", text: "两端的端盖与轴承拉开。第一级行星架和第二级太阳轮连在一起，把转动传给下一级。" },
@@ -140,26 +142,13 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     let disposed = false;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let highRes = false;
-    const sequence = renderSequence(surface, paint);
-    function paint(value: number, still: boolean) {
-      if (disposed) return;
-      // Prepare the other endpoint behind the canvas. Blend into the studio
-      // lighting only where the projected parts still coincide with that pose.
-      const next = still ? Math.round(value * (frames.length - 1)) : value > .65 ? frames.length-1 : 0;
-      if (next !== imageIndex) {
-        const detail = next === 0 ? coverDetail : next === frames.length - 1 ? explodedDetail : null;
-        const src = highRes && detail ? detail : frames[next];
-        if (fallback.getAttribute("src") !== src) fallback.src = src;
-        imageIndex = next;
-      }
+    const sequence = renderSequence(surface, fallback, (still, opacity) => {
       const renderer = still ? "poster" : "sequence";
       if (panel.dataset.renderer !== renderer) panel.dataset.renderer = renderer;
-      const amount = still ? 1 : clamp(1 - Math.min(value, 1-value)/.04);
-      if (amount > 0 && amount < 1) fallback.style.opacity = String(amount);
-      else if (fallback.style.opacity) fallback.style.removeProperty("opacity");
+      fallback.style.opacity = !still && opacity > 0 ? String(opacity) : "";
       refreshLens();
-    }
-    let frame = 0, progress = -1, pose = -1, imageIndex = -1;
+    });
+    let frame = 0, progress = -1, pose = -1;
     let distance = 1, visible = true, lastTick = 0, buttonTop = 0;
     const zoomButton = panel.querySelector<HTMLButtonElement>(".inspect-toggle")!;
     const vernier = panel.querySelector<SVGGElement>(".vernier")!;
@@ -243,10 +232,9 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       const next = cssWidth * window.devicePixelRatio > 1600;
       if (next !== highRes) {
         highRes = next;
-        imageIndex = -1;
         setDense(next);
       }
-      sequence.size(cssWidth);
+      sequence.size(cssWidth, highRes ? detailedFrames : frames);
       follow(true);
     }
     function queue() {
@@ -288,7 +276,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       <div className="assembly-window" role="group" aria-label={views[view].description}>
         <Reticle/>
         <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
-        <img src={frames[0]} decoding="async" alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
+        <img src={frames[0]} fetchPriority="high" decoding="async" alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
         <span ref={shine} className="reflections" aria-hidden="true">
           {banks.map(bank => [0,1,2].map(i => <span key={bank+i} data-bank={bank}
             style={{backgroundImage:`url(${reflections[`./assets/light-${bank}-${i}.webp`]})`}}/>))}

@@ -135,6 +135,42 @@ test.describe("高像素密度的减速器", () => {
   });
 });
 
+for (const failure of [false, true]) {
+  test("展开图" + (failure ? "下载失败" : "还在下载") + "时保持展开并可反向合拢", async ({ page }) => {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route("**/planetary-8-*.webp", async route => {
+      if (failure) return route.abort();
+      await gate;
+      await route.continue();
+    });
+    await page.goto("./");
+    const track = page.locator(".assembly-story");
+    const pin = track.locator(".assembly-pin");
+    const canvas = pin.locator(".assembly-window > canvas");
+    const image = pin.locator(".assembly-window img");
+    await expect(pin).toHaveAttribute("data-renderer", "poster");
+    const requested = page.waitForRequest("**/planetary-8-*.webp");
+    await scrollAssembly(track, 1.1);
+    await requested;
+    await expect(pin).toHaveAttribute("data-pose", "radial");
+    // Wait for the full-resolution pass, past the point at which the
+    // browser used to show the old cover for an undecoded endpoint.
+    await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThanOrEqual(1536);
+    await expect(canvas).toBeVisible();
+    await expect(image).toHaveCSS("opacity", "0");
+    release();
+    if (!failure) {
+      await expect(pin).toHaveAttribute("data-renderer", "poster");
+      await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    }
+    await scrollAssembly(track, 0);
+    await expect(pin).toHaveAttribute("data-pose", "assembled");
+    await expect(image).toHaveAttribute("src", /planetary-0-/);
+    await expect(pin).toHaveAttribute("data-renderer", "poster");
+  });
+}
+
 test("连续拆解帧失效时滚动能看到同一模型的中间姿态与完整爆炸图", async ({ page }) => {
   await page.route("**/motion-*.webp", route => route.abort());
   await page.goto("./");
