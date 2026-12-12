@@ -30,11 +30,9 @@ export function useStudyRoute(index?: CourseIndex) {
     let turn: ViewTransition | undefined;
     let controller: AbortController | undefined;
     let clicked: HTMLAnchorElement | null = null;
-    let point: {x:number; y:number} | undefined;
     function remember(event: MouseEvent) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       clicked?.removeAttribute("data-opening");
-      point = event.detail ? {x:event.clientX, y:event.clientY} : undefined;
       clicked = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
       // Following a finder link on the current page produces no hashchange.
       const bookmark = clicked?.dataset.bookmark;
@@ -97,10 +95,6 @@ export function useStudyRoute(index?: CourseIndex) {
       };
       // Snapshot only after the chapter is ready. Repeated navigation supersedes a pending turn.
       if (!(source==="cram" && target==="cram") && (link || source==="lab") && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        // Pointer entries open at the press. Keyboard entries originate at the selected title.
-        const x = point?.x ?? origin?.x ?? innerWidth/2;
-        const y = point?.y ?? origin?.y ?? innerHeight/2;
-        document.documentElement.style.setProperty("--entry-point", x+"px "+y+"px");
         turn = document.startViewTransition(() => {
           if (!request.signal.aborted) flushSync(enter);
         });

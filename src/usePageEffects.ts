@@ -40,7 +40,7 @@ export function usePageEffects(navigation: Navigation) {
         label.animate([
           { transform: `translate(${origin.x - rect.left}px, ${origin.y - rect.top}px) scale(${scale})` },
           { transform: "none" },
-        ], { id: "directory-title-arrives", duration: 480, easing: "cubic-bezier(.22,.75,.22,1)" });
+        ], { id: "directory-title-arrives", duration: 340, easing: "cubic-bezier(.22,.75,.22,1)" });
       }
       const bookmark=navigation.bookmark;
       const section = bookmark?.startsWith("heading-") ? Number(bookmark.slice(8)) : undefined;

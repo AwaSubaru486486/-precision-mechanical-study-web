@@ -1,6 +1,6 @@
 import { ChapterPlate } from "./ChapterPlate";
 import { ArrowUpRight, Check, Layers3, NotebookPen } from "lucide-react";
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { chapterLabel, type ChapterSummary, type Progress } from "./data";
 import { readingPath } from "./courseIndex";
 import "./library.css";
@@ -8,6 +8,8 @@ import "./library.css";
 type IndexProps = { chapters: ChapterSummary[]; progress: Progress };
 
 export function Directory({ chapters, progress, home }: IndexProps & { home: boolean }) {
+  const [hover, setHover] = useState<string>();
+  const [focus, setFocus] = useState<string>();
   const keys = chapters.flatMap(c => c.sections.map(s => c.id + "/" + s.id));
   const finished = keys.filter(key => progress.completed[key]).length;
   return <section className="directory">
@@ -26,13 +28,18 @@ export function Directory({ chapters, progress, home }: IndexProps & { home: boo
         <div className="folio-print">
           <span aria-hidden="true">{String(c.number??0).padStart(2,"0")}</span>
           <div className="print-grid" aria-hidden="true"/>
-          <ChapterPlate chapter={c.id}/>
+          <ChapterPlate chapter={c.id} preview={hover ?? focus}/>
         </div>
       </div>
       <div className="contents">
         {c.sections.map((s, i) => {
           const done = progress.completed[c.id+"/"+s.id];
-          return <a key={s.id} href={"#"+readingPath(c.id,s.id)}>
+          const path = readingPath(c.id,s.id);
+          return <a key={s.id} href={"#"+path}
+            onPointerEnter={e=>{if(e.pointerType==="mouse")setHover(path);}}
+            onPointerLeave={()=>setHover(undefined)}
+            onFocus={e=>{if(e.currentTarget.matches(":focus-visible"))setFocus(path);}}
+            onBlur={()=>setFocus(undefined)}>
             <span className="folio">{String(i+1).padStart(2,"0")}</span>
             <span><strong>{s.title}</strong>{s.goal && <small>{s.goal}</small>}</span>
             {done ? <Check aria-label="已学完"/> : <ArrowUpRight/>}

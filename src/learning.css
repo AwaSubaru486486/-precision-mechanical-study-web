@@ -368,11 +368,11 @@
 .route-title { display: inline-block; transform-origin: left top; position: relative; z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .route-content[data-entry="open"] :is(.reading, .chapter-review) article,
-  .route-content[data-entry="open"] .listing { animation: open-page 380ms ease-out; }
+  .route-content[data-entry="open"] .listing { animation: open-page 240ms ease-out; }
   .route-content[data-entry="open"] .reading article > h1 ~ :is(.reading-desk, .workpad),
-  .route-content[data-entry="open"] .listing > .directory { animation: unfold-page 440ms cubic-bezier(.2,.72,.2,1); }
+  .route-content[data-entry="open"] .listing > .directory { animation: unfold-page 280ms cubic-bezier(.2,.72,.2,1); }
   @keyframes open-page { from { opacity: .58; } }
-  @keyframes unfold-page { from { opacity: .1; transform: translateY(26px); } }
+  @keyframes unfold-page { from { opacity: .1; transform: translateY(8px); } }
 }
 
 .check-options button.correct { background:var(--positive, #e3f8e8); }

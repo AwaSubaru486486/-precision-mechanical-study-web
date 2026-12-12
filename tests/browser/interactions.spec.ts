@@ -34,3 +34,26 @@ test("有图习题可逐步对照原图，返回上一步不会改动解答",asy
     await expect(page.locator(".solution-row[data-active]")).toContainText("01");
   }
 });
+
+test("目录聚焦不同小节时只标出本章的结构，移出后收起",async({page},info)=>{
+  await page.goto("./#library");
+  const section = (id:string)=>page.locator('.contents a[href$="/'+id+'"]');
+  const hint = page.locator(".plate-hint");
+  if(!info.project.use.hasTouch) {
+    await section("purpose").hover();
+    await expect(hint).toContainText("手轮输入");
+    await section("free-body").hover();
+    await expect(hint).toContainText("右侧滚支");
+    await page.mouse.move(0,0);
+    await expect(hint).toHaveCount(0);
+  }
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await section("free-body").focus();
+  await page.keyboard.press("Tab");
+  await expect(hint).toContainText("两端支座");
+  await expect(hint).toHaveCSS("animation-name","none");
+  await page.keyboard.press("Tab");
+  await expect(hint).toContainText("滚子接触处");
+  await page.keyboard.press("Tab");
+  await expect(hint).toHaveCount(0);
+});
