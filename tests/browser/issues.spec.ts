@@ -301,6 +301,7 @@ test("导览浮层跟随鼠标和键盘，阅读标记只跟正文移动",async 
   await page.mouse.move(rect.x+30,rect.y+15);
   await expect(target).toHaveAttribute("data-preview","true");
   await expect.poll(()=>target.evaluate(button=>{
+    if (!(button instanceof HTMLButtonElement)) return false;
     const plate = getComputedStyle(button.closest("ol")!, "::after");
     return Math.abs(new DOMMatrix(plate.transform).m42 - button.offsetTop) < .5 &&
       Math.abs(parseFloat(plate.height) + 4 - button.offsetHeight) < 1;
