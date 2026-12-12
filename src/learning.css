@@ -89,7 +89,12 @@
     linear-gradient(to right,#173fe825,transparent) left / 14px 100% no-repeat scroll,
     linear-gradient(to left,#173fe825,transparent) right / 14px 100% no-repeat scroll;
 }
-.equation .katex-display { flex:none; margin:0; }
+/* Prefer a new line between expressions. For a single long derivation,
+   wrap at KaTeX's own operator boundaries, keeping fractions and units intact. */
+.equation .katex-display { flex:none; min-width:min-content; max-width:100%; margin:0; }
+.equation .katex-display > .katex > .katex-html:not(:has(> :not(.katex-base))) {
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:safe center; row-gap:.5em;
+}
 .lesson-pages .equation .katex { font-size:1.32em; }
 .reading .drawing { border-radius:0; border:0; background:transparent; }
 .reading .drawing > button { padding:44px 4px 10px; }

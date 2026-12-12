@@ -64,6 +64,26 @@ test("习题 1-9 在手机上整行显示最终结果，宽屏仍并排", async 
   }
 });
 
+test("窄屏连续等式可在运算符后分行，宽屏中保留整行推导", async ({page}) => {
+  for (const number of [3,5,7,11]) {
+    await page.goto("./#exercise/statics/exercise-"+number);
+    await page.getByText("查看分步解析",{exact:true}).click();
+    const equation=page.locator(".answer-page .equation").first();
+    await expect(equation.locator("math")).toHaveCount(1);
+    await page.evaluate(()=>document.fonts.ready);
+    for (const width of [320,360,390,1440]) {
+      await page.setViewportSize({width,height:844});
+      const {extra,split}=await equation.evaluate(el=>{
+        const parts=el.querySelectorAll(".katex-html > .katex-base");
+        const split=parts[parts.length-1].getBoundingClientRect().top >= parts[0].getBoundingClientRect().bottom;
+        return {extra:el.scrollWidth-el.clientWidth,split};
+      });
+      expect(extra,"1-"+number+" / "+width).toBeLessThanOrEqual(1);
+      if (width===320 || width===1440) expect(split).toBe(width===320);
+    }
+  }
+});
+
 test("局部放大保留半开、展开和低动效状态，不回到顶部", async ({page}, info) => {
   await page.goto("./");
   const panel = page.locator(".assembly-pin");
