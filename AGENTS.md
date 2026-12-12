@@ -13,7 +13,7 @@
 | 加章、补 PPT、改题、重绘图 | [内容实作手册](docs/content-workflow.md)、[数据契约](docs/course-data.md) | 逐页核对，分清已确认和待确认，原题、标注、推导与单位一致 |
 | 新内容块、数据字段或读取方式 | [工程导览](docs/architecture.md)、[契约实现](scripts/course/contract.ts) | 先约定源数据、产物和兼容策略，样例与正式数据分别验证 |
 | 页面、转场、实验、演示 | [前端与互动手册](docs/frontend-workflow.md)、[联调案例](docs/first-chapter-integration.md) | 桌面、触屏、键盘、减少动效，验证直达、刷新、后退与失败重试 |
-| 协作、合并、发布 | [协作手册](docs/agent-workflow.md)、[实际工作流](.github/workflows/check-content.yml) | 同步分支和正式发布分开。只有用户明确授权后才合入 `main` |
+| 协作、合并、发布 | [协作手册](docs/agent-workflow.md)、[验证与发布](docs/verification-release.md)、[实际工作流](.github/workflows/check-content.yml) | 同步分支和正式发布分开。只有用户明确授权后才合入 `main` |
 
 ## 贯穿每轮的约定
 

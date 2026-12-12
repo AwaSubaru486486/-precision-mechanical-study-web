@@ -23,7 +23,7 @@ git log -1 --oneline origin/main
 git log -1 --oneline HEAD
 ```
 
-确认远端所属为 `AwaSubaru486486/-precision-mechanical-study-web`。`origin/HEAD` 指向的是克隆默认分支，部署分支由 [Actions](../.github/workflows/check-content.yml) 决定。两者可能不同。发现当前目录缺少 V4 说明时，用 `git show origin/main:AGENTS.md` 核实。不要在内容管线的早期分支上重新搭站。
+确认远端所属为 `AwaSubaru486486/-precision-mechanical-study-web`。`origin/HEAD` 指向的是克隆默认分支，发布步骤见[验证与发布手册](verification-release.md)。部署分支由 [Actions](../.github/workflows/check-content.yml) 决定。两者可能不同。发现当前目录缺少 V4 说明时，用 `git show origin/main:AGENTS.md` 核实。不要在内容管线的早期分支上重新搭站。
 
 ### 新任务
 

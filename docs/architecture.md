@@ -54,4 +54,4 @@ npm run build
 USE_BUILT_COURSE=1 npm run test:browser
 ```
 
-开发分支只同步代码和运行检查。合入 `main` 由站点所有者决定。发布后单独核对公开页面、资源路径、学习记录恢复与中国大陆网络访问。
+开发分支只同步代码和运行检查。合入 `main` 由站点所有者决定。发布后按[验证与发布手册](verification-release.md)单独核对公开页面、资源路径、学习记录恢复与中国大陆网络访问。
