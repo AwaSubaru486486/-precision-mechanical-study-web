@@ -287,3 +287,8 @@
   display:block; width:100%; min-height:7em; padding:12px 18px; resize:vertical;
   background:white; color:var(--ink); border:1px solid var(--line); font-size:17px; line-height:1.75;
 }
+.lesson-reading .paper-intro { touch-action:pan-y pinch-zoom; }
+@media(prefers-reduced-motion:no-preference) {
+  .lesson-reading .paper-intro { transform:translateX(var(--shift,0)); transition:transform .32s var(--ease); }
+  .lesson-reading .paper-intro[data-turning] { transition:none; }
+}

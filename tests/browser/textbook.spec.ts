@@ -506,3 +506,34 @@ test("自测错项、手动错题和笔记可从我的速览回看，订正后�
   await expect(page.getByLabel("小节笔记")).toHaveValue("对 A 取矩");
   await expect(page.getByLabel("小节笔记")).toBeInViewport();
 });
+
+test("手机从标题横滑翻节，双指缩放题图不会误画，退出后能立即再开",async({page},info)=>{
+  test.skip(!info.project.use.hasTouch,"仅触屏使用手势");
+  await page.goto("./#read/statics/force-system");
+  const cdp=await page.context().newCDPSession(page);
+  const touch=(type:"touchStart"|"touchMove"|"touchEnd",points:number[][])=>
+    cdp.send("Input.dispatchTouchEvent",{type,touchPoints:points.map(([x,y],id)=>({x,y,id}))});
+  const intro=await page.locator(".paper-intro").boundingBox();
+  const y=intro!.y+64;
+  await touch("touchStart",[[280,y]]);
+  await touch("touchMove",[[195,y]]);
+  await touch("touchMove",[[123,y]]);
+  await touch("touchEnd",[]);
+  await expect(page).toHaveURL(/read\/statics\/free-body$/);
+  await page.goto("./#exercise/statics/exercise-9");
+  const open=page.getByRole("button",{name:/^放大图示/});
+  await open.click();
+  const surface=page.locator(".drawing-dialog[open] .ink-paper svg");
+  const original=(await surface.boundingBox())!;
+  const middle=original.y+original.height/2;
+  await touch("touchStart",[[152,middle],[232,middle]]);
+  await touch("touchMove",[[102,middle],[282,middle]]);
+  await touch("touchEnd",[]);
+  await expect.poll(async()=> (await surface.boundingBox())!.width).toBeGreaterThan(original.width*1.65);
+  await expect(surface.locator("polyline")).toHaveCount(0);
+  await page.getByRole("button",{name:"恢复大小"}).click();
+  await page.keyboard.press("Escape");
+  await expect(surface).toHaveCount(0);
+  await open.click();
+  await expect(surface).toBeVisible();
+});

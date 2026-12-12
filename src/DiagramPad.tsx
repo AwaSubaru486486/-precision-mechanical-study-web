@@ -29,14 +29,24 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
   const [marks, setMarks] = useState(()=>read(key));
   const [tool,setTool]=useState<Tool>("arrow");
   const [visible,show]=useState(true);
-  const [zoom,setZoom]=useState(false);
+  const [scale,setScale]=useState(1);
+  const zoom=scale>1;
+  const touches=useRef(new Map<number,Point>());
+  const pinch=useRef<{distance:number;scale:number;focus:Point;center:Point}>();
   const [pan,setPan]=useState(false);
   const frame=useRef<HTMLDivElement>(null);
   const grab=useRef<Point>();
   useLayoutEffect(()=>{
     const viewport=frame.current!;
-    viewport.scrollTo((viewport.scrollWidth-viewport.clientWidth)/2,(viewport.scrollHeight-viewport.clientHeight)/2);
-  },[zoom]);
+    const gesture=pinch.current;
+    if(gesture){
+      const rect=viewport.getBoundingClientRect(), image=surface.current!.getBoundingClientRect();
+      viewport.scrollTo(image.width*gesture.focus[0]-gesture.center[0]+rect.left,
+        image.height*gesture.focus[1]-gesture.center[1]+rect.top);
+    }else{
+      viewport.scrollTo((viewport.scrollWidth-viewport.clientWidth)/2,(viewport.scrollHeight-viewport.clientHeight)/2);
+    }
+  },[scale]);
   const [stored,setStored]=useState(true);
   const [draft,draw]=useState<Stroke>();
   const surface=useRef<SVGSVGElement>(null);
@@ -55,7 +65,30 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
       setStored(true);
     } catch { setStored(false); }
   }
+  function fingers(){
+    const [p,q]=touches.current.values();
+    const center:Point=[(p[0]+q[0])/2,(p[1]+q[1])/2];
+    return {center,distance:Math.max(1,Math.hypot(p[0]-q[0],p[1]-q[1]))};
+  }
+  function release(e:PointerEvent<SVGSVGElement>){
+    touches.current.delete(e.pointerId);
+    if(touches.current.size<2) pinch.current=undefined;
+    draw(undefined);
+    grab.current=undefined;
+  }
   function start(e:PointerEvent<SVGSVGElement>) {
+    if(e.pointerType==="touch"){
+      e.currentTarget.setPointerCapture(e.pointerId);
+      touches.current.set(e.pointerId,[e.clientX,e.clientY]);
+      if(touches.current.size===2){
+        const {center,distance}=fingers();
+        const r=e.currentTarget.getBoundingClientRect();
+        pinch.current={center,distance,scale,focus:[(center[0]-r.left)/r.width,(center[1]-r.top)/r.height]};
+        grab.current=undefined;
+        draw(undefined);
+        return;
+      }
+    }
     if (!e.isPrimary || e.button!==0) return;
     if (zoom && (pan || !visible)) {
       const view=frame.current!;
@@ -69,6 +102,16 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
   }
   function trace(e:PointerEvent<SVGSVGElement>) {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    if(pinch.current && touches.current.has(e.pointerId)){
+      touches.current.set(e.pointerId,[e.clientX,e.clientY]);
+      const {center,distance}=fingers();
+      pinch.current.center=center;
+      const next=Math.max(1,Math.min(3,pinch.current.scale*distance/pinch.current.distance));
+      setScale(next);
+      setPan(next>1);
+      return;
+    }
+    if(touches.current.has(e.pointerId)) touches.current.set(e.pointerId,[e.clientX,e.clientY]);
     if (grab.current) {
       frame.current!.scrollTo(grab.current[0]-e.clientX,grab.current[1]-e.clientY);
       return;
@@ -93,16 +136,16 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
       ))}
       {zoom && <button aria-label="平移题图" aria-pressed={pan || !visible} onClick={()=>setPan(true)}><Hand size={18}/></button>}
       <button disabled={!visible || !marks.length} onClick={()=>commit(marks.slice(0,-1))}><Undo2 size={17}/>撤销</button>
-      <button aria-pressed={zoom} aria-label={zoom?"恢复大小":"放大两倍"} onClick={()=>{setZoom(!zoom);setPan(!zoom);}}>{zoom?"1×":"2×"}</button>
+      <button aria-pressed={zoom} aria-label={zoom?"恢复大小":"放大两倍"} onClick={()=>{setScale(zoom?1:2);setPan(!zoom);}}>{zoom?"1×":"2×"}</button>
       <button aria-pressed={!visible} onClick={()=>show(!visible)}>
         {visible?<><Eye size={18}/>原图</>:<><EyeOff size={18}/>标记</>}
       </button>
     </div>
     <div className="ink-frame" ref={frame} data-zoom={zoom || undefined}>
-    <div className="ink-paper">
+    <div className="ink-paper" style={{width:scale*100+"%"}}>
       <img src={assetUrl(asset)} alt={alt} draggable="false"/>
       <svg ref={surface} aria-hidden="true" data-visible={visible || undefined} data-pan={zoom && (pan || !visible) || undefined}
-        onPointerDown={start} onPointerMove={trace} onPointerUp={trace} onLostPointerCapture={()=>{draw(undefined);grab.current=undefined;}}>
+        onPointerDown={start} onPointerMove={trace} onPointerUp={trace} onLostPointerCapture={release} onPointerCancel={release}>
         <defs><marker id={arrow} markerWidth="6" markerHeight="6" orient="auto" refX="5.8" refY="3">
           <path d="M0 0L6 3L0 6L1.5 3Z" fill="#df4012"/>
         </marker></defs>
@@ -115,7 +158,7 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
     </div>
     </div>
     <div className="ink-help" aria-live="polite">
-      {!stored?"浏览器无法保存，标记仅在本页保留":!visible?"正在查看原图":pan?"拖动平移，选箭头或画笔继续标记":marks.length?"标记已保存在此浏览器":"在图上拖动画出"+(tool==="arrow"?"箭头":"标记")}
+      {!stored?"浏览器无法保存，标记仅在本页保留":!visible?"正在查看原图":pan?"拖动平移，选箭头或画笔继续标记":marks.length?"标记已保存在此浏览器":"单指画"+(tool==="arrow"?"箭头":"标记")+"，双指缩放题图"}
     </div>
   </>;
 }

@@ -1,3 +1,5 @@
+import { useFigureZoom } from "./useFigureZoom";
+import { useSectionTurn } from "./useSectionTurn";
 import { DiagramPad } from "./DiagramPad";
 import { Comparison } from "./Recall";
 import { Moment } from "./studio/Moment";
@@ -6,7 +8,7 @@ import { Principle } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useState } from "react";
 import { CoordinateBench } from "./CoordinateBench";
 import { FreeBodyBench, readBeam } from "./FreeBodyBench";
 import katex from "katex";
@@ -39,13 +41,13 @@ function LessonTitle({ text }: { text: string }) {
 
 type Figure = Extract<ContentBlock, { type: "figure" }>;
 function Diagram({ block }: { block: Figure }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const { dialog,thumbnail,open,close,interrupt }=useFigureZoom();
   return (
     <figure className="drawing">
       <button
         type="button"
         aria-label={"放大图示：" + block.alt}
-        onClick={() => dialog.current?.showModal()}
+        ref={thumbnail} onClick={open}
       >
         <img src={assetUrl(block.asset)} alt={block.alt} />
         <span className="zoom-icon">
@@ -55,15 +57,17 @@ function Diagram({ block }: { block: Figure }) {
       {block.caption && <figcaption>{block.caption}</figcaption>}
       <dialog
         ref={dialog}
+        onPointerDown={interrupt}
+        onCancel={e=>{e.preventDefault();close();}}
         aria-label={block.alt}
         className="drawing-dialog"
         onClick={(e) => {
-          if (e.target === e.currentTarget) dialog.current?.close();
+          if (e.target === e.currentTarget) close();
         }}
       >
         <header>
           <strong>{block.caption ?? block.alt}</strong>
-          <button aria-label="关闭大图" onClick={() => dialog.current?.close()}>
+          <button aria-label="关闭大图" onClick={close}>
             <X size={20} />
           </button>
         </header>
@@ -168,6 +172,11 @@ export function Study({
   const section = data.sections.find(
     (s) => s.id === (exercise ? question?.sectionId : id),
   );
+  const sections = chapters.flatMap(ch => ch.sections.map(s => ({
+    title:s.title, path:readingPath(ch.id,s.id),
+  })));
+  const pos=sections.findIndex(s=>s.path===readingPath(data.id,id));
+  const swipe=useSectionTurn(sections[pos-1]?.path,sections[pos+1]?.path);
   if (!section || (exercise && !question)) return <Missing />;
   const textbookPages = question ? question.textbookPages : section.textbookPages;
   const key = data.id + "/" + id;
@@ -179,15 +188,6 @@ export function Study({
     else delete mistakes[mistakeKey];
     update({...progress,mistakes});
   }
-  const sections = chapters.flatMap((ch) =>
-    ch.sections.map((s) => ({
-      title: s.title,
-      path: readingPath(ch.id, s.id),
-    })),
-  );
-  const pos = sections.findIndex(
-    (s) => s.path === readingPath(data.id, section.id),
-  );
   const questions = data.questions.filter((q) => q.sectionId === section.id);
   const questionIndex = data.questions.findIndex(q => q.id === id);
   const previous = data.questions[questionIndex - 1];
@@ -213,7 +213,7 @@ export function Study({
           </div>}
         </nav>
         <div className="paper-title">
-          <div className="paper-intro">
+          <div className="paper-intro" {...(question?{}:swipe)}>
             <div className="source">
               <span>{edition}</span><span>{chapterLabel(data)}{textbookPages && "　·　" + textbookPages}</span>
             </div>
