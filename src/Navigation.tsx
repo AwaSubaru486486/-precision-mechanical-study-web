@@ -13,11 +13,21 @@ function Wheel() {
   </svg>;
 }
 
-function entries(chapters: ChapterSummary[], progress: Progress) {
+type Result = {
+  path: string; title: string; context: string; detail?: string; status?: string;
+  bookmark?: string; hasNote?: boolean;
+};
+
+function normalize(text: string) {
+  return text.normalize("NFKC").replace(/\s+/g,"").replace(/[−–—]/g,"-").toLowerCase();
+}
+
+function entries(chapters: ChapterSummary[], progress: Progress, query: string): Result[] {
   return chapters.flatMap(ch => {
     const chapter = chapterLabel(ch);
     const sections = ch.sections.map(s => ({
       path: readingPath(ch.id, s.id), title: s.title, context: chapter, detail: s.goal,
+      hasNote: !!progress.notes?.[ch.id+"/"+s.id]?.trim(),
       status: progress.mistakes?.[readingPath(ch.id,s.id)] ? "自测待订正" :
         progress.notes?.[ch.id+"/"+s.id]?.trim() ? "有笔记" : progress.completed[ch.id + "/" + s.id] ? "已学完" : "",
     }));
@@ -28,7 +38,12 @@ function entries(chapters: ChapterSummary[], progress: Progress) {
         progress.answers[ch.id + "/" + q.id]?.trim() ? "已有记录" : "",
     }));
     const review = ch.hasReview ? [{ path: "review/" + ch.id, title: "章末复习", context: chapterLabel(ch, true), status: "", detail: "" }] : [];
-    return [...sections, ...review, ...questions];
+    const topics = query ? ch.sections.flatMap(s => (s.headings ?? []).flatMap((title,index) =>
+      normalize(title).includes(query) ? [{
+        path:readingPath(ch.id,s.id), title, bookmark:"heading-"+index,
+        context:chapter+" / "+s.title+" / 第 "+String(index+1).padStart(2,"0")+" 段",
+      }] : [])) : [];
+    return [...sections, ...review, ...questions, ...topics];
   });
 }
 
@@ -89,15 +104,24 @@ export function Navigation({ page, chapters, progress }: {
     if (mode) panel.current?.showModal();
     if (mode === "search") input.current?.focus();
   }, [mode]);
-  const all = mode ? entries(chapters, progress) : [];
+  const term = history ? "" : normalize(query);
+  const all = mode ? entries(chapters, progress, term) : [];
+  function rank(item: Result) {
+    const title = normalize(item.title);
+    if (title === term || title === "习题"+term) return 0;
+    return title.includes(term) ? 1 : 2;
+  }
   const matches = history
     ? all.filter(s => s.status || s.path === progress.last).sort((a,b) =>
       Number(b.path === progress.last) - Number(a.path === progress.last))
-    : all.filter(s => [s.title, s.context, s.detail].join(" ").includes(query.trim()));
+    : all.filter(s => [s.title, s.context, s.detail].some(text=>text && normalize(text).includes(term)))
+      .sort((a,b)=>rank(a)-rank(b));
   return <>
     <header className={"mast" + (home ? " cover-mast" : "")}>
       <div className="wrap mast-inner">
-        <a className="brand" href="#home"><Wheel/><span>机械研习室</span></a>
+        <a className="brand" href="#home" aria-label="Precision Mechanical Design">
+          <Wheel/><span lang="en">Precision Mechanical Design</span>
+        </a>
         <nav aria-label="主导航">
           {[["home","学习总览"],["library","章节目录"],["exercises","习题册"],["cram","考前速览"]].map(([link,title]) =>
             <a key={link} aria-current={page === link ? "page" : undefined} href={"#" + link}>{title}</a>)}
@@ -119,17 +143,30 @@ export function Navigation({ page, chapters, progress }: {
         <header>
           {history ? <><History/><h2>学习记录</h2></> : <><Search/><input autoFocus ref={input} type="search" aria-label="搜索课程"
             value={query} placeholder="搜索小节、知识点或题号" onChange={e => setQuery(e.target.value)}
-            onKeyDown={e => { if (e.key === "Enter" && !e.nativeEvent.isComposing) panel.current?.querySelector("a")?.click(); }}/></>}
+            onKeyDown={e => {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                panel.current?.querySelector("a")?.click();
+              }
+            }}/></>}
           <button aria-label="关闭" onClick={() => panel.current?.close()}><X size={20}/></button>
         </header>
         <div className="finder-list">
           <p role="status">{history ? "本机保存的学习进度与解题记录" : matches.length + " 个结果"}</p>
-          {matches.map(item => <a href={"#" + item.path} key={item.path} onClick={() => panel.current?.close()}>
-            {item.path.startsWith("exercise/") ? <NotebookPen size={18}/> : <BookOpen size={18}/>}
-            <span><strong>{item.title}</strong><small>{item.context}</small></span>
-            {item.path === progress.last ? <em>上次学习</em> : item.status && <em><Check size={14}/>{item.status}</em>}
-            <ArrowUpRight size={17}/>
-          </a>)}
+          {matches.map(item => {
+            const note = history && item.hasNote;
+            const status = item.path === progress.last && !item.bookmark ? "上次学习" : item.status;
+            return <div className="finder-row" key={item.path + (item.bookmark ?? "")}>
+              <a href={"#" + item.path} data-bookmark={item.bookmark ?? "start"} onClick={() => panel.current?.close()}>
+                {item.path.startsWith("exercise/") ? <NotebookPen size={18}/> : <BookOpen size={18}/>}
+                <span><strong>{item.title}</strong><small>{item.context}</small></span>
+                {status && !(note && status === "有笔记") && <em><Check size={14}/>{status}</em>}
+                {!note && <ArrowUpRight size={17}/>}
+              </a>
+              {note && <a className="note-link" href={"#"+item.path} data-bookmark="note"
+                onClick={()=>panel.current?.close()}><NotebookPen size={15}/>有笔记</a>}
+            </div>;
+          })}
           {!matches.length && <p>{history ? "开始研读后，可以从这里回到上次的位置。" : "没有找到相关内容，试试「力」或「1-3」。"}</p>}
         </div>
       </div>}

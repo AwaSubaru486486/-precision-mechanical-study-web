@@ -1,0 +1,212 @@
+import { expect, test } from "@playwright/test";
+
+test("站名、教材出处与轻量阅读控件在窄屏和减少动效下可用", async ({page}, info) => {
+  await page.goto("./#read/statics/rigid-body");
+  const brand = page.getByRole("link", {name:"Precision Mechanical Design"});
+  await expect(brand).toHaveAttribute("href","#home");
+  await expect(page.locator(".source")).not.toContainText("主编");
+  const mask = page.getByRole("button",{name:"遮住右栏"}).first();
+  const figure = page.locator(".drawing > button").first();
+  if (!info.project.use.hasTouch) {
+    await mask.hover();
+    await expect(mask).toHaveCSS("text-decoration-line","none");
+    await figure.hover();
+    await expect(figure.locator(".zoom-icon")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+    await expect(figure.locator("path").first()).not.toHaveCSS("transform","none");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await expect(figure.locator("path").first()).toHaveCSS("transform","none");
+    for (const width of [320,360,390,710,711,800,900,961,1024,1440]) {
+      await page.setViewportSize({width,height:740});
+      const fits = await page.locator(".mast-inner").evaluate(m => {
+        const [brand,nav,tools] = [...m.children].map(c=>c.getBoundingClientRect());
+        return brand.right <= nav.left && nav.right <= tools.left && tools.right <= innerWidth;
+      });
+      expect(fits, String(width)).toBe(true);
+    }
+  }
+  await expect(figure.locator("img")).toHaveCSS("border-radius","6px");
+  await mask.click();
+  await expect(page.getByRole("button",{name:"全部显示"}).first()).toBeVisible();
+  await page.getByRole("link",{name:"章节目录",exact:true}).click();
+  await page.getByText("教材说明").click();
+  await expect(page.locator(".edition-info p").first()).toContainText("精密机械设计基础");
+});
+
+test("矮窗口的阅读导览跟随当前项，不移动正文", async ({page}) => {
+  await page.setViewportSize({width:1024,height:600});
+  await page.goto("./#read/statics/force-properties");
+  const rail=page.locator(".reading-map");
+  const current=rail.locator("li [aria-current]");
+  await expect(current).toBeVisible();
+  await page.evaluate(async () => { await document.fonts.ready; scrollTo(0,document.body.scrollHeight); });
+  await expect(current).toContainText("配套练习");
+  await expect(current).toBeInViewport({ratio:0.99});
+  expect(await page.evaluate(()=>Math.abs(document.documentElement.scrollHeight-scrollY-innerHeight))).toBeLessThan(2);
+  await page.locator(".lesson-heading").first().evaluate(el=>el.scrollIntoView());
+  await expect(current).toContainText("力的三要素");
+  await expect(current).toBeInViewport({ratio:0.99});
+});
+
+test("习题 1-9 在手机上整行显示最终结果，宽屏仍并排", async ({page}) => {
+  await page.goto("./#exercise/statics/exercise-9");
+  await page.getByText("查看分步解析",{exact:true}).click();
+  const equation=page.locator(".answer-page .equation");
+  await expect(equation.locator("math")).toHaveCount(2);
+  await page.evaluate(()=>document.fonts.ready);
+  for(const width of [320,360,390,1440]) {
+    await page.setViewportSize({width,height:844});
+    const {extra,stacked}=await equation.evaluate(el=>{
+      const [a,b]=[...el.querySelectorAll(".katex-display")].map(x=>x.getBoundingClientRect());
+      return {extra:el.scrollWidth-el.clientWidth,stacked:b.top>=a.bottom};
+    });
+    expect(extra,String(width)).toBeLessThanOrEqual(1);
+    expect(stacked).toBe(width<400);
+  }
+});
+
+test("窄屏连续等式可在运算符后分行，宽屏中保留整行推导", async ({page}) => {
+  for (const number of [3,5,7,11]) {
+    await page.goto("./#exercise/statics/exercise-"+number);
+    await page.getByText("查看分步解析",{exact:true}).click();
+    const equation=page.locator(".answer-page .equation").first();
+    await expect(equation.locator("math")).toHaveCount(1);
+    await page.evaluate(()=>document.fonts.ready);
+    for (const width of [320,360,390,1440]) {
+      await page.setViewportSize({width,height:844});
+      const {extra,split}=await equation.evaluate(el=>{
+        const parts=el.querySelectorAll(".katex-html > .katex-base");
+        const split=parts[parts.length-1].getBoundingClientRect().top >= parts[0].getBoundingClientRect().bottom;
+        return {extra:el.scrollWidth-el.clientWidth,split};
+      });
+      expect(extra,"1-"+number+" / "+width).toBeLessThanOrEqual(1);
+      if (width===320 || width===1440) expect(split).toBe(width===320);
+    }
+  }
+});
+
+test("局部放大保留半开、展开和低动效状态，不回到顶部", async ({page}, info) => {
+  await page.goto("./");
+  const panel = page.locator(".assembly-pin");
+  const toggle = panel.getByRole("button",{name:"局部放大"});
+  await expect(toggle).toBeVisible();
+  // Playwright's locator.click may first scroll the target to the center.
+  // Tap the actual on-screen control so only the app can move the viewport.
+  const press = async () => {
+    const rect = (await toggle.boundingBox())!;
+    const x=rect.x+rect.width/2, y=rect.y+rect.height/2;
+    if (info.project.use.hasTouch) await page.touchscreen.tap(x,y);
+    else await page.mouse.click(x,y);
+  };
+  const distance = await panel.locator(".assembly-window").evaluate(el=>Math.ceil(el.getBoundingClientRect().top));
+  for (const t of [.5,1,0,1]) {
+    if (t===0) await page.emulateMedia({reducedMotion:"reduce"});
+    const y = Math.round(distance*t);
+    await page.evaluate(pos=>scrollTo(0,pos),y);
+    await expect(panel).toHaveAttribute("data-pose",t===1?"radial":t?"axial":"assembled");
+    await expect(panel).toHaveAttribute("data-renderer",t===.5?"sequence":"poster");
+    await expect(toggle).toBeInViewport({ratio:.95});
+    await press();
+    await expect(toggle).toHaveAttribute("aria-pressed","true");
+    expect(await page.evaluate(()=>scrollY)).toBe(y);
+    if (t===.5) {
+      const lens = panel.locator(".loupe canvas");
+      await expect(lens).toBeVisible();
+      await expect.poll(()=>lens.evaluate((c:HTMLCanvasElement)=>
+        c.getContext("2d")!.getImageData(0,0,c.width,c.height).data.some(x=>x>0))).toBe(true);
+    } else {
+      await expect(panel.locator(".loupe span")).toHaveCSS("background-image",t ? /exploded-detail-/ : /cover-detail-/);
+    }
+    await press();
+    await expect(panel.locator(".loupe")).toHaveCount(0);
+    expect(await page.evaluate(()=>scrollY)).toBe(y);
+  }
+});
+
+test("配套练习后退、旋转屏幕和再次后退仍能回到原题", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("./#read/statics/force-properties");
+  const exercise = page.locator(".related a").first();
+  await exercise.evaluate(el=>el.scrollIntoView({block:"center"}));
+  await exercise.click();
+  await expect(page.locator(".answer-page")).toBeVisible();
+  await page.setViewportSize({width:740,height:420});
+  await page.goBack();
+  await expect(exercise).toBeInViewport();
+  await page.goForward();
+  await expect(page.locator(".answer-page")).toBeVisible();
+  await page.goBack();
+  await expect(exercise).toBeInViewport();
+  await page.getByRole("link",{name:"章节目录",exact:true}).click();
+  await page.locator('.listing a[href="#read/statics/force-properties"]').click();
+  await expect(page.locator(".paper-title")).toBeInViewport();
+});
+
+test("习题册返回后保留筛选与展开状态，已完成的待答题让位给下一题",async({page})=>{
+  await page.goto("./#exercise/statics/exercise-9");
+  const back=page.getByRole("link",{name:"返回习题册"});
+  const draft=page.locator(".answer textarea");
+  await draft.fill("先取矩");
+  await back.click();
+  await page.getByRole("button",{name:/已有记录/}).click();
+  await page.getByRole("button",{name:"展开题干"}).click();
+  const entries=page.locator(".sheet .entry");
+  await entries.first().click();
+  await back.click();
+  await expect(entries).toHaveCount(1);
+  await expect(entries.first()).toContainText("习题 1-9");
+  await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
+  await page.getByRole("button",{name:/待作答/}).click();
+  await entries.nth(5).click();
+  await draft.fill("列方程");
+  await page.goBack();
+  await expect(entries).toHaveCount(9);
+  await expect(entries.nth(5)).toContainText("习题 1-7");
+  await expect(entries.nth(5)).toBeInViewport();
+  await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
+});
+
+test("搜索正文标题和全角题号，回车跳转同页及跨页知识点",async({page}, info)=>{
+  await page.goto("./#library");
+  const search = async (text:string) => {
+    await page.getByRole("button",{name:"搜索课程"}).click();
+    const input = page.getByRole("searchbox");
+    await input.fill(text);
+    return input;
+  };
+  for (const [text,index] of [["三力平衡","03"],["力的三要素","01"],["压紧机构","08"]]) {
+    const input=await search(text);
+    await expect(page.locator(".finder-row").first()).toContainText("第 "+index+" 段");
+    await input.press("Enter");
+    const heading = page.locator(".lesson-heading").filter({hasText:text});
+    await expect(heading).toBeInViewport();
+    await expect(heading).toBeFocused();
+    if (info.project.use.hasTouch) await expect(page.locator(".reading-map select")).toHaveValue(String(Number(index)-1));
+    else await expect(page.locator(".reading-map [aria-current]")).toContainText(text);
+  }
+  const input=await search("1－9");
+  for (const q of ["1－9","1 - 9","1-9","１－９","1-1"]) {
+    await input.fill(q);
+    await expect(page.locator(".finder-list strong").first()).toHaveText(q==="1-1"?"习题 1-1":"习题 1-9");
+  }
+});
+
+test("学习记录中的笔记与正文标题可以分别打开，同页也有效",async({page})=>{
+  await page.goto("./#read/statics/rigid-body");
+  const note=page.locator(".lesson-notes");
+  await note.locator("summary").click();
+  await note.locator("textarea").fill("考虑变形");
+  await page.getByRole("link",{name:"习题册",exact:true}).click();
+  await expect(page.locator(".workbook")).toBeVisible();
+  const records=page.getByRole("button",{name:"学习记录"});
+  for(let i=0;i<2;i++){
+    await records.click();
+    await page.getByRole("link",{name:"有笔记",exact:true}).press("Enter");
+    await expect(note.locator("textarea")).toBeFocused();
+    await expect(note.locator("textarea")).toBeInViewport();
+    await expect(note.locator("textarea")).toHaveValue("考虑变形");
+    await note.locator("summary").click();
+    await records.click();
+    await page.locator(".finder-list").getByRole("link",{name:/刚体的概念/}).click();
+    await expect(page.locator(".paper-title")).toBeInViewport();
+  }
+});

@@ -509,6 +509,7 @@ button:active, .action:active { transform:translateY(1px) scale(.965); transitio
   @keyframes latch { 28% { transform:translateY(2px) scale(.965); } 62% { transform:translateY(-1px); } }
 }
 @media (prefers-reduced-motion: reduce) {
+  button:active, .action:active, .brand:hover svg { transform:none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
@@ -553,6 +554,7 @@ body:has(.cover-mast) .scroll-edges::after { opacity: .10; }
     details { interpolate-size:allow-keywords; }
     details::details-content { height:0; overflow:clip; transition:height .26s var(--ease),content-visibility .26s allow-discrete; }
     details[open]::details-content { height:auto; }
+    details[data-direct]::details-content { transition:none; }
   }
 }
 .edition-stamp { font:13px var(--mono); letter-spacing:.05em; color:var(--board); }

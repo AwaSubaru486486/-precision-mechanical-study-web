@@ -17,13 +17,12 @@
 .lesson-picker[data-compact] { display:flex; }
 .lesson-tabs a { padding:0 12px; font:14px var(--mono); justify-content:center; min-width:42px; border-radius:50%; transition:background-color .18s; }
 .lesson-tabs a:last-child { font:500 14px "Study Hei",sans-serif; border-radius:22px; }
-.lesson-tabs a:hover { background:#e2eaff; }
+.lesson-tabs a:not([aria-current]):is(:hover,:focus-visible) { background:#e2eaff; color:var(--blue); }
 .lesson-tabs a[aria-current] { background:var(--ink); color:white; }
 .paper-title { display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); align-items:center; gap:6%; padding:28px 0 44px; border-bottom:1px solid var(--ink); }
 .paper-intro:only-child { grid-column:1/-1; }
 .source { display:flex; gap:6px 18px; flex-wrap:wrap; color:var(--mute); line-height:1.65; font-size:13px; }
-.source span { display:block; }
-.source span + span { color:var(--board); }
+.paper-title .source { color:var(--board); }
 .paper-title h1 { font:870 clamp(40px,4.25vw,68px)/1.16 var(--display); border:none; margin:18px 0 0; padding:0; letter-spacing:-.035em; }
 .learning-goal { font-size:17px; line-height:1.7; margin:17px 0 0; color:var(--mute); }
 .key-idea { margin-top:clamp(25px,3vw,50px); }
@@ -61,7 +60,7 @@
   display:flex; width:100%; align-items:baseline; text-align:left; gap:12px; background:transparent;
   border:none; color:var(--mute); padding:11px 0 11px 18px; font-size:14px; min-height:44px; line-height:1.62;
 }
-.reading-map li button span { font:12px var(--mono); }
+.reading-map li button span:first-child { font:12px var(--mono); }
 .reading-map button:hover { color:var(--blue); }
 .reading-map li button { position:relative; }
 .reading-map li button::before {
@@ -79,12 +78,29 @@
 [data-focus] .focus-switch { background:var(--ink); color:white; border:none; }
 [data-focus] .reading-map { position:sticky; float:right; z-index:2; }
 .reading .equation { margin:24px 0; padding:4px 8px; border-block:1px solid var(--line); background:none; color:#0b379d; }
+/* Local backgrounds travel with the scrollable content, covering the
+   corresponding edge cue when the first or last character is visible. */
+.reading .equation, .review-formulas .equation {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:safe center;
+  column-gap:1.6em; row-gap:.6em; padding-block:1em;
+  background:
+    linear-gradient(var(--paper),var(--paper)) left / 18px 100% no-repeat local,
+    linear-gradient(var(--paper),var(--paper)) right / 18px 100% no-repeat local,
+    linear-gradient(to right,#173fe825,transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(to left,#173fe825,transparent) right / 14px 100% no-repeat scroll;
+}
+/* Prefer a new line between expressions. For a single long derivation,
+   wrap at KaTeX's own operator boundaries, keeping fractions and units intact. */
+.equation .katex-display { flex:none; min-width:min-content; max-width:100%; margin:0; }
+.equation .katex-display > .katex > .katex-html:not(:has(> :not(.katex-base))) {
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:safe center; row-gap:.5em;
+}
 .lesson-pages .equation .katex { font-size:1.32em; }
 .reading .drawing { border-radius:0; border:0; background:transparent; }
 .reading .drawing > button { padding:44px 4px 10px; }
-.drawing > button img { mix-blend-mode:multiply; }
+.drawing > button img { mix-blend-mode:multiply; border-radius:6px; }
 .reading .drawing .zoom-icon { inset:0 0 auto auto; display:flex; align-items:center; gap:5px; width:auto; height:36px; padding-inline:9px; background:none; font-size:13px; border-radius:0; }
-.reading .drawing > button:hover .zoom-icon { background:var(--blue); color:white; }
+.reading .drawing > button:is(:hover,:focus-visible) .zoom-icon { color:var(--accent); }
 .drawing figcaption { color:var(--mute); font-size:14px; line-height:1.65; padding:0 15px 16px; }
 .drawing-dialog { border:none; border-radius:4px; }
 .zoom-icon, .drawing-dialog button { border-radius:50%; color:var(--blue); }
@@ -157,6 +173,7 @@
   .reading[data-focus] .reading-map { justify-content:flex-end; }
   .lesson-heading { gap:10px; }
   .lesson-pages .equation .katex { font-size:1.14em; }
+  .reading .equation { padding-inline:2px; }
   .adjacent a { font-size:17px; border-bottom:1px solid var(--line); padding-bottom:16px; }
   .reading-map label { display:flex; align-items:center; gap:5px; min-width:0; }
   .reading-map select { font:500 14px "Study Hei",sans-serif; min-width:0; width:auto; max-width:100%; background:transparent; color:var(--ink); border:none; height:44px; text-overflow:ellipsis; }
@@ -184,7 +201,19 @@
 .concept-comparison th:first-child { width:32%; padding-right:20px; }
 .concept-comparison tbody th { font-weight:500; color:var(--board); }
 .recall-toggle { background:none; padding:0; min-height:44px; border:0; white-space:nowrap; gap:6px; color:var(--board); font-size:14px; }
-.recall-toggle:hover { text-decoration:underline; text-underline-offset:4px; }
+.recall-toggle:is(:hover,:focus-visible) { color:var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  .recall-toggle svg, .zoom-icon, .zoom-icon path, .reading-map li button span, .lesson-tabs a {
+    transition:transform 160ms var(--ease), color 160ms, background-color 160ms;
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .recall-toggle:hover svg { transform:scale(1.1); }
+  .drawing > button:hover .zoom-icon path:first-child { transform:translate(2px,-2px); }
+  .drawing > button:hover .zoom-icon path:last-child { transform:translate(-2px,2px); }
+  .reading-map li button:not([aria-current]):hover span:last-child { transform:translateX(2px); }
+  .lesson-tabs a:not([aria-current]):hover { transform:translateY(-2px); }
+}
 .recall-line { position:relative; min-width:0; }
 .recall-line[data-covered] > div { visibility:hidden; }
 .recall-line button {
@@ -249,7 +278,7 @@
 .review-roadmap a:hover svg, .review-method a:hover svg { transform:rotate(45deg); }
 .chapter-review section p { margin:5px 0; line-height:1.75; font-size:16px; }
 .review-formulas > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); gap:5%; align-items:center; border-top:1px solid var(--line); padding:18px 0; }
-.review-formulas .equation { margin:8px 0; background:none; padding:0; border:0; color:#0b379d; }
+.review-formulas .equation { margin:8px 0; padding:8px 0; border:0; color:#0b379d; }
 .review-formulas .recall-line { min-height:54px; }
 .review-method { padding:18px 0; border-top:1px solid var(--line); }
 .review-method a { margin-right:20px; }
@@ -308,6 +337,11 @@
 .lesson-pages .flagged { font-size:14px; margin:10px 0; }
 .lesson-notes { margin:25px 0; }
 .lesson-notes summary { color:var(--board); }
+.note-copies { padding:16px 0 0; font-size:15px; }
+.note-copies > div { border-top:1px solid var(--line); padding-top:12px; }
+.note-copies p { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; }
+.note-copies [role=status] { color:var(--copper); }
+.note-copies button { background:none; border:none; padding:0; min-height:44px; color:var(--board); }
 .lesson-notes textarea {
   display:block; width:100%; min-height:7em; padding:12px 18px; resize:vertical;
   background:white; color:var(--ink); border:1px solid var(--line); font-size:17px; line-height:1.75;

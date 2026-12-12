@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 const base = process.env.VITE_BASE_PATH || "/-precision-mechanical-study-web/";
 const builds = [
   { dataset: "sample", mode: "--mode sample", script: "build:content:sample", port: 4176, spec: "study.spec.ts" },
-  { dataset: "course", mode: "", script: "build:content", port: 4177, spec: ["textbook.spec.ts", "book.spec.ts", "quality.spec.ts"] },
+  { dataset: "course", mode: "", script: "build:content", port: 4177, spec: ["textbook.spec.ts", "book.spec.ts", "quality.spec.ts", "issues.spec.ts"] },
 ];
 const devices = [
   { name: "desktop", viewport: { width: 1440, height: 900 }, hasTouch: false },

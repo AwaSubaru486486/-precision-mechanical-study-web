@@ -37,7 +37,8 @@ test("从绪论读入第一章，核对所有小节、题号和本机记录", as
   await page.getByText("解题提示", { exact: true }).click();
   await expect(page.getByText(/先求绳索通过滑轮/)).toBeVisible();
   await page.getByText("查看分步解析", { exact: true }).click();
-  await expect(page.locator("details .katex")).toBeVisible();
+  await expect(page.locator("details .equation")).toBeVisible();
+  await expect(page.locator("details .equation .katex")).toHaveCount(2);
   const notes = page.getByRole("textbox", { name: "我的解题记录" });
   await notes.fill("先隔离梁，再对 A 点取矩。");
   await page.reload();

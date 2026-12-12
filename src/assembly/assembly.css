@@ -52,13 +52,13 @@
   z-index: 1;
   pointer-events: none;
 }
-.assembly-window img, .assembly-window canvas, .locators, .locator > svg {
+.assembly-window img, .assembly-window > canvas, .locators, .locator > svg {
   position: absolute; width: 100%; height: 100%; inset: 0;
 }
 .assembly-window img { filter: drop-shadow(0 18px 15px #00135b52); }
-.assembly-window canvas { visibility: hidden; }
+.assembly-window > canvas { visibility: hidden; }
 [data-renderer="sequence"] .assembly-window img { opacity:0; filter:none; }
-[data-renderer="sequence"] .assembly-window canvas { visibility: visible; }
+[data-renderer="sequence"] .assembly-window > canvas { visibility: visible; }
 .reticle {
   height: 118%; width: auto; position: absolute; top: -9%; left: 50%; transform: translateX(-50%);
   opacity: calc(.35 + var(--guides, 1) * .55);
@@ -138,7 +138,7 @@
   }
   .assembly-pin h1 { top: 5%; }
   .assembly-window { top: calc(50% - 38px); height: auto; width: min(109%, calc(var(--height) * .65)); transform: translate(-50%,-50%); }
-  .assembly-window img, .assembly-window canvas, .reticle { scale: calc(1 + .16 * var(--guides, 1)); }
+  .assembly-window img, .assembly-window > canvas, .reticle { scale: calc(1 + .16 * var(--guides, 1)); }
   .reticle { transform-origin: left center; }
   .cover-start, .cover-model { padding-bottom: 26px; }
   .cover-start p { display: none; }
@@ -224,11 +224,13 @@ button.assembly-hint { background:transparent; border:0; padding:0; width:fit-co
 }
 /* Paint only the glass, not a clipped copy of the whole enlarged assembly. */
 .loupe span {
+  overflow:hidden;
   position:absolute; left:var(--x); top:var(--y); width:var(--diameter); height:var(--diameter);
   transform:translate(-50%,-50%); border-radius:50%; background-repeat:no-repeat;
   background-size:200cqw 200cqh; background-color:var(--board);
   background-position:calc(var(--diameter)*.5 + var(--dx)) calc(var(--diameter)*.5 + var(--dy));
 }
+.loupe canvas { width:100%; height:100%; }
 .loupe::after {
   content:""; position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);
   width:var(--diameter); height:var(--diameter); border:3px solid var(--brass); border-radius:50%;
@@ -252,7 +254,7 @@ button.assembly-hint { background:transparent; border:0; padding:0; width:fit-co
   .view-options button::after { inset:auto 0 -1px; height:2px; width:auto; transform:scaleX(0); }
   .view-options button[aria-pressed=true]::after { transform:scaleX(1); }
   .view-tools .inspect-toggle { margin:0; }
-  .inspection-pass,.loupe { scale:1.16; }
+  .inspection-pass,.loupe { scale:calc(1 + .16 * var(--guides, 1)); }
   .assembly-pin .assembly-hint { min-height:28px; }
 }
 @media(max-height:645px) and (min-width:761px), (orientation:landscape) and (max-height:540px) {
@@ -263,7 +265,7 @@ button.assembly-hint { background:transparent; border:0; padding:0; width:fit-co
 }
 
 @media(orientation:landscape) and (max-height:540px) {
-  .assembly-window img,.assembly-window canvas,.reticle { scale:1; }
+  .assembly-window img,.assembly-window > canvas,.reticle { scale:1; }
   .view-tools { flex-direction:row-reverse; gap:10px; }
   .view-tools .view-options button { min-height:33px; }
 }

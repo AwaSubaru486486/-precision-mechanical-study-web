@@ -60,9 +60,8 @@ function App() {
   else if (view.kind === "review")
     body = <view.Page key={route} chapter={view.data} review={view.review} />;
   else if (view.kind === "study") {
-    const ed = catalog.editions.find(e => e.id === view.data.editionId);
     body = <view.Page key={route} data={view.data} sections={index.lessons}
-      id={view.id} exercise={view.exercise} edition={[ed?.title, ed?.edition].filter(Boolean).join(" · ")}
+      id={view.id} exercise={view.exercise}
       progress={progress} update={store.update} />;
   } else if (view.kind === "home")
     body = (
@@ -75,9 +74,15 @@ function App() {
       </main>
     );
   else if (view.kind === "library")
-    body = <main key={route} id="main" className="wrap listing">{directory}</main>;
+    body = <main key={route} id="main" className="wrap listing">
+      {directory}
+      {!!catalog.editions.length && <details className="edition-info">
+        <summary>教材说明</summary>
+        {catalog.editions.map(ed => <p key={ed.id}>《{ed.title}》 {ed.edition}</p>)}
+      </details>}
+    </main>;
   else if (view.kind === "exercises")
-    body = <view.Page chapters={chapters} progress={progress}/>;
+    body = <view.Page chapters={chapters} progress={progress} initial={navigation.place?.workbook}/>;
   else body = <Missing />;
   return (
     <>

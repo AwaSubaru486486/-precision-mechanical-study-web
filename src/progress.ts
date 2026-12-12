@@ -4,6 +4,7 @@ export interface Progress {
   answers: Record<string, string>;
   mistakes?: Record<string, boolean>;
   notes?: Record<string, string>;
+  noteCopies?: Record<string, string[]>;
 }
 const storageKey =
   "precision-study/v1/" + import.meta.env.BASE_URL + "/" + import.meta.env.MODE;
@@ -14,6 +15,13 @@ const empty = (): Progress => ({last: "", completed: {}, answers: {}});
 function dictionary<T extends "boolean" | "string">(value: unknown, type: T) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value).filter(([, item]) => typeof item === type)) as Record<string, T extends "boolean" ? boolean : string>;
+}
+
+function copies(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const valid = Object.entries(value).filter(([, entries]) =>
+    Array.isArray(entries) && entries.length && entries.every(t => typeof t === "string"));
+  return valid.length ? {noteCopies:Object.fromEntries(valid)} : {};
 }
 
 function readSnapshot(previous?: Snapshot): Snapshot {
@@ -34,6 +42,7 @@ function readSnapshot(previous?: Snapshot): Snapshot {
         answers: dictionary(parsed.answers, "string"),
         mistakes: dictionary(parsed.mistakes, "boolean"),
         notes: dictionary(parsed.notes, "string"),
+        ...copies(parsed.noteCopies),
       } };
     }
   } catch {
@@ -62,7 +71,8 @@ export function saveProgress(progress: Progress) {
 
 type Change =
   | { type: "visit"; path: string }
-  | { type: "notes" | "answers"; key: string; text: string }
+  | { type: "notes"; key: string; text: string; previous?: string; resolved?: string[] }
+  | { type: "answers"; key: string; text: string }
   | { type: "completed" | "mistakes"; key: string; checked: boolean };
 export type UpdateProgress = (change: Change) => void;
 
@@ -74,6 +84,25 @@ function apply(progress: Progress, change: Change): Progress {
     if (change.checked) items[change.key] = true;
     else delete items[change.key];
     return { ...progress, [change.type]: items };
+  }
+  if (change.type === "notes" && change.previous !== undefined) {
+    const {key, text, previous, resolved} = change;
+    const saved = progress.notes?.[key] ?? "";
+    // Never discard an unseen revision, even if another editor changes the
+    // note between opening the comparison and confirming a choice.
+    const alternatives = new Set(progress.noteCopies?.[key]);
+    if (resolved) {
+      alternatives.delete(previous);
+      for (const copy of resolved) alternatives.delete(copy);
+    }
+    if (saved !== previous && saved) alternatives.add(saved);
+    alternatives.delete(text);
+    if (alternatives.size || progress.noteCopies?.[key]) {
+      const noteCopies = {...progress.noteCopies};
+      if (alternatives.size) noteCopies[key] = [...alternatives];
+      else delete noteCopies[key];
+      progress = {...progress,noteCopies};
+    }
   }
   const items = { ...progress[change.type] };
   if (change.text) items[change.key] = change.text;
@@ -90,7 +119,19 @@ export function createProgressStore() {
     current = snapshot;
     for (const listener of listeners) listener();
   }
+  // Serialize the read/merge/write step across tabs where Web Locks are
+  // available. Keep typing synchronous in React while waiting for the lock.
+  const pending: Change[] = [];
+  function flush() {
+    if (!pending.length) return;
+    const edits = pending.splice(0);
+    const latest = readSnapshot();
+    if (latest.issue) return publish({...current,issue:latest.issue});
+    const progress = edits.reduce(apply,latest.progress);
+    publish(progress === latest.progress ? latest : persist(progress));
+  }
   function receive(event: StorageEvent) {
+    if (pending.length) return;
     if ((event.key === storageKey || event.key === null) && !current.issue) {
       const latest = readSnapshot();
       publish(latest.issue ? { ...current, issue: latest.issue } : latest);
@@ -99,14 +140,26 @@ export function createProgressStore() {
   return {
     getSnapshot: () => current,
     subscribe(listener: () => void) {
-      if (!listeners.size) window.addEventListener("storage", receive);
+      if (!listeners.size) {
+        window.addEventListener("storage", receive);
+        window.addEventListener("pagehide", flush);
+      }
       listeners.add(listener);
       return () => {
         listeners.delete(listener);
-        if (!listeners.size) window.removeEventListener("storage", receive);
+        if (!listeners.size) {
+          window.removeEventListener("storage", receive);
+          window.removeEventListener("pagehide", flush);
+        }
       };
     },
     update(change: Change) {
+      if (!current.issue && typeof window !== "undefined" && window.navigator.locks) {
+        pending.push(change);
+        publish({progress:apply(current.progress,change)});
+        if (pending.length === 1) void window.navigator.locks.request(storageKey,flush).catch(flush);
+        return;
+      }
       const latest = current.issue ? current : readSnapshot(current);
       const base = latest.issue ? current.progress : latest.progress;
       const progress = apply(base, change);

@@ -22,7 +22,9 @@
 .mast .brand, .mast nav, .tools, .tools button, .finder header, .finder-list a, .finder-list em {
   display: flex; align-items: center;
 }
-.mast .brand { gap: 11px; justify-self: start; font: 870 20px/1 var(--display); white-space: nowrap; }
+.mast .brand { gap: 11px; justify-self: start; font: 600 16px/1.08 Inter,sans-serif; letter-spacing:-.035em; }
+.mast .brand span { max-width:10em; }
+@media(max-width:900px) { .mast .brand { font-size:14px; gap:7px; } }
 .brand svg { color: var(--blue); transition: transform 650ms var(--ease); }
 .brand:hover svg { transform: rotate(77deg); }
 .mast nav { position:relative; gap: clamp(25px, 3.4vw, 68px); height: 100%; }
@@ -52,6 +54,13 @@ body:has(dialog[open]) { overflow: hidden; }
 .finder input:focus-visible { outline: 0; }
 .finder-list { padding: 12px 12px 18px; max-height: 55dvh; overflow-y: auto; overscroll-behavior: contain; }
 .finder-list p { padding: 5px 12px 10px; color: var(--mute); font-size: 14px; }
+.finder-row { display:flex; align-items:center; gap:5px; }
+.finder-row > a:first-child { flex:1; min-width:0; }
+.finder-row .note-link { gap:5px; font-size:13px; color:var(--board); white-space:nowrap; }
+.finder-row :is(em,svg) { flex:none; }
+@media(max-width:440px) {
+  .finder-row:has(.note-link) em { display:none; }
+}
 .finder-list a { padding: 13px 12px; gap: 14px; border-radius: 9px; }
 .finder-list a span { flex: 1; }
 .finder-list small { display: block; margin-top: 3px; font-size: 12px; color: var(--mute); }
@@ -79,7 +88,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .mast nav a { white-space:nowrap; font-size:clamp(12px,3.3vw,14px); }
 }
 @media(max-width:370px) {
-  .mast .brand { display:none; }
-  .mast-inner { grid-template-columns:auto auto; justify-content:space-between; }
-  .mast nav { gap:7px; }
+  .mast .brand svg { width:24px; }
+  .mast nav { gap:6px; }
+  .tools button { min-width:29px; }
 }

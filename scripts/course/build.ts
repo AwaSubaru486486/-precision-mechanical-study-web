@@ -170,7 +170,10 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
       title: chapter.title,
       file,
       ...(review ? { hasReview: true as const } : {}),
-      sections: sections.map(({ id, title, learning }) => ({ id, title, ...(learning ? { goal: learning.goal } : {}) })),
+      sections: sections.map(({ id, title, learning, blocks }) => {
+        const headings = blocks.flatMap(block => block.type === "heading" ? [block.text] : []);
+        return { id, title, ...(learning ? { goal: learning.goal } : {}), ...(headings.length ? { headings } : {}) };
+      }),
       questions: questions.map(({ id, number, sectionId }) => ({ id, number, sectionId })),
     });
     await writeJson(join(output, file), chapterData);

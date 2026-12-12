@@ -95,7 +95,15 @@ test("全书习题册只下载靠近视窗的章节，预览失败后能就地�
   });
   await page.goto("./#exercises");
   const first = page.locator(".sheet").first();
-  await first.getByRole("button", {name:"重新读取"}).click();
+  await expect(first.getByRole("alert")).toHaveCount(1);
+  await expect(first.locator(".entry").first()).toContainText("习题 1-1");
+  await expect(first.locator(".entry").first().getByText("平面一般力系的简化",{exact:true})).toHaveCount(1);
+  await page.getByRole("button",{name:/待作答/}).click();
+  await page.getByRole("button",{name:"展开题干"}).click();
+  await first.getByRole("button", {name:"重新读取"}).press("Enter");
+  await expect(first.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("button",{name:/待作答/})).toHaveAttribute("aria-pressed","true");
+  await expect(first.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
   await expect(first.locator("img").first()).toBeAttached();
   expect(downloads).toEqual(["part-0", "part-0"]);
   const last = page.locator(".sheet").last();
@@ -219,4 +227,28 @@ test("直接访问复习或正文网址时，导航与演示入口无需先访�
   const demo = page.locator(".reading").getByRole("link", { name:/简支梁演示/ });
   await expect(demo).toHaveCSS("display", "flex");
   expect((await demo.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
+
+test("两个标签页同时编辑同一条笔记，刷新后仍可查看和选择两个版本",async({page,context})=>{
+  const other=await context.newPage();
+  for (const tab of [page,other]){
+    await tab.goto("./#read/statics/rigid-body");
+    await tab.locator(".lesson-notes summary").click();
+    await expect(tab.getByLabel("小节笔记")).toBeVisible();
+  }
+  await Promise.all([page.getByLabel("小节笔记").fill("保留甲稿"),other.getByLabel("小节笔记").fill("保留乙稿")]);
+  await expect(page.locator(".note-copies")).toBeVisible();
+  await page.reload();
+  await page.locator(".lesson-notes summary").click();
+  const otherVersion=page.locator(".note-copies > div p");
+  await expect(otherVersion).toBeVisible();
+  const alternative=await otherVersion.innerText();
+  const current=await page.getByLabel("小节笔记").inputValue();
+  expect([alternative,current].sort()).toEqual(["保留甲稿","保留乙稿"].sort());
+  await page.getByRole("button",{name:"使用此版本"}).click();
+  await expect(page.locator(".note-copies")).toHaveCount(0);
+  await page.reload();
+  await page.locator(".lesson-notes summary").click();
+  await expect(page.getByLabel("小节笔记")).toHaveValue(alternative);
+  await other.close();
 });

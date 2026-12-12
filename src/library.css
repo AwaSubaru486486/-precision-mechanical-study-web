@@ -92,7 +92,13 @@
 .workbook .collection-title { display:grid; grid-template-columns:1fr auto auto; gap:32px; align-items:end; }
 .sheet-switch, .filter-switch button { font-size:15px; min-height:44px; border:0; padding:0; background:none; white-space:nowrap; }
 .sheet-switch { display:flex; align-items:center; gap:8px; color:var(--board); }
-.sheet-switch:hover { text-decoration:underline; text-underline-offset:4px; }
+.sheet-switch:hover { color:var(--accent); }
+.edition-info { margin:32px 0; font-size:14px; color:var(--mute); }
+.edition-info summary { cursor:pointer; width:fit-content; padding-block:12px; }
+.sheet .problem-preview img { border-radius:6px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .filter-switch button:not([aria-pressed=true]):hover { color:var(--board); transform:translateY(-1px); }
+}
 .filter-switch { gap:20px; border-left:1px solid var(--line); padding-left:30px; }
 .filter-switch button { color:var(--mute); position:relative; }
 .filter-switch button::before {
@@ -142,6 +148,10 @@
 .sheet-grid[data-expanded] .entry > div:last-child { align-self:start; }
 .sheet-grid[data-expanded] p { font:400 17px/1.9 "Study Hei", sans-serif; max-width:38em; }
 .sheet-grid[data-expanded] img { width:34%; height:auto; max-height:240px; }
+.sheet-error { color:var(--mute); margin:8px 0 16px; }
+.sheet-error button { color:var(--board); border:0; background:none; min-height:44px; padding:0 8px; }
+.sheet-error button:hover { color:var(--accent); }
+.sheet-error + .sheet-grid .problem-preview p { color:var(--mute); font:15px/1.7 "Study Hei",sans-serif; }
 .blank-sheet { padding-block:60px; text-align:center; }
 @media(hover:hover) {
   .contents a:hover { color:var(--blue); padding-inline:12px; }

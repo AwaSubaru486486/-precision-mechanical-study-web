@@ -35,7 +35,8 @@ function validSummary(ch: ChapterSummary, editions: Set<string>) {
       typeof ch.file !== "string" || !/^chapters\/[a-z0-9-]+\.json$/.test(ch.file) ||
       !uniqueRows(ch.sections) || !ch.sections.length || !uniqueRows(ch.questions)) return false;
   const ids = new Set(ch.sections.map(s => s.id));
-  return ch.sections.every(s => typeof s.title === "string" && (s.goal === undefined || typeof s.goal === "string")) &&
+  return ch.sections.every(s => typeof s.title === "string" && (s.goal === undefined || typeof s.goal === "string") &&
+    (s.headings === undefined || (Array.isArray(s.headings) && s.headings.every(h => typeof h === "string")))) &&
     ch.questions.every(q => typeof q.number === "string" && ids.has(q.sectionId));
 }
 

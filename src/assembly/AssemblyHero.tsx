@@ -58,6 +58,45 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   const shine = useRef<HTMLSpanElement>(null);
   const lens = useRef<HTMLDivElement>(null);
   const poster = useRef<HTMLImageElement>(null);
+  const crop = useRef<HTMLCanvasElement>(null);
+  const lensPoint = useRef({x:46,y:41});
+
+  // Sample only the visible glass from the frame the worker has actually
+  // painted. No frame encoding, asset sequence or canvas copy while closed.
+  function refreshLens() {
+    const glass = crop.current;
+    if (!glass) return;
+    const panel = pin.current!, image = poster.current!, source = canvas.current!;
+    const choice = Number(panel.dataset.view);
+    const background = glass.parentElement!.style;
+    if (choice || panel.dataset.renderer !== "sequence") {
+      glass.hidden = true;
+      const src = choice ? views[choice].image : image.getAttribute("src")!;
+      const detail = choice ? views[choice].detail :
+        src === frames[0] ? coverDetail : src === frames.at(-1) ? explodedDetail : src;
+      background.backgroundImage = detail === src ? "url("+src+")" : "url("+detail+"),url("+src+")";
+      return;
+    }
+    background.backgroundImage = "none";
+    glass.hidden = false;
+    const diameter = glass.parentElement!.clientWidth;
+    const pixels = Math.ceil(diameter * window.devicePixelRatio);
+    if (glass.width !== pixels) glass.width = glass.height = pixels;
+    const ctx = glass.getContext("2d");
+    if (!ctx || !source.clientWidth) return;
+    const size = diameter * source.width / source.clientWidth / 2;
+    const { x,y } = lensPoint.current;
+    ctx.clearRect(0,0,pixels,pixels);
+    ctx.drawImage(source,source.width*x/100-size/2,source.height*y/100-size/2,
+      size,size,0,0,pixels,pixels);
+  }
+  useLayoutEffect(()=>{
+    if (loupe) {
+      lensPoint.current = {x:46,y:41};
+      refreshLens();
+    }
+  },[loupe,view]);
+
   function moveLens(x: number, y: number) {
     const style = lens.current!.style;
     x = Math.max(22, Math.min(78, x));
@@ -66,17 +105,19 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     style.setProperty("--y", y + "%");
     style.setProperty("--dx", -2*x + "cqw");
     style.setProperty("--dy", -2*y + "cqh");
+    lensPoint.current = {x,y};
+    if (crop.current && !crop.current.hidden) refreshLens();
   }
   function magnify(e: ReactPointerEvent) {
     const box = lens.current!.getBoundingClientRect();
     moveLens((e.clientX - box.left) / box.width * 100, (e.clientY - box.top) / box.height * 100);
   }
-  function inspect(next: number, zoom = false) {
+  function inspect(next: number) {
     // Alternative passes were shot at frame zero. Return to that exact alignment.
     if (window.scrollY) window.scrollTo({top:0, behavior:"instant"});
     setPart(null);
     setView(next);
-    setLoupe(zoom);
+    setLoupe(false);
   }
   useLayoutEffect(() => {
     const section = track.current!, panel = pin.current!, surface = canvas.current!;
@@ -101,9 +142,11 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       const amount = still ? 1 : clamp(1 - Math.min(value, 1-value)/.04);
       if (amount > 0 && amount < 1) fallback.style.opacity = String(amount);
       else if (fallback.style.opacity) fallback.style.removeProperty("opacity");
+      refreshLens();
     }
     let frame = 0, progress = -1, pose = -1, imageIndex = -1;
-    let distance = 1, visible = true, lastTick = 0;
+    let distance = 1, visible = true, lastTick = 0, buttonTop = 0;
+    const zoomButton = panel.querySelector<HTMLButtonElement>(".inspect-toggle")!;
     const vernier = panel.querySelector<SVGGElement>(".vernier")!;
     const pointer = matchMedia("(pointer:fine) and (hover:hover)");
     const light = shine.current!;
@@ -124,6 +167,9 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     function follow(redraw = false) {
       if (disposed) return;
       const scroll = clamp(window.scrollY / distance);
+      // Keep the touch target available when the mobile toolbar scrolls offscreen.
+      const shift = Math.max(0, Math.min(window.scrollY,distance) - buttonTop + 8);
+      zoomButton.style.translate = shift ? "0 " + shift + "px" : "";
       const target = preference.matches ? (scroll >= .5 ? 1 : 0) : scroll;
       if (!redraw && progress === target) return;
       // Fill in large mouse-wheel steps without hijacking native page scrolling.
@@ -164,6 +210,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       // Finish opening as the illustration reaches the top and the directory enters below.
       const rect = housing.getBoundingClientRect();
       distance = Math.max(1, rect.top + window.scrollY);
+      buttonTop = panel.getBoundingClientRect().top + scrollY + zoomButton.parentElement!.offsetTop + zoomButton.offsetTop;
       const cssWidth = rect.width * (window.innerWidth <= 760 ? 1.16 : 1);
       const next = cssWidth * window.devicePixelRatio > 1600;
       if (next !== highRes) {
@@ -222,7 +269,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
         {loupe && <div className="loupe" aria-hidden="true" ref={lens}
           onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); magnify(e); }}
           onPointerMove={magnify}>
-          <span style={{backgroundImage:"url("+views[view].detail+"), url("+views[view].image+")"}}/>
+          <span><canvas ref={crop}/></span>
         </div>}
         <div className="locators">
           {points.map(({ name, description, x, y, end, rise }, i) =>
@@ -253,7 +300,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
             moveLens(parseFloat(style.getPropertyValue("--x")) + (e.key==="ArrowLeft" ? -4 : e.key==="ArrowRight" ? 4 : 0),
               parseFloat(style.getPropertyValue("--y")) + (e.key==="ArrowUp" ? -4 : e.key==="ArrowDown" ? 4 : 0));
           }}
-          onClick={()=>inspect(view,!loupe)}>{loupe?<X size={18}/>:<ZoomIn size={18}/>}</button>
+          onClick={()=>{setPart(null);setLoupe(open=>!open);}}>{loupe?<X size={18}/>:<ZoomIn size={18}/>}</button>
       </div>
       <div className="cover-start">
         <p lang="en">Precision<br/>Mechanical<br/>Design</p>

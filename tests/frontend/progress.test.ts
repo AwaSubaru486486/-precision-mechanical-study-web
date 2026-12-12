@@ -45,3 +45,33 @@ it("浏览器拒绝写入后，继续答题仍保留页面内的所有改动", (
     issue:"unavailable", progress:{ ...old, notes:{"a/b":"力臂"}, mistakes:{"read/a/b":true} },
   });
 });
+
+it("旧编辑器保存同一笔记时保留不同版本，选择时不误删刚收到的内容", () => {
+  let raw: string | null=null;
+  vi.stubGlobal("localStorage",{getItem:()=>raw,setItem:(_:string,v:string)=>{raw=v;}});
+  const a=createProgressStore(),b=createProgressStore(),key="a/b";
+  a.update({type:"notes",key,text:"第一稿",previous:""});
+  b.update({type:"notes",key,text:"第二稿",previous:""});
+  expect(loadProgress()).toMatchObject({notes:{[key]:"第二稿"},noteCopies:{[key]:["第一稿"]}});
+  a.update({type:"notes",key,text:"第三稿",previous:"第一稿"});
+  b.update({type:"notes",key,text:"第一稿",previous:"第二稿",resolved:["第一稿"]});
+  expect(loadProgress()).toMatchObject({notes:{[key]:"第一稿"},noteCopies:{[key]:["第三稿"]}});
+});
+
+it("删除笔记和订正错题后，另一个旧标签页的保存不会恢复已删除记录",()=>{
+  let raw: string | null=null;
+  vi.stubGlobal("localStorage",{getItem:()=>raw,setItem:(_:string,v:string)=>{raw=v;}});
+  const a=createProgressStore(),key="a/b";
+  a.update({type:"notes",key,text:"旧稿"});
+  a.update({type:"mistakes",key,checked:true});
+  const b=createProgressStore();
+  a.update({type:"notes",key,text:"",previous:"旧稿"});
+  a.update({type:"mistakes",key,checked:false});
+  a.update({type:"completed",key,checked:true});
+  b.update({type:"answers",key:"a/q",text:"验算"});
+  const data=loadProgress();
+  expect(data.notes?.[key]).toBeUndefined();
+  expect(data.mistakes?.[key]).toBeUndefined();
+  expect(data.completed[key]).toBe(true);
+  expect(data.answers["a/q"]).toBe("验算");
+});
