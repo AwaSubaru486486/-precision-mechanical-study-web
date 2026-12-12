@@ -42,7 +42,7 @@ npm run build
 npm run test:browser
 ```
 
-`npm test` 检查生成规则、静态资源、公式、进度、共享请求和力学计算。`npm run build` 包含前端、课程处理、浏览器测试及配置的类型检查。`tests/browser/study.spec.ts` 验证合成样例，`textbook.spec.ts` 验证教材流程，`quality.spec.ts` 覆盖慢加载、直达链接、长章节、快测回看和多标签页等情形。
+`npm test` 检查生成规则、静态资源、公式、进度、共享请求和力学计算。`npm run build` 包含前端、课程处理、浏览器测试及配置的类型检查。`tests/browser/study.spec.ts` 验证合成样例，`textbook.spec.ts` 验证教材流程，`book.spec.ts` 从课程源目录逐节生成直达与自测用例，并比对全书习题链接及顺序，`quality.spec.ts` 覆盖慢加载、直达链接、长章节、快测回看和多标签页等情形。
 
 Actions 从仓库名得出 `VITE_BASE_PATH`。构建出的 `dist/` 直接用于正式教材测试，样例单独构建在 `.browser-build/sample`。正式发布沿用浏览器验证过的 `dist/`，中途不再重建。要在本地复现本仓库这一路径，按顺序运行以下命令。未设 `USE_BUILT_COURSE` 时，Playwright 会在独立目录自动构建两套课程。
 

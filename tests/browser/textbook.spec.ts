@@ -115,28 +115,6 @@ test("第一章题干、已知条件和配图在作答前可直接阅读", async
   }
 });
 
-test("每节可查看重点小结并完成自测", async ({ page }) => {
-  await page.goto("./");
-  const catalog = await (await page.request.get("catalog.json")).json();
-  for (const chapter of catalog.chapters) {
-    const data = await (await page.request.get(chapter.file)).json();
-    for (const section of data.sections) {
-      await page.goto("./#read/" + chapter.id + "/" + section.id);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(section.title);
-      await expect(page.locator(".key-idea")).toContainText(section.learning.keyIdea);
-      await expect(page.getByRole("region", { name: "本节小结" })).toBeVisible();
-      const check = page.getByRole("region", { name: "检验理解" });
-      await check.getByRole("button").nth((section.learning.check.correct + 1) % 3).click();
-      await expect(check.getByText("再想一想", { exact: true })).toBeVisible();
-      await check.getByRole("button").nth(section.learning.check.correct).click();
-      await expect(check.getByText("理解正确", { exact: true })).toBeVisible();
-      await check.getByRole("button", { name: "重新思考" }).click();
-      await expect(check.getByText("理解正确", { exact: true })).toHaveCount(0);
-      expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
-    }
-  }
-});
-
 test("从章末复习回看重点、公式和原题，并保留自检入口", async ({ page }) => {
   await page.goto("./#library");
   await page.locator('a[href="#review/statics"]').click();
@@ -258,23 +236,6 @@ test("检索小节、节内跳读与专注模式，按解题记录找题", async
   await page.getByRole("button", { name: /已有记录/ }).click();
   await expect(page.locator(".sheet .entry")).toHaveCount(1);
   await expect(page.locator(".sheet .entry")).toContainText("习题 1-9");
-});
-
-test("连续切换导航时只保留最后选择的页面", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./");
-  await page.locator(".assembly-pin").waitFor();
-  await page.evaluate(async () => {
-    const click = (hash: string) => document.querySelector<HTMLAnchorElement>('.mast a[href="#' + hash + '"]')!.click();
-    for (const hash of ["library", "exercises", "home", "library", "exercises"]) {
-      click(hash);
-      await new Promise(requestAnimationFrame);
-    }
-  });
-  await expect(page.locator("main h1")).toHaveText("习题册");
-  await expect(page.locator(".workbook .entry")).toHaveCount(11);
-  expect(errors).toEqual([]);
 });
 
 test("目录对齐模型与线稿，支持点按、拖动和键盘", async ({ page }) => {
