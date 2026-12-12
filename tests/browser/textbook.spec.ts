@@ -613,13 +613,13 @@ test("拨动输入轮、拖动刻度和键盘步进保持两级减速比", async
   await expect(values).toHaveText(["0.00","0.00","0.00"]);
 });
 
-test("原理实验定格旧受力图，交换 A/B 后可以继续调节并清除", async ({page})=>{
+test("原理实验定格旧受力图，交换读数后可以继续调节并清除", async ({page})=>{
   await page.goto("./#read/statics/equilibrium");
   const live=page.getByRole("group",{name:"动手验证"});
   const trace=page.getByRole("group",{name:"定格读数"});
   await page.getByRole("button",{name:"定格对照"}).click();
   await expect(trace).toContainText("80 N");
-  const swap=page.getByRole("button",{name:"交换 A/B"});
+  const swap=page.getByRole("button",{name:"交换读数"});
   await expect(swap).toBeDisabled();
   await live.getByRole("slider").press("End");
   await expect(live.locator(".reaction-value")).toHaveText(["0 N","120 N"]);
@@ -797,4 +797,19 @@ test("快测回看正文后可原题续答，浏览器后退也会恢复答案�
   await page.keyboard.press("Escape");
   await start.click();
   await expect(quiz.locator(".round-index")).toContainText("01 / 06");
+});
+
+test("验证后交换简支梁定格，区分预测位置与当前验算位置", async ({page}) => {
+  await page.goto("./#read/statics/equilibrium");
+  await page.getByRole("button",{name:"定格对照"}).click();
+  await page.getByRole("button",{name:"B 端"}).click();
+  await page.getByRole("button",{name:"验证", exact:true}).click();
+  const forecast = page.getByRole("region",{name:"先猜再验证"});
+  await expect(forecast).toContainText("预测结果 · 距 A 5.0 m");
+  await page.getByRole("button",{name:"交换读数"}).click();
+  await expect(page.getByRole("group",{name:"定格读数"})).toContainText("5.0 m");
+  await expect(page.locator(".experiment-line output")).toContainText("当前");
+  await expect(forecast).toContainText("预测结果 · 距 A 5.0 m");
+  await expect(forecast).toContainText("随图验算 · 距 A 2.0 m");
+  await expect(forecast).toContainText("120 × 2.0 ÷ 6 = 40 N");
 });

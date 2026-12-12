@@ -97,7 +97,9 @@
   font:13px/1.55 var(--mono),"Study Hei",sans-serif;
 }
 .tracing-value span { white-space:nowrap; }
-.tracing-table:has(.tracing) output::before { content:"B　"; color:var(--board); }
+.experiment-line output span { color:var(--board); }
+.tracing-table:has(.tracing) .experiment-line { flex-wrap:wrap; row-gap:0; }
+.tracing-table:has(.tracing) .experiment-line output { margin-left:auto; padding:8px 0; }
 @media(max-width:470px) {
   .tracing-value { font-size:clamp(11px,3vw,13px); }
 }

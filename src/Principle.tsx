@@ -7,14 +7,15 @@ const ink = "var(--ink)", blue = "var(--board)", hot = "var(--signal)", paper = 
 const sequence = (n: number) => Array.from({length:n}, (_,i) => i);
 
 // Reuse the drawing for the tracing. Only the live sheet defines markers and controls.
-const Tracing = createContext(false);
+const Layer = createContext<"solo" | "current" | "reference">("solo");
 
 function Board({ children, result, control, record = result }: {
   children: ReactNode; result: string; control: ReactNode; record?: string;
 }) {
-  if (useContext(Tracing)) return <>
+  const layer = useContext(Layer);
+  if (layer === "reference") return <>
     <svg viewBox="0 0 440 212" fill="none" stroke={ink} aria-hidden="true">{children}</svg>
-    <div className="tracing-value"><span>A　定格</span>{record}</div>
+    <div className="tracing-value"><span>定格</span>{record}</div>
   </>;
   return <div className="principle" role="group" aria-label="动手验证">
     <svg viewBox="0 0 440 212" fill="none" stroke={ink} aria-hidden="true">
@@ -29,7 +30,7 @@ function Board({ children, result, control, record = result }: {
       </defs>
       {children}
     </svg>
-    <div className="experiment-line">{control}<output>{result}</output></div>
+    <div className="experiment-line">{control}<output>{layer === "current" && <span>当前 </span>}{result}</output></div>
   </div>;
 }
 
@@ -294,15 +295,17 @@ export function Principle({ path }: {path:string}) {
         <button onClick={() => pin(value)}><Pin size={15}/>定格对照</button> :
         <>
           <button disabled={value === reference} onClick={() => {set(reference); pin(value);}}>
-            <ArrowLeftRight size={16}/>交换 A/B
+            <ArrowLeftRight size={16}/>交换读数
           </button>
           <button aria-label="退出对照" onClick={() => pin(null)}><X size={18}/></button>
         </>}
     </div>
     <div className="tracing-table">
-      <Drawing value={value} set={set}/>
+      <Layer.Provider value={reference === null ? "solo" : "current"}>
+        <Drawing value={value} set={set}/>
+      </Layer.Provider>
       {reference !== null && <div className="tracing" role="group" aria-label="定格读数">
-        <Tracing.Provider value={true}><Drawing value={reference} set={() => {}}/></Tracing.Provider>
+        <Layer.Provider value="reference"><Drawing value={reference} set={() => {}}/></Layer.Provider>
       </div>}
     </div>
     <Forecast path={path} value={value} set={set} initial={experiment[0]}/>
