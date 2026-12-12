@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
-import { chapterLabel, type ChapterData, type ChapterSummary, type Progress } from "./data";
+import { chapterLabel, type ChapterData, type ChapterSummary, type Progress, type UpdateProgress } from "./data";
 import { exercisePath, readingPath } from "./courseIndex";
 import { useChapter } from "./useFile";
 import { Equation, InlineMath } from "./InlineMath";
@@ -131,7 +131,7 @@ function Sheet({data,tab,progress}:{data:ChapterData;tab:Tab;progress:Progress})
   </section>;
 }
 
-type Records = {progress: Progress; update: (next: Progress) => void};
+type Records = {progress: Progress; update: UpdateProgress};
 
 function Folio({data,progress,update,section}:Records & {data:ChapterData;section?:string}){
   const tabs:Tab[]=["focus"];
@@ -147,7 +147,7 @@ function Folio({data,progress,update,section}:Records & {data:ChapterData;sectio
       <div><p>{chapterLabel(data)}</p>{data.number!==null && <h2>{data.title}</h2>}
         <div className="cram-links">
           {data.review && <a href={"#review/"+data.id}><CornerDownRight size={15}/>章末复习</a>}
-          <QuickRound data={data} progress={progress} update={update}/>
+          <QuickRound data={data} update={update}/>
         </div>
       </div>
     </aside>
@@ -161,7 +161,8 @@ function Folio({data,progress,update,section}:Records & {data:ChapterData;sectio
 }
 
 export function Cram({chapters,progress,update,id,section}:Records & {chapters:ChapterSummary[];id?:string;section?:string}){
-  const current=chapters.find(c=>c.id===(id||progress.last.split("/")[1]))??chapters.find(c=>c.number!==null)??chapters[0];
+  const [initial] = useState(() => progress.last.split("/")[1]);
+  const current=chapters.find(c=>c.id===(id||initial))??chapters.find(c=>c.number!==null)??chapters[0];
   const state=useChapter(current);
   return <main id="main" className="wrap cram">
     <header><h1><span className="route-title">考前速览</span></h1>

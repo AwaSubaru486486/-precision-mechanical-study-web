@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { indexCourse } from "./courseIndex";
 import { usePageEffects } from "./usePageEffects";
 import { Navigation } from "./Navigation";
@@ -6,10 +6,7 @@ import { Missing } from "./Missing";
 import { LibraryBig } from "lucide-react";
 import { Directory } from "./Library";
 import { useCatalog } from "./useFile";
-import {
-  loadProgress,
-  saveProgress,
-} from "./data";
+import { createProgressStore } from "./progress";
 import { useStudyRoute } from "./useStudyRoute";
 import { AssemblyHero } from "./assembly/AssemblyHero";
 
@@ -22,17 +19,14 @@ function App() {
   const navigation = useStudyRoute(index);
   const { route, from, view } = navigation;
   const { surface, edges } = usePageEffects(navigation);
-  const [progress, setProgress] = useState(loadProgress);
-  const [memoryOnly, setMemoryOnly] = useState(false);
-  useEffect(() => {
-    setMemoryOnly(!saveProgress(progress));
-  }, [progress]);
+  const [store] = useState(createProgressStore);
+  const { progress, issue } = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const page = route.split("/")[0];
   const chapters = catalog?.chapters ?? [];
   useEffect(() => {
     if (view?.kind === "study" || view?.kind === "review")
-      setProgress(old => old.last === route ? old : { ...old, last: route });
-  }, [view, route]);
+      store.update({ type: "visit", path: route });
+  }, [view, route, store]);
 
   const previousLesson = index?.position.get(from);
   const currentLesson = index?.position.get(route);
@@ -59,7 +53,7 @@ function App() {
       </main>
     );
   else if (view.kind === "cram")
-    body = <view.Page chapters={chapters} progress={progress} update={setProgress} id={view.cid} section={view.tab}/>;
+    body = <view.Page chapters={chapters} progress={progress} update={store.update} id={view.cid} section={view.tab}/>;
   else if (view.kind === "lab")
     body = <view.Page chapter={view.chapter} key={route} plan={view.plan}
       back={from==="home" || from.startsWith("read/") || from.startsWith("review/") ? from : "library"}/>;
@@ -69,7 +63,7 @@ function App() {
     const ed = catalog.editions.find(e => e.id === view.data.editionId);
     body = <view.Page key={route} data={view.data} sections={index.lessons}
       id={view.id} exercise={view.exercise} edition={[ed?.title, ed?.edition].filter(Boolean).join(" · ")}
-      progress={progress} update={setProgress} />;
+      progress={progress} update={store.update} />;
   } else if (view.kind === "home")
     body = (
       <main id="main">
@@ -104,8 +98,10 @@ function App() {
           (page === "read" || page === "review") ? "library" : page === "exercise" ? "exercises" : page
         }
       />
-      {memoryOnly && (
-        <p role="status">浏览器存储不可用，本次记录仅在当前页面保留。</p>
+      {issue && (
+        <p role="status" className="wrap">{issue === "damaged"
+          ? "无法读取本机学习记录。已保留原数据，本次记录仅在当前页面保留。"
+          : "浏览器存储不可用，本次记录仅在当前页面保留。"}</p>
       )}
       <div ref={surface} className="route-content" data-entry={entry}>{body}</div>
       <footer className="wrap">

@@ -744,3 +744,23 @@ test("全书习题册只下载靠近视窗的章节，预览失败后能就地�
   await expect(last.locator("img").first()).toBeAttached();
   expect(downloads).toContain("part-7");
 });
+
+test("打开两个标签页交替写笔记和习题记录，互相可见且刷新后均保留", async ({page, context}) => {
+  await page.goto("./#read/statics/rigid-body");
+  await page.locator(".lesson-notes summary").click();
+  const other = await context.newPage();
+  await other.goto("./#exercise/statics/exercise-9");
+  const draft = other.getByRole("textbox", {name:"我的解题记录"});
+  await expect(draft).toBeVisible();
+  await page.getByLabel("小节笔记").fill("考虑刚体假设");
+  await other.getByRole("button", {name:"学习记录"}).click();
+  await expect(other.getByRole("dialog").getByText("刚体的概念")).toBeVisible();
+  await other.keyboard.press("Escape");
+  await draft.fill("先取矩");
+  await page.getByRole("button", {name:"标记本节已学完"}).click();
+  await other.reload();
+  await expect(draft).toHaveValue("先取矩");
+  await page.reload();
+  await page.locator(".lesson-notes summary").click();
+  await expect(page.getByLabel("小节笔记")).toHaveValue("考虑刚体假设");
+});

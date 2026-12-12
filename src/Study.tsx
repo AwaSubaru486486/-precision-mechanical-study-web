@@ -8,7 +8,7 @@ import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
 import { useState } from "react";
 import { PlayCircle, PenLine, Bookmark, Check, ChevronRight, ChevronLeft } from "lucide-react";
-import { recordMistake, chapterLabel, type ChapterData, type Progress } from "./data";
+import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "./data";
 import { Missing } from "./Missing";
 
 // Give the title break opportunities between words, including in the mobile spread.
@@ -33,7 +33,7 @@ export function Study({
   exercise: boolean;
   edition: string;
   progress: Progress;
-  update: (p: Progress) => void;
+  update: UpdateProgress;
 }) {
   const [focus, setFocus] = useState(false);
   const question = exercise
@@ -50,7 +50,7 @@ export function Study({
   const mistakeKey = exercise ? exercisePath(data.id,id) : readingPath(data.id,id);
   const marked=!!progress.mistakes?.[mistakeKey];
   function mark(wrong:boolean) {
-    update(recordMistake(progress, mistakeKey, wrong));
+    update({ type: "mistakes", key: mistakeKey, checked: wrong });
   }
   const questions = data.questions.filter((q) => q.sectionId === section.id);
   const questionIndex = data.questions.findIndex(q => q.id === id);
@@ -126,10 +126,7 @@ export function Study({
               <textarea
                 value={progress.answers[key] ?? ""}
                 onChange={(e) =>
-                  update({
-                    ...progress,
-                    answers: { ...progress.answers, [key]: e.target.value },
-                  })
+                  update({ type: "answers", key, text: e.target.value })
                 }
                 placeholder="写下思路、步骤或答案"
               />
@@ -168,7 +165,7 @@ export function Study({
             <details className="lesson-notes">
               <summary>{progress.notes?.[key]?.trim()?"我的笔记":"写一条笔记"}</summary>
               <textarea aria-label="小节笔记" placeholder="记下这节最容易忘的一点" value={progress.notes?.[key]??""}
-                onChange={e=>update({...progress,notes:{...progress.notes,[key]:e.target.value}})}/>
+                onChange={e=>update({ type:"notes", key, text:e.target.value })}/>
             </details>
             {questions.length > 0 && (
               <div className="related">
@@ -189,13 +186,7 @@ export function Study({
               className="action"
               aria-pressed={!!progress.completed[key]}
               onClick={() =>
-                update({
-                  ...progress,
-                  completed: {
-                    ...progress.completed,
-                    [key]: !progress.completed[key],
-                  },
-                })
+                update({ type: "completed", key, checked: !progress.completed[key] })
               }
             >
               <Check size={16} />

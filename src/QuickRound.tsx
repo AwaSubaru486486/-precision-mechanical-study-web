@@ -1,14 +1,14 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Layers, RotateCcw, X } from "lucide-react";
-import { chapterLabel, recordMistake, type ChapterData, type Progress } from "./data";
+import { chapterLabel, type ChapterData, type UpdateProgress } from "./data";
 import { InlineMath } from "./InlineMath";
 import { CheckOptions } from "./LessonCheck";
 import { readingPath } from "./courseIndex";
 import "./quick-round.css";
 
-type Props = { data: ChapterData; progress: Progress; update: (next: Progress) => void };
+type Props = { data: ChapterData; update: UpdateProgress };
 
-export function QuickRound({data, progress, update}: Props) {
+export function QuickRound({data, update}: Props) {
   const cards = data.sections.flatMap(s => s.learning ? [{
     title:s.title, path:readingPath(data.id, s.id), check:s.learning.check,
   }] : []);
@@ -19,7 +19,7 @@ export function QuickRound({data, progress, update}: Props) {
       <Layers size={17}/>本章快测<span>{cards.length} 题</span>
     </button>
     {open && <Round cards={cards} chapter={chapterLabel(data)} close={() => setOpen(false)}
-      mark={(path,wrong) => update(recordMistake(progress,path,wrong))}/>}
+      mark={(path,wrong) => update({ type: "mistakes", key: path, checked: wrong })}/>}
   </>;
 }
 
