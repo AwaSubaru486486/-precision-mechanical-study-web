@@ -73,7 +73,7 @@
 }
 .contents a:first-child { padding-top:6px; }
 .contents a:last-child { border-bottom:0; }
-.contents strong { font:600 clamp(19px,1.6vw,25px)/1.5 "Study Hei",sans-serif; }
+.contents strong { font:500 clamp(19px,1.6vw,25px)/1.5 var(--serif); }
 .contents small { display:block; font-size:15px; line-height:1.7; color:var(--mute); margin-top:5px; }
 .contents .folio { font:italic 29px/1 var(--serif); color:var(--blue); position:relative; }
 .contents .folio::before {
@@ -83,7 +83,7 @@
 .contents a:is(:focus-visible,[data-opening]) .folio::before { transform:scale(1); }
 .contents svg { width:21px; stroke-width:1.65; transition:transform .25s var(--ease); }
 .contents .review-entry { color:var(--blue); }
-.contents .review-entry strong { font-size:16px; }
+.contents .review-entry strong { font:600 16px/1.5 "Study Hei",sans-serif; }
 .contents a:active, .contents a[data-opening] { background:#e2ebff; color:var(--blue); }
 .contents a:active span, .contents a:active strong { transform:translateX(4px); }
 .to-workbook { justify-content:center; margin:42px auto 0; background:var(--ink); color:white; width:fit-content; border-radius:32px; padding:15px 24px; }
