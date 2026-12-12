@@ -81,6 +81,7 @@ describe("course data build", () => {
     await writeSource(chapterFile, sourceChapter);
     const catalog = await buildCourse(source, output);
     expect(catalog.chapters[0].sections[0].goal).toBe(lesson.learning.goal);
+    expect(catalog.chapters[0].sections[0].headings?.[0]).toBe("确定对象");
     const generated = await readJson<ChapterData>(output, catalog.chapters[0].file);
     expect(generated.sections[0].learning).toEqual(lesson.learning);
     expect(generated.sections[0].blocks.slice(0, 2)).toEqual(lesson.blocks.slice(0, 2));

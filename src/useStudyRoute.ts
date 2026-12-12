@@ -36,6 +36,18 @@ export function useStudyRoute(index?: CourseIndex) {
       clicked?.removeAttribute("data-opening");
       point = event.detail ? {x:event.clientX, y:event.clientY} : undefined;
       clicked = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+      // Following a finder link on the current page produces no hashchange.
+      const bookmark = clicked?.dataset.bookmark;
+      if (bookmark && clicked?.hash === location.hash && currentRoute() === visible) {
+        event.preventDefault();
+        clicked = null;
+        // Let the native dialog close and restore its trigger first.
+        const here = visible;
+        requestAnimationFrame(() => {
+          if (currentRoute() === here)
+            setNavigation(old=>({...old,from:here,origin:undefined,place:undefined,bookmark}));
+        });
+      }
     }
     async function change() {
       turn?.skipTransition();

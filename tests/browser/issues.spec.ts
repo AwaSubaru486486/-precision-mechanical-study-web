@@ -144,3 +144,49 @@ test("习题册返回后保留筛选与展开状态，已完成的待答题让�
   await expect(entries.nth(5)).toBeInViewport();
   await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
 });
+
+test("搜索正文标题和全角题号，回车跳转同页及跨页知识点",async({page}, info)=>{
+  await page.goto("./#library");
+  const search = async (text:string) => {
+    await page.getByRole("button",{name:"搜索课程"}).click();
+    const input = page.getByRole("searchbox");
+    await input.fill(text);
+    return input;
+  };
+  for (const [text,index] of [["三力平衡","03"],["力的三要素","01"],["压紧机构","08"]]) {
+    const input=await search(text);
+    await expect(page.locator(".finder-row").first()).toContainText("第 "+index+" 段");
+    await input.press("Enter");
+    const heading = page.locator(".lesson-heading").filter({hasText:text});
+    await expect(heading).toBeInViewport();
+    await expect(heading).toBeFocused();
+    if (info.project.use.hasTouch) await expect(page.locator(".reading-map select")).toHaveValue(String(Number(index)-1));
+    else await expect(page.locator(".reading-map [aria-current]")).toContainText(text);
+  }
+  const input=await search("1－9");
+  for (const q of ["1－9","1 - 9","1-9","１－９","1-1"]) {
+    await input.fill(q);
+    await expect(page.locator(".finder-list strong").first()).toHaveText(q==="1-1"?"习题 1-1":"习题 1-9");
+  }
+});
+
+test("学习记录中的笔记与正文标题可以分别打开，同页也有效",async({page})=>{
+  await page.goto("./#read/statics/rigid-body");
+  const note=page.locator(".lesson-notes");
+  await note.locator("summary").click();
+  await note.locator("textarea").fill("考虑变形");
+  await page.getByRole("link",{name:"习题册",exact:true}).click();
+  await expect(page.locator(".workbook")).toBeVisible();
+  const records=page.getByRole("button",{name:"学习记录"});
+  for(let i=0;i<2;i++){
+    await records.click();
+    await page.getByRole("link",{name:"有笔记",exact:true}).press("Enter");
+    await expect(note.locator("textarea")).toBeFocused();
+    await expect(note.locator("textarea")).toBeInViewport();
+    await expect(note.locator("textarea")).toHaveValue("考虑变形");
+    await note.locator("summary").click();
+    await records.click();
+    await page.locator(".finder-list").getByRole("link",{name:/刚体的概念/}).click();
+    await expect(page.locator(".paper-title")).toBeInViewport();
+  }
+});

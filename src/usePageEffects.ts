@@ -43,16 +43,30 @@ export function usePageEffects(navigation: Navigation) {
         ], { id: "directory-title-arrives", duration: 480, easing: "cubic-bezier(.22,.75,.22,1)" });
       }
       const bookmark=navigation.bookmark;
-      const target=bookmark && surface.current?.querySelector<HTMLElement>(bookmark==="note"?".lesson-notes":
-        bookmark==="check"?".lesson-check":".answer-page");
-      if (target) {
-        if(target instanceof HTMLDetailsElement) target.open=true;
+      const section = bookmark?.startsWith("heading-") ? Number(bookmark.slice(8)) : undefined;
+      const selector = bookmark==="note" ? ".lesson-notes" : bookmark==="check" ? ".lesson-check" :
+        bookmark==="answer" ? ".answer-page" : null;
+      const target = section !== undefined ? surface.current?.querySelectorAll<HTMLElement>(".lesson-heading")[section]
+        : selector ? surface.current?.querySelector<HTMLElement>(selector) : undefined;
+      focused.current = navigation;
+      if (target instanceof HTMLDetailsElement) {
+        // A closed details subtree is not focusable until its opening layout.
+        target.dataset.direct = "";
+        target.open=true;
         target.scrollIntoView({block:"center",behavior:"instant"});
+        const frame = requestAnimationFrame(()=>{
+          if (target.open) target.querySelector("textarea")?.focus({preventScroll:true});
+          delete target.dataset.direct;
+        });
+        return ()=>cancelAnimationFrame(frame);
       }
-      const focus=target||heading;
+      if (target && section === undefined) target.scrollIntoView({block:"center",behavior:"instant"});
+      const focus=target || heading;
       focus.tabIndex = -1;
       focus.focus({ preventScroll: true });
-      focused.current = navigation;
+      if (section !== undefined && target) {
+        return restorePlace(surface.current!,{offset:0,anchor:{kind:"heading",index:section,top:88}});
+      }
       if (place && !target) return restorePlace(surface.current!,place);
     }
   }, [navigation, from, origin]);

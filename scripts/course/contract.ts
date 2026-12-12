@@ -136,7 +136,7 @@ export interface ChapterSummary {
   title: string;
   file: string;
   hasReview?: true;
-  sections: Array<{ id: string; title: string; goal?: string }>;
+  sections: Array<{ id: string; title: string; goal?: string; headings?: string[] }>;
   questions: Array<{ id: string; number: string; sectionId: string }>;
 }
 
