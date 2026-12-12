@@ -295,3 +295,28 @@ test("目录对齐模型与线稿，支持点按、拖动和键盘", async ({ pa
   const percent = parseFloat(await plate.locator("i").evaluate(i => i.style.left));
   expect(Math.abs(percent - 30)).toBeLessThan(2);
 });
+
+test("标题图以教材算例检验跨中与端点反力、静摩擦上限和位移误差", async ({ page }, info) => {
+  await page.goto("./#read/statics/equilibrium");
+  const diagram = page.getByRole("group", { name: "动手验证" });
+  const load = diagram.getByRole("slider");
+  const reactions = diagram.locator(".reaction-value");
+  await expect(reactions).toHaveText(["80 N","40 N"]);
+  await diagram.scrollIntoViewIfNeeded();
+  if (info.project.use.hasTouch) await diagram.tap();
+  else await diagram.click();
+  await expect(reactions).toHaveText(["60 N","60 N"]);
+  await load.press("End");
+  await expect(reactions).toHaveText(["0 N","120 N"]);
+  await load.press("Home");
+  await expect(reactions).toHaveText(["120 N","0 N"]);
+  await page.goto("./#read/statics/friction");
+  await expect(diagram).toContainText("25.88 N");
+  await expect(diagram).toContainText("28.98 N");
+  await expect(diagram).toContainText("能静止");
+  await load.press("End");
+  await expect(diagram).toContainText("将下滑");
+  await page.goto("./#read/introduction/requirements");
+  await expect(diagram).toContainText("9.992 mm");
+  await expect(diagram).toContainText("-8 μm");
+});

@@ -11,19 +11,17 @@
 .lesson-tabs a:last-child { font:500 14px "Study Hei",sans-serif; border-radius:22px; }
 .lesson-tabs a:hover { background:#e2eaff; }
 .lesson-tabs a[aria-current] { background:var(--ink); color:white; }
-.paper-title { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:center; gap:5%; padding:30px 0 50px; border-bottom:1px solid var(--ink); }
+.paper-title { display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); align-items:center; gap:6%; padding:28px 0 44px; border-bottom:1px solid var(--ink); }
 .paper-intro:only-child { grid-column:1/-1; }
-.source { color:var(--mute); line-height:1.75; font-size:13px; }
-.paper-title h1 { font:600 clamp(36px,4.2vw,66px)/1.32 var(--serif); border:none; margin:14px 0 0; padding:0; letter-spacing:-.02em; }
-.learning-goal { font-size:18px; line-height:1.7; margin:18px 0 0; }
-.key-idea { background:var(--board); color:white; padding:clamp(24px,2.5vw,42px); position:relative; }
-.key-idea::after {
-  content:""; position:absolute; bottom:0; right:0; border:14px solid;
-  border-color:#adc3ff var(--paper) var(--paper) #adc3ff; transform-origin:right bottom; transition:transform .24s var(--ease);
-}
-.key-idea:hover::after { transform:scale(1.28); }
-.key-idea strong { color:var(--brass); font-size:14px; }
-.key-idea p { font:500 clamp(21px,1.8vw,28px)/1.6 var(--serif); margin:12px 0 0; }
+.source { display:flex; gap:6px 18px; flex-wrap:wrap; color:var(--mute); line-height:1.65; font-size:13px; }
+.source span { display:block; }
+.source span + span { color:var(--board); }
+.paper-title h1 { font:870 clamp(40px,4.25vw,68px)/1.16 var(--display); border:none; margin:18px 0 0; padding:0; letter-spacing:-.035em; }
+.learning-goal { font-size:17px; line-height:1.7; margin:17px 0 0; color:var(--mute); }
+.key-idea { margin-top:clamp(25px,3vw,50px); }
+.key-idea strong { color:var(--copper); font-size:13px; font-weight:500; }
+.key-idea strong::before { content:""; height:9px; width:9px; border-radius:50%; background:#e74e1d; }
+.key-idea p { font:600 clamp(19px,1.65vw,26px)/1.6 var(--serif); margin:6px 0 0; text-wrap:pretty; }
 .reading-desk { display:grid; grid-template-columns:minmax(185px,22%) minmax(0,780px); gap:8%; align-items:start; padding-top:40px; }
 .lesson-pages { min-width:0; }
 .lesson-pages h2 { scroll-margin-top:88px; font-weight:600; }
@@ -99,8 +97,9 @@
 @media(max-width:960px) {
   .workpad { display:block; }
   .answer-page { margin-top:28px; }
-  .paper-title { grid-template-columns:1fr; gap:24px; padding-block:18px 24px; }
-  .key-idea { display:grid; grid-template-columns:auto 1fr; gap:25px; align-items:baseline; }
+  .paper-title { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:18px 24px; }
+  .paper-title > :not(.paper-intro) { width:min(100%,510px); justify-self:center; }
+  .key-idea { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin-top:18px; }
   .key-idea p { margin:0; }
   .paper-bar div { gap:4px; }
   .lesson-tabs a { min-width:34px; font-size:12px; padding:0 10px; }
@@ -118,10 +117,9 @@
   .focus-switch { padding:6px 12px; flex-shrink:0; font-size:13px; }
   .lesson-pages > p { font-size:17px; }
   .lesson-pages .lesson-heading { margin-top:32px; }
-  .paper-title h1 { font-size:clamp(30px,6vw,40px); }
+  .paper-title h1 { font-size:clamp(31px,8.6vw,48px); }
   .learning-goal { margin-top:10px; font-size:16px; }
-  .key-idea { display:block; padding:20px 22px; }
-  .key-idea p { font-size:20px; margin:9px 0 0; }
+  .key-idea p { font-size:18px; }
   .source { font-size:12px; }
   .answer { padding:18px; }
   .exercise-reading .drawing > button { padding:28px 4px 4px; }
@@ -225,10 +223,10 @@
   .concept-comparison th:first-child { width:34%; padding-right:12px; }
   .lesson-recap { padding:22px 18px; }
 }
-.source { text-wrap:balance; }
-.paper-title .route-title { text-wrap:pretty; }
+.paper-title .route-title { text-wrap:balance; }
 @media(max-width:520px) {
-  .paper-title .route-title { text-wrap:wrap; }
   .paper-bar { font-size:13px; }
   .paper-bar a { gap:3px; }
+  .source { gap:2px 12px; }
+  .paper-title { border:none; padding:10px 0 0; }
 }

@@ -1,3 +1,4 @@
+import { Principle } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
@@ -7,7 +8,6 @@ import { FreeBodyBench, readBeam } from "./FreeBodyBench";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import {
-  Crosshair,
   PenLine,
   Check,
   ChevronRight,
@@ -23,6 +23,13 @@ import {
   type Progress,
   type ChapterSummary,
 } from "./data";
+
+// Give the title break opportunities between words, including in the mobile spread.
+function LessonTitle({ text }: { text: string }) {
+  if (!("Segmenter" in Intl)) return text;
+  const words = new Intl.Segmenter("zh", {granularity: "word"}).segment(text);
+  return <>{Array.from(words, ({segment, index}) => <span key={index} style={{whiteSpace:"nowrap"}}>{segment}</span>)}</>;
+}
 
 type Figure = Extract<ContentBlock, { type: "figure" }>;
 function Diagram({ block }: { block: Figure }) {
@@ -198,16 +205,18 @@ export function Study({
         </nav>
         <div className="paper-title">
           <div className="paper-intro">
-            <div className="source">{edition}　/　{chapterLabel(data)}
-              {textbookPages && "　·　" + textbookPages}
+            <div className="source">
+              <span>{edition}</span><span>{chapterLabel(data)}{textbookPages && "　·　" + textbookPages}</span>
             </div>
-            <h1><span className="route-title">{question ? "习题 " + question.number : section.title}</span></h1>
-            {!question && section.learning && <p className="learning-goal"><InlineMath text={section.learning.goal} /></p>}
+            <h1><span className="route-title">{question ? "习题 " + question.number : <LessonTitle text={section.title}/>}</span></h1>
+            {!question && section.learning && <>
+              <p className="learning-goal"><InlineMath text={section.learning.goal}/></p>
+              <div className="key-idea"><strong>核心理解</strong>
+                <p><InlineMath text={section.learning.keyIdea}/></p>
+              </div>
+            </>}
           </div>
-          {!question && section.learning && <div className="key-idea">
-            <strong><Crosshair size={19}/>核心理解</strong>
-            <p><InlineMath text={section.learning.keyIdea} /></p>
-          </div>}
+          {!question && <Principle path={data.id+"/"+section.id}/>}
         </div>
         {question ? (
           <div className="workpad">
