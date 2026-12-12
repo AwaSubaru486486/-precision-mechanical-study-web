@@ -1,11 +1,12 @@
 import { DiagramPad } from "./DiagramPad";
 import { Comparison } from "./Recall";
+import { Moment } from "./studio/Moment";
 import { planFor } from "./studio/plans";
 import { Principle } from "./Principle";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { CoordinateBench } from "./CoordinateBench";
 import { FreeBodyBench, readBeam } from "./FreeBodyBench";
 import katex from "katex";
@@ -71,7 +72,8 @@ function Diagram({ block }: { block: Figure }) {
   );
 }
 
-export function Blocks({ items }: { items: ContentBlock[] }) {
+export function Blocks({ items, moment=false }: { items: ContentBlock[]; moment?:boolean }) {
+  const firstFormula=moment?items.findIndex(b=>b.type==="equation"):-1;
   return (
     <>
       {items.map((block, index) => {
@@ -84,9 +86,9 @@ export function Blocks({ items }: { items: ContentBlock[] }) {
             return <p key={index}><InlineMath text={block.text} /></p>;
           case "equation":
             return (
+              <Fragment key={index}>
               <div
                 className="equation"
-                key={index}
                 dangerouslySetInnerHTML={{
                   __html: katex.renderToString(block.tex, {
                     displayMode: true,
@@ -95,6 +97,8 @@ export function Blocks({ items }: { items: ContentBlock[] }) {
                   }),
                 }}
               />
+              {index===firstFormula && <Moment/>}
+              </Fragment>
             );
           case "figure":
             return <Diagram key={index} block={block} />;
@@ -274,7 +278,7 @@ export function Study({
           <div className="reading-desk">
             <ReadingMap focus={focus} toggle={() => setFocus(value => !value)}/>
             <div className="lesson-pages">
-            <Blocks items={section.blocks} />
+            <Blocks items={section.blocks} moment={key==="statics/force-system"} />
             {section.learning && (
               <>
                 <section className="lesson-recap" aria-label="本节小结">

@@ -427,3 +427,20 @@ test("减少动态时滑台可逐步读出指令和误差，手动滚回起点",
   await page.evaluate(() => scrollTo(0,0));
   await expect(page.locator(".step-narrative")).toContainText("观察整机");
 });
+
+test("点选力矩符号，改变力或垂距后推导与等效作用线一起变化", async ({ page }) => {
+  await page.goto("./#read/statics/force-system");
+  const bench = page.getByRole("region",{name:"力矩实验"});
+  await expect(bench.locator("output")).toContainText("−12.0 N·m");
+  await bench.locator("summary").click();
+  await expect(bench.locator("ol")).toContainText("0.175 m");
+  await bench.getByRole("slider",{ name:"力臂厘米数" }).press("Home");
+  await bench.getByRole("button",{ name:"力矩 M" }).click();
+  await expect(bench.locator("output")).toContainText("0.0 N·m");
+  await expect(bench.locator("p")).toContainText("作用线穿过 O");
+  await expect(bench.locator("ol")).toContainText("-0.125 m");
+  await bench.getByRole("button",{name:"复位"}).click();
+  await bench.getByRole("slider",{ name:"力的大小" }).press("End");
+  await expect(bench.locator("output")).toContainText("−30.0 N·m");
+  await expect(bench.locator("ol")).toContainText("0.25 m");
+});
