@@ -377,3 +377,17 @@ test("在题图上画力与笔记，重载后可看原图、撤销且不会串�
   await open.click();
   await expect(strokes).toHaveCount(0);
 });
+
+test("习题册可把题干与配图并排展开，并保留题号筛选", async ({ page }) => {
+  await page.goto("./#exercises");
+  const row=page.locator('.sheet a[href="#exercise/statics/exercise-9"]');
+  await expect(row.getByRole("img")).toBeVisible();
+  await page.getByRole("button",{name:"展开题干"}).click();
+  await expect(row.locator("p")).toContainText("水平梁");
+  await expect(row.getByRole("img")).toBeVisible();
+  await page.getByRole("button",{name:/待作答/}).click();
+  await expect(row.locator(".katex").first()).toBeVisible();
+  expect(await page.evaluate(()=>document.body.scrollWidth<=innerWidth)).toBe(true);
+  await page.getByRole("button",{name:"按图浏览"}).click();
+  await expect(row.locator("p")).toHaveCount(0);
+});

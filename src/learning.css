@@ -84,22 +84,25 @@
 .related .entry { color:var(--blue); }
 .related h2 { font-size:25px; margin-bottom:12px; }
 .exercise-reading .paper-title { padding-block:18px 20px; }
-.exercise-reading h1 { font: 600 clamp(36px,4vw,57px)/1.2 var(--serif); }
+.exercise-reading h1 { font:870 clamp(38px,4.2vw,62px)/1.16 var(--display); }
+.exercise-reading .paper-title { border-bottom:1px solid var(--ink); padding-bottom:20px; }
 .workpad { display:grid; grid-template-columns:minmax(0,1.07fr) minmax(0,1fr); gap:5%; align-items:start; padding-block:30px; }
 .workpad > div { min-width:0; }
 .exercise-copy p { font-size:18px; line-height:2; margin-top:0; }
 .exercise-reading .drawing > button { padding:27px 15px 8px; }
 .exercise-reading .drawing > button img { width:100%; max-height:430px; }
-.answer { margin:0 0 18px; padding:24px; background:#e6ecf9; border-radius:16px; }
-.answer > span { color:var(--ink); }
+.answer { margin:0 0 30px; padding:0; }
+.answer > span { color:var(--board); }
 .answer textarea {
-  background-color:white; border:1px solid #bfcee6; border-radius:9px; padding:16px 18px;
-  min-height:210px; margin-top:18px; font-weight:400; font-size:17px; line-height:1.9;
+  border:none; border-radius:0; border-left:2px solid #ebc09c; padding:7px 18px 14px;
+  background:repeating-linear-gradient(transparent 0 35px, #c6d1df 35px 36px) 0 6px;
+  min-height:224px; margin-top:15px; font-weight:400; font-size:17px; line-height:36px;
 }
 .answer textarea::placeholder { color:#63718a; }
-.answer-page details { padding-block:9px; }
+.answer-page details { padding-block:9px; border-color:var(--line); }
+.answer-page details:first-of-type { border-top:1px solid var(--line); }
 .answer-page summary { color:var(--blue); }
-.answer-page details[open] { background:white; padding-inline:20px; }
+.answer-page details[open] { background:none; padding-inline:0; }
 .answer-page details p { font-size:17px; }
 .inline-math { white-space:nowrap; }
 .inline-math .katex { font-size:1.07em; }
@@ -142,7 +145,7 @@
   .learning-goal { margin-top:10px; font-size:16px; }
   .key-idea p { font-size:18px; }
   .source { font-size:12px; }
-  .answer { padding:18px; }
+  .answer textarea { min-height:176px; }
   .exercise-reading .drawing > button { padding:28px 4px 4px; }
   .reading .drawing-dialog img[src$=".svg"] { max-height:none; }
   .exercise-copy p { font-size:17px; }
