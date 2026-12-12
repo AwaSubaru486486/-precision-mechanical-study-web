@@ -678,3 +678,26 @@ test("封面与目录无需公式库，进入正文后才加载公式并保留�
   await expect(page.locator("main math").first()).toBeAttached();
   expect(requests).toHaveLength(1);
 });
+
+test("同一帧内连续拨动输入轮也能累计整圈，转轴与齿轮中心重合", async ({page}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", {name:"传动演示"}).click();
+  const gear = page.locator(".hand-wheel svg");
+  const {x,y,width} = (await gear.boundingBox())!;
+  await page.mouse.move(x + width * .8, y + width / 2);
+  await gear.evaluate(el => {
+    window.addEventListener("pointerdown", event => {
+      const box = el.getBoundingClientRect();
+      for (const [x,y] of [[.5,.8],[.2,.5],[.5,.2],[.8,.5]]) {
+        el.dispatchEvent(new PointerEvent("pointermove", {
+          bubbles:true, isPrimary:true, pointerId:event.pointerId, buttons:1,
+          clientX:box.left + box.width*x, clientY:box.top + box.height*y,
+        }));
+      }
+    }, {once:true});
+  });
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page.locator(".drive-values b")).toHaveText(["1.00","0.25","0.06"]);
+});

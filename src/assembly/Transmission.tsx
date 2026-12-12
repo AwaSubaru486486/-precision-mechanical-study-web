@@ -73,9 +73,8 @@ export function Transmission({ close }: { close: () => void }) {
     return () => cancelAnimationFrame(handle);
   }, [target, playing]);
   function seek(value: number) {
-    const next = Math.min(16, Math.max(0, value));
-    setTarget(next);
-    setTurns(next);
+    setTarget(0);
+    setTurns(Math.min(16, Math.max(0, value)));
   }
   function crank(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
@@ -83,7 +82,9 @@ export function Transmission({ close }: { close: () => void }) {
     if (angle.current !== null && next !== null) {
       // Cross the ±π seam by the shorter arc. Position is measured in turns.
       const delta = (next - angle.current) / (2 * Math.PI);
-      seek(turns + delta - Math.round(delta));
+      const arc = delta - Math.round(delta);
+      // Several pointer events can share one React render. Accumulate every arc.
+      setTurns(previous => Math.min(16, Math.max(0, previous + arc)));
     }
     angle.current = next;
   }
@@ -101,13 +102,15 @@ export function Transmission({ close }: { close: () => void }) {
       <header><h2>两级行星减速器</h2><button aria-label="关闭演示" onClick={() => dialog.current?.close()}><X/></button></header>
       <p>顺时针拨动左图，或拖动刻度改变输入圈数。橙色标记跟着行星架转动。</p>
       <div className="drive-plans">
-        <div className="hand-wheel" onPointerDown={event => {
-          if (!event.isPrimary || event.button !== 0) return;
-          event.currentTarget.setPointerCapture(event.pointerId);
-          angle.current = dialAngle(event);
-          seek(turns);
-        }} onPointerMove={crank}>
-          <Stage turns={turns}/>
+        <div>
+          <div className="hand-wheel" onPointerDown={event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            angle.current = dialAngle(event);
+            seek(turns);
+          }} onPointerMove={crank}>
+            <Stage turns={turns}/>
+          </div>
           <span>Ⅰ　4 ∶ 1</span>
         </div>
         <ArrowRight aria-hidden="true"/>
