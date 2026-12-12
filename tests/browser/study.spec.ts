@@ -107,6 +107,34 @@ test("首页行星减速器只随原生滚动分级展开，快速回滚可复�
   await expect(page.getByRole("heading", { name: "读图与运算", level: 1 })).toBeVisible();
 });
 
+test.describe("高像素密度的减速器", () => {
+  test.use({ deviceScaleFactor: 2 });
+
+  test("往返拆解只读两张零件贴图，停在中间位置可看高清细节", async ({ page }) => {
+    const maps: string[] = [];
+    page.on("request", request => {
+      const path = new URL(request.url()).pathname;
+      if (path.includes("/motion-") && path.endsWith(".webp")) maps.push(path);
+    });
+    await page.goto("./");
+    const track = page.locator(".assembly-story");
+    const pin = track.locator(".assembly-pin");
+    const canvas = track.locator("canvas");
+    for (const t of [.38, .84, .28]) {
+      await scrollAssembly(track, t);
+      await expect(pin).toHaveAttribute("data-pose", t > .7 ? "radial" : "axial");
+      await expect(pin).toHaveAttribute("data-renderer", "sequence");
+      await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThanOrEqual(1536);
+    }
+    await scrollAssembly(track, 0);
+    await expect(pin).toHaveAttribute("data-renderer", "poster");
+    expect(maps).toHaveLength(2);
+    expect(maps).toEqual(expect.arrayContaining([expect.stringContaining("/motion-parts-"), expect.stringContaining("/motion-depth-")]));
+    await track.getByRole("button", { name: "局部放大" }).click();
+    await expect(track.locator(".loupe span")).toHaveCSS("background-image", /cover-detail-/);
+  });
+});
+
 test("连续拆解帧失效时滚动能看到同一模型的中间姿态与完整爆炸图", async ({ page }) => {
   await page.route("**/motion-*.webp", route => route.abort());
   await page.goto("./");
@@ -116,7 +144,7 @@ test("连续拆解帧失效时滚动能看到同一模型的中间姿态与完�
     await scrollAssembly(track, t);
     await expect(image).toHaveAttribute("src", new RegExp("planetary-" + index + "-"));
     await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1536);
   }
   await page.getByRole("link", { name: "开始研读" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("读图与运算");

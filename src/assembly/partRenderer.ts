@@ -1,0 +1,114 @@
+import { aspect, createProjection, unitsPerPixel } from "./projection";
+import type { Frame, Request } from "./renderSequence";
+
+async function decode(url: string) {
+  const result = await fetch(url, { priority: "low" });
+  if (!result.ok) throw new Error("Missing component data");
+  return createImageBitmap(await result.blob(), { colorSpaceConversion: "none" });
+}
+
+// Interpolate two byte pairs at a time. Transparent texels have no color of
+// their own. Extend their neighbour's RGB so bright edges don't get a black rim.
+function mix(a: number, b: number, f: number) {
+  if (!a) return (b & 0xffffff) | (((b >>> 24)*f >>> 8) << 24);
+  if (!b) return (a & 0xffffff) | (((a >>> 24)*(256-f) >>> 8) << 24);
+  const mask = 0xff00ff;
+  const rb = ((a & mask)*(256-f) + (b & mask)*f) >>> 8;
+  const ga = ((a >>> 8) & mask)*(256-f) + ((b >>> 8) & mask)*f;
+  return (rb & mask) | (ga & 0xff00ff00);
+}
+
+async function prepare(filmUrl: string, depthUrl: string) {
+  const [film, depth] = await Promise.all([decode(filmUrl), decode(depthUrl)]);
+  const {width, height} = film;
+  const projection = createProjection();
+  const source = new OffscreenCanvas(width, height);
+  const plate = source.getContext("2d", {willReadFrequently:true})!;
+  plate.globalCompositeOperation = "copy";
+  plate.drawImage(depth, 0, 0);
+  depth.close();
+  const rgba = plate.getImageData(0,0,width,height).data;
+  const z = new Uint8Array(width*height);
+  for (let i=0;i<z.length;i++) z[i] = rgba[4*i];
+  const scales = [1,2,4].map(k => {
+    const w = width/k, h = Math.ceil(height/k);
+    plate.drawImage(film, 0, 0, w, height/k);
+    return new Uint32Array(plate.getImageData(0,0,w,h).data.buffer);
+  });
+  film.close();
+  source.width = source.height = 0;
+  let buffer = new Uint16Array(0);
+  return ({ t, width: w, fine, image }: Frame) => {
+    const h = Math.round(w / aspect);
+    const frame = image ?? new ImageData(w, h);
+    const pixels = new Uint32Array(frame.data.buffer);
+    if (image) pixels.fill(0);
+    if (buffer.length !== w*h) buffer = new Uint16Array(w*h);
+    else buffer.fill(0);
+    const { poses, scale } = projection(t);
+    const ratio = w*unitsPerPixel/scale;
+    const lod = Math.max(0, Math.min(2, Math.floor(.2-Math.log2(ratio))));
+    const colors = scales[lod];
+    const stride = width >> lod;
+    const shade = 1 - Math.min(1, t/.48);
+    const texel = 1 / (1 << lod);
+    const step = 1 / ratio;
+    for (const p of poses) {
+      const [sx, sy, sw, sh] = p.rect;
+      const x0 = (w*(1+p.x) - sw*ratio)/2;
+      const y0 = (h*(1-p.y) - sh*ratio)/2;
+      const left = Math.round(x0);
+      const right = Math.round(x0 + sw*ratio);
+      const bottom = Math.round(y0 + sh*ratio);
+      const xStart = sx + (left + .5 - x0)*step;
+      const dz = Math.round(p.z*32) + 256;
+      for (let y = Math.round(y0); y < bottom; y++) {
+        const v = sy + (y + .5 - y0)*step;
+        const depthRow = (v|0)*width;
+        const row = v*texel - .5;
+        const sample = (row|0)*stride;
+        const fy = (row*256) & 255;
+        let u = xStart;
+        for (let x = left, i = y*w + left; x < right; x++, i++, u += step) {
+          const d = z[depthRow + (u|0)];
+          if (!d || d + dz < buffer[i]) continue;
+          let color = colors[(v >> lod)*stride + (u >> lod)];
+          if (fine) {
+            const col = u*texel - .5;
+            const j = sample + (col|0);
+            const fx = (col*256) & 255;
+            const a = mix(colors[j], colors[j+1], fx);
+            const b = mix(colors[j+stride], colors[j+stride+1], fx);
+            color = mix(a, b, fy);
+          }
+          if ((color >>> 24) < 32) continue;
+          buffer[i] = d + dz;
+          // The open housing admits more light as the end covers move apart.
+          if (shade && d < 166) {
+            const light = 256 - Math.min(135, (166-d)*2)*shade | 0;
+            const rb = ((color & 0xff00ff)*light >>> 8) & 0xff00ff;
+            const g = ((color & 0xff00)*light >>> 8) & 0xff00;
+            color = (color & 0xff000000) | rb | g;
+          }
+          pixels[i] = color;
+        }
+      }
+    }
+    return frame;
+  };
+}
+
+let render: Awaited<ReturnType<typeof prepare>>;
+self.onmessage = async ({ data }: MessageEvent<Request>) => {
+  if ("film" in data) {
+    try {
+      render = await prepare(data.film, data.depth);
+      postMessage("ready");
+    } catch {
+      postMessage("error");
+    }
+  } else {
+    const image = render(data);
+    postMessage({ t: data.t, image }, { transfer: [image.data.buffer] });
+  }
+};

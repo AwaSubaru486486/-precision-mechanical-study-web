@@ -1,60 +1,86 @@
-import finalPose from "./assets/planetary-8.webp";
+import film from "./assets/motion-parts.webp";
+import depth from "./assets/motion-depth.webp";
 
-// Decode nearby sheets off the scroll path. The canvas only copies the selected tile.
-const assets = import.meta.glob<string>("./assets/motion-*.webp", { eager: true, import: "default" });
-const urls = Object.keys(assets).sort().map(key => assets[key]);
+export type Frame = { t: number; width: number; fine: boolean; image?: ImageData };
+export type Request = Frame | { film: string; depth: string };
+type Result = { t: number; image: ImageData } | "ready" | "error";
 
-export function renderSequence(canvas: HTMLCanvasElement, refresh: () => void) {
-  const context = canvas.getContext("2d");
-  const ready = new Map<number, HTMLImageElement>();
-  const loading = new Set<number>();
-  const failed = new Set<number>();
-  let active = true, current = 0, painted = -1;
-  let endPoster: HTMLImageElement | undefined;
-  async function prepare(index: number) {
-    if (loading.size >= 2 || !urls[index] || ready.has(index) || loading.has(index) || failed.has(index)) return;
-    loading.add(index);
-    const image = new Image();
-    image.decoding = "async";
-    image.src = urls[index];
+// Keep one frame in flight. On reversal the next frame follows the latest
+// scroll position, never a backlog of stale wheel or touch events.
+export function renderSequence(canvas: HTMLCanvasElement, paint: (t: number, poster: boolean) => void) {
+  let worker: Worker | undefined;
+  let busy = false, failed = false;
+  let motionWidth = 0, detailWidth = 0;
+  let width = 0, target = 0, timer = 0;
+  let spare: ImageData | undefined;
+
+  function fallback() {
+    worker?.terminate();
+    worker = undefined;
+    failed = true;
+    paint(target, true);
+  }
+
+  function request() {
+    if (!worker || busy || target === 0 || target === 1) return;
+    busy = true;
+    // Hand the same pixel buffer back and forth without copying or allocating
+    // multiple megabytes per frame during a continuous scroll.
+    const image = spare?.width === width ? spare : undefined;
+    worker.postMessage({ t: target, width, fine: width === detailWidth, image }, image ? [image.data.buffer] : []);
+    spare = undefined;
+  }
+
+  function start() {
     try {
-      await image.decode();
-      if (active && Math.abs(current - index) <= 1) {
-        ready.set(index, image);
-        if (index === current) refresh();
-      }
-    } catch { failed.add(index); }
-    finally {
-      loading.delete(index);
-      if (active && !ready.has(current) && !failed.has(current)) void prepare(current);
+      const context = canvas.getContext("2d");
+      if (!context || typeof OffscreenCanvas === "undefined") return fallback();
+      worker = new Worker(new URL("./partRenderer.ts", import.meta.url), { type: "module" });
+      busy = true;
+      worker.onerror = fallback;
+      worker.onmessage = ({ data }: MessageEvent<Result>) => {
+        busy = false;
+        if (data === "error") return fallback();
+        if (data === "ready") return request();
+        if (target > 0 && target < 1 && data.image.width === width) {
+          if (canvas.width !== width) {
+            canvas.width = width;
+            canvas.height = data.image.height;
+          }
+          context.putImageData(data.image, 0, 0);
+          paint(data.t, false);
+        }
+        spare = data.image;
+        if (data.t !== target || data.image.width !== width) request();
+      };
+      worker.postMessage({ film: new URL(film, document.baseURI).href, depth: new URL(depth, document.baseURI).href });
+    } catch {
+      fallback();
     }
   }
+
   return {
-    draw(frame: number) {
-      if (!context) return false;
-      if (frame >= 52 && !endPoster) {
-        endPoster = new Image();
-        endPoster.src = finalPose;
-      }
-      if (frame === 64) return false;
-      current = Math.floor(frame / 8);
-      for (const key of ready.keys()) if (Math.abs(current - key) > 1) ready.delete(key);
-      const tile = frame % 8;
-      void prepare(current);
-      if (tile >= 3) void prepare(current + 1);
-      else if (current > 0) void prepare(current - 1);
-      const sheet = ready.get(current);
-      if (!sheet) return false;
-      if (painted !== frame) {
-        const { width, height } = canvas;
-        context.clearRect(0, 0, width, height);
-        context.drawImage(sheet, (tile % 4) * width, Math.floor(tile / 4) * height,
-          width, height, 0, 0, width, height);
-        painted = frame;
-      }
-      // Rest on the high-resolution poster without delaying preparation of the first sheet.
-      return frame !== 0;
+    size(cssWidth: number) {
+      const pixels = Math.round(cssWidth * Math.max(1.16, window.devicePixelRatio));
+      motionWidth = Math.min(960, Math.max(864, pixels));
+      detailWidth = Math.min(1920, Math.max(1536, pixels));
     },
-    dispose() { active = false; ready.clear(); },
+    draw(t: number, reduced: boolean) {
+      clearTimeout(timer);
+      target = t;
+      if (!reduced && !worker && !failed) start();
+      if (failed || reduced || t === 0 || t === 1) return paint(t, true);
+      width = motionWidth;
+      request();
+      // Resolve even a partial disassembly at inspection quality once at rest.
+      timer = window.setTimeout(() => {
+        width = detailWidth;
+        request();
+      }, 75);
+    },
+    dispose() {
+      clearTimeout(timer);
+      worker?.terminate();
+    },
   };
 }

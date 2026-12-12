@@ -8,8 +8,7 @@
 /* Reflected light is masked to the actual assembled shell. */
 .housing-mask { display:none; }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .assembly-window { transition:translate .24s var(--ease); }
-  .assembly-pin[data-pose=assembled][data-view="0"]:not([data-zoom]) .housing-mask {
+  .assembly-pin[data-renderer="poster"][data-pose=assembled][data-view="0"]:not([data-zoom]) .housing-mask {
     display:block; position:absolute; inset:0; mask-size:100% 100%; mix-blend-mode:screen;
   }
   .housing-mask span {
@@ -57,14 +56,15 @@
   position: absolute; width: 100%; height: 100%; inset: 0;
 }
 .assembly-window img { filter: drop-shadow(0 18px 15px #00135b52); }
-.assembly-window canvas, [data-renderer="sequence"] .assembly-window img { visibility: hidden; }
+.assembly-window canvas { visibility: hidden; }
+[data-renderer="sequence"] .assembly-window img { opacity:0; filter:none; }
 [data-renderer="sequence"] .assembly-window canvas { visibility: visible; }
 .reticle {
   height: 118%; width: auto; position: absolute; top: -9%; left: 50%; transform: translateX(-50%);
   opacity: calc(.35 + var(--guides, 1) * .55);
   mask-image: linear-gradient(transparent, black 24%, black 85%, transparent 99%);
 }
-.vernier { transform: rotate(var(--turn,0deg)); }
+.vernier { will-change:transform; }
 .locators { opacity: var(--guides,1); }
 .assembly-pin:not([data-pose="assembled"]) .locators, .assembly-pin[data-hide-guides] .locators { visibility:hidden; }
 .locator > svg path { stroke: white; fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -215,17 +215,19 @@
 button.assembly-hint { background:transparent; border:0; padding:0; width:fit-content; min-height:40px; }
 .assembly-hint:hover { color:var(--brass); }
 .loupe {
-  --x:46%; --y:41%; --diameter:clamp(116px,14vw,255px);
+  --x:46%; --y:41%; --dx:-92cqw; --dy:-82cqh;
+  --diameter:clamp(116px,14vw,255px); container-type:size;
   pointer-events:none; cursor:none; touch-action:pinch-zoom;
 }
 .loupe::before {
   content:""; position:absolute; inset:0 17%; pointer-events:auto;
 }
+/* Paint only the glass, not a clipped copy of the whole enlarged assembly. */
 .loupe span {
-  position:absolute; inset:-50%; background-repeat:no-repeat; background-size:100% 100%;
-  transform:translate(calc(25% - var(--x)*.5), calc(25% - var(--y)*.5));
-  background-position:var(--x) var(--y); background-color:var(--board);
-  clip-path:circle(calc(var(--diameter)*.5) at var(--x) var(--y));
+  position:absolute; left:var(--x); top:var(--y); width:var(--diameter); height:var(--diameter);
+  transform:translate(-50%,-50%); border-radius:50%; background-repeat:no-repeat;
+  background-size:200cqw 200cqh; background-color:var(--board);
+  background-position:calc(var(--diameter)*.5 + var(--dx)) calc(var(--diameter)*.5 + var(--dy));
 }
 .loupe::after {
   content:""; position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);

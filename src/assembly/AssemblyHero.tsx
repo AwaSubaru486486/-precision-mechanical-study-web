@@ -4,10 +4,15 @@ import { renderSequence } from "./renderSequence";
 import { Transmission } from "./Transmission";
 import drawing from "./assets/drawing.webp";
 import train from "./assets/train.webp";
+import coverDetail from "./assets/cover-detail.webp";
+import explodedDetail from "./assets/exploded-detail.webp";
+import trainDetail from "./assets/train-detail.webp";
+import drawingDetail from "./assets/drawing-detail.webp";
 import "./assembly.css";
 
 const images = import.meta.glob<string>("./assets/planetary-*.webp", { eager: true, import: "default" });
 const frames = Object.keys(images).sort().map(path => images[path]);
+
 const poses = [
   { id: "assembled", title: "合拢 · 动力从轴端输入", text: "壳体局部剖开。透过齿圈，可以看到太阳轮与行星轮的啮合。" },
   { id: "axial", title: "开壳 · 沿主轴分级", text: "两端的端盖与轴承拉开。第一级行星架和第二级太阳轮连在一起，把转动传给下一级。" },
@@ -21,9 +26,9 @@ const points = [
 ];
 
 const views = [
-  { label:"装配", Icon:Box, image:frames[0], description:"两级行星减速器局部剖视图" },
-  { label:"轮系", Icon:Cog, image:train, description:"隐去齿圈、端盖与轴承，观察两级齿轮和行星架" },
-  { label:"线稿", Icon:DraftingCompass, image:drawing, description:"原视角下的装配轮廓线" },
+  { label:"装配", detail:coverDetail, Icon:Box, image:frames[0], description:"两级行星减速器局部剖视图" },
+  { label:"轮系", detail:trainDetail, Icon:Cog, image:train, description:"隐去齿圈、端盖与轴承，观察两级齿轮和行星架" },
+  { label:"线稿", detail:drawingDetail, Icon:DraftingCompass, image:drawing, description:"原视角下的装配轮廓线" },
 ];
 
 function Reticle() {
@@ -44,6 +49,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   const [part, setPart] = useState<number | null>(null);
   const [view, setView] = useState(0);
   const [loupe, setLoupe] = useState(false);
+  const [dense, setDense] = useState(false);
   const [demo, setDemo] = useState(false);
   const track = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
@@ -54,8 +60,12 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   const poster = useRef<HTMLImageElement>(null);
   function moveLens(x: number, y: number) {
     const style = lens.current!.style;
-    style.setProperty("--x", Math.max(22, Math.min(78, x)) + "%");
-    style.setProperty("--y", Math.max(9, Math.min(91, y)) + "%");
+    x = Math.max(22, Math.min(78, x));
+    y = Math.max(9, Math.min(91, y));
+    style.setProperty("--x", x + "%");
+    style.setProperty("--y", y + "%");
+    style.setProperty("--dx", -2*x + "cqw");
+    style.setProperty("--dy", -2*y + "cqh");
   }
   function magnify(e: ReactPointerEvent) {
     const box = lens.current!.getBoundingClientRect();
@@ -73,9 +83,28 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     const labels = captions.current!, fallback = poster.current!;
     let disposed = false;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const sequence = renderSequence(surface, () => { if (visible) follow(true); });
+    let highRes = false;
+    const sequence = renderSequence(surface, paint);
+    function paint(value: number, still: boolean) {
+      if (disposed) return;
+      // Prepare the other endpoint behind the canvas. Blend into the studio
+      // lighting only where the projected parts still coincide with that pose.
+      const next = still ? Math.round(value * (frames.length - 1)) : value > .65 ? frames.length-1 : 0;
+      if (next !== imageIndex) {
+        const detail = next === 0 ? coverDetail : next === frames.length - 1 ? explodedDetail : null;
+        const src = highRes && detail ? detail : frames[next];
+        if (fallback.getAttribute("src") !== src) fallback.src = src;
+        imageIndex = next;
+      }
+      const renderer = still ? "poster" : "sequence";
+      if (panel.dataset.renderer !== renderer) panel.dataset.renderer = renderer;
+      const amount = still ? 1 : clamp(1 - Math.min(value, 1-value)/.04);
+      if (amount > 0 && amount < 1) fallback.style.opacity = String(amount);
+      else if (fallback.style.opacity) fallback.style.removeProperty("opacity");
+    }
     let frame = 0, progress = -1, pose = -1, imageIndex = -1;
-    let distance = 1, visible = true;
+    let distance = 1, visible = true, lastTick = 0;
+    const vernier = panel.querySelector<SVGGElement>(".vernier")!;
     const pointer = matchMedia("(pointer:fine) and (hover:hover)");
     const light = shine.current!;
     const housing = surface.parentElement!;
@@ -84,12 +113,10 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       const rect=housing.getBoundingClientRect();
       const x=(e.clientX-rect.left)/rect.width, y=(e.clientY-rect.top)/rect.height;
       if (x<.19 || x>.81 || y<0 || y>1) { reset(); return; }
-      housing.style.translate = ((x-.5)*14)+"px "+((y-.5)*7)+"px";
       light.style.transform = "translateX("+((x-.5)*110)+"%)";
       light.style.opacity = "1";
     }
     function reset(){
-      housing.style.translate="";
       light.style.opacity="0";
     }
     section.addEventListener("pointermove", reflect);
@@ -97,10 +124,22 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     function follow(redraw = false) {
       if (disposed) return;
       const scroll = clamp(window.scrollY / distance);
-      const value = preference.matches ? (scroll >= .5 ? 1 : 0) : Math.round(scroll * 64) / 64;
-      if (!redraw && progress === value) return;
+      const target = preference.matches ? (scroll >= .5 ? 1 : 0) : scroll;
+      if (!redraw && progress === target) return;
+      // Fill in large mouse-wheel steps without hijacking native page scrolling.
+      // A direct jump to a different page or a reduced-motion view settles immediately.
+      const now = performance.now();
+      let value = target;
+      if (!redraw && !preference.matches && progress >= 0 && window.scrollY < 2*distance &&
+          panel.dataset.view === "0" && !panel.hasAttribute("data-zoom") && Math.abs(target-progress) > .002) {
+        const dt = Math.min(26, now - lastTick);
+        value = target + (progress-target) * Math.exp(-dt / 36);
+        queue();
+      }
+      lastTick = now;
       if (progress===0 && value!==0) {
         reset();
+        fallback.style.animation = "none";
         setPart(null);
         setLoupe(false);
         setView(0);
@@ -116,20 +155,23 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       }
       if (!visible) return;
       panel.toggleAttribute("data-hide-guides", value > .15);
-      panel.style.setProperty("--turn", value * 90 + "deg");
-      panel.style.setProperty("--guides", String(clamp(1 - value * 6)));
-      if (preference.matches || !sequence.draw(value * 64)) {
-        const next = Math.round(value * (frames.length - 1));
-        if (next !== imageIndex) fallback.src = frames[next];
-        imageIndex = next;
-        if (panel.dataset.renderer !== "poster") panel.dataset.renderer = "poster";
-      } else if (panel.dataset.renderer !== "sequence") {
-        panel.dataset.renderer = "sequence";
-      }
+      vernier.style.transform = "rotate(" + value * 90 + "deg)";
+      if (value < .17 || housing.style.getPropertyValue("--guides") !== "0")
+        housing.style.setProperty("--guides", String(clamp(1 - value * 6)));
+      sequence.draw(value, preference.matches);
     }
     function geometry() {
       // Finish opening as the illustration reaches the top and the directory enters below.
-      distance = Math.max(1, housing.getBoundingClientRect().top + window.scrollY);
+      const rect = housing.getBoundingClientRect();
+      distance = Math.max(1, rect.top + window.scrollY);
+      const cssWidth = rect.width * (window.innerWidth <= 760 ? 1.16 : 1);
+      const next = cssWidth * window.devicePixelRatio > 1600;
+      if (next !== highRes) {
+        highRes = next;
+        imageIndex = -1;
+        setDense(next);
+      }
+      sequence.size(cssWidth);
       follow(true);
     }
     function queue() {
@@ -170,17 +212,17 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       </h1>
       <div className="assembly-window" role="group" aria-label={views[view].description}>
         <Reticle/>
-        <img src={frames[0]} alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
         <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
-        <span className="housing-mask" aria-hidden="true" style={{maskImage:"url("+frames[0]+")"}}><span ref={shine}/></span>
+        <img src={frames[0]} decoding="async" alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
+        <span className="housing-mask" aria-hidden="true" style={{maskImage:"url("+(dense ? coverDetail : frames[0])+")"}}><span ref={shine}/></span>
         {view !== 0 && <div className="inspection-pass" key={view} aria-hidden="true">
-          <span className="technical-lines" style={{backgroundImage:"url("+drawing+")"}}/>
-          {view===1 && <span style={{backgroundImage:"url("+train+")"}}/>}
+          <span className="technical-lines" style={{backgroundImage:"url("+(dense ? drawingDetail : drawing)+")"}}/>
+          {view===1 && <span style={{backgroundImage:"url("+(dense ? trainDetail : train)+")"}}/>}
         </div>}
         {loupe && <div className="loupe" aria-hidden="true" ref={lens}
           onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); magnify(e); }}
           onPointerMove={magnify}>
-          <span style={{backgroundImage:"url("+views[view].image+")"}}/>
+          <span style={{backgroundImage:"url("+views[view].detail+"), url("+views[view].image+")"}}/>
         </div>}
         <div className="locators">
           {points.map(({ name, description, x, y, end, rise }, i) =>

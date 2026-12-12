@@ -1,11 +1,13 @@
-"""Build the original two-stage planetary gearbox and its compact scroll sequence with Blender 4.3 and Pillow.
+"""Build the two-stage gearbox with Blender 4.3, Pillow, NumPy and oidnDenoise on PATH.
 Run from the repository root: blender -b -t 4 --python-exit-code 1 -P scripts/assembly/model.py
-Append -- studies to render only the two alternate cover views.
+Append -- cover, -- studies, -- parts or -- fallback to rebuild only that pass.
 """
 import math
 import sys
 import tempfile
-from PIL import Image, ImageFilter
+import subprocess
+import numpy as np
+from PIL import Image
 from pathlib import Path
 
 import bpy
@@ -34,7 +36,7 @@ grain.colorspace_settings.name = "Non-Color"
 pixels = []
 for row in range(128):
     for col in range(64):
-        roughness = .217 + .077*math.sin(row*1.78 + .4*math.sin(col*math.tau/64)) + .016*math.cos(row*2.61)
+        roughness = .224 + .043*math.sin(row*1.78 + .4*math.sin(col*math.tau/64)) + .016*math.cos(row*2.61)
         pixels.extend((roughness, roughness, roughness, 1))
 grain.pixels[:] = pixels
 grain.pack()
@@ -64,7 +66,7 @@ def box(pos, size, mat):
     return obj
 
 
-def cylinder(pos, radius, length, mat, axis="Z", sides=48):
+def cylinder(pos, radius, length, mat, axis="Z", sides=96):
     rotation = (0, math.pi / 2, 0) if axis == "X" else (0, 0, 0)
     bpy.ops.mesh.primitive_cylinder_add(vertices=sides, radius=radius, depth=length,
                                         location=pos, rotation=rotation)
@@ -130,13 +132,18 @@ def ring(name, center, width, contours, material):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(points, [], faces)
     mesh.update()
+    # Keep the machined sides smooth without rounding the flanks or section edges.
+    for band in (1, 2):
+        if all(c[band] == contours[0][band] for c in contours):
+            for i in range(len(contours)):
+                mesh.polygons[i*4 + (2 if band == 1 else 0)].use_smooth = True
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.data.materials.append(material)
     return obj
 
 
-def annulus(center, inner, outer, width, material, sides=140):
+def annulus(center, inner, outer, width, material, sides=224):
     return ring("Turned ring", center, width,
                 [(math.tau*i/sides, inner, outer) for i in range(sides)], material)
 
@@ -158,7 +165,7 @@ def gear(center, teeth, width, material, phase=0, internal=False):
     start = root if internal else max(root, base)
     if start != root:
         radii.append(start)
-    radii += [start + (tip-start)*i/3 for i in range(1,4)]
+    radii += [start + (tip-start)*i/5 for i in range(1,6)]
     flank = []
     for r in radii:
         a = math.acos(min(1, base/r))
@@ -170,11 +177,12 @@ def gear(center, teeth, width, material, phase=0, internal=False):
         for angle, radius in [(-a, r) for a, r in flank] + list(reversed(flank)):
             inner, outer = (radius, 2.54) if internal else (.246, radius)
             profile.append((middle + angle, inner, outer))
-    return ring("Involute gear", center, width, profile, material)
+    wheel = ring("Involute gear", center, width, profile, material)
+    return wheel if internal else bevel(wheel, .007)
 
 
 def bolt(x, y, z, length, sign):
-    head = cylinder((x,y,z), .148, .17, graphite, "X", 32)
+    head = cylinder((x,y,z), .148, .17, graphite, "X", 64)
     bore(head, (x+sign*.08,y,z), .083, .13, "X", 6)
     shank = cylinder((x-sign*(length+.16)/2,y,z), .073, length, steel, "X", 20)
     return [bevel(head,.014), shank]
@@ -212,13 +220,13 @@ for stage, gear_x in enumerate((-.67, .57)):
         planet_centers.append((y,z))
         py,pz = polar(2.3 if stage==0 else 2.6,a)
         planet = gear((gear_x,y,z), PLANET, .46, steel if stage == 0 else brass, math.pi/PLANET)
-        sleeve = annulus((gear_x,y,z),.184,.246,.47,brass if stage == 0 else steel,40)
+        sleeve = annulus((gear_x,y,z),.184,.246,.47,brass if stage == 0 else steel,80)
         part(f"Planet-{stage+1}-{i+1}", [planet,sleeve], (side*1.31,0,0), .25,.68,(0,py,pz))
         pin = cylinder((gear_x+.18,y,z), .18, .88, steel, "X",32)
         part(f"Planet-pin-{stage+1}-{i+1}", [bevel(pin,.015)], (side*1.31+1.05,0,0), .22,.71,(0,py,pz))
 
     carrier_x = gear_x+.43
-    car = cylinder((carrier_x,0,0), 1.79,.24,aluminium if stage == 0 else graphite,"X",96)
+    car = cylinder((carrier_x,0,0), 1.79,.24,aluminium if stage == 0 else graphite,"X",160)
     for y,z in planet_centers:
         bore(car,(carrier_x,y,z),.181,.35,"X",28)
     for i in range(3):
@@ -233,7 +241,11 @@ for stage, gear_x in enumerate((-.67, .57)):
     else:
         items += [cylinder((1.2625,0,0),.48,.285,steel,"X"),cylinder((2.05,0,0),.369,1.64,steel,"X")]
         subtract(items[-1],box((2.64,0,.37),(.59,.14,.11),graphite))
-        bevel(items[-1],.02)
+        # Countersunk lathe centre and narrow witness lines on the output journal.
+        bore(items[-1], (2.86,0,0), .063, .16, "X", 64)
+        bevel(items[-1],.016)
+        items += [annulus((2.8705,0,0), .073, .088, .003, steel),
+                  annulus((2.8705,0,0), .303, .308, .003, steel)]
         for rim in (1.88, 1.93):
             items.append(annulus((rim,0,0),.368,.373,.018,graphite))
     part("Intermediate-carrier-and-sun" if stage == 0 else "Output-carrier-and-shaft", items,
@@ -244,10 +256,10 @@ subtract(input_shaft,box((-2.74,0,.25),(.42,.11,.08),graphite))
 part("Input-shaft-and-sun",[gear((-.67,0,0),SUN,.46,cobalt),input_shaft],(-2.68,0,0),.15,.72)
 
 for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
-    cover = annulus((x,0,0), .754,2.55,.29,aluminium,96)
+    cover = annulus((x,0,0), .754,2.55,.29,aluminium,192)
     for i in range(3):
         y,z = polar(1.48,math.tau*i/3+.25)
-        bore(cover,(x,y,z),.57,.45,"X",36)
+        bore(cover,(x,y,z),.57,.45,"X",96)
     for i in range(6):
         y,z = polar(2.4,math.tau*i/6+math.pi/12)
         bore(cover,(x,y,z),.08,.4,"X",20)
@@ -273,9 +285,9 @@ for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
     # Index the stationary end plate in five degree divisions.
     for i in range(72):
         a = math.tau*i/72
-        height = .088 if i % 3 == 0 else .042
+        height = .119 if i % 9 == 0 else .083 if i % 3 == 0 else .047
         y,z = polar(2.14-height/2,a)
-        mark = box((x+side*.148,y,z),(.007,height,.014), graphite)
+        mark = box((x+side*.148,y,z),(.007,height,.022 if i % 3 == 0 else .015), graphite)
         mark.rotation_euler[0] = a
         details.append(mark)
     feet=[]
@@ -291,7 +303,7 @@ for side, x, journal in [(-1,-1.27,.245),(1,1.44,.369)]:
              annulus((x+.1*side,0,0),pitch+radius,.751,.27,steel)]
     for i in range(10):
         y,z = polar(pitch,math.tau*i/10)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=radius,
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=radius,
                                             location=(x+.1*side,y,z))
         ball=bpy.context.object
         ball.data.materials.append(brass)
@@ -348,9 +360,14 @@ scene.render.engine = "CYCLES"
 scene.cycles.samples = 24
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.cycles.use_denoising = False
-scene.view_settings.exposure = -1.15
+scene.view_settings.exposure = -1.28
+scene.cycles.max_bounces = 5
+scene.cycles.sample_clamp_indirect = 3
+scene.cycles.use_adaptive_sampling = True
+scene.cycles.adaptive_threshold = .07
+scene.cycles.use_auto_tile = False
 scene.render.film_transparent = True
-scene.render.resolution_x, scene.render.resolution_y = 768, 496
+scene.render.resolution_x, scene.render.resolution_y = 3072, 1984
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
@@ -359,7 +376,7 @@ def ease(t):
     return t*t*(3-2*t)
 
 
-# Eight neighboring poses per sheet. Keep the coarse poses for reduced motion and slow links.
+# The orthographic camera stays parallel throughout the movement.
 temp = tempfile.TemporaryDirectory()
 bounds = {}
 for obj, *_ in moving:
@@ -367,15 +384,40 @@ for obj, *_ in moving:
     ys = [v.co.dot(up) for v in obj.data.vertices]
     bounds[obj] = (min(xs), max(xs), min(ys), max(ys))
 
+def render(samples, path):
+    scene.cycles.samples = samples
+    scene.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+
+
+def clean(path):
+    """Denoise the Cycles film, keeping alpha and a small amount of machining grain."""
+    original = Image.open(path).convert("RGBA")
+    w, h = original.size
+    with path.with_suffix(".pfm").open("wb") as stream:
+        stream.write(f"PF\n{w} {h}\n-1.0\n".encode())
+        (np.asarray(original, dtype="<f4")[::-1, :, :3] / 255).tofile(stream)
+    output = path.with_suffix(".clean.pfm")
+    subprocess.run(["oidnDenoise", "--ldr", str(path.with_suffix(".pfm")), "--srgb",
+                    "--threads", "2", "-o", str(output)], check=True)
+    pixels = np.fromfile(output, dtype="<f4", offset=output.stat().st_size - 12*w*h)
+    rgb = Image.fromarray(np.clip(pixels.reshape((h, w, 3))[::-1]*255+.5, 0, 255).astype("uint8"))
+    image = Image.blend(rgb, original.convert("RGB"), .065)
+    image.putalpha(original.getchannel("A"))
+    return image
+
+
+def save_study(image, name):
+    image.save(out / f"{name}-detail.webp", quality=94, method=6)
+    base = {"cover": "planetary-0", "exploded": "planetary-8"}.get(name, name)
+    image.resize((1536,992), Image.Resampling.LANCZOS).save(out / f"{base}.webp", quality=94, method=6)
+
 
 def studies():
-    """Two more passes through the same camera. Keep the bores and axes in register."""
-    scene.render.image_settings.file_format = "WEBP"
-    scene.render.image_settings.quality = 96
     for obj, *_ in moving:
         obj.hide_render = obj.name.startswith(("End-cover", "Fixed-ring", "Retaining", "Bearing", "Tie-rod"))
-    scene.render.filepath = str(out / "train.webp")
-    bpy.ops.render.render(write_still=True)
+    render(22, path)
+    save_study(clean(path), "train")
     for obj, *_ in moving:
         obj.hide_render = False
     paper = bpy.data.materials.new("Drawing paper")
@@ -388,24 +430,19 @@ def studies():
     layer = bpy.context.view_layer
     lines = layer.freestyle_settings.linesets.new("Visible edges")
     lines.linestyle.color = (.79, .89, 1.0)
-    lines.linestyle.thickness = 1.8
+    lines.linestyle.thickness = 2.8
     layer.freestyle_settings.crease_angle = math.radians(135)
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.look = "None"
     scene.view_settings.exposure = 0
     layer.material_override = paper
     scene.render.use_freestyle = True
-    scene.cycles.samples = 4
-    scene.render.filepath = str(out / "drawing.webp")
-    bpy.ops.render.render(write_still=True)
+
+    render(4, path)
+    save_study(Image.open(path), "drawing")
 
 
-for step in range(65):
-    # The two resting frames double as detail views on high-density screens.
-    hero = step in (0, 64)
-    scene.render.resolution_percentage = 200 if hero else 100
-    scene.cycles.samples = 96 if hero else 24
-    frame = step/64
+def position(frame):
     extents = []
     for obj, travel, spread, start, end in moving:
         t = min(1, max(0, (frame - start) / (end - start)))
@@ -418,27 +455,109 @@ for step in range(65):
     center = right * ((left + right_edge) / 2) + up * ((bottom + top) / 2)
     camera.location = center + direction * 23
     camera_data.ortho_scale = (1.045 + .03*ease(frame)) * max(right_edge - left, (top - bottom) * 960 / 620)
-    if step == 0 and "studies" in sys.argv:
-        studies()
-        break
-    path = Path(temp.name) / "pose.png"
-    scene.render.filepath = str(path)
-    bpy.ops.render.render(write_still=True)
-    with Image.open(path) as rendered:
-        # Suppress isolated sampling speckles but retain the alpha silhouette and fine teeth.
-        rgb = rendered.convert("RGB")
-        image = Image.blend(rgb, rgb.filter(ImageFilter.MedianFilter(3)), .62)
-        image.putalpha(rendered.getchannel("A"))
-        if step % 8 == 0:
-            image.save(out / f"planetary-{step//8}.webp", quality=94)
-        if step == 64:
-            break
-        if hero:
-            image = image.resize((768,496), Image.Resampling.LANCZOS)
-        tile = step % 8
-        if tile == 0:
-            sheet = Image.new("RGBA", (image.width*4,image.height*2))
-        sheet.paste(image, ((tile%4)*image.width, (tile//4)*image.height))
-        if tile == 7:
-            sheet.save(out / f"motion-{step//8}.webp", quality=84, method=4)
+
+    return center, camera_data.ortho_scale
+
+
+def vector(v):
+    return [round(v.dot(axis), 5) for axis in (right, up, direction)]
+
+
+def parts():
+    """Orthographic projection preserves a translated part's silhouette and pixel depth.
+
+    Record the camera and each individual component once. The z pass lets the browser
+    composite through bores and between teeth even where parts overlap on screen.
+    """
+    import json
+    position(0)
+    density, width, pad = 168, 2560, 5
+    pieces = []
+    for obj, travel, spread, start, end in moving:
+        x0,x1,y0,y1 = bounds[obj]
+        w = math.ceil((x1-x0)*density)+2*pad
+        h = math.ceil((y1-y0)*density)+2*pad
+        pieces.append((obj, dict(name=obj.name, rect=[0,0,w,h],
+                      center=[round((x0+x1)/2,5),round((y0+y1)/2,5)],
+                      move=vector(travel), spread=vector(spread), begin=start, end=end)))
+        obj.hide_render = True
+    # Pack the tall parts first, then fill the gutters with the small hardware.
+    skyline = [0]*width
+    pieces.sort(key=lambda item: -item[1]["rect"][3])
+    for _, piece in pieces:
+        _,_,w,h = piece["rect"]
+        y,x = min((max(skyline[i:i+w]),i) for i in range(0,width-w+1,2))
+        piece["rect"][:2] = [x,y]
+        skyline[x:x+w] = [y+h]*w
+    height = max(skyline)
+    print("Atlas dimensions",width,height,flush=True)
+    color = Image.new("RGBA",(width,height))
+    distance = Image.new("L",(width,height))
+    # Store camera-space distance at full precision. Convert to linear 8-bit depth
+    # only after reading the EXR, outside the color-managed beauty render.
+    scene.use_nodes = True
+    bpy.context.view_layer.use_pass_z = True
+    tree = scene.node_tree
+    layers = next(n for n in tree.nodes if n.type == "R_LAYERS")
+    zfile = tree.nodes.new("CompositorNodeOutputFile")
+    zfile.format.file_format = "OPEN_EXR"
+    zfile.format.color_depth = "32"
+    zfile.base_path = temp.name
+    zfile.file_slots[0].path = "z"
+    tree.links.new(layers.outputs["Depth"], zfile.inputs[0])
+    for obj, piece in pieces:
+        x,y,w,h = piece["rect"]
+        cx,cy = piece["center"]
+        scene.render.resolution_x = w
+        scene.render.resolution_y = h
+        camera_data.ortho_scale = max(w,h)/density
+        camera.location = right*cx + up*cy + direction*23
+        obj.hide_render = False
+        render(16, path)
+        obj.hide_render = True
+        color.paste(Image.open(path), (x,y))
+        depth = bpy.data.images.load(str(Path(temp.name)/"z0001.exr"))
+        values = np.empty(len(depth.pixels), dtype=np.float32)
+        depth.pixels.foreach_get(values)
+        z = values.reshape((h,w,4))[::-1,:,0]
+        print(obj.name, w,h,"range",float(z.min()),float(z.max()),flush=True)
+        assert 18 < z.min() < 28, "Invalid depth output"
+        # Store larger values nearer the eye. Cleared pixels have zero depth.
+        plane = np.clip((27-z)*32,0,255).astype("uint8")
+        distance.paste(Image.fromarray(plane), (x,y))
+        bpy.data.images.remove(depth)
+    color.save(path)
+    color = clean(path)
+    # A single RGBA atlas and a compact one-channel depth pass for the whole motion.
+    color.save(out / "motion-parts.webp", quality=91, method=6)
+    distance.save(out / "motion-depth.webp", lossless=True, method=6)
+    atlas = dict(density=density, parts=[part for _,part in pieces])
+    (out / "projection.json").write_text(json.dumps(atlas,indent=2)+"\n")
+    scene.use_nodes = False
+    scene.render.resolution_x, scene.render.resolution_y = 3072, 1984
+    for obj, *_ in moving:
+        obj.hide_render = False
+
+
+path = Path(temp.name) / "film.png"
+passes = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+if not passes or "cover" in passes:
+    for frame, name in [(0, "cover"), (1, "exploded")]:
+        position(frame)
+        render(28 if frame == 0 else 16, path)
+        save_study(clean(path), name)
+
+if not passes or "parts" in passes:
+    parts()
+if not passes or "fallback" in passes:
+    # The seven intermediate poses are only used if continuous rendering fails.
+    scene.render.resolution_x, scene.render.resolution_y = 1536, 992
+    for index in range(1, 8):
+        position(index / 8)
+        render(12, path)
+        clean(path).save(out / f"planetary-{index}.webp", quality=90, method=6)
+    scene.render.resolution_x, scene.render.resolution_y = 3072, 1984
+if not passes or "studies" in passes:
+    position(0)
+    studies()
 temp.cleanup()
