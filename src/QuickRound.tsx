@@ -1,3 +1,4 @@
+import { MistakeDiagram } from "./MistakeDiagram";
 import { type MouseEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Layers, RotateCcw, X } from "lucide-react";
 import { chapterLabel, type ChapterData, type UpdateProgress } from "./data";
@@ -95,6 +96,7 @@ function Round({cards, chapter, close, mark, initial, pause}: {
           : <div className="round-feedback">
             <strong>{choice === current.check.correct ? "答对了" :
               "正确答案为 " + String.fromCharCode(65+current.check.correct)}</strong>
+            {choice!==current.check.correct && <MistakeDiagram card={current} choice={choice}/>}
             <p><InlineMath text={current.check.explanation}/></p>
           </div>}
       </div>

@@ -152,3 +152,34 @@ test("选字可复制、追加到已有笔记，标记跨刷新保留并能撤�
   await expect(page.locator(".reading-marks")).toHaveCount(0);
   await expect(notes).toHaveValue(/先检查假设/);
 });
+
+for (const chapter of ["introduction","statics"]) {
+  test("快测错因图解与每个错误选项分别对应 · "+chapter,async({page})=>{
+    await page.goto("./#cram/"+chapter);
+    const catalog=await (await page.request.get("catalog.json")).json();
+    const file=catalog.chapters.find((c:{id:string})=>c.id===chapter).file;
+    const {sections}=await (await page.request.get(file)).json();
+    const quiz=page.getByRole("dialog",{name:"本章快测"});
+    await page.locator(".quick-start").click();
+    const reasons=new Set<string>();
+    for (const offset of [1,2]) {
+      for (const {learning:{check}} of sections) {
+        await expect(quiz.getByRole("heading")).toHaveText(check.question);
+        const wrong=(check.correct+offset)%check.options.length;
+        await quiz.locator(".check-options button").nth(wrong).click();
+        await expect(quiz.locator(".round-feedback")).toContainText(check.explanation);
+        const diagram=quiz.locator(".mistake-diagram");
+        await expect(diagram.getByRole("img")).toBeInViewport();
+        const reason=await diagram.locator("figcaption").innerText();
+        expect(reason).toBeTruthy();
+        expect(reasons.has(reason)).toBe(false);
+        reasons.add(reason);
+        await quiz.locator(".round-actions button").click();
+      }
+      await quiz.getByRole("button",{name:"只练错题"}).click();
+    }
+    await quiz.locator(".check-options button").nth(sections[0].learning.check.correct).click();
+    await expect(quiz.locator(".round-feedback")).toContainText("答对了");
+    await expect(quiz.locator(".mistake-diagram")).toHaveCount(0);
+  });
+}
