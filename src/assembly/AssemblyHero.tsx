@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { ArrowDown, ArrowRight, Box } from "lucide-react";
 import { renderSequence } from "./renderSequence";
 import "./assembly.css";
@@ -18,28 +18,31 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
   const canvas = useRef<HTMLCanvasElement>(null);
   const captions = useRef<HTMLDivElement>(null);
   const poster = useRef<HTMLImageElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = track.current!, panel = pin.current!, surface = canvas.current!;
+    const labels = captions.current!, fallback = poster.current!;
+    let disposed = false;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const sequence = renderSequence(surface, () => { if (visible) follow(true); });
     let frame = 0, progress = -1, pose = -1, imageIndex = -1;
     let distance = 1, visible = true;
     function follow(redraw = false) {
+      if (disposed) return;
       const scroll = clamp(window.scrollY / distance);
       const value = preference.matches ? (scroll >= .5 ? 1 : 0) : Math.round(scroll * 64) / 64;
       if (!redraw && progress === value) return;
       progress = value;
       const index = value < .21 ? 0 : value < .69 ? 1 : 2;
       if (index !== pose) {
-        captions.current!.children[pose]?.removeAttribute("data-active");
-        captions.current!.children[index].setAttribute("data-active", "");
+        labels.children[pose]?.removeAttribute("data-active");
+        labels.children[index].setAttribute("data-active", "");
         panel.dataset.pose = poses[index].id;
         pose = index;
       }
       if (!visible) return;
       if (preference.matches || !sequence.draw(value * 64)) {
         const next = Math.round(value * (frames.length - 1));
-        if (next !== imageIndex) poster.current!.src = frames[next];
+        if (next !== imageIndex) fallback.src = frames[next];
         imageIndex = next;
         if (panel.dataset.renderer !== "poster") panel.dataset.renderer = "poster";
       } else if (panel.dataset.renderer !== "sequence") {
@@ -68,6 +71,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", geometry);
     return () => {
+      disposed = true;
       sequence.dispose();
       cancelAnimationFrame(frame);
       size.disconnect();

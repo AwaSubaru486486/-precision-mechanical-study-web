@@ -195,3 +195,17 @@ test("从主导航到目录再到正文，标题跨页移动且读入章节时�
   await expect(page.locator(".reading h1")).toHaveText("刚体的概念");
   expect(await animation()).toBe(true);
 });
+
+test("从拆解后的首页目录进入正文，滚回页首不会触发已卸载的动画", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("./");
+  const directory = page.locator(".dashboard .directory");
+  await directory.scrollIntoViewIfNeeded();
+  await expect(page.locator(".assembly-pin")).toHaveAttribute("data-pose", "radial");
+  await directory.getByRole("link", { name: /刚体的概念/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("刚体的概念");
+  await page.getByRole("navigation", { name: "主导航" }).getByText("章节目录").click();
+  await expect(page.locator(".listing h1")).toHaveText("章节目录");
+  expect(errors).toEqual([]);
+});
