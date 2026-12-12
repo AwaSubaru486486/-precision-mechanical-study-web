@@ -11,6 +11,8 @@ permissions:
 jobs:
   check-content:
     runs-on: ubuntu-latest
+    env:
+      VITE_BASE_PATH: /${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v6
         with:
@@ -21,17 +23,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - name: Build and verify the textbook site at the repository path
+        run: npm run build
       - name: Exercise textbook and sample sites on desktop and mobile
         run: npm run test:browser
         env:
+          USE_BUILT_COURSE: "1"
           CHROMIUM_PATH: /usr/bin/google-chrome
 
-      - name: Build the textbook release at the repository path
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npm run build
       - name: Upload static site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
