@@ -1,42 +1,76 @@
-.transmission { width: min(92vw, 730px); max-height: 93dvh; overflow: auto; padding: 0; border: none; border-radius: 16px; color: white; background: var(--board); }
-.transmission::backdrop { background: #030f36c7; backdrop-filter: blur(7px); }
-.transmission > div { padding: clamp(18px, 4vw, 42px); }
-.transmission header, .drive-plans, .drive-buttons, .drive-values, .transmission button { display: flex; align-items: center; justify-content: space-between; }
-.transmission h2 { font-family: inherit; font-weight: 600; }
-.transmission p { font-size: 15px; margin-top: 14px; line-height: 1.75; }
-.transmission button { font-size: 14px; background: none; border: 1px solid #ffffff70; min-width: 44px; min-height: 44px; border-radius: 30px; justify-content: center; gap: 7px; }
-.transmission button:focus-visible { outline-color: white; }
-.transmission button:hover { background: #fff2; }
-.transmission button:disabled { opacity: .6; cursor: default; }
-.transmission button svg { width: 18px; }
-.drive-plans { margin: 24px 0; justify-content: space-evenly; }
-.gear-plan { width: 41%; }
-.drive-values { border-block: 1px solid #fff5; padding: 16px 0; }
-.drive-values span { font-size: 13px; }
-.drive-values b { font: 500 clamp(20px,3.2vw,30px) var(--mono); display: inline-block; margin: 0 5px; }
-.drive-values span:first-child b { color: var(--brass); }
-.drive-buttons { margin: 20px 0; gap: 7px; }
-.drive-buttons button:first-child { color: var(--ink); background: var(--brass); border: none; flex: 1; }
-.drive-buttons button:nth-child(2) { flex: 1.5; }
-@media(max-width:500px) {
-  .transmission p { font-size: 13px; }
-  .transmission button { font-size: 12px; gap: 3px; }
-  .drive-values span { font-size: 12px; }
-  .drive-buttons button:nth-child(2) svg { display: none; }
+.transmission {
+  width:min(94vw,710px); max-height:94dvh; overflow:auto; padding:0; border:none; border-radius:14px;
+  background:var(--board); color:white; overscroll-behavior:contain;
 }
-@media(prefers-reduced-motion:no-preference) {
-  .transmission[open] { animation: raise-drive .34s var(--ease); }
-  @keyframes raise-drive { from { opacity:.2; transform: translateY(28px) scale(.95); } }
+.transmission::backdrop { background:#071339ac; backdrop-filter:blur(9px); }
+.transmission > div { padding:clamp(18px,3vw,34px); }
+.transmission header,.drive-plans,.drive-buttons,.drive-values,.transmission button,.drive-scale div {
+  display:flex; align-items:center; justify-content:space-between;
 }
-
+.transmission h2 { font:870 clamp(22px,3vw,34px)/1.25 var(--display); }
+.transmission p { font-size:14px; margin-top:10px; line-height:1.75; color:#eff4ff; }
+.transmission button {
+  font-size:14px; background:none; border:1px solid #ffffff78; min-width:44px; min-height:44px;
+  border-radius:30px; justify-content:center; gap:7px;
+}
+.transmission button:focus-visible, .drive-scale input:focus-visible { outline-color:white; }
+.transmission button:hover { background:#fff2; }
+.transmission button:disabled { opacity:.6; cursor:default; }
+.transmission button svg { width:18px; }
+.drive-plans {
+  margin:18px 0 0; padding:16px 0; justify-content:space-evenly; border-top:1px solid #fff5;
+  background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);
+  background-size:22px 22px; background-position:center;
+}
+.drive-plans > div { width:42%; max-width:clamp(136px,29svh,253px); text-align:center; user-select:none; }
+.drive-plans span { font:12px var(--mono); color:#e0e9ff; }
+.gear-plan { display:block; width:100%; margin:0 auto 5px; }
+.hand-wheel { touch-action:none; cursor:grab; }
+.hand-wheel:active { cursor:grabbing; }
+.drive-values { border-block:1px solid #fff5; padding:14px 0; }
+.drive-values span { font-size:13px; }
+.drive-values em { font-style:normal; }
+.drive-values b { font:500 clamp(20px,3.2vw,30px) var(--mono); display:inline-block; margin:0 5px; }
+.drive-values span:first-child b { color:var(--brass); }
+.drive-scale { position:relative; padding:6px 9px 0; }
+.drive-scale::before {
+  content:""; position:absolute; inset:17px 9px auto; height:21px; pointer-events:none;
+  background:linear-gradient(#fff9,#fff9) center/100% 1px no-repeat,
+    linear-gradient(90deg,#fff 1px,transparent 1px) left center/6.25% 100% repeat-x,
+    linear-gradient(90deg,#fff9 1px,transparent 1px) left center/1.5625% 40% repeat-x;
+  border-right:1px solid white;
+}
+.drive-scale input {
+  display:block; background:none; height:44px; width:calc(100% + 18px); margin:0 -9px; appearance:none;
+  cursor:ew-resize; position:relative; touch-action:pan-y;
+}
+.drive-scale input::-webkit-slider-thumb {
+  appearance:none; width:18px; height:32px; background:var(--brass);
+  clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);
+}
+.drive-scale input::-moz-range-thumb { width:18px; height:30px; background:var(--brass); border:none; }
+.drive-scale div { color:#eef2ff; font:12px var(--mono); margin:-4px -9px 0; }
+.drive-scale span { width:18px; text-align:center; }
+.drive-buttons { margin:17px 0; gap:8px; }
+.drive-buttons button:first-child { color:var(--ink); background:var(--brass); border:none; flex:1; }
+.drive-buttons button:first-child:hover { background:var(--porcelain); }
+.drive-buttons button:nth-child(2) { flex:1.5; }
 @media(max-width:600px) {
-  .drive-values b { margin: 4px 2px 0 0; }
-  .drive-values span { max-width: 30%; }
-  .drive-values span::first-line { line-height: 1.5; }
+  .transmission p { font-size:13px; }
+  .transmission button { font-size:13px; gap:3px; }
+  .drive-values { padding:10px 0; }
+  .drive-values b { margin:3px 0 0; }
+  .drive-values span { font-size:12px; }
+  .drive-values em { display:block; }
+  .drive-buttons button:nth-child(2) svg { display:none; }
 }
 @media(max-height:800px) {
-  .transmission > div { padding-block: 16px; }
-  .drive-plans { margin: 15px 0; }
-  .gear-plan { max-height: 30svh; }
-  .drive-buttons { margin: 12px 0; }
+  .transmission > div { padding-block:16px; }
+  .drive-plans { margin:12px 0 0; padding:10px 0; }
+  .drive-plans > div { max-width:23svh; }
+  .drive-buttons { margin:12px 0; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .transmission[open] { animation:raise-drive .34s var(--ease); }
+  @keyframes raise-drive { from { opacity:.2; transform:translateY(28px) scale(.95); } }
 }

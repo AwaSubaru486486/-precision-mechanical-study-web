@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { type PointerEvent, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play, RotateCcw, StepForward, X } from "lucide-react";
 import "./transmission.css";
 
@@ -46,10 +46,18 @@ function Stage({ turns }: { turns: number }) {
   </svg>;
 }
 
+function dialAngle(event: PointerEvent) {
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = event.clientX - box.left - box.width / 2;
+  const y = event.clientY - box.top - box.height / 2;
+  return Math.hypot(x, y) < box.width * .06 ? null : Math.atan2(y, x);
+}
+
 export function Transmission({ close }: { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [turns, setTurns] = useState(0);
   const [target, setTarget] = useState(0);
+  const angle = useRef<number | null>(null);
   const playing = turns < target;
   useLayoutEffect(() => { dialog.current?.showModal(); }, []);
   useLayoutEffect(() => {
@@ -64,6 +72,21 @@ export function Transmission({ close }: { close: () => void }) {
     handle = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(handle);
   }, [target, playing]);
+  function seek(value: number) {
+    const next = Math.min(16, Math.max(0, value));
+    setTarget(next);
+    setTurns(next);
+  }
+  function crank(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    const next = dialAngle(event);
+    if (angle.current !== null && next !== null) {
+      // Cross the ±π seam by the shorter arc. Position is measured in turns.
+      const delta = (next - angle.current) / (2 * Math.PI);
+      seek(turns + delta - Math.round(delta));
+    }
+    angle.current = next;
+  }
   function run(step: boolean) {
     if (playing && !step) { setTarget(turns); return; }
     const start = turns >= 16 ? 0 : turns;
@@ -76,18 +99,33 @@ export function Transmission({ close }: { close: () => void }) {
     onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
     <div>
       <header><h2>两级行星减速器</h2><button aria-label="关闭演示" onClick={() => dialog.current?.close()}><X/></button></header>
-      <p>固定齿圈，太阳轮输入，行星架输出。看橙色标记跟着行星架走。</p>
+      <p>顺时针拨动左图，或拖动刻度改变输入圈数。橙色标记跟着行星架转动。</p>
       <div className="drive-plans">
-        <Stage turns={turns}/><ArrowRight/><Stage turns={turns/4}/>
+        <div className="hand-wheel" onPointerDown={event => {
+          if (!event.isPrimary || event.button !== 0) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          angle.current = dialAngle(event);
+          seek(turns);
+        }} onPointerMove={crank}>
+          <Stage turns={turns}/>
+          <span>Ⅰ　4 ∶ 1</span>
+        </div>
+        <ArrowRight aria-hidden="true"/>
+        <div><Stage turns={turns/4}/><span>Ⅱ　4 ∶ 1</span></div>
       </div>
       <div className="drive-values">
         {["输入轴","一级输出","二级输出"].map((label,i) =>
-          <span key={label}>{label}<b>{(turns/4**i).toFixed(2)}</b> 圈</span>)}
+          <span key={label}><em>{label}</em><b>{(turns/4**i).toFixed(2)}</b> 圈</span>)}
+      </div>
+      <div className="drive-scale">
+        <input type="range" min="0" max="16" step=".01" value={turns} aria-label="输入轴圈数"
+          aria-valuetext={turns.toFixed(2)+" 圈"} onChange={event => seek(event.target.valueAsNumber)}/>
+        <div aria-hidden="true">{[0,4,8,12,16].map(n => <span key={n}>{n}</span>)}</div>
       </div>
       <div className="drive-buttons">
         <button onClick={() => run(false)}>{playing ? <Pause/> : <Play/>}{playing ? "暂停" : turns === 16 ? "重播" : "播放"}</button>
         <button onClick={() => run(true)} disabled={playing}><StepForward/>转到下一整圈</button>
-        <button aria-label="复位" onClick={() => { setTurns(0); setTarget(0); }}><RotateCcw/></button>
+        <button aria-label="复位" onClick={() => seek(0)}><RotateCcw/></button>
       </div>
       <p>太阳轮 18 齿，内齿圈 54 齿。每级传动比为 1 + 54 / 18 = 4。第一级的行星架带动第二级太阳轮，因此输入轴转 16 圈，输出轴同向转 1 圈。</p>
     </div>

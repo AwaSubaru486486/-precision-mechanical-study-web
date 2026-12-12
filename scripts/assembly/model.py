@@ -1,7 +1,9 @@
 """Build the original two-stage planetary gearbox and its compact scroll sequence with Blender 4.3 and Pillow.
 Run from the repository root: blender -b -t 4 --python-exit-code 1 -P scripts/assembly/model.py
+Append -- studies to render only the two alternate cover views.
 """
 import math
+import sys
 import tempfile
 from PIL import Image, ImageFilter
 from pathlib import Path
@@ -364,6 +366,40 @@ for obj, *_ in moving:
     xs = [v.co.dot(right) for v in obj.data.vertices]
     ys = [v.co.dot(up) for v in obj.data.vertices]
     bounds[obj] = (min(xs), max(xs), min(ys), max(ys))
+
+
+def studies():
+    """Two more passes through the same camera. Keep the bores and axes in register."""
+    scene.render.image_settings.file_format = "WEBP"
+    scene.render.image_settings.quality = 96
+    for obj, *_ in moving:
+        obj.hide_render = obj.name.startswith(("End-cover", "Fixed-ring", "Retaining", "Bearing", "Tie-rod"))
+    scene.render.filepath = str(out / "train.webp")
+    bpy.ops.render.render(write_still=True)
+    for obj, *_ in moving:
+        obj.hide_render = False
+    paper = bpy.data.materials.new("Drawing paper")
+    paper.use_nodes = True
+    nodes = paper.node_tree.nodes
+    nodes.remove(nodes["Principled BSDF"])
+    emission = nodes.new("ShaderNodeEmission")
+    emission.inputs["Color"].default_value = (.004, .026, .49, 1)
+    paper.node_tree.links.new(emission.outputs[0], nodes["Material Output"].inputs[0])
+    layer = bpy.context.view_layer
+    lines = layer.freestyle_settings.linesets.new("Visible edges")
+    lines.linestyle.color = (.79, .89, 1.0)
+    lines.linestyle.thickness = 1.8
+    layer.freestyle_settings.crease_angle = math.radians(135)
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.look = "None"
+    scene.view_settings.exposure = 0
+    layer.material_override = paper
+    scene.render.use_freestyle = True
+    scene.cycles.samples = 4
+    scene.render.filepath = str(out / "drawing.webp")
+    bpy.ops.render.render(write_still=True)
+
+
 for step in range(65):
     # The two resting frames double as detail views on high-density screens.
     hero = step in (0, 64)
@@ -382,6 +418,9 @@ for step in range(65):
     center = right * ((left + right_edge) / 2) + up * ((bottom + top) / 2)
     camera.location = center + direction * 23
     camera_data.ortho_scale = (1.045 + .03*ease(frame)) * max(right_edge - left, (top - bottom) * 960 / 620)
+    if step == 0 and "studies" in sys.argv:
+        studies()
+        break
     path = Path(temp.name) / "pose.png"
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)

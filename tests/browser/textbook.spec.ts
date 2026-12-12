@@ -566,3 +566,49 @@ test("真实移动视口切换线稿、目录与演示时没有被撑宽，转�
     await page.close();
   }
 });
+
+test("首页同视角切换轮系与线稿，局部放大后仍能滚动拆解", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("./");
+  const cover = page.locator(".assembly-pin");
+  const switchView = (name:string) => cover.getByRole("button",{name,exact:true});
+  await switchView("轮系").click();
+  await expect(cover.getByText(/浅色轮廓标出/)).toBeVisible();
+  await expect(cover.locator(".inspection-pass span")).toHaveCount(2);
+  await expect(switchView("行星轮")).not.toBeVisible();
+  await switchView("线稿").click();
+  await expect(cover.locator(".inspection-pass span")).toHaveCount(1);
+  await expect(switchView("行星轮")).toBeVisible();
+  const zoom = switchView("局部放大");
+  await zoom.click();
+  const lens = cover.locator(".loupe");
+  await expect(lens).toBeVisible();
+  await zoom.press("ArrowRight");
+  await expect(lens).toHaveAttribute("style", /--x: 50%/);
+  await zoom.press("Escape");
+  await expect(lens).toHaveCount(0);
+  await switchView("滚动拆解").click();
+  await expect(cover).toHaveAttribute("data-pose","radial");
+  await expect(switchView("装配")).toHaveAttribute("aria-pressed","true");
+  await expect(cover.locator(".inspection-pass")).toHaveCount(0);
+});
+
+test("拨动输入轮、拖动刻度和键盘步进保持两级减速比", async ({page})=>{
+  await page.goto("./");
+  await page.getByRole("button",{name:"传动演示"}).click();
+  const dial = page.getByRole("slider",{name:"输入轴圈数"});
+  const values = page.locator(".drive-values b");
+  await dial.click();
+  await expect(values).toHaveText(["8.00","2.00","0.50"]);
+  const wheel = (await page.locator(".hand-wheel").boundingBox())!;
+  const {x,y,width,height} = wheel;
+  await page.mouse.move(x+width*.8, y+height/2);
+  await page.mouse.down();
+  await page.mouse.move(x+width*.5, y+height*.8,{steps:6});
+  await page.mouse.up();
+  await expect(values).toHaveText(["8.25","2.06","0.52"]);
+  await dial.press("End");
+  await expect(values).toHaveText(["16.00","4.00","1.00"]);
+  await dial.press("Home");
+  await expect(values).toHaveText(["0.00","0.00","0.00"]);
+});
