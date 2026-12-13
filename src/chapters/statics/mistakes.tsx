@@ -1,4 +1,4 @@
-import type { Sketches } from "../../MistakeDiagram";
+import type { Sketches } from "../../review/MistakeDiagram";
 
 export default {
   "rigid-body": ({ force }) => ({

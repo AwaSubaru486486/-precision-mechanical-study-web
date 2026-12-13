@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { indexCourse } from "./courseIndex";
-import { usePageEffects } from "./usePageEffects";
-import { Navigation } from "./Navigation";
+import { indexCourse } from "./course/courseIndex";
+import { usePageEffects } from "./navigation/usePageEffects";
+import { Navigation } from "./navigation/Navigation";
 import { Missing } from "./Missing";
 import { LibraryBig } from "lucide-react";
-import { Directory } from "./Library";
-import { useCatalog } from "./useFile";
+import { Directory } from "./library/Library";
+import { useCatalog } from "./course/useFile";
 import { createProgressStore } from "./progress";
-import { useStudyRoute } from "./useStudyRoute";
+import { useStudyRoute } from "./navigation/useStudyRoute";
 import { AssemblyHero } from "./assembly/AssemblyHero";
 
 const sample = import.meta.env.MODE === "sample";

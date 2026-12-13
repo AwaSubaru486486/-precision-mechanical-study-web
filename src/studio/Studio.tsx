@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
-import { chapterLabel, type ChapterSummary } from "../data";
+import { chapterLabel, type ChapterSummary } from "../course/data";
 import { Projection } from "./Projection";
 import type { Scene } from "../chapters";
 import "./studio.css";

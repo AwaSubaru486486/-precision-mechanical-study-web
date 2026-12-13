@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Blocks } from "./Blocks";
-import { assetUrl, type ContentBlock } from "./data";
+import { Blocks } from "../reading/Blocks";
+import { assetUrl, type ContentBlock } from "../course/data";
 import { type Guide, PlateOverlay } from "./solutionPlates";
 import "./solution.css";
 

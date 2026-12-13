@@ -1,8 +1,8 @@
 import { ChapterPlate } from "./ChapterPlate";
 import { ArrowUpRight, Check, Layers3, NotebookPen } from "lucide-react";
 import { useState, type CSSProperties } from "react";
-import { chapterLabel, type ChapterSummary, type Progress } from "./data";
-import { readingPath } from "./courseIndex";
+import { chapterLabel, type ChapterSummary, type Progress } from "../course/data";
+import { readingPath } from "../course/courseIndex";
 import "./library.css";
 
 type IndexProps = { chapters: ChapterSummary[]; progress: Progress };

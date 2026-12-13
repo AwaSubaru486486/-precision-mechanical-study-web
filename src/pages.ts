@@ -1,5 +1,5 @@
-import type { CourseIndex } from "./courseIndex";
-import type { ChapterData, ChapterSummary } from "./data";
+import type { CourseIndex } from "./course/courseIndex";
+import type { ChapterData, ChapterSummary } from "./course/data";
 import { designs, experimentFor, guideFor } from "./chapters";
 
 // Prepare code and chapter together before taking the transition snapshot. A stale
@@ -13,10 +13,10 @@ export async function loadPage(
   const chapter = index.byId.get(cid);
   if (route === "home" || route === "library") return { kind: route } as const;
   if (route === "exercises") {
-    return { kind: "exercises", Page: (await import("./Workbook")).Workbook } as const;
+    return { kind: "exercises", Page: (await import("./library/Workbook")).Workbook } as const;
   }
   if (route === "cram" || (page === "cram" && chapter && !tail.length)) {
-    return { kind: "cram", Page: (await import("./Cram")).Cram, cid, tab: id } as const;
+    return { kind: "cram", Page: (await import("./review/Cram")).Cram, cid, tab: id } as const;
   }
   if (chapter && route === "lab/" + cid) {
     const plan = designs.get(cid)?.plan;
@@ -27,11 +27,11 @@ export async function loadPage(
   }
   if (chapter && index.resumable.has(route)) {
     if (page === "review") {
-      const [{ ChapterReview }, data] = await Promise.all([import("./ChapterReview"), read(chapter)]);
+      const [{ ChapterReview }, data] = await Promise.all([import("./review/ChapterReview"), read(chapter)]);
       if (data.review) return { kind: "review", Page: ChapterReview, data, review: data.review } as const;
     } else {
       const [{ Study }, data, experiment, guide] = await Promise.all([
-        import("./Study"), read(chapter),
+        import("./reading/Study"), read(chapter),
         page === "read" ? experimentFor(cid, id) : undefined,
         page === "exercise" ? guideFor(cid, id) : undefined,
       ]);

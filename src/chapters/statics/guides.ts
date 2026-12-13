@@ -1,4 +1,4 @@
-import type { Guide } from "../../solutionPlates";
+import type { Guide } from "../../figures/solutionPlates";
 
 const note = "箭头表示受力或转动方向，长度不表示大小。";
 

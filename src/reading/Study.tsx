@@ -1,19 +1,19 @@
-import type { Guide } from "./solutionPlates";
-import { Solution, type GuideState } from "./Solution";
+import type { Guide } from "../figures/solutionPlates";
+import { Solution, type GuideState } from "../figures/Solution";
 import { useSectionTurn } from "./useSectionTurn";
 import { Blocks } from "./Blocks";
-import { exercisePath, readingPath, type Lesson } from "./courseIndex";
-import { designs } from "./chapters";
-import { Principle, type Experiment } from "./experiments/Principle";
+import { exercisePath, readingPath, type Lesson } from "../course/courseIndex";
+import { designs } from "../chapters";
+import { Principle, type Experiment } from "../experiments/Principle";
 import { ReadingSelection } from "./ReadingSelection";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
 import { useRef, useState } from "react";
 import { Play, ArrowUpRight, PenLine, Bookmark, Check, ChevronDown, ChevronRight, ChevronLeft } from "lucide-react";
-import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "./data";
-import { useRoundSession } from "./RoundSession";
-import { Missing } from "./Missing";
+import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "../course/data";
+import { useRoundSession } from "../review/RoundSession";
+import { Missing } from "../Missing";
 
 // Give the title break opportunities between words, including in the mobile spread.
 function LessonTitle({ text }: { text: string }) {

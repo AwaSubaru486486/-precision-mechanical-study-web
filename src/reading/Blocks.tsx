@@ -1,13 +1,13 @@
-import { type Overlay, PlateOverlay } from "./solutionPlates";
+import { type Overlay, PlateOverlay } from "../figures/solutionPlates";
 import { Fragment, memo, type ComponentType } from "react";
 import { X } from "lucide-react";
-import { useFigureZoom } from "./useFigureZoom";
-import { DiagramPad } from "./DiagramPad";
-import { Comparison } from "./Recall";
-import { CoordinateBench } from "./CoordinateBench";
-import { FreeBodyBench, readBeam } from "./FreeBodyBench";
+import { useFigureZoom } from "../figures/useFigureZoom";
+import { DiagramPad } from "../figures/DiagramPad";
+import { Comparison } from "../review/Recall";
+import { CoordinateBench } from "../experiments/CoordinateBench";
+import { FreeBodyBench, readBeam } from "../experiments/FreeBodyBench";
 import { InlineMath, Equation } from "./InlineMath";
-import { assetUrl, type ContentBlock } from "./data";
+import { assetUrl, type ContentBlock } from "../course/data";
 
 type Figure = Extract<ContentBlock, { type: "figure" }>;
 function Diagram({ block, overlay }: { block: Figure; overlay?: Overlay }) {

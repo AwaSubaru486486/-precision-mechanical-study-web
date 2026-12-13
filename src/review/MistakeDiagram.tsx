@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
 import type { Card } from "./RoundSession";
-import { designs, lookup } from "./chapters";
-import { useFile } from "./useFile";
+import { designs, lookup } from "../chapters";
+import { useFile } from "../course/useFile";
 
 type Sketch = { label:string; hints:Record<string,string>; drawing:ReactNode };
 export type Sketches = Record<string, (markers: { arrow: string; force: string }) => Sketch>;

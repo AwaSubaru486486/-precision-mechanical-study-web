@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import { InlineMath } from "./InlineMath";
-import type { ChapterData } from "./data";
+import type { ChapterData } from "../course/data";
 
 type CheckData = NonNullable<ChapterData["sections"][number]["learning"]>["check"];
 export function CheckOptions({check, choice, feedback, choose, locked = false}: {

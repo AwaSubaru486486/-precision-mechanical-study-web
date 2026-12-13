@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { ChapterData } from "./data";
+import type { ChapterData } from "../course/data";
 
 export type Card = {
   title: string;

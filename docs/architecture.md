@@ -17,14 +17,14 @@
 | 需要改变的行为 | 优先查看 | 需要保持的约定 |
 | --- | --- | --- |
 | 加章、改题、替换题图 | `content/chapters/<章 ID>/` | 每题单独一份 JSON。沿用题号、章节和稳定 ID，复核题目、条件、图、解答及原题授权 |
-| 目录、上下节、继续学习 | `src/courseIndex.ts`、`src/Library.tsx`、`src/Study.tsx` | 小节顺序来自同一份课程索引，撤下的内容不再作为继续学习目标 |
-| 页面加载、动画与焦点 | `src/pages.ts`、`src/useStudyRoute.ts`、`src/usePageEffects.ts` | 页面代码与正文数据并行准备，最新导航生效。保持直接打开、后退、键盘操作和减少动态效果可用 |
-| 数据读取、重试与缓存 | `src/courseFiles.ts`、`src/useFile.ts` | 校验章节与目录对应关系。同一章共用请求，最后一位读取者离开才中止，最近六章保留内存缓存 |
-| 题目预览与批注 | `src/Workbook.tsx`、`src/Blocks.tsx`、`src/DiagramPad.tsx` | 先提供全书题号和链接，接近视窗再读取预览。画笔记录按配图路径保存在本机 |
-| 公式与复习 | `shared/formulas.ts`、`src/InlineMath.tsx`、`src/Recall.tsx` | 构建和阅读共用行内分隔规则。章末复习与考前速览共用公式、题型和自检。试排成功仍需核对单位和推导 |
-| 实验、验证与演示 | `src/experiments/Principle.tsx`、`src/mechanics.ts`、`src/studio/` | 实验按章与小节 ID 登记，普通章节自动采用完整宽度。图、预测和验算共用物理量，显示时才取舍小数 |
+| 目录、上下节、继续学习 | `src/course/courseIndex.ts`、`src/library/Library.tsx`、`src/reading/Study.tsx` | 小节顺序来自同一份课程索引，撤下的内容不再作为继续学习目标 |
+| 页面加载、动画与焦点 | `src/pages.ts`、`src/navigation/useStudyRoute.ts`、`src/navigation/usePageEffects.ts` | 页面代码与正文数据并行准备，最新导航生效。保持直接打开、后退、键盘操作和减少动态效果可用 |
+| 数据读取、重试与缓存 | `src/course/courseFiles.ts`、`src/course/useFile.ts` | 校验章节与目录对应关系。同一章共用请求，最后一位读取者离开才中止，最近六章保留内存缓存 |
+| 题目预览与批注 | `src/library/Workbook.tsx`、`src/reading/Blocks.tsx`、`src/figures/DiagramPad.tsx` | 先提供全书题号和链接，接近视窗再读取预览。画笔记录按配图路径保存在本机 |
+| 公式与复习 | `shared/formulas.ts`、`src/reading/InlineMath.tsx`、`src/review/Recall.tsx` | 构建和阅读共用行内分隔规则。章末复习与考前速览共用公式、题型和自检。试排成功仍需核对单位和推导 |
+| 实验、验证与演示 | `src/experiments/Principle.tsx`、`src/experiments/mechanics.ts`、`src/studio/` | 实验按章与小节 ID 登记，普通章节自动采用完整宽度。图、预测和验算共用物理量，显示时才取舍小数 |
 | 开屏拆解和手动传动 | `src/assembly/`、`scripts/assembly/` | 沿用同机位装配、轮系、线稿和原生滚动。手拨输入轴须在快速拖动和跨越整圈时保持减速比 |
-| 持久进度与临时快测 | `src/progress.ts`、`src/RoundSession.tsx`、`src/QuickRound.tsx` | 进度只提交当次动作。快测回看暂存题组、答案和位置，主动关闭或刷新后清除本轮，错题仍按进度规则保存 |
+| 持久进度与临时快测 | `src/progress.ts`、`src/review/RoundSession.tsx`、`src/review/QuickRound.tsx` | 进度只提交当次动作。快测回看暂存题组、答案和位置，主动关闭或刷新后清除本轮，错题仍按进度规则保存 |
 
 ## 存储和失败处理
 

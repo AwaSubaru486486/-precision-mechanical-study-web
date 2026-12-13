@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { readChapter } from "../../src/courseFiles";
-import type { ChapterSummary } from "../../src/data";
+import { readChapter } from "../../src/course/courseFiles";
+import type { ChapterSummary } from "../../src/course/data";
 
 const summary: ChapterSummary = {
   id: "test", editionId: "edition", title: "测试", number: 1, file: "chapters/test.json",

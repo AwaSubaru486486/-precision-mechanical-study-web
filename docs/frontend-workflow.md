@@ -8,11 +8,11 @@
 
 | 目标 | 接入方式 | 需要同时检查 |
 | --- | --- | --- |
-| 比较定义、推导公式、看题图 | [Blocks](../src/Blocks.tsx) 的现有内容块 | 正文、习题、公式排版和替代文本 |
+| 比较定义、推导公式、看题图 | [Blocks](../src/reading/Blocks.tsx) 的现有内容块 | 正文、习题、公式排版和替代文本 |
 | 在某段正文中操作机构 | `interaction` 内容块与同章 `fallback` 图 | 参数有效、无效、缺失三种输入 |
 | 在节首试验、定格和预测 | [Principle](../src/experiments/Principle.tsx) 、[章节实验](../src/chapters/statics/experiments.tsx) 和 [trials](../src/chapters/statics/trials.tsx) | 两次读数、预测条件、当前工况、单位与复位 |
 | 在首个独立公式后验证 | 实验配置的 `afterFirstEquation` | 当前小节确有 `equation` 内容块，前文顺序变更后位置仍合理 |
-| 从整机过渡到受力图或原理图 | [章节入口](../src/chapters/index.ts)、[投影](../src/studio/Projection.tsx)、[目录图](../src/ChapterPlate.tsx) | 图与模型同机位、章节及小节 ID、暂停和倒放、无演示章节 |
+| 从整机过渡到受力图或原理图 | [章节入口](../src/chapters/index.ts)、[投影](../src/studio/Projection.tsx)、[目录图](../src/library/ChapterPlate.tsx) | 图与模型同机位、章节及小节 ID、暂停和倒放、无演示章节 |
 | 全新的独立学习板块 | [页面分发](../src/pages.ts)、[应用入口](../src/App.tsx)和相关导航 | 直达、刷新、后退、按需加载、空数据及错误重试 |
 
 ## 从字段到页面
@@ -21,29 +21,29 @@
 2. 使用 `npm run dev:sample` 验证通用块、未授权题展示、静态回退。空目录另用浏览器测试模拟撤章。组件可独立用 `npm exec -- vitest run tests/frontend` 测试。样例未覆盖的新组件应补专门的合成输入。保留原课程和原始材料的隔离。
 3. 切到 `npm run dev`，检查正式 `catalog.json` 与章节相互对应。修改 JSON 后重新运行 `npm run build:content` 或重启开发命令。Vite 展示的是生成目录，直接编辑 `generated/` 不会保留。
 4. 新页面在 `loadPage` 里校验路由并动态导入，涉及章节时让代码与数据并行读取。用 `readChapter` 或 `useChapter` 共用请求和缓存，用 `assetUrl` 解析资源。换页时取消过期请求，让最后一次导航生效。页面专用 CSS 由实际使用者导入，直接打开链接也要有完整样式。
-5. 若入口要参与全书顺序、搜索或继续学习，分别检查 [courseIndex](../src/courseIndex.ts)、[Navigation](../src/Navigation.tsx) 和 [progress](../src/progress.ts)。新增状态先决定只保留本次操作、同一标签页还是本机持久保存。旧版键需要迁移时覆盖旧数据、坏数据和存储不可用三种测试。
+5. 若入口要参与全书顺序、搜索或继续学习，分别检查 [courseIndex](../src/course/courseIndex.ts)、[Navigation](../src/navigation/Navigation.tsx) 和 [progress](../src/progress.ts)。新增状态先决定只保留本次操作、同一标签页还是本机持久保存。旧版键需要迁移时覆盖旧数据、坏数据和存储不可用三种测试。
 
 ## 怎样加入一个实验
 
 以 `statics/equilibrium` 为参照。正文参数化实验和节首实验有不同的入口。
 
-- **正文**使用 `component`、`parameters` 和 `fallback`。参考 [readBeam](../src/FreeBodyBench.tsx)，先验证参数的数值、量纲与范围。跨度必须大于零，载荷位置要在两支点之间或端点上。识别失败就展示可放大、有说明的回退图。不要猜一个默认值，避免显示一道与原题不同的题。
+- **正文**使用 `component`、`parameters` 和 `fallback`。参考 [readBeam](../src/experiments/FreeBodyBench.tsx)，先验证参数的数值、量纲与范围。跨度必须大于零，载荷位置要在两支点之间或端点上。识别失败就展示可放大、有说明的回退图。不要猜一个默认值，避免显示一道与原题不同的题。
 - **节首**在 `src/chapters/<章 ID>/experiments.tsx` 按小节 ID 登记 `initial`、`Drawing` 及可选的 `trial`。绘图接收 `value` 与 `set`。沿用 `Board` 的控制和定格层，叠图只读，箭头、标注和读数由同一组变量生成。没有配置的章节保留完整宽度。
-- **拖动读数**先按量程给符号、整数和小数留位。用 [Digits](../src/Digits.tsx) 固定变长数值的列宽，单位、运算符、标签留在外面。小数精度固定时保留末尾的零。图内标注用独立的 SVG 锚点。用最小值、零、最大值和跨位数的中间值来回拖动，验证滑杆两端、文字和单位全程原位。
+- **拖动读数**先按量程给符号、整数和小数留位。用 [Digits](../src/experiments/Digits.tsx) 固定变长数值的列宽，单位、运算符、标签留在外面。小数精度固定时保留末尾的零。图内标注用独立的 SVG 锚点。用最小值、零、最大值和跨位数的中间值来回拖动，验证滑杆两端、文字和单位全程原位。
 - **预测**在 `trials.tsx` 定义选项、正确索引、目标量、理由、工况文字和计算过程。预测反馈保留题设条件。验证后拖动或交换读数时，随图验算使用当前工况。不要把题设的结论直接套到新工况。
-- **数值**优先共用 [mechanics.ts](../src/mechanics.ts) 的纯函数。统一正方向、单位、作用点和模型假设，显示时再取舍小数。验证端点、中点、临界值两侧、反向与一个独立算例。配套测试见 [mechanics.test.ts](../tests/frontend/mechanics.test.ts) 和 [quality.spec.ts](../tests/browser/quality.spec.ts)。
+- **数值**优先共用 [mechanics.ts](../src/experiments/mechanics.ts) 的纯函数。统一正方向、单位、作用点和模型假设，显示时再取舍小数。验证端点、中点、临界值两侧、反向与一个独立算例。配套测试见 [mechanics.test.ts](../tests/frontend/mechanics.test.ts) 和 [quality.spec.ts](../tests/browser/quality.spec.ts)。
 
 ## 从目录到订正
 
 沿 [交互测试](../tests/browser/interactions.spec.ts) 走一遍桌面和触屏流程。增加章节时，基础阅读、搜索和答题应能独立使用。以下增强按真实模型和题图配置。
 
-- **目录与换页**　[章节插图](../src/ChapterPlate.tsx) 按章、节查找图中位置。鼠标停在标题或用 Tab 聚焦时，确认引线落在对应零件上。移开、离焦后收起。触屏一次点按能直接进入。换页只短距离移动标题和淡入正文，减少动态时直接定位。
-- **搜索**　按 Ctrl 或 ⌘ 加 K，输入知识点或题号。用上下键切换预览，回车直达，清空后焦点留在输入框。[预览](../src/SearchPreview.tsx) 只为当前结果按需读取章节。核对标题序号、原文与全角题号高亮。未授权题不展示题干，任何习题都不预览解析。
+- **目录与换页**　[章节插图](../src/library/ChapterPlate.tsx) 按章、节查找图中位置。鼠标停在标题或用 Tab 聚焦时，确认引线落在对应零件上。移开、离焦后收起。触屏一次点按能直接进入。换页只短距离移动标题和淡入正文，减少动态时直接定位。
+- **搜索**　按 Ctrl 或 ⌘ 加 K，输入知识点或题号。用上下键切换预览，回车直达，清空后焦点留在输入框。[预览](../src/navigation/SearchPreview.tsx) 只为当前结果按需读取章节。核对标题序号、原文与全角题号高亮。未授权题不展示题干，任何习题都不预览解析。
 - **图与公式**　在「平面力系的平衡」拖动载荷，选 A、B 取矩，点按或聚焦 [公式符号](../src/chapters/statics/BeamEquation.tsx) 核对力臂、跨度、载荷与反力。两种取矩方式下的支座反力应一致。再试两端、定格、交换读数和退出对照。
-- **摘录**　选择正文段落、小标题或小结，用浮条复制、标记或追加小节笔记。检查本节标记的跳回、撤销与刷新恢复，输入框保留原生选字。[定位逻辑](../src/readingMarks.ts) 以正文块为基准，恢复前核对摘录，避免把旧标记落在新句子上。
+- **摘录**　选择正文段落、小标题或小结，用浮条复制、标记或追加小节笔记。检查本节标记的跳回、撤销与刷新恢复，输入框保留原生选字。[定位逻辑](../src/reading/readingMarks.ts) 以正文块为基准，恢复前核对摘录，避免把旧标记落在新句子上。
 - **分步读图**　在[辅助线配置](../src/chapters/statics/guides.ts) 按题 ID 登记本章图名、原图的完整 `viewBox` 与每步首个解析块的下标。正文或重绘图调整后逐步复核力的方向和尺寸。点标题、前后箭头或「对照原图」验证切换，桌面并排、窄屏固定图示。没有配置的习题沿用完整解析。
-- **放大图示**　[放大和收回](../src/useFigureZoom.ts) 只移动图的临时副本。打开后立即画线、缩放、按 Esc，复核笔迹坐标、焦点和阅读位置。深色下看清原图、辅助线与公式，切换主题时保持公式高度。
-- **本章快测**　[错因图解](../src/MistakeDiagram.tsx) 读取[本章配置](../src/chapters/statics/mistakes.tsx)，按小节 ID 和错选文本匹配。调整题目时复查每个错误选项，缺少图解时显示原有解析。检查回看本节、返回快测、只练错题与订正移除。
+- **放大图示**　[放大和收回](../src/figures/useFigureZoom.ts) 只移动图的临时副本。打开后立即画线、缩放、按 Esc，复核笔迹坐标、焦点和阅读位置。深色下看清原图、辅助线与公式，切换主题时保持公式高度。
+- **本章快测**　[错因图解](../src/review/MistakeDiagram.tsx) 读取[本章配置](../src/chapters/statics/mistakes.tsx)，按小节 ID 和错选文本匹配。调整题目时复查每个错误选项，缺少图解时显示原有解析。检查回看本节、返回快测、只练错题与订正移除。
 
 ## 目录演示与开屏拆解
 
@@ -74,7 +74,7 @@ blender -b -t 4 --python-exit-code 1 -P scripts/assembly/plates.py -- orbit
 
 - **开始设计前**，先检查用户配置的技能是否可读，按任务阅读相应 `SKILL.md` 和引用资料。可用 `impeccable` 做审查，`design-taste-frontend` 推敲版面，`emil-design-eng` 或 `transitions-dev` 处理反馈与转场。若访问受限就说明，不把私有技能复制到本项目。
 - **版面**浅色保留钴蓝封面与暖白纸面，深色用墨灰纸面、柔白正文和浅蓝重点。沿用 [style.css](../src/style.css) 中本地 Study Hei、Study Song 及原有字号层级。新增生僻字、上下标、角度和单位要看实际字形。允许为知识点设计新的表现方式，避免用同款卡片和装饰填满整页。
-- **明暗切换**在 [首页入口](../index.html) 按系统偏好或本机选择确定首屏。[主题按钮](../src/ThemeToggle.tsx) 使用独立的浏览器存储键，切换时保留阅读位置、作答和实验参数。检查刷新、快速连点、禁用存储和减少动效。主题过渡结束后再点一次目录，确认翻页动画正常。
+- **明暗切换**在 [首页入口](../index.html) 按系统偏好或本机选择确定首屏。[主题按钮](../src/navigation/ThemeToggle.tsx) 使用独立的浏览器存储键，切换时保留阅读位置、作答和实验参数。检查刷新、快速连点、禁用存储和减少动效。主题过渡结束后再点一次目录，确认翻页动画正常。
 - **双主题配色**沿用 [主题样式](../src/theme.css) 的变量。正文、次要说明、分隔线及强调文字分别用 `--ink`、`--mute`、`--line` 和 `--blue`，实色按钮上的字用 `var(--on-solid, white)`。在两套主题下查看题图缩略图、正文、放大批注与演示。深色模式只对制图线稿转换墨色，照片和三维渲染保留原色。新增彩色 SVG 时需单独确认尺寸线、受力方向、单位和图例仍能辨认。
 - **目录动效**首页和章节目录共用同一组小节链接。鼠标悬停或键盘聚焦时，让编号、标题和说明一起向右滑，移开后回到原位。用 `transform` 移动链接里的内容，保持点击区域、换行和相邻行位置不变。开启减少动态时保留静态高亮。
 - **速览选章**考前速览的章节菜单从教材目录生成，沿用目录编号和宋体标题，用蓝色勾标记当前章节。保留完整章名和章节链接，支持触屏、方向键和 Esc 收起。

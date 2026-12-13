@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { ArrowUpRight, Eye, EyeOff } from "lucide-react";
-import { exercisePath } from "./courseIndex";
-import { Equation, InlineMath } from "./InlineMath";
-import type { ChapterData, ContentBlock } from "./data";
+import { exercisePath } from "../course/courseIndex";
+import { Equation, InlineMath } from "../reading/InlineMath";
+import type { ChapterData, ContentBlock } from "../course/data";
 
 function RecallToggle({active, set, label}: {active:boolean; set:(next:boolean)=>void; label:string}) {
   return <button className="recall-toggle" aria-pressed={active} onClick={()=>set(!active)}>

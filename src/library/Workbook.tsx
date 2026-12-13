@@ -1,10 +1,10 @@
-import type { ReadingPlace } from "./readingPlace";
+import type { ReadingPlace } from "../navigation/readingPlace";
 import { ArrowUpRight, Check, GalleryHorizontalEnd, List } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "./data";
-import { useChapter } from "./useFile";
-import { exercisePath } from "./courseIndex";
-import { InlineMath } from "./InlineMath";
+import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "../course/data";
+import { useChapter } from "../course/useFile";
+import { exercisePath } from "../course/courseIndex";
+import { InlineMath } from "../reading/InlineMath";
 
 type IndexProps = { chapters: ChapterSummary[]; progress: Progress; initial?: ReadingPlace["workbook"] };
 

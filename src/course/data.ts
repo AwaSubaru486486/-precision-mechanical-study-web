@@ -1,10 +1,10 @@
-import type { ChapterData } from "../scripts/course/contract";
+import type { ChapterData } from "../../scripts/course/contract";
 export type {
   CourseCatalog,
   ChapterData,
   ContentBlock,
   ChapterSummary,
-} from "../scripts/course/contract";
+} from "../../scripts/course/contract";
 
 export function chapterLabel(chapter: Pick<ChapterData, "number" | "title">, includeTitle = false) {
   if (chapter.number === null) return chapter.title;
@@ -16,4 +16,4 @@ export function assetUrl(path: string) {
   return import.meta.env.BASE_URL + path;
 }
 
-export type { Progress, UpdateProgress } from "./progress";
+export type { Progress, UpdateProgress } from "../progress";

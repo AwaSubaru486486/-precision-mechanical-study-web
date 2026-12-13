@@ -1,4 +1,4 @@
-import { beamReactions, exampleBeam } from "../../mechanics";
+import { beamReactions, exampleBeam } from "../../experiments/mechanics";
 
 const clamp=(x:number)=>Math.min(1,Math.max(x,0));
 const ink="var(--ink)", blue="var(--board)", red="var(--vermilion)";

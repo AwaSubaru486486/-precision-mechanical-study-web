@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { exampleBeam } from "../../mechanics";
+import { exampleBeam } from "../../experiments/mechanics";
 
 export type Pivot = "A" | "B";
 

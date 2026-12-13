@@ -1,6 +1,6 @@
 import type { Trial } from "../../experiments/Forecast";
-import { Digits } from "../../Digits";
-import { beamReactions, direction, exampleBeam, inclineForces } from "../../mechanics";
+import { Digits } from "../../experiments/Digits";
+import { beamReactions, direction, exampleBeam, inclineForces } from "../../experiments/mechanics";
 
 export const trials = {
   beam: {

@@ -1,11 +1,11 @@
 import { MistakeDiagram, useSketch } from "./MistakeDiagram";
 import { type MouseEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Layers, RotateCcw, X } from "lucide-react";
-import { chapterLabel, type ChapterData, type UpdateProgress } from "./data";
-import { InlineMath } from "./InlineMath";
-import { CheckOptions } from "./LessonCheck";
+import { chapterLabel, type ChapterData, type UpdateProgress } from "../course/data";
+import { InlineMath } from "../reading/InlineMath";
+import { CheckOptions } from "../reading/LessonCheck";
 import { useRoundSession, type Card, type RoundState } from "./RoundSession";
-import { readingPath } from "./courseIndex";
+import { readingPath } from "../course/courseIndex";
 import "./quick-round.css";
 
 type Props = { data: ChapterData; update: UpdateProgress };

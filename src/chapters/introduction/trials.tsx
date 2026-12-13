@@ -1,5 +1,5 @@
 import type { Trial } from "../../experiments/Forecast";
-import { Digits } from "../../Digits";
+import { Digits } from "../../experiments/Digits";
 
 export const trials = {
   position: {

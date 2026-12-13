@@ -40,7 +40,7 @@ v1 允许旧数据和合成样例省略 `learning`。**正式目录的每节都�
 
 章节可提供 `review`，含 `overview`、`roadmap` 和 `checks`，并可添加 `formulas`、`practice`。构建将其输出到章节详情 JSON，并在目录对应章节写入 `hasReview: true` 以展示复习入口。`roadmap` 逐节引用稳定的 `sectionId`，`emphasis` 表示基础或重点，`takeaway` 描述该节在章内的作用。`formulas` 将 TeX 公式与使用条件配对，`practice` 用本章 `questionIds` 连接解题方法和原题，`checks` 提供自检及解释。构建会拒绝失效的章节内引用和未覆盖所有小节的复习路线。旧数据仍可省略复习字段。
 
-生成目录的入口是 `catalog.json`。小节摘要的可选 `headings` 按出现顺序收录正文 `heading` 的文字，供知识点搜索直接定位。由构建自动提取，无需另填。旧目录没有该字段时仍可按小节与题号检索。按目录里的章节顺序构建导航，由每一章的 `file` 按需读取章节详情。路径均相对生成目录，同样适用于 GitHub Pages 的项目子路径。配图 `asset` 在构建后转换为相对生成目录的路径。前端统一用 [assetUrl](../src/data.ts) 按部署基路径读取课程入口、章节和图片。图片路径以站点根目录为基准，不能再拼上 `chapters/`。
+生成目录的入口是 `catalog.json`。小节摘要的可选 `headings` 按出现顺序收录正文 `heading` 的文字，供知识点搜索直接定位。由构建自动提取，无需另填。旧目录没有该字段时仍可按小节与题号检索。按目录里的章节顺序构建导航，由每一章的 `file` 按需读取章节详情。路径均相对生成目录，同样适用于 GitHub Pages 的项目子路径。配图 `asset` 在构建后转换为相对生成目录的路径。前端统一用 [assetUrl](../src/course/data.ts) 按部署基路径读取课程入口、章节和图片。图片路径以站点根目录为基准，不能再拼上 `chapters/`。
 
 两类 JSON 都声明 `version: 1`。前端可用 `CourseCatalog`、`ChapterData` 作为 TypeScript 类型，通过 `import type` 引入。分步提示与解析按数组原顺序展示。前端应支持空课程目录和互动静态回退图，带章节数据的合成样例用于开发和回归测试。
 

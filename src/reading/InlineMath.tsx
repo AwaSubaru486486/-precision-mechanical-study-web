@@ -1,4 +1,4 @@
-import { inlineParts } from "../shared/formulas";
+import { inlineParts } from "../../shared/formulas";
 import { memo } from "react";
 import "katex/dist/katex.min.css";
 import katex from "katex";

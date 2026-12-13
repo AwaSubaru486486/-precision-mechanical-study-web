@@ -1,9 +1,9 @@
 import { readPlace, type ReadingPlace } from "./readingPlace";
 import { flushSync } from "react-dom";
 import { useEffect, useState } from "react";
-import { readChapter } from "./courseFiles";
-import type { CourseIndex } from "./courseIndex";
-import { loadPage, type Page } from "./pages";
+import { readChapter } from "../course/courseFiles";
+import type { CourseIndex } from "../course/courseIndex";
+import { loadPage, type Page } from "../pages";
 
 type Origin = { x: number; y: number; fontSize: number; text: string };
 export type Navigation = {

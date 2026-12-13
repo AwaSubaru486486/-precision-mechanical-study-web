@@ -1,4 +1,4 @@
-import { Digits } from "../../Digits";
+import { Digits } from "../../experiments/Digits";
 import { useRef, useState, type PointerEvent } from "react";
 import { RotateCcw, ChevronDown } from "lucide-react";
 import "./moment.css";

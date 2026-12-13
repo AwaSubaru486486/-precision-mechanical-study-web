@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Eye, EyeOff, Hand, MoveUpRight, Pencil, Undo2 } from "lucide-react";
-import { assetUrl } from "./data";
+import { assetUrl } from "../course/data";
 import "./diagram-pad.css";
 
 type Tool = "arrow" | "pen";

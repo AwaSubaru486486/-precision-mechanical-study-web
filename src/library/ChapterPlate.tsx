@@ -1,6 +1,6 @@
 import { useRef, type PointerEvent } from "react";
 import { ArrowUpRight, ScanLine } from "lucide-react";
-import { designs, lookup } from "./chapters";
+import { designs, lookup } from "../chapters";
 
 export function ChapterPlate({ chapter, ink = false,preview }: { chapter: string; ink?: boolean;preview?:string }) {
   const plan = designs.get(chapter)?.plan;

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { beamReactions, direction, inclineForces } from "../../src/mechanics";
+import { beamReactions, direction, inclineForces } from "../../src/experiments/mechanics";
 
 it.each([
   [0, 120, 0], [2, 80, 40], [3, 60, 60], [5, 20, 100], [6, 0, 120],

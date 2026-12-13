@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { Experiment } from "../experiments/Principle";
-import type { Guide } from "../solutionPlates";
-import type { Sketches } from "../MistakeDiagram";
+import type { Guide } from "../figures/solutionPlates";
+import type { Sketches } from "../review/MistakeDiagram";
 import introduction from "./introduction";
 import statics from "./statics";
 

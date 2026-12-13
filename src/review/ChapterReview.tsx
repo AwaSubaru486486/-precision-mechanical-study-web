@@ -1,9 +1,9 @@
-import { ChapterPlate } from "./ChapterPlate";
+import { ChapterPlate } from "../library/ChapterPlate";
 import { Formulas, Practice, ReviewChecks } from "./Recall";
 import { ArrowUpRight, ChevronLeft } from "lucide-react";
-import { readingPath } from "./courseIndex";
-import { chapterLabel, type ChapterData } from "./data";
-import { InlineMath } from "./InlineMath";
+import { readingPath } from "../course/courseIndex";
+import { chapterLabel, type ChapterData } from "../course/data";
+import { InlineMath } from "../reading/InlineMath";
 
 export function ChapterReview({ chapter, review }: {
   chapter: ChapterData; review: NonNullable<ChapterData["review"]>;

@@ -1,9 +1,9 @@
 import { useId, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, Check, ChevronDown, ChevronRight, CornerDownRight } from "lucide-react";
-import { chapterLabel, type ChapterData, type ChapterSummary, type Progress, type UpdateProgress } from "./data";
-import { exercisePath, readingPath } from "./courseIndex";
-import { useChapter } from "./useFile";
-import { InlineMath } from "./InlineMath";
+import { chapterLabel, type ChapterData, type ChapterSummary, type Progress, type UpdateProgress } from "../course/data";
+import { exercisePath, readingPath } from "../course/courseIndex";
+import { useChapter } from "../course/useFile";
+import { InlineMath } from "../reading/InlineMath";
 import { useRoundSession } from "./RoundSession";
 import { QuickRound } from "./QuickRound";
 import { Formulas, Practice, ReviewChecks } from "./Recall";

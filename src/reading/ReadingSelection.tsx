@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Copy, Highlighter, PenLine, X } from "lucide-react";
-import type { Progress, UpdateProgress } from "./data";
+import type { Progress, UpdateProgress } from "../course/data";
 import { restoreMarks, selectedProse } from "./readingMarks";
 import "./readingSelection.css";
 

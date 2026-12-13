@@ -1,10 +1,10 @@
-import { Digits } from "../../Digits";
+import { Digits } from "../../experiments/Digits";
 import type { Experiment } from "../../experiments/Principle";
 import { Board, Layer, Dial, Switch, ink, blue, hot, paper, sequence, type Setting } from "../../experiments/Board";
 import { trials } from "./trials";
 import { useState, useContext, type PointerEvent } from "react";
 import { MoveHorizontal } from "lucide-react";
-import { beamReactions, direction, exampleBeam, inclineForces } from "../../mechanics";
+import { beamReactions, direction, exampleBeam, inclineForces } from "../../experiments/mechanics";
 import { BeamEquation, type Pivot } from "./BeamEquation";
 import { Moment } from "./Moment";
 

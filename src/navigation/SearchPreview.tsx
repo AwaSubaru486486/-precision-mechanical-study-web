@@ -1,9 +1,9 @@
 import { Fragment, lazy, Suspense } from "react";
-import { inlineParts } from "../shared/formulas";
-import type { ChapterData, ChapterSummary, ContentBlock } from "./data";
-import { useChapter } from "./useFile";
+import { inlineParts } from "../../shared/formulas";
+import type { ChapterData, ChapterSummary, ContentBlock } from "../course/data";
+import { useChapter } from "../course/useFile";
 
-const Formula = lazy(()=>import("./InlineMath").then(module=>({default:module.InlineMath})));
+const Formula = lazy(()=>import("../reading/InlineMath").then(module=>({default:module.InlineMath})));
 
 export function normalize(text:string) {
   return text.normalize("NFKC").replace(/\s+/g,"").replace(/[−–—]/g,"-").toLowerCase();

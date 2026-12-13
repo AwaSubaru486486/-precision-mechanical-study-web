@@ -1,4 +1,4 @@
-import { Digits } from "../../Digits";
+import { Digits } from "../../experiments/Digits";
 import type { Experiment } from "../../experiments/Principle";
 import { Board, Dial, Switch, ink, blue, hot, paper, sequence, type Setting } from "../../experiments/Board";
 import { trials } from "./trials";
