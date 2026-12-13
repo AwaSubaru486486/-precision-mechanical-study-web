@@ -21,7 +21,7 @@
 .lesson-tabs a[aria-current] { background:var(--ink); color:var(--on-solid, white); }
 .paper-title { display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); align-items:center; gap:6%; padding:28px 0 44px; border-bottom:1px solid var(--ink); }
 .paper-intro:only-child { grid-column:1/-1; }
-.source { display:flex; gap:6px 18px; flex-wrap:wrap; color:var(--mute); line-height:1.65; font-size:13px; }
+.source { letter-spacing:.02em; display:flex; gap:6px 18px; flex-wrap:wrap; color:var(--mute); line-height:1.65; font-size:13px; }
 .paper-title .source { color:var(--board); }
 .paper-title h1 { font:870 clamp(40px,4.25vw,68px)/1.16 var(--display); border:none; margin:18px 0 0; padding:0; letter-spacing:-.035em; }
 .learning-goal { font-size:17px; line-height:1.7; margin:17px 0 0; color:var(--mute); }
@@ -39,7 +39,7 @@
 .lesson-pages > p { font-size:18px; line-height:1.92; }
 .lesson-reading .drawing > button img { width:min(100%,660px); max-height:none; }
 .reading .reading-map {
-  position:sticky; top:22px; border:none; display:block; max-height:calc(100dvh - 48px); overflow:auto; scrollbar-width:thin;
+  align-self:start; position:sticky; top:22px; border:none; display:block; max-height:calc(100dvh - 48px); overflow:auto; scrollbar-width:thin;
 }
 .reading-map h3 { display:flex; align-items:center; justify-content:space-between; font:600 15px "Study Hei",sans-serif; margin:0 0 14px; }
 .reading-map h3 span { font:12px var(--mono); color:var(--board); }
@@ -137,7 +137,7 @@
   display:flex; flex-wrap:wrap; align-items:baseline; justify-content:safe center; row-gap:.5em;
 }
 .lesson-pages .equation .katex { font-size:1.32em; }
-.reading .drawing { border-radius:0; border:0; background:transparent; }
+.reading .drawing { padding:0; border-radius:0; border:0; background:transparent; }
 .reading .drawing > button { padding:44px 4px 10px; }
 .drawing > button img { mix-blend-mode:multiply; border-radius:6px; }
 .reading .drawing .zoom-icon { inset:0 0 auto auto; display:flex; align-items:center; gap:5px; width:auto; height:36px; padding-inline:9px; background:none; font-size:13px; border-radius:0; }
@@ -288,8 +288,6 @@
 .check-options button > span:first-child { font:italic 23px var(--serif); color:var(--board); flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:10px; }
 .check-options .correct > span:first-child { color:white; background:#236348; }
 .check-options .reconsider > span:first-child { color:white; background:#9a491f; }
-.check-options .correct { background:var(--positive, #dbece2); }
-.check-options .reconsider { background:var(--retry, #f7e9d9); }
 .check-options svg { margin-left: auto; flex-shrink: 0; }
 .check-feedback { background: var(--tint, #e5edff); padding: 18px 20px; margin-top: 12px; }
 .check-feedback p { margin: 8px 0; font-size: 16px; }
