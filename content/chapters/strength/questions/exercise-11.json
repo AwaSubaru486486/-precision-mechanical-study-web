@@ -1,0 +1,46 @@
+{
+  "number": "3-11",
+  "sectionId": "bending",
+  "textbookPages": "教材第 66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "为图3-36所示的外伸梁作剪力和弯矩图。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-11-diagram.svg",
+      "alt": "A 为左支座，距 A 400 mm 有向下的 F₂=350 N，距该力再 400 mm 是 B 支座，B 右侧外伸 300 mm 至梁端，端点有向下的 F₁=200 N。",
+      "caption": "图3-36　题3-11图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "从 A 点起取 x，沿梁向右，先求支座反力，再在载荷与支座位置分段。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "用整梁对 A 取矩并作竖向投影。从此步开始统一用 m，正弯矩取下缘受拉，取左段且剪力向下为正。"
+    },
+    {
+      "type": "equation",
+      "tex": "0.80R_B-0.40(350)-1.10(200)=0,\\qquad R_B=450\\,\\mathrm N,\\quad R_A=100\\,\\mathrm N"
+    },
+    {
+      "type": "text",
+      "text": "以 x 为自 A 起的米数。剪力值三段依次为 +100、−250、+200 N，图形为水平线，集中力或反力处用竖线连接。"
+    },
+    {
+      "type": "equation",
+      "tex": "M(x)=\\begin{cases}100x,&0\\le x\\le0.4\\\\140-250x,&0.4\\le x\\le0.8\\\\-220+200x,&0.8\\le x\\le1.1\\end{cases}\\quad(\\mathrm{N\\,m})"
+    },
+    {
+      "type": "text",
+      "text": "弯矩折线经过 (0, 0)、(0.4, +40)、(0.8, −60)、(1.1, 0)。外伸段在 B 处的弯矩也可从右段求得 −200×0.30=−60 N·m。剪力图三段面积之和为零。"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 249" role="img" aria-labelledby="title">
+  <title id="title">直杆的截面法与轴力正号</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="249" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <text x="45" y="36" >等直段与切口</text>
+    <line x1="54" y1="53" x2="54" y2="112" stroke="#24364d" stroke-width="2" fill="none"/>
+    <line x1="46" y1="61" x2="54" y2="53" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="46" y1="69" x2="54" y2="61" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="46" y1="77" x2="54" y2="69" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="46" y1="85" x2="54" y2="77" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="46" y1="93" x2="54" y2="85" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="46" y1="101" x2="54" y2="93" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="46" y1="109" x2="54" y2="101" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <rect x="54" y="65" width="357" height="33" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <line x1="30" y1="81" x2="443" y2="81" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <path d="M231 51V112" stroke="#245c92" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/>
+    <text x="424" y="63" text-anchor="middle" fill="#9a3d21">F</text>
+    <line x1="409" y1="81" x2="452" y2="81" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="231" y="135" text-anchor="middle">截面</text>
+    <text x="45" y="160" >隔离切口两侧</text>
+    <rect x="54" y="177" width="145" height="26" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <rect x="285" y="177" width="123" height="26" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <line x1="199" y1="190" x2="231" y2="190" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="285" y1="190" x2="253" y2="190" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="218" y="174" text-anchor="middle" fill="#9a3d21">N</text>
+    <text x="268" y="174" text-anchor="middle" fill="#9a3d21">N</text>
+    <text x="237" y="232" text-anchor="middle">假定截面两侧均受拉</text>
+  </g>
+</svg>

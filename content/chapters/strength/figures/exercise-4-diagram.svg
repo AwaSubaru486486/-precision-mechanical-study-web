@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 272" role="img" aria-labelledby="title">
+  <title id="title">螺栓连接的双剪剖面和分离体</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="272" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <text x="34" y="32" >连接剖面</text>
+    <text x="280" y="32" >中间件</text>
+    <rect x="45" y="64" width="56" height="142" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <rect x="101" y="94" width="66" height="122" fill="#cfdfed" stroke="#24364d" stroke-width="2"/>
+    <rect x="167" y="64" width="56" height="142" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <rect x="34" y="119" width="199" height="27" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <line x1="33" y1="132" x2="235" y2="132" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <line x1="133" y1="217" x2="133" y2="250" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="153" y="249" text-anchor="middle" fill="#9a3d21">F</text>
+    <rect x="303" y="94" width="113" height="104" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <line x1="303" y1="132" x2="416" y2="132" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <line x1="303" y1="129" x2="303" y2="81" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="416" y1="129" x2="416" y2="81" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="305" y="67" text-anchor="middle" fill="#9a3d21">F/2</text>
+    <text x="415" y="67" text-anchor="middle" fill="#9a3d21">F/2</text>
+    <line x1="359" y1="200" x2="359" y2="244" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="379" y="243" text-anchor="middle" fill="#9a3d21">F</text>
+    <text x="53" y="57" >外板</text>
+    <text x="179" y="57" >外板</text>
+  </g>
+</svg>

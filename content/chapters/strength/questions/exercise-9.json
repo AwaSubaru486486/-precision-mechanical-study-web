@@ -1,0 +1,36 @@
+{
+  "number": "3-9",
+  "sectionId": "torsion",
+  "textbookPages": "教材第 66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "空心钢轴的外径 $D=100\\,\\mathrm{mm}$，内径 $d=50\\,\\mathrm{mm}$。若要求轴在 $2\\,\\mathrm m$ 内的最大扭转角不超过 $1.5^\\circ$，则它所能承受的最大扭矩是多少？并求此时轴内的最大切应力。（$G=82000\\,\\mathrm{MPa}$）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "由最大转角反求扭矩，首先把度换成弧度。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "取等直空心圆轴，扭矩恒定。外内径都用 mm，计算转角限制和极惯性矩。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\varphi_{\\max}=\\frac{1.5\\pi}{180}=\\frac{\\pi}{120}\\,\\mathrm{rad},\\quad J_p=\\frac{\\pi(100^4-50^4)}{32}=9.204\\times10^6\\,\\mathrm{mm^4}"
+    },
+    {
+      "type": "equation",
+      "tex": "T_{\\max}=\\frac{GJ_p\\varphi_{\\max}}{L}=9.879\\times10^6\\,\\mathrm{N\\,mm}\\approx9.88\\,\\mathrm{kN\\,m}"
+    },
+    {
+      "type": "text",
+      "text": "外缘最大切应力 $\\tau_{\\max}=T_{\\max}(D/2)/J_p\\approx53.67\\,\\mathrm{MPa}$。也可用 $G(D/2)\\varphi_{\\max}/L$ 复核。参考解把 $1.5^\\circ$ 写为约 0.26 rad，这会把后两项放大约十倍。"
+    }
+  ]
+}

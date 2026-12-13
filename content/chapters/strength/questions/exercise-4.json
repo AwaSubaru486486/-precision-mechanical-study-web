@@ -1,0 +1,38 @@
+{
+  "number": "3-4",
+  "sectionId": "shear-bearing",
+  "textbookPages": "教材第 65 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "一螺栓联接如图3-31所示。已知外力 $F=200\\times10^3\\,\\mathrm N$，螺栓的许用切应力 $[\\tau]=80\\,\\mathrm{MPa}$。试求螺栓所需的直径。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-4-diagram.svg",
+      "alt": "中间构件由左右两侧对称的叉板连接。同一根螺栓在中间件与两外板的交界各有一个剪切面，每个剪切面承担 F 的一半。",
+      "caption": "图3-31　题3-4图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先数剪切面。两侧对称，因此每个面分到一半总力。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "画中间件自由体，两个平行剪切面各传递 100 kN。每个面用螺栓的圆截面积。"
+    },
+    {
+      "type": "equation",
+      "tex": "d_{\\min}=\\sqrt{\\frac{4(F/2)}{\\pi[\\tau]}}=\\sqrt{\\frac{4\\times100000}{80\\pi}}=39.89\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "按题设剪切条件可取 40 mm。将 40 mm 回代，平均切应力约 79.58 MPa。实际选型时还要检查剪切面是否穿过螺纹与零件挤压。"
+    }
+  ]
+}

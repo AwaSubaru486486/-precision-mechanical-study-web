@@ -1,0 +1,66 @@
+{
+  "number": "3-8",
+  "sectionId": "torsion",
+  "textbookPages": "教材第 65–66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图3-35所示圆轴直径 $d=100\\,\\mathrm{mm}$，$l=500\\,\\mathrm{mm}$，$M_1=7000\\,\\mathrm{N\\,m}$，$M_2=5000\\,\\mathrm{N\\,m}$，$G=82000\\,\\mathrm{MPa}$，试作："
+    },
+    {
+      "type": "text",
+      "text": "1）轴的扭矩图。"
+    },
+    {
+      "type": "text",
+      "text": "2）求出轴的最大切应力及所在位置。"
+    },
+    {
+      "type": "text",
+      "text": "3）截面 $C$ 对截面 $A$ 的相对扭转角。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-8-diagram.svg",
+      "alt": "A 为固定端，B 为中间截面，C 为自由端。AB、BC 等长，B 点外扭矩 M₁ 与 C 点外扭矩 M₂ 方向相反。",
+      "caption": "图3-35　题3-8图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "从 C 往 A 截取轴段，以 M₁ 的方向为正。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "以 M₁ 方向为正，取切面右侧的外扭矩代数和作为该段的 T。扭矩图 BC 段为 −5 kN·m，AB 段为 +2 kN·m。固定端反扭矩为 −2 kN·m。"
+    },
+    {
+      "type": "equation",
+      "tex": "T_{BC}=-5000\\,\\mathrm{N\\,m},\\qquad T_{AB}=7000-5000=2000\\,\\mathrm{N\\,m}"
+    },
+    {
+      "type": "text",
+      "text": "两段同径，在扭矩绝对值最大的 BC 段，最大切应力出现在外圆周。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\tau_{\\max}=\\frac{5.0\\times10^6}{\\pi\\,100^3/16}=25.46\\,\\mathrm{MPa}"
+    },
+    {
+      "type": "text",
+      "text": "两段向相反方向扭转，所以转角代数相加。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\varphi_{CA}=\\frac{(2.0-5.0)\\times10^6\\times500}{82000\\,(\\pi\\,100^4/32)}=-0.001863\\,\\mathrm{rad}\\approx-0.1068^\\circ"
+    },
+    {
+      "type": "text",
+      "text": "负号表示 C 相对 A 的转动与所选正方向相反。分段回算，AB 约 +0.0712°，BC 约 −0.1779°，相加得到 −0.1068°。"
+    }
+  ]
+}

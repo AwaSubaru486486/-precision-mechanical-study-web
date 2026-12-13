@@ -1,0 +1,46 @@
+{
+  "number": "3-13",
+  "sectionId": "bending",
+  "textbookPages": "教材第 66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图3-38所示简支梁，受均布载荷 $q$，试列出剪力、弯矩方程式，并作剪力、弯矩图。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-13-diagram.svg",
+      "alt": "简支梁 AB 的全跨长度为 l，均匀分布的竖直向下载荷强度为 q。",
+      "caption": "图3-38　题3-13图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "把整跨载荷合成为位于跨中的 ql。截取左段后，只合成该段长度上的荷载。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "由全梁载荷对称，两支座各为 ql/2。以 A 为原点，x 向右，取 0 到 x 的梁段作平衡。"
+    },
+    {
+      "type": "equation",
+      "tex": "V(x)=q(l/2-x),\\qquad M(x)=\\frac{q}{2}x(l-x),\\quad 0\\le x\\le l"
+    },
+    {
+      "type": "text",
+      "text": "剪力图是由 +ql/2 到 −ql/2 的斜直线，跨中为零。弯矩图是开口向下的抛物线，端点为零，跨中最大。"
+    },
+    {
+      "type": "equation",
+      "tex": "M_{\\max}=M(l/2)=ql^2/8"
+    },
+    {
+      "type": "text",
+      "text": "以剪力图左半跨三角形面积复算 ql²/8。单位 q 为力除以长度，乘长度平方得到力矩。"
+    }
+  ]
+}

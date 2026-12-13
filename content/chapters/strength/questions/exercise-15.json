@@ -1,0 +1,46 @@
+{
+  "number": "3-15",
+  "sectionId": "bending",
+  "textbookPages": "教材第 66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "20 号工字钢的梁 $AB$，支承及受力如图3-40所示。若梁的截面抗弯系数 $W=184\\,\\mathrm{cm^3}$，$[\\sigma]=160\\,\\mathrm{MPa}$，试求许用载荷 $F$。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-15-diagram.svg",
+      "alt": "支座 A、B 相距 6 m。从 A 向右 2 m 有向下的 F，距 A 4 m 有等大向上的 F，各分段长度 2 m。",
+      "caption": "图3-40　题3-15图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "两力合力为零但有力偶矩。先核对支座会不会出现负反力，再找弯矩绝对值的最大点。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "以 m 为梁坐标单位，按向上为反力正向。两外力的合力为零，对 A 的总矩为 +2F·m，故 A、B 反力为 +F/3 和 −F/3。"
+    },
+    {
+      "type": "equation",
+      "tex": "V(x)=\\begin{cases}F/3,&0<x<2\\\\-2F/3,&2<x<4\\\\F/3,&4<x<6\\end{cases}"
+    },
+    {
+      "type": "text",
+      "text": "从 A 起积剪力面积，弯矩在 x=2 m 为 +2F·m/3，在 x=4 m 为 −2F·m/3，到 B 恰回零。两个加载截面同为危险截面。"
+    },
+    {
+      "type": "equation",
+      "tex": "F_{\\mathrm{allow}}=\\frac{[\\sigma]W}{(2/3)\\times1000\\,\\mathrm{mm}}=\\frac{160\\times184000}{(2/3)\\times1000}\\,\\mathrm N=44.16\\,\\mathrm{kN}"
+    },
+    {
+      "type": "text",
+      "text": "回代得两处弯矩绝对值均为 29.44 kN·m。B 的反力向下，实物必须具有压紧或等效的抗拔约束方能维持题设平衡。"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-labelledby="title">
+  <title id="title">杠杆载荷、尺寸与双剪铰链 B</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="280" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M99 171V124H323" stroke="#24364d" stroke-width="4" fill="none"/>
+    <circle cx="323" cy="124" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <circle cx="162" cy="124" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <line x1="99" y1="171" x2="44" y2="171" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="65" y="194" text-anchor="middle" fill="#9a3d21">F₁</text>
+    <line x1="94" y1="56" x2="158" y2="120" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="97" y="44" text-anchor="middle" fill="#9a3d21">F₂</text>
+    <path d="M136 124A26 26 0 0 1 143 105" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <text x="102" y="110" >45°</text>
+    <text x="334" y="113" >B</text>
+    <line x1="99" y1="124" x2="54" y2="124" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <line x1="92" y1="124" x2="81" y2="124" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="92" y1="171" x2="81" y2="171" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="75" y1="124" x2="75" y2="171" stroke="#526375" stroke-width="1.2" fill="none" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text x="39" y="152" text-anchor="middle" fill="#526375">40 mm</text>
+    <line x1="162" y1="150" x2="162" y2="227" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="323" y1="150" x2="323" y2="227" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="162" y1="219" x2="323" y2="219" stroke="#526375" stroke-width="1.2" fill="none" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text x="242.5" y="211" text-anchor="middle" fill="#526375">80 mm</text>
+    <text x="366" y="53" font-size="15">B 处剖面</text>
+    <rect x="367" y="73" width="84" height="28" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <rect x="367" y="138" width="84" height="28" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <rect x="379" y="101" width="59" height="37" fill="#cfdfed" stroke="#24364d" stroke-width="2"/>
+    <rect x="401" y="66" width="16" height="107" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <text x="365" y="189" font-size="15">螺栓 B</text>
+  </g>
+</svg>

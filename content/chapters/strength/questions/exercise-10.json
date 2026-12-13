@@ -1,0 +1,40 @@
+{
+  "number": "3-10",
+  "sectionId": "torsion",
+  "textbookPages": "教材第 66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "今欲以一内外径比值为 0.6 的空心轴来代替一直径为 $40\\,\\mathrm{cm}$ 的实心轴，在两轴的许用切应力相等的条件下，试确定空心轴的外径，并比较实心轴和空心轴的重量。"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "相同许用切应力下要传递相同扭矩，令抗扭截面系数相等。比较重量时固定两轴长度和密度。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "设实心径为 dₛ，空心外径 D、内径 0.6D。原轴和替代轴传递同一扭矩，达到相同的许用切应力。"
+    },
+    {
+      "type": "equation",
+      "tex": "W_{p,s}=W_{p,h}\\ \\Longrightarrow\\ D^3(1-0.6^4)=40^3\\,\\mathrm{cm^3},\\qquad D\\approx41.89\\,\\mathrm{cm}"
+    },
+    {
+      "type": "text",
+      "text": "相同材料和长度下重量比等于截面积比。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\frac{G_h}{G_s}=\\frac{D^2(1-0.6^2)}{40^2}\\approx0.702"
+    },
+    {
+      "type": "text",
+      "text": "空心轴重量约为实心轴的 70.2%。令内外径比趋近零，外径和重量比分别回到 40 cm 和 1。"
+    }
+  ]
+}

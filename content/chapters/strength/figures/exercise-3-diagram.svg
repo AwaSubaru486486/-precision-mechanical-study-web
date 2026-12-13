@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 246" role="img" aria-labelledby="title">
+  <title id="title">悬挂载荷的两杆吊架</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="246" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="96" y1="26" x2="96" y2="194" stroke="#24364d" stroke-width="2" fill="none"/>
+    <line x1="88" y1="34" x2="96" y2="26" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="42" x2="96" y2="34" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="50" x2="96" y2="42" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="58" x2="96" y2="50" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="66" x2="96" y2="58" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="74" x2="96" y2="66" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="82" x2="96" y2="74" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="90" x2="96" y2="82" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="98" x2="96" y2="90" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="106" x2="96" y2="98" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="114" x2="96" y2="106" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="122" x2="96" y2="114" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="130" x2="96" y2="122" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="138" x2="96" y2="130" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="146" x2="96" y2="138" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="154" x2="96" y2="146" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="162" x2="96" y2="154" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="170" x2="96" y2="162" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="178" x2="96" y2="170" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="186" x2="96" y2="178" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="88" y1="194" x2="96" y2="186" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <path d="M96 40L350 187H96" stroke="#24364d" stroke-width="4" fill="none"/>
+    <circle cx="96" cy="40" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <circle cx="96" cy="187" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <circle cx="350" cy="187" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <text x="75" y="44" >C</text>
+    <text x="75" y="191" >A</text>
+    <text x="361" y="182" >B</text>
+    <path d="M292 187A58 58 0 0 1 300 158" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <text x="250" y="165" >30°</text>
+    <line x1="350" y1="193" x2="350" y2="232" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="369" y="226" text-anchor="middle" fill="#9a3d21">F</text>
+  </g>
+</svg>

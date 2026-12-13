@@ -1,0 +1,46 @@
+{
+  "number": "3-3",
+  "sectionId": "axial-loading",
+  "textbookPages": "教材第 65 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图3-30为一吊架，$AB$ 为木杆，截面积 $A_1=10^4\\,\\mathrm{mm^2}$，许用应力 $[\\sigma]_1=7\\,\\mathrm{MPa}$；$BC$ 为钢杆，截面积 $A_2=600\\,\\mathrm{mm^2}$，许用应力 $[\\sigma]_2=160\\,\\mathrm{MPa}$。试求 $B$ 处可吊最大载荷。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-3-diagram.svg",
+      "alt": "墙上 C 在 A 上方，AB 为水平木杆，BC 为斜向上连墙的钢杆，与水平成 30°；载荷竖直向下作用于 B。",
+      "caption": "图3-30　题3-3图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "隔离悬挂节点 B，先用竖向平衡联立斜杆拉力和载荷，再写水平杆压力。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "以两杆为二力杆。斜杆向左上拉 B，平杆向右推 B。令 F 为重物载荷的大小。"
+    },
+    {
+      "type": "equation",
+      "tex": "N_{BC}=F/\\sin30^\\circ=2F,\\qquad |N_{AB}|=N_{BC}\\cos30^\\circ=\\sqrt3F"
+    },
+    {
+      "type": "text",
+      "text": "钢杆允许轴力为 96 kN，给出载荷上限 48 kN。木杆允许压力为 70 kN，给出载荷上限约 40.41 kN。"
+    },
+    {
+      "type": "equation",
+      "tex": "F_{\\max}=\\min\\{48,\\;70/\\sqrt3\\}\\,\\mathrm{kN}=40.41\\,\\mathrm{kN}"
+    },
+    {
+      "type": "text",
+      "text": "回代钢杆受拉约 80.83 kN，仍低于 96 kN。取 48 kN 会使木杆轴力超过 70 kN。实际细长木压杆另需验算稳定性。"
+    }
+  ]
+}

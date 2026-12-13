@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-labelledby="title">
+  <title id="title">固定阶梯钢杆的各段尺寸和轴向载荷</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="240" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="58" y1="68" x2="58" y2="148" stroke="#24364d" stroke-width="2" fill="none"/>
+    <line x1="50" y1="76" x2="58" y2="68" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="84" x2="58" y2="76" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="92" x2="58" y2="84" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="100" x2="58" y2="92" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="108" x2="58" y2="100" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="116" x2="58" y2="108" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="124" x2="58" y2="116" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="132" x2="58" y2="124" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="140" x2="58" y2="132" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="50" y1="148" x2="58" y2="140" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <path d="M58 84H145V91H319V84H406V132H319V125H145V132H58Z" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <line x1="42" y1="108" x2="459" y2="108" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <path d="M145 84V132M319 84V132" stroke="#24364d" stroke-width="2" fill="none"/>
+    <line x1="145" y1="108" x2="208" y2="108" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="319" y1="108" x2="252" y2="108" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="406" y1="108" x2="456" y2="108" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="173" y="74" text-anchor="middle" fill="#9a3d21">80 kN</text>
+    <text x="283" y="74" text-anchor="middle" fill="#9a3d21">50 kN</text>
+    <text x="422" y="74" text-anchor="middle" fill="#9a3d21">30 kN</text>
+    <text x="101" y="160" text-anchor="middle">A₃</text>
+    <text x="232" y="160" text-anchor="middle">A₂</text>
+    <text x="361" y="160" text-anchor="middle">A₁</text>
+    <line x1="58" y1="147" x2="58" y2="212" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="145" y1="147" x2="145" y2="212" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="58" y1="204" x2="145" y2="204" stroke="#526375" stroke-width="1.2" fill="none" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text x="101.5" y="196" text-anchor="middle" fill="#526375">1 m</text>
+    <line x1="145" y1="147" x2="145" y2="212" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="319" y1="147" x2="319" y2="212" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="145" y1="204" x2="319" y2="204" stroke="#526375" stroke-width="1.2" fill="none" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text x="232" y="196" text-anchor="middle" fill="#526375">2 m</text>
+    <line x1="319" y1="147" x2="319" y2="212" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="406" y1="147" x2="406" y2="212" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <line x1="319" y1="204" x2="406" y2="204" stroke="#526375" stroke-width="1.2" fill="none" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text x="362.5" y="196" text-anchor="middle" fill="#526375">1 m</text>
+  </g>
+</svg>

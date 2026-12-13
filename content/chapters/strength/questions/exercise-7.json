@@ -1,0 +1,46 @@
+{
+  "number": "3-7",
+  "sectionId": "torsion",
+  "textbookPages": "教材第 65 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图3-34所示圆轴直径 $d=50\\,\\mathrm{mm}$，$M=1000\\,\\mathrm{N\\,m}$。已知材料剪切弹性模量 $G=82000\\,\\mathrm{MPa}$，求最大切应力和 $1\\,\\mathrm m$ 长度扭转角。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-7-diagram.svg",
+      "alt": "等直实心圆轴两端施加方向相反的等大扭力偶 M，求轴任意 1 m 长度的转角。",
+      "caption": "图3-34　题3-7图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先用一侧的外力偶定扭矩，再分别用抗扭截面系数和极惯性矩。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "两端扭力偶等大反向，轴内扭矩大小恒为 1000 N·m。取 N、mm、MPa 制计算。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\tau_{\\max}=\\frac{10^6}{\\pi\\,50^3/16}=40.74\\,\\mathrm{MPa}"
+    },
+    {
+      "type": "text",
+      "text": "1 m 等于 1000 mm。代入转角公式先得到弧度，再换度。"
+    },
+    {
+      "type": "equation",
+      "tex": "|\\varphi|=\\frac{10^6\\times1000}{82000\\,(\\pi\\,50^4/32)}=0.01987\\,\\mathrm{rad}\\approx1.139^\\circ"
+    },
+    {
+      "type": "text",
+      "text": "以半径乘单位长度转角得到外缘剪应变约 0.000497，乘剪切模量后回到约 40.74 MPa。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "number": "3-2",
+  "sectionId": "axial-loading",
+  "textbookPages": "教材第 64 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "如图3-29所示，载荷 $F=130\\,\\mathrm{kN}$ 悬挂在两根杆上，$AC$ 为钢杆，截面为圆形，直径 $d_1=30\\,\\mathrm{mm}$，许用应力 $[\\sigma]_1=160\\,\\mathrm{MPa}$。$BC$ 为铝杆，截面也是圆形，直径 $d_2=40\\,\\mathrm{mm}$；许用应力 $[\\sigma]_2=60\\,\\mathrm{MPa}$。已知 $\\alpha=30^\\circ$，试校核强度。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-2-diagram.svg",
+      "alt": "A、B 为上方支点，C 为悬挂节点，左右两杆分别与 C 点竖线成 α 角，力 F 竖直向下。",
+      "caption": "图3-29　题3-2图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "隔离 C 点，把杆力沿两杆轴线画出。用 C 点竖线与杆的夹角分解。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "两杆按二力杆处理，先假设均受拉。左右杆的水平分力抵消，所以两杆轴力大小相同。竖直分力之和等于外载。"
+    },
+    {
+      "type": "equation",
+      "tex": "2N\\cos30^\\circ=130\\,\\mathrm{kN},\\qquad N=\\frac{130}{\\sqrt3}\\,\\mathrm{kN}\\approx75.06\\,\\mathrm{kN}"
+    },
+    {
+      "type": "text",
+      "text": "用各自的圆截面和许用应力校核。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\sigma_{AC}\\approx106.18\\,\\mathrm{MPa}<160\\,\\mathrm{MPa},\\qquad \\sigma_{BC}\\approx59.73\\,\\mathrm{MPa}<60\\,\\mathrm{MPa}"
+    },
+    {
+      "type": "text",
+      "text": "两根都满足题设静载强度，铝杆控制。按铝杆的许用应力回算节点许用载荷约 130.59 kN，略大于 130 kN。"
+    }
+  ]
+}

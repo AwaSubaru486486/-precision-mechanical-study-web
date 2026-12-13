@@ -1,0 +1,58 @@
+{
+  "number": "3-1",
+  "sectionId": "axial-loading",
+  "textbookPages": "教材第 64 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "一钢制阶梯形直杆，其受力如图3-28所示。已知 $[\\sigma]=160\\,\\mathrm{MPa}$，各段截面面积分别为 $A_1=A_3=300\\,\\mathrm{mm^2}$，$A_2=200\\,\\mathrm{mm^2}$，$E=20\\times10^4\\,\\mathrm{MPa}$。"
+    },
+    {
+      "type": "text",
+      "text": "1）各段的轴向力为多少？最大轴向力发生在哪一段内？杆的强度是否安全？"
+    },
+    {
+      "type": "text",
+      "text": "2）计算杆的总变形。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-1-diagram.svg",
+      "alt": "直杆左端固定，从左至右杆段长 1 m、2 m、1 m。两个台阶处依次有向右 80 kN、向左 50 kN，右端有向右 30 kN。",
+      "caption": "图3-28　题3-1图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "从右向左截开，每截过一个集中力就重新列平衡。轴力规定拉正压负。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "从右至左记为第 1、2、3 段。取各切口的右侧，由轴向平衡得到轴力。"
+    },
+    {
+      "type": "equation",
+      "tex": "N_1=30\\,\\mathrm{kN},\\qquad N_2=30-50=-20\\,\\mathrm{kN},\\qquad N_3=30-50+80=60\\,\\mathrm{kN}"
+    },
+    {
+      "type": "text",
+      "text": "第三段轴力绝对值最大。逐段用面积检查名义正应力，第三段超许用应力。"
+    },
+    {
+      "type": "equation",
+      "tex": "(\\sigma_1,\\sigma_2,\\sigma_3)=(100,-100,200)\\,\\mathrm{MPa},\\qquad 200\\,\\mathrm{MPa}>160\\,\\mathrm{MPa}"
+    },
+    {
+      "type": "text",
+      "text": "用 $\\Delta L_i=N_i L_i/(EA_i)$ 算得三段伸缩依次为 $+0.50,\\,-1.00,\\,+1.00\\,\\mathrm{mm}$，总伸长 0.50 mm。这是按弹性公式所得的变形，强度判定仍为不安全。"
+    },
+    {
+      "type": "text",
+      "text": "由整杆平衡求得左端反力向左 60 kN。以该反力重新取左段，可核对各截面的轴力。中段为压缩，计算变形须保留负号。"
+    }
+  ]
+}

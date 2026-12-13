@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 286" role="img" aria-labelledby="title">
+  <title id="title">两根杆悬挂在对称支点上</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="286" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="91" y1="37" x2="389" y2="37" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <path d="M104 37H160 M109 37l-5 6 M118.8 37l-5 6 M128.6 37l-5 6 M138.4 37l-5 6 M148.2 37l-5 6" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <path d="M320 37H376 M325 37l-5 6 M334.8 37l-5 6 M344.6 37l-5 6 M354.4 37l-5 6 M364.2 37l-5 6" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <path d="M132 47L240 234 348 47" stroke="#24364d" stroke-width="4" fill="none"/>
+    <line x1="240" y1="113" x2="240" y2="248" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <circle cx="132" cy="47" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <circle cx="348" cy="47" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <circle cx="240" cy="234" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <text x="108" y="70" >A</text>
+    <text x="362" y="70" >B</text>
+    <text x="253" y="240" >C</text>
+    <path d="M218 196A44 44 0 0 1 240 190A44 44 0 0 1 262 196" stroke="#526375" stroke-width="1.2" fill="none"/>
+    <text x="212" y="183" >α</text>
+    <text x="259" y="183" >α</text>
+    <line x1="240" y1="240" x2="240" y2="274" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="265" y="269" text-anchor="middle" fill="#9a3d21">F</text>
+  </g>
+</svg>

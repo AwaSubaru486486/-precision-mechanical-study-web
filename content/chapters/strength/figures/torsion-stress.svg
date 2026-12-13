@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 235" role="img" aria-labelledby="title">
+  <title id="title">圆截面扭转时切应力随半径变化</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="235" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="126" cy="113" r="71" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <circle cx="126" cy="113" r="4" fill="#fff" stroke="#24364d" stroke-width="2"/>
+    <line x1="126" y1="113" x2="198" y2="113" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <line x1="158" y1="113" x2="158" y2="93" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="197" y1="113" x2="197" y2="69" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="126" y1="49" x2="91" y2="49" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="55" y1="113" x2="55" y2="151" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <line x1="126" y1="182" x2="165" y2="182" stroke="#9a3d21" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+    <text x="127" y="212" text-anchor="middle">沿圆周切向</text>
+    <line x1="267" y1="183" x2="451" y2="183" stroke="#24364d" stroke-width="2" fill="none" marker-end="url(#axis)"/>
+    <line x1="267" y1="183" x2="267" y2="38" stroke="#24364d" stroke-width="2" fill="none" marker-end="url(#axis)"/>
+    <text x="449" y="206" >r</text>
+    <text x="246" y="35" >τ</text>
+    <path d="M267 183L415 60V183Z" fill="#e8f0f8" stroke="none"/>
+    <path d="M267 183L415 60" stroke="#245c92" stroke-width="2.5" fill="none"/>
+    <line x1="415" y1="60" x2="415" y2="183" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <text x="407" y="48" >τmax</text>
+    <text x="415" y="206" text-anchor="middle">R</text>
+  </g>
+</svg>

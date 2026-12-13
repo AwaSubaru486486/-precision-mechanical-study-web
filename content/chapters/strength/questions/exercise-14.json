@@ -1,0 +1,46 @@
+{
+  "number": "3-14",
+  "sectionId": "bending",
+  "textbookPages": "教材第 66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "如图3-39所示，在车床上用卡盘夹住工件进行切削时，车刀作用于工件的力 $F=360\\,\\mathrm N$，工件材料为普通碳素钢，$E=2.0\\times10^5\\,\\mathrm{MPa}$，试求工件端点的挠度。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-14-diagram.svg",
+      "alt": "左侧卡盘夹紧直径 15 mm 的工件。露出长度 75 mm，车刀在自由端横向施加力 F。",
+      "caption": "图3-39　题3-14图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "把露出的等截面圆杆视为悬臂梁，固定端位移和转角均为零。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "取 N 和 mm 制，以卡盘出口面为固定端，工件伸出长度 75 mm，直径 15 mm。将切削横力按题图视为自由端集中力。"
+    },
+    {
+      "type": "equation",
+      "tex": "I=\\frac{\\pi\\,15^4}{64}\\approx2485.05\\,\\mathrm{mm^4}"
+    },
+    {
+      "type": "text",
+      "text": "令 x 从固定端向自由端，按图示取切削横力方向为挠度正向。曲率方程为 EI v″=F(L−x)，积分并用固定端位移和转角均为零的条件求挠度。"
+    },
+    {
+      "type": "equation",
+      "tex": "|v(L)|=\\frac{FL^3}{3EI}=\\frac{360\\times75^3}{3\\times(2.0\\times10^5)\\times2485.05}\\approx0.102\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "端点挠度方向同所取切削横力。也可用全长弯矩与单位端荷载弯矩的乘积积分，得到同样的 FL³/(3EI)。"
+    }
+  ]
+}

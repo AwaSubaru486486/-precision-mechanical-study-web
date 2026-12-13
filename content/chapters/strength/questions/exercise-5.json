@@ -1,0 +1,38 @@
+{
+  "number": "3-5",
+  "sectionId": "shear-bearing",
+  "textbookPages": "教材第 65 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "如图3-32所示，铆接钢板的铆钉直径为 $17\\,\\mathrm{mm}$，铆钉的许用切应力 $[\\tau]=140\\,\\mathrm{MPa}$，拉力 $F=24\\,\\mathrm{kN}$。试作强度校核。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-5-diagram.svg",
+      "alt": "两块钢板搭接，单个铆钉穿过搭接区，两端各受大小 F 的反向拉力。",
+      "caption": "图3-32　题3-5图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "沿两钢板的交界切开铆钉，检查一侧外力由几个剪切面承担。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "搭接界面只有一个有效剪切面。取任一块板与被截部分为对象，剪力大小为 24 kN。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\tau=\\frac{24000}{\\pi\\,17^2/4}=105.74\\,\\mathrm{MPa}<140\\,\\mathrm{MPa}"
+    },
+    {
+      "type": "text",
+      "text": "铆钉剪切强度满足要求。以许用切应力乘截面积反算，单剪面约可承受 31.78 kN。"
+    }
+  ]
+}

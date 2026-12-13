@@ -1,0 +1,46 @@
+{
+  "number": "3-12",
+  "sectionId": "bending",
+  "textbookPages": "教材第 66 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图3-37所示一简支梁，在 $C$ 点处受一力偶 $M_0$ 作用。作此梁的剪力及弯矩图。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-12-diagram.svg",
+      "alt": "简支梁 A、B 间，C 点受逆时针力偶 M₀，AC 长 a，CB 长 b。",
+      "caption": "图3-37　题3-12图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "力偶的合力为零。正剪力按左段右截面向下取，力偶处比较左右极限。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "设总跨 L=a+b，力偶方向按图示逆时针为正。整梁对 A 取矩，得 R_B 向下。竖向平衡给出 R_A 等大向上。若支座只能承受压力，实物还需能约束上抬。"
+    },
+    {
+      "type": "equation",
+      "tex": "R_A=M_0/L,\\qquad R_B=-M_0/L,\\qquad V(x)=M_0/L\\quad(0<x<L)"
+    },
+    {
+      "type": "text",
+      "text": "过 C 点后，左段的截面平衡加入逆时针外力偶。弯矩两段斜率一样，都等于剪力。"
+    },
+    {
+      "type": "equation",
+      "tex": "M(x)=\\begin{cases}M_0x/L,&0\\le x<a\\\\M_0(x-L)/L,&a<x\\le L\\end{cases}"
+    },
+    {
+      "type": "text",
+      "text": "弯矩从左端零线性升至 C 左侧 aM₀/L，然后下跳 M₀ 至 −bM₀/L，最后线性回到 B 端零。左、右极限之差校验外力偶的符号。"
+    }
+  ]
+}

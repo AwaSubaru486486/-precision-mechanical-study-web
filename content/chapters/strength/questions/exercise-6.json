@@ -1,0 +1,46 @@
+{
+  "number": "3-6",
+  "sectionId": "shear-bearing",
+  "textbookPages": "教材第 65 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图3-33所示杠杆机构中螺栓的许用切应力 $[\\tau]=100\\,\\mathrm{MPa}$，作用力 $F_1=50\\,\\mathrm{kN}$。试根据图示状态确定铰链处螺栓的直径。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-6-diagram.svg",
+      "alt": "杠杆右端为双剪铰链 B。F₁ 的作用线距 B 为 40 mm，斜力 F₂ 的作用点距 B 为 80 mm，斜力作用线与杠杆成 45°。",
+      "caption": "图3-33　题3-6图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先对整个杠杆取矩与投影，求出铰链 B 的合力，再取螺栓的一处剪切面。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "对 B 取矩。斜力的水平分量通过 B，高度差 40 mm 和水平距离 80 mm 分别对应两条有效力臂。两个外力矩相反。"
+    },
+    {
+      "type": "equation",
+      "tex": "F_1(40)=F_2\\sin45^\\circ(80),\\qquad F_2\\sin45^\\circ=25\\,\\mathrm{kN}"
+    },
+    {
+      "type": "text",
+      "text": "斜力的两分量大小相等。由杠杆的竖直、水平投影平衡得 B 点两反力分量的大小各为 25 kN。其合力为 35.36 kN，两个剪切面各承担一半。"
+    },
+    {
+      "type": "equation",
+      "tex": "d_{\\min}=\\sqrt{\\frac{4(25000\\sqrt2/2)}{100\\pi}}=15.0026\\ldots\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "参考解先把反力舍入到 35 kN，给出约 15 mm。若严格按题设许用切应力选成品，最小有效直径须大于等于未舍入值，例如可取 16 mm。回算 16 mm 的平均切应力约 87.92 MPa。"
+    }
+  ]
+}
