@@ -1,0 +1,31 @@
+.experiment-line:has(.mechanism-controls) { flex-wrap:wrap; gap:0; }
+.mechanism-controls {
+  width:100%; min-width:0; padding-top:8px;
+  font-variant-numeric:tabular-nums;
+}
+.mechanism-choices { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px; }
+.mechanism-choices button {
+  flex:1 0 auto; min-height:44px; padding:4px 8px;
+  border:0; border-radius:8px; background:none; color:var(--mute);
+}
+@media (hover:hover) and (pointer:fine) {
+  .mechanism-choices button:hover { background:var(--tint,#e8edff); color:var(--board); }
+}
+.mechanism-choices button[aria-pressed=true] {
+  background:var(--tint,#e8edff); color:var(--board);
+  box-shadow:inset 0 -2px var(--board);
+}
+.mechanism-controls .dial, .mechanism-controls .switch-drawing { min-height:44px; }
+.mechanism-controls .dial span { min-width:5em; }
+.mechanism-controls p { margin:6px 0 0; color:var(--mute); font:14px/1.65 "Study Hei",sans-serif; }
+.experiment-line .mechanism-controls + output {
+  padding:8px 0; margin-left:auto; line-height:1.65;
+  white-space:normal; text-align:right;
+}
+.tracing-table:has(.mechanism-controls) .tracing { --signal:var(--vermilion); }
+.mechanism-counts { margin-block:8px; font:14px/1.7 var(--mono),"Study Hei",sans-serif; }
+.mechanism-counts > :last-child { color:var(--board); }
+@container (max-width:340px) {
+  .mechanism-choices button { padding-inline:4px; }
+  .mechanism-counts, .mechanism-controls p { font-size:13px; }
+}

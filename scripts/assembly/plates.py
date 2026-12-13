@@ -402,6 +402,174 @@ def shaft():
     bevel(cylinder((x, -.25, 2.84), .055, .024, graphite, "Y"), .006)
 
 
+def bed():
+    casting = box((0, 0, .17), (8.84, 2.06, .34), graphite)
+    for x in (-4.08, 4.08):
+        for y in (-.78, .78):
+            bore(casting, (x, y, .17), .092, .5)
+            bore(casting, (x, y, .34), .17, .16)
+            socket_bolt(x, y, .335)
+    bevel(casting, .075)
+    bevel(box((0, -1.026, .165), (7.74, .022, .052), brass), .009)
+    for x in (-3.69, 3.69):
+        for y in (-.66, .66):
+            bevel(cylinder((x, y, -.064), .27, .128, graphite), .03)
+
+
+def upright(point, foot=.34, y=.49):
+    x, z = point
+    bevel(box((x, y, foot+.08), (1.11, .74, .16), steel), .04)
+    for dx in (-.409, .409):
+        socket_bolt(x+dx, y, foot+.235)
+    bevel(box((x, y, (foot+.16+z)/2), (.56, .49, z-foot-.16), lapis), .04)
+    bevel(cylinder((x, y, z), .385, .57, lapis, "Y"), .034)
+    bevel(cylinder((x, y-.29, z), .284, .081, steel, "Y"), .012)
+
+
+def journal(point, front, back, radius=.235):
+    """Shouldered pin with bronze bearing, ground washer and socket head."""
+    x, z = point
+    cylinder((x, (front+back)/2, z), .123, back-front, steel, "Y")
+    bevel(cylinder((x, front, z), radius, .085, brass, "Y", 64), .016)
+    bevel(cylinder((x, front-.05, z), radius*.68, .045, steel, "Y"), .008)
+    head = cylinder((x, front-.09, z), radius*.51, .072, graphite, "Y")
+    bore(head, (x, front-.13, z), radius*.28, .077, "Y", 6)
+    bevel(head, .009)
+
+
+def link(start, end, y, radius, mat):
+    """A round-ended milled bar. Its local x axis joins the two bore centres."""
+    dx, dz = end[0]-start[0], end[1]-start[1]
+    length = math.hypot(dx, dz)
+    angle = -math.atan2(dz, dx)
+    contour = []
+    for side in (0, 1):
+        for i in range(33):
+            a = (side-.5+i/32)*math.pi
+            contour.append(((.5-side)*length+radius*math.cos(a), radius*math.sin(a)))
+    n = len(contour)
+    verts = [(x, depth, z) for depth in (-.09, .09) for x, z in contour]
+    edges = [(i, i+n, n+(i+1)%n, (i+1)%n) for i in range(n)]
+    mesh = bpy.data.meshes.new("Bored link")
+    mesh.from_pydata(verts, [], [tuple(range(n)), tuple(reversed(range(n, 2*n))), *edges])
+    mesh.update()
+    arm = bpy.data.objects.new("Link", mesh)
+    bpy.context.collection.objects.link(arm)
+    arm.data.materials.append(mat)
+    for x in (-length/2, length/2):
+        bore(arm, (x, 0, 0), .126, .4, "Y")
+    if length > 1.7:
+        slot = bevel(box((0, 0, 0), (length-.85, .46, .68*radius), graphite), .085)
+        subtract(arm, slot)
+    bevel(arm, .026)
+    arm.location = (start[0]+dx/2, y, start[1]+dz/2)
+    arm.rotation_euler.y = angle
+
+
+def mechanism():
+    # AB and DC are equal parallel arms. Pin B also drives slider E.
+    # A carries an eccentric circular cam behind AB, tangent to the roller at G.
+    a, b, c, d = (-2.2, 1.52), (-1.2, 3.62), (2.85, 3.62), (1.85, 1.52)
+    e, g, h = (.83, .79), (-3.79, 1.69), (-3.72, 3.70)
+    bed()
+    for pivot in (a, d, h):
+        upright(pivot)
+    cam = cylinder((-2.51, 0, 1.69), .96, .24, brass, "Y", 128)
+    bore(cam, (a[0], 0, a[1]), .126, .45, "Y")
+    for i in range(6):
+        t = math.tau*i/6
+        bore(cam, (-2.51+.658*math.cos(t), 0, 1.69+.658*math.sin(t)), .15, .4, "Y")
+    bevel(cam, .021)
+    link(h, g, -.252, .226, steel)
+    bevel(cylinder((g[0], 0, g[1]), .32, .234, steel, "Y", 72), .016)
+    journal(g, -.372, .12, .176)
+    journal(h, -.372, .78, .194)
+
+    # Two ground rails in a bored saddle, with travel stops.
+    for z in (.63, .95):
+        cylinder((1.1, -.335, z), .072, 5.34, steel, "X")
+    for x in (-1.41, 3.61):
+        stop = box((x, -.335, .748), (.32, .52, .816), graphite)
+        for z in (.63, .95):
+            bore(stop, (x, -.335, z), .074, .5, "X")
+        bevel(stop, .027)
+        socket_bolt(x, -.335, 1.23)
+    saddle = box((e[0], -.335, e[1]), (1.09, .48, .614), lapis)
+    for z in (.63, .95):
+        bore(saddle, (e[0], -.335, z), .115, 1.4, "X")
+        sleeve = cylinder((e[0], -.335, z), .113, 1.16, brass, "X")
+        bore(sleeve, (e[0], -.335, z), .074, 1.3, "X")
+        bevel(sleeve, .007)
+    bevel(saddle, .042)
+    link(a, b, -.25, .31, lapis)
+    link(d, c, -.25, .29, lapis)
+    link(b, c, -.49, .244, steel)
+    link(b, e, -.724, .205, brass)
+    for pivot, front, back in ((a, -.377, .78), (d, -.377, .78), (b, -.842, -.15),
+                               (c, -.61, -.15), (e, -.842, -.573)):
+        journal(pivot, front, back, .19 if pivot == e else .234)
+
+
+def fourbar():
+    # 30, 90, 60, 100 mm at 0.046 world units/mm, input 60 degrees.
+    # The upper assembly and its two rocker limits match kinematics.ts.
+    a, d = (-2.3, 1.96), (2.3, 1.96)
+    b = (-1.61, 1.96+.69*math.sqrt(3))
+    c = (2.223284685423871, 4.71893362742011)
+    bed()
+    upright(a)
+    for y in (.235, .75):
+        bevel(box((2.25, y, .412), (3.08, .17, .144), steel), .017)
+    upright(d, .484)
+    for x in (.93, 3.57):
+        bevel(box((x, .49, .62), (.322, .74, .27), graphite), .03)
+        socket_bolt(x, .49, .82)
+    for i in range(57):
+        box((.87+i*.05, .048, .346), (.012, .17 if i%5 == 0 else .085, .012), ivory)
+
+    # Index plate and radial marks behind the crank.
+    dial = cylinder((a[0], .036, a[1]), 1.564, .22, lapis, "Y", 144)
+    for i in range(8):
+        t = math.tau*i/8
+        bore(dial, (a[0]+.82*math.cos(t), .036, a[1]+.82*math.sin(t)), .26, .4, "Y", 48)
+    bevel(dial, .03)
+    rim = cylinder((a[0], -.073, a[1]), 1.556, .051, steel, "Y", 144)
+    bore(rim, (a[0], -.073, a[1]), 1.201, .14, "Y", 144)
+    bevel(rim, .009)
+    for i in range(72):
+        t = math.tau*i/72
+        length = .258 if i%6 == 0 else .121
+        r = 1.51-length/2
+        mark = box((a[0]+r*math.cos(t), -.101, a[1]+r*math.sin(t)),
+                   (length, .009, .028 if i%6 == 0 else .015), graphite)
+        mark.rotation_euler.y = -t
+
+    # Sector scale, centred at D, with both rocker reversals picked out in bronze.
+    sector = cylinder((d[0], .038, d[1]), 1.59, .218, graphite, "Y", 128)
+    subtract(sector, box((d[0], 0, d[1]-1.0), (4, .7, 1.77), graphite))
+    subtract(sector, box((d[0]+1.32, 0, d[1]+.5), (1.52, .7, 3), graphite))
+    for i in range(5):
+        t = math.radians(82+i*18)
+        bore(sector, (d[0]+.89*math.cos(t), 0, d[1]+.89*math.sin(t)), .113, .5, "Y")
+    bevel(sector, .025)
+    for deg in [*range(76, 171, 2), 86.17744627, 146.44269024]:
+        limit = isinstance(deg, float)
+        t = math.radians(deg)
+        length = .40 if limit else .21 if deg%10 == 0 else .108
+        r = 1.531-length/2
+        mark = box((d[0]+r*math.cos(t), -.076, d[1]+r*math.sin(t)),
+                   (length, .015, .045 if limit else .016), brass if limit else ivory)
+        mark.rotation_euler.y = -t
+
+    link(a, b, -.26, .329, brass)
+    link(d, c, -.26, .315, lapis)
+    link(b, c, -.512, .288, steel)
+    for pivot in (a, d):
+        journal(pivot, -.405, .78, .285)
+    for pivot in (b, c):
+        journal(pivot, -.646, -.158, .245)
+
+
 direction = Vector((8, -15, 8)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
@@ -492,6 +660,8 @@ models = {
     beam: (0, 0, 1.35),
     specimen: (0, 0, 1.72),
     shaft: (0, 0, 1.63),
+    mechanism: (0, 0, 2.12),
+    fourbar: (0, 0, 2.45),
 }
 parser = argparse.ArgumentParser(prog="plates.py")
 parser.add_argument("mode", nargs="?", choices=["plate", "orbit"], default="plate")

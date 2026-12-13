@@ -3,7 +3,9 @@ import type { Experiment } from "../experiments/Principle";
 import type { Guide } from "../figures/solutionPlates";
 import type { Sketches } from "../review/MistakeDiagram";
 import introduction from "./introduction";
+import linkages from "./linkages";
 import materials from "./materials";
+import mechanisms from "./mechanisms";
 import statics from "./statics";
 import strength from "./strength";
 
@@ -37,6 +39,8 @@ export const designs: ReadonlyMap<string, ChapterDesign> = new Map<string, Chapt
   ["statics", statics],
   ["materials", materials],
   ["strength", strength],
+  ["mechanisms", mechanisms],
+  ["linkages", linkages],
 ]);
 
 // A course ID or answer text can also be a property name on Object.prototype.

@@ -1,0 +1,19 @@
+.principle .linkage-letters text {
+  paint-order:stroke;
+  stroke:var(--paper);
+  stroke-width:4px;
+  stroke-linejoin:round;
+}
+.linkage-readings {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:3px 12px;
+  font:14px/1.7 var(--mono),"Study Hei",sans-serif;
+}
+.linkage-readings span { white-space:nowrap; }
+output .linkage-readings { justify-content:flex-end; }
+@container (max-width:380px) {
+  .linkage-readings { font-size:13px; gap:2px 8px; }
+}
