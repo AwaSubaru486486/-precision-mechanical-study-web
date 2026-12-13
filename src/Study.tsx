@@ -1,3 +1,4 @@
+import type { Guide } from "./solutionPlates";
 import { Solution, type GuideState } from "./Solution";
 import { useSectionTurn } from "./useSectionTurn";
 import { Blocks } from "./Blocks";
@@ -81,6 +82,7 @@ export function Study({
   id,
   exercise,
   experiment,
+  plate,
   progress,
   update,
 }: {
@@ -89,6 +91,7 @@ export function Study({
   id: string;
   exercise: boolean;
   experiment?: Experiment;
+  plate?: Guide;
   progress: Progress;
   update: UpdateProgress;
 }) {
@@ -117,6 +120,10 @@ export function Study({
   const previous = data.questions[questionIndex - 1];
   const next = data.questions[questionIndex + 1];
   const current = data.sections.indexOf(section);
+  const figure = question?.publication === "authorized"
+    ? question.statement.find(b => b.type === "figure" && b.asset === plate?.asset)
+    : undefined;
+  const overlay = plate && guide && !guide.original ? {guide:plate, step:guide.step} : undefined;
   const plan = designs.get(data.id)?.plan;
   return (
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
@@ -166,7 +173,7 @@ export function Study({
               <>
                 <section className="exercise-statement" aria-label="题目">
                   <div className="exercise-copy"><Blocks items={question.statement.filter(block => block.type !== "figure")} /></div>
-                  <div className="exercise-figures"><Blocks step={guide && !guide.original ? guide.step : undefined} items={question.statement.filter(block => block.type === "figure")} /></div>
+                  <div className="exercise-figures"><Blocks overlay={overlay} items={question.statement.filter(block => block.type === "figure")} /></div>
                 </section>
                 {question.given && (
                   <>
@@ -200,7 +207,7 @@ export function Study({
               <Blocks items={question.hints} />
             </details>
             <Solution items={question.solution} state={guide} set={setGuide}
-              figure={question.publication==="authorized" ? question.statement.find(b=>b.type==="figure") : undefined}/>
+              plan={plate} figure={figure?.type === "figure" ? figure : undefined}/>
             <a className="action" href={"#" + readingPath(data.id, section.id)}>
               回到小节 <ChevronRight size={16} />
             </a>

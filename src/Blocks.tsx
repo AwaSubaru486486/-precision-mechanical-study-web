@@ -1,4 +1,4 @@
-import { plateFor, PlateOverlay } from "./solutionPlates";
+import { type Overlay, PlateOverlay } from "./solutionPlates";
 import { Fragment, memo, type ComponentType } from "react";
 import { X } from "lucide-react";
 import { useFigureZoom } from "./useFigureZoom";
@@ -10,8 +10,7 @@ import { InlineMath, Equation } from "./InlineMath";
 import { assetUrl, type ContentBlock } from "./data";
 
 type Figure = Extract<ContentBlock, { type: "figure" }>;
-function Diagram({ block,step }: { block: Figure; step?:number }) {
-  const plan = step===undefined ? undefined : plateFor(block.asset);
+function Diagram({ block, overlay }: { block: Figure; overlay?: Overlay }) {
   const { dialog,thumbnail,open,close,interrupt }=useFigureZoom();
   return (
     <figure className="drawing">
@@ -22,7 +21,7 @@ function Diagram({ block,step }: { block: Figure; step?:number }) {
       >
         <span className="drawing-view">
           <img src={assetUrl(block.asset)} alt={block.alt} />
-          {plan && step!==undefined && <PlateOverlay guide={plan} index={step}/>}
+          {overlay?.guide.asset === block.asset && <PlateOverlay guide={overlay.guide} index={overlay.step}/>}
         </span>
         <span className="zoom-icon">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -55,8 +54,8 @@ function Diagram({ block,step }: { block: Figure; step?:number }) {
   );
 }
 
-export const Blocks = memo(function Blocks({ items, step, afterFirstEquation: Experiment }: {
-  items: ContentBlock[]; step?:number; afterFirstEquation?: ComponentType;
+export const Blocks = memo(function Blocks({ items, overlay, afterFirstEquation: Experiment }: {
+  items: ContentBlock[]; overlay?: Overlay; afterFirstEquation?: ComponentType;
 }) {
   const firstFormula = Experiment ? items.findIndex(b => b.type === "equation") : -1;
   return (
@@ -77,7 +76,7 @@ export const Blocks = memo(function Blocks({ items, step, afterFirstEquation: Ex
               </Fragment>
             );
           case "figure":
-            return <Diagram key={index} block={block} step={step} />;
+            return <Diagram key={index} block={block} overlay={overlay} />;
           case "interaction": {
             if (block.component === "statics-free-body") {
               const beam = readBeam(block.parameters);

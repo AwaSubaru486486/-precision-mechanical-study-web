@@ -60,7 +60,7 @@ function App() {
   else if (view.kind === "review")
     body = <view.Page key={route} chapter={view.data} review={view.review} />;
   else if (view.kind === "study") {
-    body = <view.Page key={route} data={view.data} sections={index.lessons} experiment={view.experiment}
+    body = <view.Page key={route} data={view.data} sections={index.lessons} experiment={view.experiment} plate={view.guide}
       id={view.id} exercise={view.exercise}
       progress={progress} update={store.update} />;
   } else if (view.kind === "home")

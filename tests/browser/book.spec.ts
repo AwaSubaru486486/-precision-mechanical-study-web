@@ -1,18 +1,9 @@
-import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { chapterSource, courseSource } from "../../scripts/course/contract.ts";
+import { chapters } from "./chapters.ts";
 
-// Collect from the public source list, before Playwright starts its build servers.
-// A missing chapter in the output must fail a test rather than remove its cases.
-function source(file: string): unknown {
-  return JSON.parse(readFileSync(new URL("../../content/" + file, import.meta.url), "utf8"));
-}
-
-const course = courseSource.parse(source("course.json"));
 const questionLinks: string[] = [];
 
-for (const id of course.chapters) {
-  const chapter = chapterSource.parse(source("chapters/" + id + "/chapter.json"));
+for (const {id, chapter} of chapters) {
   for (const question of chapter.questions) questionLinks.push("#exercise/" + id + "/" + question);
 
   for (const section of chapter.sections) {

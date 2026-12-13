@@ -2,19 +2,19 @@ import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Blocks } from "./Blocks";
 import { assetUrl, type ContentBlock } from "./data";
-import { plateFor, PlateOverlay } from "./solutionPlates";
+import { type Guide, PlateOverlay } from "./solutionPlates";
 import "./solution.css";
 
 export type GuideState = {step:number; original:boolean};
 type Figure = Extract<ContentBlock,{type:"figure"}>;
 
-export function Solution({figure, items, state, set}: {
-  figure?: Figure; items: ContentBlock[]; state?:GuideState; set:(state?:GuideState)=>void;
+export function Solution({figure, plan, items, state, set}: {
+  figure?: Figure; plan?: Guide; items: ContentBlock[]; state?:GuideState; set:(state?:GuideState)=>void;
 }) {
-  const plan = figure && plateFor(figure.asset);
   const bar = useRef<HTMLDivElement>(null);
   const step = state?.step ?? 0;
-  if(!figure || !plan || plan.steps.some(s=>s.start>=items.length)) {
+  if(!figure || !plan || plan.steps[0]?.start !== 0 ||
+    plan.steps.some((s,i) => s.start >= items.length || (i > 0 && s.start <= plan.steps[i-1].start))) {
     return <details><summary>查看分步解析</summary><Blocks items={items}/></details>;
   }
   function visit(next:number) {
@@ -44,10 +44,10 @@ export function Solution({figure, items, state, set}: {
         </div>
       </div>
       {plan.steps.map(({title,start},i)=><div className="solution-row" key={start} data-active={step===i||undefined}>
-        <button onClick={()=>visit(i)} aria-pressed={step===i}><i>0{i+1}</i>{title}</button>
+        <button onClick={()=>visit(i)} aria-pressed={step===i}><i>{String(i+1).padStart(2,"0")}</i>{title}</button>
         <Blocks items={items.slice(start,plan.steps[i+1]?.start)}/>
       </div>)}
-      <small>箭头表示受力或转动方向，长度不表示大小。</small>
+      {plan.note && <small>{plan.note}</small>}
     </div>
   </details>;
 }

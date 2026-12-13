@@ -1,9 +1,10 @@
 import { expect, it } from "vitest";
-import { chapterSource, courseSource } from "../../scripts/course/contract.ts";
-import { designs, experimentFor } from "../../src/chapters";
+import { chapterSource, courseSource, questionSource } from "../../scripts/course/contract.ts";
+import { designs, experimentFor, guideFor } from "../../src/chapters";
 
 // Collect cases from the public source, never from what the UI happened to register.
-const files = import.meta.glob("../../content/{course,chapters/*/chapter}.json", { eager:true, import:"default" });
+const files = import.meta.glob("../../content/{course,chapters/*/chapter,chapters/*/questions/*}.json", { eager:true, import:"default" });
+const figures = import.meta.glob<string>("../../content/chapters/*/figures/*.svg",{eager:true,query:"?raw",import:"default"});
 const orbit = import.meta.glob("../../src/plates/orbit/*.webp");
 function source(path: string) {
   return files["../../content/" + path];
@@ -39,6 +40,38 @@ for (const id of course.chapters) {
     expect(plan.frames.length).toBeGreaterThan(1);
     expect((await plan.projection()).default).toBeTypeOf("function");
   });
+  it(id + " 的分步图解与题目、坐标系和解析块一致", async () => {
+    const guides = (await designs.get(id)?.guides?.())?.default ?? {};
+    const illustrated: string[] = [];
+    for (const qid of chapter.questions) {
+      const question = questionSource.parse(source("chapters/" + id + "/questions/" + qid + ".json"));
+      if (question.publication !== "authorized") continue;
+      const drawings = question.statement.filter(b => b.type === "figure");
+      if (!drawings.length) continue;
+      illustrated.push(qid);
+      const key = id + "/" + qid;
+      const plan = await guideFor(id, qid);
+      expect(plan, key).toBeDefined();
+      const asset = guides[qid].asset;
+      expect(drawings.map(b => b.asset), key).toContain(asset);
+      expect(plan!.asset).toBe("assets/" + id + "/" + asset);
+      const svg = figures["../../content/chapters/" + id + "/figures/" + asset];
+      if (asset.endsWith(".svg")) {
+        const box = svg.match(/<svg\b[^>]*\bviewBox=["']([^"']+)["']/)?.[1];
+        expect(box?.trim().split(/[\s,]+/).map(Number), key).toEqual(plan!.viewBox);
+      }
+      expect(plan!.steps.length, key).toBeGreaterThan(1);
+      const starts = plan!.steps.map(s => s.start);
+      expect(starts[0], key).toBe(0);
+      expect(starts, key).toEqual([...new Set(starts)].sort((a,b)=>a-b));
+      for (const step of plan!.steps) {
+        expect(question.solution[step.start], key).toBeDefined();
+        expect(step.title.trim(), key).not.toBe("");
+      }
+    }
+    expect(Object.keys(guides).sort()).toEqual(illustrated.sort());
+  });
+
   it(id + " 的每节实验、公式扩展和错因图解与课程源文件对应", async () => {
     const design = designs.get(id)!;
     const [{default: labs}, {default: sketches}] = await Promise.all([design.experiments(), design.mistakes()]);

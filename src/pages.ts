@@ -1,6 +1,6 @@
 import type { CourseIndex } from "./courseIndex";
 import type { ChapterData, ChapterSummary } from "./data";
-import { designs, experimentFor } from "./chapters";
+import { designs, experimentFor, guideFor } from "./chapters";
 
 // Prepare code and chapter together before taking the transition snapshot. A stale
 // link must not request a chapter or take the place of the last valid lesson.
@@ -30,10 +30,12 @@ export async function loadPage(
       const [{ ChapterReview }, data] = await Promise.all([import("./ChapterReview"), read(chapter)]);
       if (data.review) return { kind: "review", Page: ChapterReview, data, review: data.review } as const;
     } else {
-      const [{ Study }, data, experiment] = await Promise.all([
-        import("./Study"), read(chapter), page === "read" ? experimentFor(cid, id) : undefined,
+      const [{ Study }, data, experiment, guide] = await Promise.all([
+        import("./Study"), read(chapter),
+        page === "read" ? experimentFor(cid, id) : undefined,
+        page === "exercise" ? guideFor(cid, id) : undefined,
       ]);
-      return { kind: "study", Page: Study, data, id, experiment, exercise: page === "exercise" } as const;
+      return { kind: "study", Page: Study, data, id, experiment, guide, exercise: page === "exercise" } as const;
     }
   }
   return { kind: "missing" } as const;

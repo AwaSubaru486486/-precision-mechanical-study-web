@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { Experiment } from "../experiments/Principle";
+import type { Guide } from "../solutionPlates";
 import type { Sketches } from "../MistakeDiagram";
 import introduction from "./introduction";
 import statics from "./statics";
@@ -23,6 +24,7 @@ export type Scene = Plan & { Diagram: ComponentType<{ t: number }> };
 
 export type ChapterDesign = {
   plan: Plan;
+  guides?: () => Promise<{ default: Record<string, Guide> }>;
   experiments: () => Promise<{ default: Record<string, Experiment> }>;
   mistakes: () => Promise<{ default: Sketches }>;
 };
@@ -41,4 +43,10 @@ export function lookup<T>(table: Record<string, T> | undefined, key: string): T 
 export async function experimentFor(chapter: string, section: string) {
   const drawings = await designs.get(chapter)?.experiments();
   return lookup(drawings?.default, section);
+}
+
+export async function guideFor(chapter: string, question: string) {
+  const plates = await designs.get(chapter)?.guides?.();
+  const guide = lookup(plates?.default, question);
+  if (guide) return { ...guide, asset: "assets/" + chapter + "/" + guide.asset };
 }

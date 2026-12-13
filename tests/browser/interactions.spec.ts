@@ -1,3 +1,4 @@
+import { chapters } from "./chapters.ts";
 import { test, expect } from "@playwright/test";
 
 test("换取矩点只改变力臂与所求量，定格和极限位置仍正确",async({page})=>{
@@ -15,25 +16,27 @@ test("换取矩点只改变力臂与所求量，定格和极限位置仍正确",
   await expect(terms).toContainText("120 × 4.0 ÷ 6 = 80 N");
 });
 
-test("有图习题可逐步对照原图，返回上一步不会改动解答",async({page})=>{
-  for(const n of [3,4,5,6,7,8,9,10,11]) {
-    await page.goto("./#exercise/statics/exercise-"+n);
-    await page.getByText("查看分步解析",{exact:true}).click();
-    const overlay=page.locator(".solution-layer:visible");
-    await expect(overlay).toHaveCount(1);
-    await page.getByRole("button",{name:"下一步图解"}).click();
-    await expect(page.locator(".solution-row[data-active]")).toContainText("02");
-    if(n===9){
-      await expect(overlay).toContainText("0.6 m");
-      await page.getByRole("button",{name:"对照原图"}).click();
-      await expect(overlay).toHaveCount(0);
-      await page.getByRole("button",{name:"恢复辅助线"}).click();
-      await expect(overlay).toContainText("0.2 m");
-    }
-    await page.getByRole("button",{name:"上一步图解"}).click();
-    await expect(page.locator(".solution-row[data-active]")).toContainText("01");
+for (const {id, illustrated} of chapters) {
+  for (const qid of illustrated) {
+    test(id + "/" + qid + " 有图习题可逐步对照原图，返回上一步不会改动解答", async ({page}) => {
+      await page.goto("./#exercise/" + id + "/" + qid);
+      await page.getByText("查看分步解析",{exact:true}).click();
+      const overlay=page.locator(".solution-layer:visible");
+      await expect(overlay).toHaveCount(1);
+      await page.getByRole("button",{name:"下一步图解"}).click();
+      await expect(page.locator(".solution-row[data-active]")).toContainText("02");
+      if(id==="statics" && qid==="exercise-9"){
+        await expect(overlay).toContainText("0.6 m");
+        await page.getByRole("button",{name:"对照原图"}).click();
+        await expect(overlay).toHaveCount(0);
+        await page.getByRole("button",{name:"恢复辅助线"}).click();
+        await expect(overlay).toContainText("0.2 m");
+      }
+      await page.getByRole("button",{name:"上一步图解"}).click();
+      await expect(page.locator(".solution-row[data-active]")).toContainText("01");
+    });
   }
-});
+}
 
 test("目录聚焦不同小节时只标出本章的结构，移出后收起",async({page},info)=>{
   await page.goto("./#library");
@@ -157,7 +160,7 @@ test("选字可复制、追加到已有笔记，标记跨刷新保留并能撤�
   await expect(notes).toHaveValue(/先检查假设/);
 });
 
-for (const chapter of ["introduction","statics"]) {
+for (const { id: chapter } of chapters) {
   test("快测错因图解与每个错误选项分别对应 · "+chapter,async({page})=>{
     await page.goto("./#cram/"+chapter);
     const catalog=await (await page.request.get("catalog.json")).json();

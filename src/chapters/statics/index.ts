@@ -3,6 +3,7 @@ import solid from "../../plates/beam.webp";
 import ink from "../../plates/beam-ink.webp";
 
 export default {
+  guides: () => import("./guides"),
   experiments: () => import("./experiments"),
   mistakes: () => import("./mistakes"),
   plan: {
