@@ -1,0 +1,28 @@
+{
+  "number": "2-3",
+  "sectionId": "engineering-materials",
+  "textbookPages": "教材第 42 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "低碳钢、中碳钢、高碳钢的含碳量范围是多少？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "以 0.25% 和 0.60% 为两个分界，碳量指质量分数。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "按教材的近似分类，低碳钢低于约 0.25%，中碳钢约为 0.25%～0.60%，高碳钢高于约 0.60%。具体牌号查供货成分范围。"
+    },
+    {
+      "type": "text",
+      "text": "用三个典型值核对分类。0.20% 属低碳，45 钢约 0.45% 属中碳，T8 约 0.80% 属高碳。"
+    }
+  ]
+}

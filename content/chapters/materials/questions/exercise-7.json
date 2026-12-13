@@ -1,0 +1,28 @@
+{
+  "number": "2-7",
+  "sectionId": "heat-treatment",
+  "textbookPages": "教材第 42 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "钢的调质处理工艺过程是什么？其主要目的是什么？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "把工序顺序和最终需要的性能连起来。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "先淬火，再高温回火，称为调质。淬火使钢获得硬化组织，高温回火减小内应力并调整组织，使强度、塑性和韧性取得配合，常用于承受综合载荷的轴类等零件。"
+    },
+    {
+      "type": "text",
+      "text": "验收应按指定钢种、截面与处理状态检查硬度及规定的力学指标。只测表面硬度不足以证明全截面达到要求。"
+    }
+  ]
+}

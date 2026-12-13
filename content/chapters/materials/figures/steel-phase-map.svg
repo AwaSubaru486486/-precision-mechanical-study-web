@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 265" role="img" aria-labelledby="title">
+  <title id="title">平衡铁碳图钢侧局部</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="265" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="57" y1="203" x2="443" y2="203" stroke="#24364d" stroke-width="2" fill="none" marker-end="url(#axis)"/>
+    <line x1="57" y1="203" x2="57" y2="23" stroke="#24364d" stroke-width="2" fill="none" marker-end="url(#axis)"/>
+    <text x="13" y="25" >温度</text>
+    <text x="364" y="248" >碳质量分数</text>
+    <text x="36" y="221" >0</text>
+    <path d="M58 53 C100 59 140 97 188 137 C248 116 337 78 419 53" stroke="#245c92" stroke-width="2.5" fill="none"/>
+    <line x1="58" y1="137" x2="419" y2="137" stroke="#245c92" stroke-width="2.4" fill="none"/>
+    <line x1="188" y1="137" x2="188" y2="203" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <circle cx="188" cy="137" r="4" fill="#9a3d21"/>
+    <text x="5" y="142" font-size="13">727 °C</text>
+    <text x="188" y="224" text-anchor="middle">0.76%</text>
+    <text x="419" y="224" text-anchor="middle">约 2.1%</text>
+    <text x="216" y="72" text-anchor="middle">γ 奥氏体</text>
+    <text x="113" y="115" text-anchor="middle">α + γ</text>
+    <text x="352" y="115" text-anchor="middle">γ + Fe₃C</text>
+    <text x="120" y="169" text-anchor="middle">铁素体 + 珠光体</text>
+    <text x="319" y="169" text-anchor="middle">珠光体 + 渗碳体</text>
+    <text x="178" y="111" font-size="14">共析点</text>
+  </g>
+</svg>

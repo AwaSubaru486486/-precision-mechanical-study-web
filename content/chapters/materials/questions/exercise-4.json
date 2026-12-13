@@ -1,0 +1,28 @@
+{
+  "number": "2-4",
+  "sectionId": "engineering-materials",
+  "textbookPages": "教材第 42 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "什么是合金钢？钢中含有合金元素 Mn、Cr、Ni，对钢的性能有何影响？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先定义为什么要有意加入元素，再说各元素最相关的性能。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "在碳钢基础上有意加入一定量的合金元素以取得所需组织或性能，得到合金钢。Mn 可强化基体、提高淬透性。Cr 常提高淬透性、硬度和耐磨性，合适成分下也可提高耐蚀性。Ni 常提高强度而保持较好的塑性和韧性，特别适合需要低温韧性的情况。"
+    },
+    {
+      "type": "text",
+      "text": "比较时固定含碳量和热处理工艺再看合金化效果。把截面能硬化多深与能达到多高的硬度分开。"
+    }
+  ]
+}

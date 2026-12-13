@@ -1,0 +1,28 @@
+{
+  "number": "2-1",
+  "sectionId": "metal-properties",
+  "textbookPages": "教材第 41 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "表征金属材料的力学性能时，主要有哪几项指标？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "按拉伸试验与压入试验归类，再想对冲击和循环载荷还需检查什么。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "本章主要区分强度、刚度、塑性和硬度。用屈服与抗拉强度 $\\sigma_s,\\sigma_b$ 判断抗屈服和最大名义承载，用弹性模量 $E$ 表征弹性段应力与应变的关系，用 $\\delta,\\psi$ 表征断后塑性，用 HBW、HRC 或 HV 等标尺表征硬度。"
+    },
+    {
+      "type": "text",
+      "text": "零件在冲击或循环载荷下工作时，还要核对冲击韧性和疲劳性能。验算时确认 MPa、GPa、百分数和硬度标尺各自对应的测量量。"
+    }
+  ]
+}

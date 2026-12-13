@@ -1,0 +1,28 @@
+{
+  "number": "2-6",
+  "sectionId": "heat-treatment",
+  "textbookPages": "教材第 42 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "常用的热处理工艺有哪些类型？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "整体热处理按工艺路径答，表层热处理按组织或成分是否变化答。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "常用整体热处理有退火、正火、淬火和回火。它们的加热温度、保温和冷却方式不同，分别用于软化或均匀组织、细化组织、提高硬度、降低淬后脆性并调整性能。"
+    },
+    {
+      "type": "text",
+      "text": "只改变表面组织可用表面淬火。需要改变表层成分则用渗碳、渗氮、碳氮共渗等化学热处理。"
+    }
+  ]
+}

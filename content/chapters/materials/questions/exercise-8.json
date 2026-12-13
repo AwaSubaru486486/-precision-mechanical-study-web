@@ -1,0 +1,28 @@
+{
+  "number": "2-8",
+  "sectionId": "surface-finishing",
+  "textbookPages": "教材第 42 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "镀铬和镀镍的目的是什么？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "同一种镀层也可能有几种用途，按防护、装饰与工作表面区分。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "镀铬可用作装饰、防护，也可在工作表面镀硬铬提高耐磨性、减小摩擦或修复尺寸。镀镍常用于防腐蚀、装饰，并可用作镀铬的底层。"
+    },
+    {
+      "type": "text",
+      "text": "具体用途要看镀层厚度、孔隙、底层和工作介质。对配合面计算两侧厚度引起的尺寸变化。"
+    }
+  ]
+}

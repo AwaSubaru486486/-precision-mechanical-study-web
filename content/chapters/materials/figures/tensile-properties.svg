@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 245" role="img" aria-labelledby="title">
+  <title id="title">低碳钢的工程应力与应变曲线</title>
+  <defs><marker id="arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#9a3d21"/></marker><marker id="axis" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5.8" markerHeight="5.8" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#24364d"/></marker><marker id="dim" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#526375" stroke-width="1.2"/></marker></defs>
+  <rect width="480" height="245" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#24364d" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="55" y1="202" x2="447" y2="202" stroke="#24364d" stroke-width="2" fill="none" marker-end="url(#axis)"/>
+    <line x1="55" y1="202" x2="55" y2="27" stroke="#24364d" stroke-width="2" fill="none" marker-end="url(#axis)"/>
+    <text x="24" y="30" >σ</text>
+    <text x="447" y="229" >ε</text>
+    <text x="34" y="223" >0</text>
+    <path d="M55 202L124 93 130 102C154 105 178 104 191 102C236 97 274 58 320 58C353 58 378 69 410 96" stroke="#245c92" stroke-width="2.5" fill="none"/>
+    <path d="M55 102H128M55 58H320" stroke="#526375" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+    <circle cx="130" cy="102" r="3" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <circle cx="320" cy="58" r="4" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <circle cx="410" cy="96" r="4" fill="#e8f0f8" stroke="#24364d" stroke-width="2"/>
+    <text x="23" y="67" >σb</text>
+    <text x="23" y="109" >σs</text>
+    <text x="97" y="170" >弹性段</text>
+    <text x="145" y="132" >屈服</text>
+    <text x="214" y="129" >强化</text>
+    <text x="337" y="49" >颈缩</text>
+    <text x="398" y="124" >断裂</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+{
+  "number": "2-5",
+  "sectionId": "engineering-materials",
+  "textbookPages": "教材第 42 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "非铁金属共分几大类？具有哪些主要特性？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先按教材给出的分类口径列出类别，再用常用合金举例。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "按教材本节的常用工程材料范围，主要讲铜、铝、钛及其合金三类。铝及其合金密度低。铜及其合金常用于导电、导热、减摩和耐蚀。钛及其合金比强度与耐蚀性较好。"
+    },
+    {
+      "type": "text",
+      "text": "不同非铁金属的强度和制造特性跨度很大。例如，铝合金可用于轻质结构，铜合金的密度则较高。同属非铁金属也可能有不同用途。"
+    }
+  ]
+}

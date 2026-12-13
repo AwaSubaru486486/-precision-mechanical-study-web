@@ -1,0 +1,28 @@
+{
+  "number": "2-9",
+  "sectionId": "material-selection",
+  "textbookPages": "教材第 42 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "选择材料时，应满足哪些基本要求？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "按使用、工艺和经济三类各给一个可检查的项目。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "先满足使用要求，包括载荷下的强度、刚度、精度、耐磨耐蚀与工作环境适应性。再满足工艺要求，包括毛坯制造、切削、热处理和装配。还需经济合理，比较加工、材料利用、维护和寿命成本。"
+    },
+    {
+      "type": "text",
+      "text": "例如位移测量件先用温漂限值筛材料，再检查加工与稳定化工艺，最后比较总成本和环境影响。"
+    }
+  ]
+}

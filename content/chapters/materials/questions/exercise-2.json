@@ -1,0 +1,28 @@
+{
+  "number": "2-2",
+  "sectionId": "metal-properties",
+  "textbookPages": "教材第 41 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "常用的硬度指标有哪些？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "用压痕直径、压入深度差和压痕对角线区分三种试验。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "布氏硬度 HBW 测球压痕的直径，洛氏硬度按深度差读数并区分 HRA、HRB、HRC 等标尺，维氏硬度 HV 测四棱锥压痕对角线。"
+    },
+    {
+      "type": "text",
+      "text": "选择时核对材料硬度范围、工件厚度与表面层厚度。报告硬度时写相应标尺，例如 58 HRC。"
+    }
+  ]
+}
