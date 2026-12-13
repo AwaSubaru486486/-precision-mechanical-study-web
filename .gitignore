@@ -3,7 +3,7 @@ dist/
 generated/
 coverage/
 .vite/
-materials/
+/materials/
 .env
 .env.*
 *.local

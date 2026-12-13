@@ -4,8 +4,7 @@ import ink from "../../plates/specimen-ink.webp";
 
 export default {
   experiments:()=>import("./experiments"),
-  // The integration branch binds corrections to the exact published choices.
-  mistakes:async()=>({default:{}}),
+  mistakes:()=>import("./mistakes"),
   plan:{
     model:"specimen",name:"材料试样台",glyph:"ε",subtitle:"从标距到弹性模量",lesson:"metal-properties",
     frames:[

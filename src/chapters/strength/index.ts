@@ -3,9 +3,9 @@ import solid from "../../plates/shaft.webp";
 import ink from "../../plates/shaft-ink.webp";
 
 export default {
+  guides: () => import("./guides"),
   experiments: () => import("./experiments"),
-  // The integration branch binds corrections to the exact published choices.
-  mistakes: async () => ({default:{}}),
+  mistakes: () => import("./mistakes"),
   plan:{
     model:"shaft", name:"阶梯轴加载台", glyph:"σ", subtitle:"从外载到挠度", lesson:"bending",
     frames:[

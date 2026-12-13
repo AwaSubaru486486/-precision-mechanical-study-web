@@ -3,7 +3,9 @@ import type { Experiment } from "../experiments/Principle";
 import type { Guide } from "../figures/solutionPlates";
 import type { Sketches } from "../review/MistakeDiagram";
 import introduction from "./introduction";
+import materials from "./materials";
 import statics from "./statics";
+import strength from "./strength";
 
 // Only directory art, regions and narration belong in the entry chunk.
 // Load the actual mechanical drawings with their route.
@@ -33,6 +35,8 @@ export type ChapterDesign = {
 export const designs: ReadonlyMap<string, ChapterDesign> = new Map<string, ChapterDesign>([
   ["introduction", introduction],
   ["statics", statics],
+  ["materials", materials],
+  ["strength", strength],
 ]);
 
 // A course ID or answer text can also be a property name on Object.prototype.
