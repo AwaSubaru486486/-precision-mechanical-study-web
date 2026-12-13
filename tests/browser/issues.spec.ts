@@ -164,7 +164,7 @@ test("习题册返回后保留筛选与展开状态，已完成的待答题让�
   await expect(entries).toHaveCount(pending-1);
   await expect(entries.nth(5)).toContainText("习题 1-7");
   await expect(entries.nth(5)).toBeInViewport();
-  await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
+  await expect(page.locator(".sheet-grid").first()).toHaveAttribute("data-expanded","true");
 });
 
 test("搜索正文标题和全角题号，回车跳转同页及跨页知识点",async({page}, info)=>{
