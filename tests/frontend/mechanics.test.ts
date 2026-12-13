@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import {
   axialRod, beamReactions, cantilever, combinedShaft, couponReading, direction, doubleShear,
-  finishReading, gaugeReading, heatCycle, inclineForces, instrument, roundShaft, sectionCheck, tensileTest,
+  elasticGauge, finishReading, gaugeReading, heatCycle, inclineForces, instrument, roundShaft, sectionCheck, tensileTest,
 } from "../../src/experiments/mechanics";
 
 it.each([
@@ -34,6 +34,11 @@ it("三只表的每个组合均能无损定格，负刻度与零值互不混淆"
     codes.add(code);
   }
   expect(codes.size).toBe(135);
+});
+
+it("两标距环相距 50 mm，换粗一倍面积的试样，伸长量减半", () => {
+  expect(elasticGauge(10000,50)).toEqual({stress:200, strain:.001, extension:.05});
+  expect(elasticGauge(10000,100).extension).toBe(.025);
 });
 
 it("标距段拉伸，弹性卸载无残余，屈服平台后强化，峰值后工程应力下降", () => {

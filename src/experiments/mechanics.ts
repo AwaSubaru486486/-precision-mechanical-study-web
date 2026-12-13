@@ -102,6 +102,12 @@ export function combinedShaft(momentNm: number, torqueNm: number, diameter: numb
     twistOK:Math.abs(degrees)<=1 };
 }
 
+// 50 mm gauge length, same E as the elastic part of tensileTest.
+export function elasticGauge(force: number, area: number) {
+  const stress = force/area, strain = stress/E;
+  return {stress, strain, extension:50*strain};
+}
+
 // Synthetic tensile test. The dial expands the very short elastic segment.
 // Engineering strain is a fraction, not a percentage. Last point: just before rupture.
 export function tensileTest(step: number) {
