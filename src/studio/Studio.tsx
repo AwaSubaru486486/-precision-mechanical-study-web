@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
 import { chapterLabel, type ChapterSummary } from "../data";
 import { Projection } from "./Projection";
-import type { Plan } from "./plans";
+import type { Scene } from "../chapters";
 import "./studio.css";
 
 // The document scroll offset is the single playhead. Stopping the motor leaves the
@@ -88,7 +88,7 @@ function useSequence(end:number) {
   return {t,playing,rail,jump:(i:number)=>jump.current(i)};
 }
 
-export function Studio({chapter,plan,back}: {chapter:ChapterSummary;plan:Plan;back:string}) {
+export function Studio({chapter,plan,back}: {chapter:ChapterSummary;plan:Scene;back:string}) {
   const end=plan.frames.length-1;
   const {rail,t,playing,jump}=useSequence(end);
   const index=Math.round(t);

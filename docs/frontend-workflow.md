@@ -12,7 +12,7 @@
 | 在某段正文中操作机构 | `interaction` 内容块与同章 `fallback` 图 | 参数有效、无效、缺失三种输入 |
 | 在节首试验、定格和预测 | [Principle](../src/Principle.tsx) 的 `experiments` 和 [trials](../src/studio/trials.tsx) | 两次读数、预测条件、当前工况、单位与复位 |
 | 在首个独立公式后验证 | 实验配置的 `afterFirstEquation` | 当前小节确有 `equation` 内容块，前文顺序变更后位置仍合理 |
-| 从整机过渡到受力图或原理图 | [分镜](../src/studio/plans.ts)、[投影](../src/studio/Projection.tsx)、[目录图](../src/ChapterPlate.tsx) | 图与模型同机位、章节及小节 ID、暂停和倒放、无演示章节 |
+| 从整机过渡到受力图或原理图 | [章节入口](../src/chapters/index.ts)、[投影](../src/studio/Projection.tsx)、[目录图](../src/ChapterPlate.tsx) | 图与模型同机位、章节及小节 ID、暂停和倒放、无演示章节 |
 | 全新的独立学习板块 | [页面分发](../src/pages.ts)、[应用入口](../src/App.tsx)和相关导航 | 直达、刷新、后退、按需加载、空数据及错误重试 |
 
 ## 从字段到页面
@@ -47,7 +47,7 @@
 
 ## 目录演示与开屏拆解
 
-章节演示按章 ID 查找分镜，`lesson` 指向章内真实小节。每张画面写明能观察的变化和物理解释。新机构还要补模型、同视角线稿、序列资源、目录封面选择与几何映射。当前代码内有滑台和梁两种模型分支，新增第三种时逐项检查 `ChapterPlate` 和 `Projection` 的分支，避免误用梁或滑台底图。确保多个可见图的过渡名称唯一。无分镜章节仍能从目录进入正文。
+章节演示按章 ID 查找分镜，`lesson` 指向章内真实小节。每张画面写明能观察的变化和物理解释。新机构还要补模型、同视角线稿、序列资源、目录封面选择与几何映射。参考[滑台分镜](../src/chapters/introduction/index.ts)或[梁的分镜](../src/chapters/statics/index.ts)，将图层和标注按章放置。在 [designs](../src/chapters/index.ts) 注册一次，目录、复习、演示与节首共用同一组配置。确保多个可见图的过渡名称唯一。无分镜章节仍能从目录进入正文。
 
 开屏使用同一正交相机渲染的零件图、深度图和 [projection.json](../src/assembly/assets/projection.json)。[渲染调度](../src/assembly/renderSequence.ts)只保留最新滚动目标，静止后细化。浏览器不能合成时按位置使用九幅静态图，减少动态时只显示两端姿态。保持整机、轮系、线稿和放大镜配准，滚回顶端能复位，目录紧接图示。不加入拆解进度条或额外拖动滑杆。
 

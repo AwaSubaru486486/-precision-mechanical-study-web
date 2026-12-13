@@ -2,7 +2,7 @@ import { Solution, type GuideState } from "./Solution";
 import { useSectionTurn } from "./useSectionTurn";
 import { Blocks } from "./Blocks";
 import { exercisePath, readingPath, type Lesson } from "./courseIndex";
-import { planFor } from "./studio/plans";
+import { designs } from "./chapters";
 import { Principle, experimentFor } from "./Principle";
 import { ReadingSelection } from "./ReadingSelection";
 import { ReadingMap } from "./ReadingMap";
@@ -115,7 +115,7 @@ export function Study({
   const previous = data.questions[questionIndex - 1];
   const next = data.questions[questionIndex + 1];
   const current = data.sections.indexOf(section);
-  const plan = planFor(data.id);
+  const plan = designs.get(data.id)?.plan;
   const experiment = experimentFor(key);
   return (
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
