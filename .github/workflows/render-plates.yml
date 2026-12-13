@@ -1,0 +1,77 @@
+name: Render chapter plates with Blender
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model function name registered in scripts/assembly/plates.py
+        required: true
+        type: string
+      mode:
+        description: Render mode (all, plate, orbit)
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - plate
+          - orbit
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      BLENDER_VERSION: "4.3.2"
+      MODEL_NAME: ${{ inputs.model }}
+      RENDER_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Validate model name
+        run: |
+          if [[ ! "$MODEL_NAME" =~ ^[a-z][a-z0-9_]*$ ]]; then
+            echo "Invalid model name: $MODEL_NAME" >&2
+            exit 1
+          fi
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }}
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/blender-${{ env.BLENDER_VERSION }}
+          key: ubuntu-blender-${{ env.BLENDER_VERSION }}
+
+      - name: Install Blender ${{ env.BLENDER_VERSION }}
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/blender-${BLENDER_VERSION}
+          curl -fsSL "https://download.blender.org/release/Blender4.3/blender-${BLENDER_VERSION}-linux-x64.tar.xz" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C ~/.cache/blender-${BLENDER_VERSION} --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Render plates and orbit sequence
+        run: |
+          BLENDER="$HOME/.cache/blender-${BLENDER_VERSION}/blender"
+          if [[ "$RENDER_MODE" == "all" || "$RENDER_MODE" == "plate" ]]; then
+            "$BLENDER" -b -t 4 --python-exit-code 1 -P scripts/assembly/plates.py -- --model "$MODEL_NAME"
+          fi
+          if [[ "$RENDER_MODE" == "all" || "$RENDER_MODE" == "orbit" ]]; then
+            "$BLENDER" -b -t 4 --python-exit-code 1 -P scripts/assembly/plates.py -- orbit --model "$MODEL_NAME"
+          fi
+          ls -lh "src/plates/${MODEL_NAME}"*.webp "src/plates/orbit/${MODEL_NAME}"-*.webp || true
+
+      - name: Upload rendered plates artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: plates-${{ inputs.model }}
+          path: |
+            src/plates/${{ inputs.model }}.webp
+            src/plates/${{ inputs.model }}-ink.webp
+            src/plates/orbit/${{ inputs.model }}-*.webp
+          if-no-files-found: error
+          retention-days: 7
