@@ -6,6 +6,30 @@ const questionLinks: string[] = [];
 for (const {id, chapter} of chapters) {
   for (const question of chapter.questions) questionLinks.push("#exercise/" + id + "/" + question);
 
+  test(id + " 演示逐步配准解说并能从最后一步进入本章实验", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./#lab/" + id);
+    const steps = page.locator(".studio-steps button");
+    await expect(steps.first()).toBeVisible();
+    const count = await steps.count();
+    expect(count).toBeGreaterThan(1);
+    for (let index = 0; index < count; index++) {
+      const step = steps.nth(index);
+      await step.click();
+      await expect(step).toHaveAttribute("aria-current", "step");
+      const title = await step.getAttribute("aria-label");
+      if (!title) throw new Error(id + " 分镜 " + index + " 缺少标题");
+      await expect(page.locator(".step-narrative h2")).toContainText(title);
+      const explanation = await page.locator(".step-narrative p").innerText();
+      expect(explanation.trim()).not.toBe("");
+      await expect(page.locator(".projection > svg")).toHaveAccessibleName(explanation);
+    }
+    await page.getByRole("link", { name: "进入研读" }).click();
+    await expect(page.getByRole("button", {name:"定格对照"})).toBeVisible();
+    const link = new URL(page.url()).hash;
+    expect(chapter.sections.map(section => "#read/" + id + "/" + section.id)).toContain(link);
+  });
+
   for (const section of chapter.sections) {
     test(id + "/" + section.id + " 可直接阅读重点、小结并完成自测", async ({ page }) => {
       const lesson = section.learning;
@@ -13,6 +37,7 @@ for (const {id, chapter} of chapters) {
       await page.goto("./#read/" + id + "/" + section.id);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(section.title);
       await expect(page.locator(".katex-error")).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "定格对照" })).toBeVisible();
       const idea = page.locator(".key-idea p");
       await expect(idea).toBeVisible();
       // Use the original TeX in MathML, not the combined visual + accessible text.

@@ -19,6 +19,19 @@ it("公开章节的演示与教材目录一一对应，画面共享名称不会�
 for (const id of course.chapters) {
   const chapter = chapterSource.parse(source("chapters/" + id + "/chapter.json"));
   const sections = chapter.sections.map(s => s.id);
+  it(id + " 的正式小节有教材位置、正文导览与自测，章末复习能找到所有配套题", () => {
+    expect(chapter.review, id).toBeDefined();
+    const coverage = new Set(chapter.review?.practice?.flatMap(group => group.questionIds));
+    expect([...coverage].sort(), id).toEqual([...chapter.questions].sort());
+    for (const section of chapter.sections) {
+      const key = id + "/" + section.id;
+      expect(section.textbookPages?.trim(), key).toBeTruthy();
+      expect(section.blocks.some(block => block.type === "heading"), key).toBe(true);
+      expect(section.learning, key).toBeDefined();
+      expect(new Set(section.learning?.check.options).size, key).toBe(3);
+    }
+  });
+
   it(id + " 的目录标注覆盖真实小节，分镜能进入正文，机位序列完整", async () => {
     const { plan } = designs.get(id)!;
     expect(Object.keys(plan.regions).sort()).toEqual([...sections].sort());
@@ -38,6 +51,12 @@ for (const id of course.chapters) {
       expect(Object.hasOwn(orbit, path), path).toBe(true);
     }
     expect(plan.frames.length).toBeGreaterThan(1);
+    const titles = plan.frames.map(([title]) => title.trim());
+    expect(new Set(titles).size, id).toBe(plan.frames.length);
+    for (const [title, narration] of plan.frames) {
+      expect(title.trim(), id).not.toBe("");
+      expect(narration.trim(), title).not.toBe("");
+    }
     expect((await plan.projection()).default).toBeTypeOf("function");
   });
   it(id + " 的分步图解与题目、坐标系和解析块一致", async () => {
