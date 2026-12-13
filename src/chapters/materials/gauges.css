@@ -1,0 +1,16 @@
+.experiment-line:has(.coupon-control) {
+  display:block;
+  margin-top:12px;
+  padding:6px 0 8px;
+}
+.coupon-control .dial { display:grid; grid-template-columns:5em minmax(50px,1fr) 7.7em; min-height:44px; }
+.coupon-control .dial b { font:inherit; color:var(--ink); text-align:right; }
+.coupon-control input { touch-action:pan-y pinch-zoom; }
+.coupon-control input:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.coupon-control p { font:13px/1.65 "Study Hei",sans-serif; margin:4px 0 6px; color:var(--mute); }
+.tracing-table .coupon-control + output { display:block; text-align:right; white-space:normal; line-height:1.75; }
+.tracing-table:has(.coupon-control) .tracing { --signal:var(--vermilion); }
+@container (max-width:340px) {
+  .coupon-control .dial { grid-template-columns:4.4em 1fr 6.3em; gap:4px; font-size:12px; }
+  .coupon-control + output { font-size:12px; }
+}
