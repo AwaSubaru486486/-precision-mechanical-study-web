@@ -234,7 +234,12 @@ test("两个标签页同时编辑同一条笔记，刷新后仍可查看和选�
   for (const tab of [page,other]){
     await tab.goto("./#read/statics/rigid-body");
     await tab.locator(".lesson-notes summary").click();
-    await expect(tab.getByLabel("小节笔记")).toBeVisible();
+    // Focus captures the revision being edited. Start both drafts before
+    // either tab saves, even when one Playwright action runs much later.
+    const editor = tab.getByLabel("小节笔记");
+    await editor.click();
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveValue("");
   }
   await Promise.all([page.getByLabel("小节笔记").fill("保留甲稿"),other.getByLabel("小节笔记").fill("保留乙稿")]);
   await expect(page.locator(".note-copies")).toBeVisible();
