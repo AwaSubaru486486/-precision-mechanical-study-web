@@ -1,4 +1,10 @@
 import { expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { ChapterDesign } from "../../src/chapters";
+import mechanisms from "../../src/chapters/mechanisms";
+import linkages from "../../src/chapters/linkages";
+import { crank, crankValue, extended, folded, inversion } from "../../src/chapters/linkages/trials";
 import { classify, design, disassemble, distance, extremes, mobility, pose, rig } from "../../src/experiments/kinematics";
 
 it("复合铰少数一副多算 2，滚子多算 1，平行冗余杆少算 1，误差可能抵消", () => {
@@ -76,4 +82,49 @@ it("设计极位点、选定铰心均在辅助圆上，反解覆盖全部滑杆�
   expect(example.theta).toBeCloseTo(30,9);
   expect(example.radius).toBeCloseTo(60,9);
   expect(example.short).toBeCloseTo(45,9);
+});
+
+it("换架时保留实物杆号，只给能整转的连架杆标色", () => {
+  const frames=[0,1,2,3].map(inversion);
+  expect(frames.map(f=>f.type)).toEqual(["双曲柄","曲柄摇杆","双摇杆","曲柄摇杆"]);
+  expect(frames.map(f=>f.cranks)).toEqual([[1,3],[0],[],[0]]);
+});
+
+it("极位按钮保留精确姿态，改变杆长跨过临界点后没有虚构的交点", () => {
+  for (let a=20; a<50; a++) {
+    for (const [setting,ac] of [[extended,90+a],[folded,90-a]]) {
+      const {state,span}=crank(crankValue(a,setting));
+      expect(state?.aligned).toBe(true);
+      expect(distance(state!.A,state!.C)).toBeCloseTo(ac,8);
+      expect(span).toBeCloseTo(distance(state!.B,state!.D),8);
+    }
+  }
+  expect(crank(crankValue(50,180)).state?.gamma).toBe(0);
+  expect(crank(crankValue(51,180))).toMatchObject({state:null,span:151,limits:null});
+});
+
+it("两章独立加载的分镜与实验可以在初值和预测工况下绘制", async () => {
+  const chapters: ChapterDesign[] = [mechanisms,linkages];
+  for (const chapter of chapters) {
+    const {plan}=chapter;
+    const {default:drawings}=await chapter.experiments();
+    const {default:Projection}=await plan.projection();
+    expect(Object.keys(drawings).sort()).toEqual(Object.keys(plan.regions).sort());
+    expect(drawings[plan.lesson]).toBeDefined();
+    for (let t=0; t<=plan.frames.length-1; t+=.25) {
+      const svg=renderToStaticMarkup(createElement(Projection,{t}));
+      expect(svg).not.toMatch(/NaN|Infinity|undefined/);
+    }
+    for (const {Drawing,initial,trial} of Object.values(drawings)) {
+      for (const value of trial?[initial,trial.target]:[initial]) {
+        const board=renderToStaticMarkup(createElement(Drawing,{value,set:()=>{}}));
+        expect(board).toContain("<output>");
+        expect(board).not.toMatch(/NaN|Infinity|undefined/);
+        if (trial) {
+          const calculation=renderToStaticMarkup(createElement("div",null,...trial.calculate(value)));
+          expect(calculation).not.toMatch(/NaN|Infinity|undefined/);
+        }
+      }
+    }
+  }
 });

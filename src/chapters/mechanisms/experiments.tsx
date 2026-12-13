@@ -127,7 +127,8 @@ function Structure({value,set}:Setting) {
     <Switch action={next?"拆出 "+active+" 级杆组":"装回全部杆组"} run={()=>set(next?value+1:+triad*3)}/>
     <p>{next?"蓝色为下一组。"+(triad&&removed===0?"三副构件和三根二副杆必须一起拆。":"连杆和摇杆一起拆，保留原动件。"):
       "只剩红色原动件和机架。原机构取所含基本杆组的最高级别。"} 共拆 {removed} / {groups.length} 组。</p>
-  </div>} result={<>原机构 {grade} 级　剩余 F = {remaining.freedom}</>}>
+  </div>} result={<>原机构 {grade} 级　剩余 F = {remaining.freedom}</>}
+    record={<>{grade} 级　已拆 {removed} / {groups.length} 组　剩余 F = {remaining.freedom}</>}>
     <path d="M42 146L85 62" stroke={hot} strokeWidth="9"/>
     <g opacity={next?1:0} className="support-pair" stroke={active==="II"?blue:ink}>
       <path d="M85 62L147 44 210 62 185 146" strokeWidth="8" strokeLinejoin="round"/>
