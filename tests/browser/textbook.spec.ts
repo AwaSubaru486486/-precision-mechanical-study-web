@@ -39,13 +39,16 @@ test("从绪论读入第一章，核对所有小节、题号和本机记录", as
   await page.getByText("查看分步解析", { exact: true }).click();
   await expect(page.locator("details .equation")).toBeVisible();
   await expect(page.locator("details .equation .katex")).toHaveCount(2);
+  await page.locator(".answer summary").click();
   const notes = page.getByRole("textbox", { name: "我的解题记录" });
   await notes.fill("先隔离梁，再对 A 点取矩。");
   await page.reload();
+  await page.locator(".answer summary").click();
   await expect(notes).toHaveValue("先隔离梁，再对 A 点取矩。");
   await page.getByRole("link", { name: "学习总览" }).click();
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "1");
   await page.getByRole("link", { name: "继续学习" }).click();
+  await page.locator(".answer summary").click();
   await expect(notes).toHaveValue("先隔离梁，再对 A 点取矩。");
   await page.getByRole("link", { name: "回到小节" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("平面一般力系的平衡");
@@ -230,6 +233,7 @@ test("检索小节、节内跳读与专注模式，按解题记录找题", async
   await expect(page.getByRole("status")).toContainText("还没有解题记录");
   await page.getByRole("button", { name: /全部/ }).click();
   await page.locator('.sheet a[href="#exercise/statics/exercise-9"]').click();
+  await page.locator(".answer summary").click();
   await page.getByRole("textbox", { name: "我的解题记录" }).fill("铰链反力");
   await page.getByRole("link", { name: "下一题" }).click();
   await expect(page.getByRole("heading", {level:1})).toHaveText("习题 1-10");
@@ -458,6 +462,7 @@ test("自测错项、手动错题和笔记可从我的速览回看，订正后�
   await expect(page.locator(".flagged")).toBeVisible();
   await page.goto("./#exercise/statics/exercise-9");
   await page.getByRole("button",{name:"加入错题"}).click();
+  await page.locator(".answer summary").click();
   await page.getByLabel("我的解题记录").fill("先画自由体");
   await page.reload();
   await page.getByRole("link",{name:"考前速览"}).click();

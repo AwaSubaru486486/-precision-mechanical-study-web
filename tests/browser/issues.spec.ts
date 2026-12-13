@@ -144,6 +144,12 @@ test("配套练习后退、旋转屏幕和再次后退仍能回到原题", async
 test("习题册返回后保留筛选与展开状态，已完成的待答题让位给下一题",async({page})=>{
   await page.goto("./#exercise/statics/exercise-9");
   const back=page.getByRole("link",{name:"返回习题册"});
+  const answerFold=page.locator(".answer");
+  await expect(answerFold).not.toHaveAttribute("open");
+  const bookmarkBox=await page.locator(".answer-page .bookmark").boundingBox();
+  const actionBox=await page.locator(".answer-page .action").boundingBox();
+  expect(bookmarkBox!.y).toBeGreaterThan(actionBox!.y);
+  await answerFold.locator("summary").click();
   const draft=page.locator(".answer textarea");
   await draft.fill("先取矩");
   await back.click();
@@ -159,6 +165,7 @@ test("习题册返回后保留筛选与展开状态，已完成的待答题让�
   await expect(entries.nth(5)).toContainText("习题 1-6");
   const pending=await entries.count();
   await entries.nth(5).click();
+  await page.locator(".answer summary").click();
   await draft.fill("列方程");
   await page.goBack();
   await expect(entries).toHaveCount(pending-1);

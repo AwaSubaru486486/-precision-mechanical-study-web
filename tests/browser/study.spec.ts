@@ -24,6 +24,7 @@ test("从首页读图、练习，再恢复本机记录", async ({ page }) => {
   await expect(slider).toHaveValue("4");
   await page.getByRole("button", { name: "标记本节已学完" }).click();
   await page.getByRole("link", { name: "习题 2-2" }).click();
+  await page.locator(".answer summary").click();
   const answer = page.getByRole("textbox", { name: "我的解题记录" });
   await answer.fill("坐标差的绝对值为 4 mm");
   await page.getByText("解题提示", { exact: true }).click();
@@ -31,10 +32,12 @@ test("从首页读图、练习，再恢复本机记录", async ({ page }) => {
   await page.getByText("查看分步解析", { exact: true }).click();
   await expect(page.getByText("距离与两个点的排列顺序无关。")).toBeVisible();
   await page.reload();
+  await page.locator(".answer summary").click();
   await expect(answer).toHaveValue("坐标差的绝对值为 4 mm");
   await page.getByRole("link", { name: "学习总览" }).click();
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "1");
   await page.getByRole("link", { name: "继续学习" }).click();
+  await page.locator(".answer summary").click();
   await expect(answer).toHaveValue("坐标差的绝对值为 4 mm");
   await page.getByRole("link", { name: "习题册", exact: true }).click();
   await page.getByRole("link", { name: /习题 2-1/ }).click();

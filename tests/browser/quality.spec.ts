@@ -117,6 +117,7 @@ test("打开两个标签页交替写笔记和习题记录，互相可见且刷�
   await page.locator(".lesson-notes summary").click();
   const other = await context.newPage();
   await other.goto("./#exercise/statics/exercise-9");
+  await other.locator(".answer summary").click();
   const draft = other.getByRole("textbox", {name:"我的解题记录"});
   await expect(draft).toBeVisible();
   await page.getByLabel("小节笔记").fill("考虑刚体假设");
@@ -126,6 +127,7 @@ test("打开两个标签页交替写笔记和习题记录，互相可见且刷�
   await draft.fill("先取矩");
   await page.getByRole("button", {name:"标记本节已学完"}).click();
   await other.reload();
+  await other.locator(".answer summary").click();
   await expect(draft).toHaveValue("先取矩");
   await page.reload();
   await page.locator(".lesson-notes summary").click();

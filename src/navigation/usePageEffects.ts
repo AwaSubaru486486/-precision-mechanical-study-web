@@ -45,7 +45,7 @@ export function usePageEffects(navigation: Navigation) {
       const bookmark=navigation.bookmark;
       const section = bookmark?.startsWith("heading-") ? Number(bookmark.slice(8)) : undefined;
       const selector = bookmark==="note" ? ".lesson-notes" : bookmark==="check" ? ".lesson-check" :
-        bookmark==="answer" ? ".answer-page" : null;
+        bookmark==="answer" ? ".answer" : null;
       const target = section !== undefined ? surface.current?.querySelectorAll<HTMLElement>(".lesson-heading")[section]
         : selector ? surface.current?.querySelector<HTMLElement>(selector) : undefined;
       focused.current = navigation;

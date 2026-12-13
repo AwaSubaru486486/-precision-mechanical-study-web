@@ -189,19 +189,22 @@ export function Study({
             )}
             </div>
             <div className="answer-page">
-            <label className="answer">
-              <span><PenLine size={19}/>我的解题记录</span>
+            <details className="answer">
+              <summary>
+                <span className="answer-title">
+                  <PenLine size={19}/>我的解题记录
+                  {progress.answers[key]?.trim() && <small>已记录</small>}
+                </span>
+              </summary>
               <textarea
+                aria-label="我的解题记录"
                 value={progress.answers[key] ?? ""}
                 onChange={(e) =>
                   update({ type: "answers", key, text: e.target.value })
                 }
                 placeholder="写下思路、步骤或答案"
               />
-            </label>
-            <button className="bookmark" aria-pressed={marked} onClick={()=>mark(!marked)}>
-              <Bookmark size={17} fill={marked?"currentColor":"none"}/>{marked?"移出错题":"加入错题"}
-            </button>
+            </details>
             <details>
               <summary>解题提示</summary>
               <Blocks items={question.hints} />
@@ -211,6 +214,9 @@ export function Study({
             <a className="action" href={"#" + readingPath(data.id, section.id)}>
               回到小节 <ChevronRight size={16} />
             </a>
+            <button className="bookmark" aria-pressed={marked} onClick={()=>mark(!marked)}>
+              <Bookmark size={17} fill={marked?"currentColor":"none"}/>{marked?"移出错题":"加入错题"}
+            </button>
             </div>
           </div>
         ) : (

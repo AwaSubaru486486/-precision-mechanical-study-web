@@ -1,7 +1,7 @@
 /* One wide opening, a reading column with a live outline, or a two-page problem spread. */
 .reading.wrap { max-width:1320px; display:block; padding-block:26px 78px; }
 .reading article { padding-bottom:22px; }
-.paper-bar, .paper-bar div, .paper-bar a, .key-idea strong, .answer > span, .focus-switch {
+.paper-bar, .paper-bar div, .paper-bar a, .key-idea strong, .answer-title, .focus-switch {
   display:flex; align-items:center; gap:8px;
 }
 .paper-bar { justify-content:space-between; color:var(--mute); font-size:14px; }
@@ -169,12 +169,13 @@
 .exercise-copy p { font-size:18px; line-height:2; margin-top:0; }
 .exercise-reading .drawing > button { padding:27px 15px 8px; }
 .exercise-reading .drawing > button img { width:100%; max-height:430px; }
-.answer { margin:0 0 30px; padding:0; }
-.answer > span { color:var(--board); }
+.answer { margin:0; padding:0; font-weight:500; }
+.answer-title { color:var(--board); font-weight:600; }
+.answer-title small { font-size:12px; font-weight:500; color:var(--mute); }
 .answer textarea {
   border:none; border-radius:0; border-left:2px solid #ebc09c; padding:7px 18px 14px;
   background:repeating-linear-gradient(transparent 0 35px, var(--subtle-line, #c6d1df) 35px 36px) 0 6px;
-  min-height:224px; margin-top:15px; font-weight:400; font-size:17px; line-height:36px;
+  min-height:224px; margin:6px 0 16px; font-weight:400; font-size:17px; line-height:36px;
 }
 .answer textarea::placeholder { color:var(--placeholder, #63718a); }
 .answer-page details { padding-block:9px; border-color:var(--line); }
@@ -384,7 +385,7 @@
 }
 .answer-page .bookmark {
   display:flex; align-items:center; gap:8px; color:var(--board); background:none; border:0;
-  min-height:44px; padding:0; margin:6px 0 14px; font-size:15px;
+  min-height:44px; padding:0; margin:12px 0 0; font-size:15px;
 }
 .answer-page .bookmark[aria-pressed=true], .lesson-pages .flagged { color:var(--copper); }
 .lesson-pages .flagged { font-size:14px; margin:10px 0; }
