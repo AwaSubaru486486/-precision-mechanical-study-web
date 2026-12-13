@@ -1,7 +1,9 @@
 """Build the chapter plates (render and registered technical lines) with Blender 4.3+.
-Append " -- orbit" for the registration sequence.
+Use "-- orbit" for the registration sequence. Add "--model beam" after the separator
+to rebuild only the named chapter, e.g. "-- orbit --model beam".
 Run from the repository root: blender -b -t 4 -P scripts/assembly/plates.py
 """
+import argparse
 import math
 import sys
 from pathlib import Path
@@ -273,7 +275,7 @@ lines.linestyle.thickness = 1.95
 layer.freestyle_settings.crease_angle = math.radians(166)
 
 
-def orbit(build, points):
+def orbit(build, points, target):
     """Rotate from the plate to a true elevation. Keep the origin registered to the diagrams."""
     dest = out / "orbit"
     dest.mkdir(exist_ok=True)
@@ -290,7 +292,6 @@ def orbit(build, points):
         a, b = bounds(axes.col[0])
         c, d = bounds(axes.col[1])
         center = axes @ Vector(((a+b)/2,(c+d)/2,0))
-        target = Vector((0,0,1.35) if build is beam else (.22,0,1.04))
         camera.location = center.lerp(target, t) + eye*23
         camera_data.ortho_scale = max(1.045*max(b-a,(d-c)*720/440), 9.5*t)
         scene.render.use_freestyle = False
@@ -311,13 +312,26 @@ def orbit(build, points):
     bpy.ops.render.render(write_still=True)
 
 
-for build in [stage, beam]:
+# The final camera must register with the chapter's 720 × 440 SVG.
+# Each model declares its own optical centre in world coordinates.
+models = {
+    stage: (.22, 0, 1.04),
+    beam: (0, 0, 1.35),
+}
+parser = argparse.ArgumentParser(prog="plates.py")
+parser.add_argument("mode", nargs="?", choices=["plate", "orbit"], default="plate")
+parser.add_argument("--model", choices=[build.__name__ for build in models])
+args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+
+for build, target in models.items():
+    if args.model and args.model != build.__name__:
+        continue
     build()
     layer.update()
     objects = [obj for obj in scene.objects if obj.type == "MESH"]
     points = [obj.matrix_world @ v.co for obj in objects for v in obj.data.vertices]
-    if "orbit" in sys.argv:
-        orbit(build, points)
+    if args.mode == "orbit":
+        orbit(build, points, Vector(target))
     else:
         xs, ys = [p.dot(right) for p in points], [p.dot(up) for p in points]
         center = right * ((min(xs)+max(xs))/2) + up * ((min(ys)+max(ys))/2)

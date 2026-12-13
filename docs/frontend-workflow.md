@@ -62,11 +62,12 @@
 ```sh
 # 开屏整套，使用 Blender 4.3、Pillow、NumPy 与 oidnDenoise
 blender -b -t 4 --python-exit-code 1 -P scripts/assembly/model.py
-# 章节模型与技术线稿
-blender -b -t 4 --python-exit-code 1 -P scripts/assembly/plates.py
-# 章节同机位序列
-blender -b -t 4 --python-exit-code 1 -P scripts/assembly/plates.py -- orbit
+# 只重建简支梁的实体、线稿与同机位序列
+blender -b -t 4 --python-exit-code 1 -P scripts/assembly/plates.py -- --model beam
+blender -b -t 4 --python-exit-code 1 -P scripts/assembly/plates.py -- orbit --model beam
 ```
+
+章节脚本用构造函数名作为模型名。将 `beam` 换成自己的模型名，先在脚本末尾的 `models` 表登记构造函数及正视轴线的目标坐标。省去 `--model 模型名` 会重绘所有章节的对应素材。渲染后检查 Git 差异是否仅包含目标模型，叠看正视图、线稿和示意图，支点和中心线应重合。
 
 开屏脚本可追加 `-- cover`、`-- studies`、`-- parts`、`-- startup`、`-- reflections` 或 `-- fallback` 分批生成。相机、零件或位姿变化后，联动更新所有受影响的贴图、深度、投影和静态图。复查支点和接触点、齿数与相位、销轴、级间连接，以及合拢和展开两端。手拨输入 8 圈应输出 2 圈和 0.5 圈，输入 16 圈应最终输出 1 圈。注意弹窗运动中按住、同帧多次拨动和反向拨回。
 
