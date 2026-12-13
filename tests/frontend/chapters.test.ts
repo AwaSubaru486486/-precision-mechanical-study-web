@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { chapterSource, courseSource } from "../../scripts/course/contract.ts";
-import { designs } from "../../src/chapters";
+import { designs, experimentFor } from "../../src/chapters";
 
 // Collect cases from the public source, never from what the UI happened to register.
 const files = import.meta.glob("../../content/{course,chapters/*/chapter}.json", { eager:true, import:"default" });
@@ -39,4 +39,33 @@ for (const id of course.chapters) {
     expect(plan.frames.length).toBeGreaterThan(1);
     expect((await plan.projection()).default).toBeTypeOf("function");
   });
+  it(id + " 的每节实验、公式扩展和错因图解与课程源文件对应", async () => {
+    const design = designs.get(id)!;
+    const [{default: labs}, {default: sketches}] = await Promise.all([design.experiments(), design.mistakes()]);
+    expect(Object.keys(labs).sort()).toEqual([...sections].sort());
+    expect(Object.keys(sketches).sort()).toEqual([...sections].sort());
+    for (const section of chapter.sections) {
+      const key = id + "/" + section.id;
+      const lab = labs[section.id];
+      expect(Number.isFinite(lab.initial), key).toBe(true);
+      expect(lab.Drawing, key).toBeTypeOf("function");
+      if (lab.afterFirstEquation) expect(section.blocks.some(b => b.type === "equation"), key).toBe(true);
+      if (lab.trial) {
+        expect(lab.trial.options[lab.trial.correct], key).toBeTruthy();
+        expect(Number.isFinite(lab.trial.target), key).toBe(true);
+      }
+      const check = section.learning!.check;
+      const sketch = sketches[section.id]({arrow:"url(#a)", force:"url(#f)"});
+      const wrong = check.options.filter((_, i) => i !== check.correct);
+      expect(Object.keys(sketch.hints).sort(), key).toEqual(wrong.sort());
+      const reasons = Object.values(sketch.hints).map(h => h.trim());
+      expect(reasons, key).not.toContain("");
+      expect(new Set(reasons).size, key).toBe(wrong.length);
+    }
+  });
 }
+
+it("遇到未登记的章节或无效小节时，不误用其他章节的实验", async () => {
+  expect(await experimentFor("unlisted","purpose")).toBeUndefined();
+  expect(await experimentFor("introduction","constructor")).toBeUndefined();
+});

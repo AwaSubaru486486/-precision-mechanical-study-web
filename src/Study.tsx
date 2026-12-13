@@ -3,7 +3,7 @@ import { useSectionTurn } from "./useSectionTurn";
 import { Blocks } from "./Blocks";
 import { exercisePath, readingPath, type Lesson } from "./courseIndex";
 import { designs } from "./chapters";
-import { Principle, experimentFor } from "./Principle";
+import { Principle, type Experiment } from "./experiments/Principle";
 import { ReadingSelection } from "./ReadingSelection";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
@@ -80,6 +80,7 @@ export function Study({
   sections,
   id,
   exercise,
+  experiment,
   progress,
   update,
 }: {
@@ -87,6 +88,7 @@ export function Study({
   sections: Lesson[];
   id: string;
   exercise: boolean;
+  experiment?: Experiment;
   progress: Progress;
   update: UpdateProgress;
 }) {
@@ -116,7 +118,6 @@ export function Study({
   const next = data.questions[questionIndex + 1];
   const current = data.sections.indexOf(section);
   const plan = designs.get(data.id)?.plan;
-  const experiment = experimentFor(key);
   return (
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
       <article>

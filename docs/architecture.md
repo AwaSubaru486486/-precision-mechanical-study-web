@@ -22,7 +22,7 @@
 | 数据读取、重试与缓存 | `src/courseFiles.ts`、`src/useFile.ts` | 校验章节与目录对应关系。同一章共用请求，最后一位读取者离开才中止，最近六章保留内存缓存 |
 | 题目预览与批注 | `src/Workbook.tsx`、`src/Blocks.tsx`、`src/DiagramPad.tsx` | 先提供全书题号和链接，接近视窗再读取预览。画笔记录按配图路径保存在本机 |
 | 公式与复习 | `shared/formulas.ts`、`src/InlineMath.tsx`、`src/Recall.tsx` | 构建和阅读共用行内分隔规则。章末复习与考前速览共用公式、题型和自检。试排成功仍需核对单位和推导 |
-| 实验、验证与演示 | `src/Principle.tsx`、`src/mechanics.ts`、`src/studio/` | 实验按章与小节 ID 登记，普通章节自动采用完整宽度。图、预测和验算共用物理量，显示时才取舍小数 |
+| 实验、验证与演示 | `src/experiments/Principle.tsx`、`src/mechanics.ts`、`src/studio/` | 实验按章与小节 ID 登记，普通章节自动采用完整宽度。图、预测和验算共用物理量，显示时才取舍小数 |
 | 开屏拆解和手动传动 | `src/assembly/`、`scripts/assembly/` | 沿用同机位装配、轮系、线稿和原生滚动。手拨输入轴须在快速拖动和跨越整圈时保持减速比 |
 | 持久进度与临时快测 | `src/progress.ts`、`src/RoundSession.tsx`、`src/QuickRound.tsx` | 进度只提交当次动作。快测回看暂存题组、答案和位置，主动关闭或刷新后清除本轮，错题仍按进度规则保存 |
 

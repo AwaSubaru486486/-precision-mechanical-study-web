@@ -3,6 +3,8 @@ import solid from "../../plates/stage.webp";
 import ink from "../../plates/stage-ink.webp";
 
 export default {
+  experiments: () => import("./experiments"),
+  mistakes: () => import("./mistakes"),
   plan: {
     model: "stage", name:"丝杠滑台", glyph:"Δ", subtitle:"从转动到位移", lesson:"requirements",
     frames: [

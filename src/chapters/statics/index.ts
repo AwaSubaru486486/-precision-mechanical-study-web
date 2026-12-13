@@ -3,6 +3,8 @@ import solid from "../../plates/beam.webp";
 import ink from "../../plates/beam-ink.webp";
 
 export default {
+  experiments: () => import("./experiments"),
+  mistakes: () => import("./mistakes"),
   plan: {
     model:"beam", name:"简支梁", glyph:"Σ", subtitle:"从装配到平衡", lesson:"equilibrium",
     frames: [

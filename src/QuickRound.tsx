@@ -1,4 +1,4 @@
-import { MistakeDiagram } from "./MistakeDiagram";
+import { MistakeDiagram, useSketch } from "./MistakeDiagram";
 import { type MouseEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Layers, RotateCcw, X } from "lucide-react";
 import { chapterLabel, type ChapterData, type UpdateProgress } from "./data";
@@ -50,6 +50,7 @@ function Round({cards, chapter, close, mark, initial, pause}: {
   const [answers, setAnswers] = useState(initial?.answers ?? []);
   const [index, setIndex] = useState(initial?.index ?? 0);
   const current = deck[index];
+  const sketch = useSketch(current);
   const choice = answers[index] ?? null;
   const misses = deck.filter(({check}, i) => i < answers.length && answers[i] !== check.correct);
   useLayoutEffect(() => { dialog.current?.showModal(); }, []);
@@ -96,7 +97,7 @@ function Round({cards, chapter, close, mark, initial, pause}: {
           : <div className="round-feedback">
             <strong>{choice === current.check.correct ? "答对了" :
               "正确答案为 " + String.fromCharCode(65+current.check.correct)}</strong>
-            {choice!==current.check.correct && <MistakeDiagram card={current} choice={choice}/>}
+            {choice!==current.check.correct && sketch && <MistakeDiagram draw={sketch} option={current.check.options[choice]}/>}
             <p><InlineMath text={current.check.explanation}/></p>
           </div>}
       </div>

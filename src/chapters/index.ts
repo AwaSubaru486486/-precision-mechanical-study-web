@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import type { Experiment } from "../experiments/Principle";
+import type { Sketches } from "../MistakeDiagram";
 import introduction from "./introduction";
 import statics from "./statics";
 
@@ -21,6 +23,8 @@ export type Scene = Plan & { Diagram: ComponentType<{ t: number }> };
 
 export type ChapterDesign = {
   plan: Plan;
+  experiments: () => Promise<{ default: Record<string, Experiment> }>;
+  mistakes: () => Promise<{ default: Sketches }>;
 };
 
 // Ordering and availability always come from the generated course catalog.
@@ -28,3 +32,13 @@ export const designs: ReadonlyMap<string, ChapterDesign> = new Map<string, Chapt
   ["introduction", introduction],
   ["statics", statics],
 ]);
+
+// A course ID or answer text can also be a property name on Object.prototype.
+export function lookup<T>(table: Record<string, T> | undefined, key: string): T | undefined {
+  return table && Object.hasOwn(table, key) ? table[key] : undefined;
+}
+
+export async function experimentFor(chapter: string, section: string) {
+  const drawings = await designs.get(chapter)?.experiments();
+  return lookup(drawings?.default, section);
+}

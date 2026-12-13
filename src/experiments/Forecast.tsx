@@ -1,6 +1,16 @@
-import type { Trial } from "./trials";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
+
+export type Trial = {
+  prompt:string;
+  options:string[];
+  correct:number;
+  target:number;
+  reason:string;
+  setting:(value:number)=>ReactNode;
+  calculate:(value:number)=>ReactNode[];
+};
 
 export function Forecast({trial,value,set,initial}: {trial:Trial;value:number;set:(n:number)=>void;initial:number}) {
   const [answer,pick]=useState<number>();

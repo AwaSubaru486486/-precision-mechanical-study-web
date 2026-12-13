@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { readCatalog, readChapter } from "./courseFiles";
 import type { ChapterSummary } from "./data";
 
-function useFile<K, T>(key: K | undefined, load: (key: K, signal: AbortSignal) => Promise<T>) {
+export function useFile<K, T>(key: K | undefined, load: (key: K, signal: AbortSignal) => Promise<T>) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ key: K; value?: T; error?: boolean }>();
   useEffect(() => {

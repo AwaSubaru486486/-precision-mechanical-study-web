@@ -1,11 +1,11 @@
 import { useRef, type PointerEvent } from "react";
 import { ArrowUpRight, ScanLine } from "lucide-react";
-import { designs } from "./chapters";
+import { designs, lookup } from "./chapters";
 
 export function ChapterPlate({ chapter, ink = false,preview }: { chapter: string; ink?: boolean;preview?:string }) {
   const plan = designs.get(chapter)?.plan;
   const prefix = "read/" + chapter + "/";
-  const area = preview?.startsWith(prefix) ? plan?.regions[preview.slice(prefix.length)] : undefined;
+  const area = preview?.startsWith(prefix) ? lookup(plan?.regions, preview.slice(prefix.length)) : undefined;
   const solid=useRef<HTMLImageElement>(null);
   const seam=useRef<HTMLElement>(null);
   const label=useRef<HTMLSpanElement>(null);
