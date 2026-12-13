@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 313" role="img" aria-labelledby="title description">
+  <title id="title">曲柄驱动往复移动方案</title>
+  <desc id="description">机架铰在 A 和 C。AB 为曲柄 1，B 的滑块 2 在槽杆 3 中滑动。槽杆上端 D 铰接构件 4，构件 4 受固定导路 E 约束。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="504" height="313" fill="#fbfaf6"/>
+  <path class="input" d="M416.00 198.00 L218.00 127.00"/>
+  <path class="guide" d="M147.66 28.71 L320.66 269.71"/>
+  <path class="guide" d="M166.34 15.29 L339.34 256.29"/>
+  <rect class="block" x="202.00" y="116.50" width="32" height="21" rx="1.5" transform="rotate(65.00 218.00 127.00)"/>
+  <circle class="pin" cx="218.00" cy="127.00" r="4"/>
+  <path class="second" d="M174.00 58.00 L389.00 58.00"/>
+  <path class="guide" d="M283.00 69.50 L392.00 69.50"/>
+  <path class="guide" d="M283.00 46.50 L392.00 46.50"/>
+  <g transform="translate(348.00 47.00) rotate(180.00)">
+  <path class="ground" d="M-31.00 0.00 L31.00 0.00"/>
+  <path class="detail" d="M-26.00 0.00 L-32.00 7.00"/>
+  <path class="detail" d="M-19.00 0.00 L-25.00 7.00"/>
+  <path class="detail" d="M-12.00 0.00 L-18.00 7.00"/>
+  <path class="detail" d="M-5.00 0.00 L-11.00 7.00"/>
+  <path class="detail" d="M2.00 0.00 L-4.00 7.00"/>
+  <path class="detail" d="M9.00 0.00 L3.00 7.00"/>
+  <path class="detail" d="M16.00 0.00 L10.00 7.00"/>
+  <path class="detail" d="M23.00 0.00 L17.00 7.00"/>
+  <path class="detail" d="M30.00 0.00 L24.00 7.00"/>
+  </g>
+  <g transform="translate(349.00 70.00) rotate(0.00)">
+  <path class="ground" d="M-32.00 0.00 L32.00 0.00"/>
+  <path class="detail" d="M-27.00 0.00 L-33.00 7.00"/>
+  <path class="detail" d="M-20.00 0.00 L-26.00 7.00"/>
+  <path class="detail" d="M-13.00 0.00 L-19.00 7.00"/>
+  <path class="detail" d="M-6.00 0.00 L-12.00 7.00"/>
+  <path class="detail" d="M1.00 0.00 L-5.00 7.00"/>
+  <path class="detail" d="M8.00 0.00 L2.00 7.00"/>
+  <path class="detail" d="M15.00 0.00 L9.00 7.00"/>
+  <path class="detail" d="M22.00 0.00 L16.00 7.00"/>
+  <path class="detail" d="M29.00 0.00 L23.00 7.00"/>
+  </g>
+  <g transform="translate(416.00 198.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="416.00" cy="198.00" r="4"/>
+  <text class="label" x="435.00" y="198.00" text-anchor="middle">A</text>
+  <g transform="translate(330.00 263.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="330.00" cy="263.00" r="4"/>
+  <text class="label" x="348.00" y="263.00" text-anchor="middle">C</text>
+  <circle class="pin" cx="218.00" cy="127.00" r="4"/>
+  <text class="label" x="205.00" y="110.00" text-anchor="middle">B</text>
+  <circle class="pin" cx="174.00" cy="58.00" r="4"/>
+  <text class="label" x="159.00" y="54.00" text-anchor="middle">D</text>
+  <path class="contact" d="M369.20 173.12 A53.00 53.00 0 0 1 416.00 145.00" marker-end="url(#tip)"/>
+  <text class="measure" x="327.00" y="145.00" text-anchor="middle">1</text>
+  <text class="measure" x="184.00" y="123.00" text-anchor="middle">2</text>
+  <text class="measure" x="258.00" y="196.00" text-anchor="middle">3</text>
+  <text class="measure" x="240.00" y="48.00" text-anchor="middle">4</text>
+  <text class="measure" x="346.00" y="33.00" text-anchor="middle">E</text>
+</svg>

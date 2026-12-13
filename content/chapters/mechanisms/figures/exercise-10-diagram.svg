@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 739 334" role="img" aria-labelledby="title description">
+  <title id="title">电锯与发动机配气机构</title>
+  <desc id="description">电锯中同一输入凸轮经凸轮副和伸臂驱动两条运动链；配气机构中滚子从动件经杆组和斜槽滑块驱动阀杆。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="739" height="334" fill="#fbfaf6"/>
+  <path class="divider" d="M376.00 35.00 L376.00 310.00"/>
+  <path class="link" d="M264 170 Q248 188 243 220 Q249 251 273 267 Q290 272 301 251 Q313 229 290 195 Q276 175 264 170Z"/>
+  <path class="input" d="M275.00 218.00 L313.00 162.00"/>
+  <path class="link" d="M313.00 162.00 L279.00 103.00"/>
+  <path class="second" d="M172.00 61.00 L279.00 38.00"/>
+  <path class="guide" d="M268.00 38.00 L268.00 159.00"/>
+  <path class="guide" d="M290.00 38.00 L290.00 159.00"/>
+  <rect class="block" x="260.50" y="92.50" width="37" height="21" rx="1.5" transform="rotate(90.00 279.00 103.00)"/>
+  <circle class="pin" cx="279.00" cy="103.00" r="4"/>
+  <path class="second" d="M279.00 159.00 L184.00 180.00 L84.00 221.00"/>
+  <path class="link" d="M84.00 221.00 L133.00 251.00"/>
+  <path class="second" d="M133.00 251.00 L178.00 213.00 L229.00 247.00 L133.00 251.00"/>
+  <circle class="disc" cx="229.00" cy="247.00" r="13"/>
+  <circle class="pin" cx="229.00" cy="247.00" r="4"/>
+  <g transform="translate(275.00 218.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="275.00" cy="218.00" r="4"/>
+  <g transform="translate(172.00 61.00) rotate(180.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="172.00" cy="61.00" r="4"/>
+  <g transform="translate(184.00 180.00) rotate(180.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="184.00" cy="180.00" r="4"/>
+  <g transform="translate(178.00 213.00) rotate(180.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="178.00" cy="213.00" r="4"/>
+  <circle class="pin" cx="313.00" cy="162.00" r="4"/>
+  <circle class="pin" cx="279.00" cy="103.00" r="4"/>
+  <circle class="pin" cx="279.00" cy="38.00" r="4"/>
+  <circle class="pin" cx="279.00" cy="159.00" r="4"/>
+  <circle class="pin" cx="84.00" cy="221.00" r="4"/>
+  <circle class="pin" cx="133.00" cy="251.00" r="4"/>
+  <path class="contact" d="M293.25 195.46 A29.00 29.00 0 0 1 285.86 244.89" marker-end="url(#tip)"/>
+  <text class="caption" x="182.00" y="310.00" text-anchor="middle">a）电锯机构</text>
+  <path class="link" d="M421 215 Q396 236 429 277 Q463 292 479 260 Q489 245 467 226 Q442 207 421 215Z"/>
+  <circle class="disc" cx="445.00" cy="200.00" r="11"/>
+  <path class="second" d="M445.00 200.00 L489.00 145.00 L553.00 64.00"/>
+  <path class="link" d="M489.00 145.00 L528.00 189.00"/>
+  <path class="second" d="M553.00 64.00 L591.00 103.00"/>
+  <path class="guide" d="M586.70 111.47 L708.70 173.47"/>
+  <path class="guide" d="M595.30 94.53 L717.30 156.53"/>
+  <rect class="block" x="628.00" y="122.00" width="36" height="18" rx="1.5" transform="rotate(27.00 646.00 131.00)"/>
+  <circle class="pin" cx="646.00" cy="131.00" r="4"/>
+  <path class="link" d="M646.00 52.00 L646.00 237.00"/>
+  <path class="ground" d="M632.00 237.00 L660.00 237.00"/>
+  <path class="detail" d="M635 52l21 5-20 7 20 7-20 7 14 5"/>
+  <path class="guide" d="M637.00 79.00 L637.00 101.00"/>
+  <path class="guide" d="M655.00 79.00 L655.00 101.00"/>
+  <g transform="translate(637.00 89.00) rotate(90.00)">
+  <path class="ground" d="M-9.00 0.00 L9.00 0.00"/>
+  <path class="detail" d="M-4.00 0.00 L-10.00 7.00"/>
+  <path class="detail" d="M3.00 0.00 L-3.00 7.00"/>
+  <path class="detail" d="M10.00 0.00 L4.00 7.00"/>
+  </g>
+  <g transform="translate(655.00 89.00) rotate(-90.00)">
+  <path class="ground" d="M-9.00 0.00 L9.00 0.00"/>
+  <path class="detail" d="M-4.00 0.00 L-10.00 7.00"/>
+  <path class="detail" d="M3.00 0.00 L-3.00 7.00"/>
+  <path class="detail" d="M10.00 0.00 L4.00 7.00"/>
+  </g>
+  <path class="guide" d="M637.00 183.00 L637.00 205.00"/>
+  <path class="guide" d="M655.00 183.00 L655.00 205.00"/>
+  <g transform="translate(637.00 193.00) rotate(90.00)">
+  <path class="ground" d="M-9.00 0.00 L9.00 0.00"/>
+  <path class="detail" d="M-4.00 0.00 L-10.00 7.00"/>
+  <path class="detail" d="M3.00 0.00 L-3.00 7.00"/>
+  <path class="detail" d="M10.00 0.00 L4.00 7.00"/>
+  </g>
+  <g transform="translate(655.00 193.00) rotate(-90.00)">
+  <path class="ground" d="M-9.00 0.00 L9.00 0.00"/>
+  <path class="detail" d="M-4.00 0.00 L-10.00 7.00"/>
+  <path class="detail" d="M3.00 0.00 L-3.00 7.00"/>
+  <path class="detail" d="M10.00 0.00 L4.00 7.00"/>
+  </g>
+  <g transform="translate(449.00 251.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="449.00" cy="251.00" r="4"/>
+  <g transform="translate(528.00 189.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="528.00" cy="189.00" r="4"/>
+  <g transform="translate(591.00 103.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="591.00" cy="103.00" r="4"/>
+  <circle class="pin" cx="445.00" cy="200.00" r="4"/>
+  <circle class="pin" cx="489.00" cy="145.00" r="4"/>
+  <circle class="pin" cx="553.00" cy="64.00" r="4"/>
+  <circle class="pin" cx="646.00" cy="131.00" r="4"/>
+  <path class="contact" d="M456.17 232.33 A20.00 20.00 0 0 1 468.92 252.74" marker-end="url(#tip)"/>
+  <text class="caption" x="555.00" y="310.00" text-anchor="middle">b）发动机配气机构</text>
+</svg>

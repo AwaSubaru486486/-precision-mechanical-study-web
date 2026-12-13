@@ -1,0 +1,36 @@
+{
+  "number": "5-9",
+  "sectionId": "crank-conditions",
+  "publication": "authorized",
+  "textbookPages": "教材第 100 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "若已知铰链四杆机构的两个杆长为 $a=9\\mathrm{mm}$，$b=11\\mathrm{mm}$，另外两个杆的长度之和 $c+d=25\\mathrm{mm}$，要求构成一曲柄摇杆机构，$c$、$d$ 的长度（取整数）应为多少？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "用 c、d 中较短的一根代替两个未知量，再逐段验杆长。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "设 $m=\\min(c,d)$，单位 mm，则 $m$ 为 1 至 12 的整数，另一根为 $25-m$。当 $m\\le9$ 时，最短与最长杆都来自 c、d，它们的和为 25，大于另两杆之和 20。"
+    },
+    {
+      "type": "text",
+      "text": "当 $10\\le m\\le12$，最短为 $a=9$，最长为 $25-m$，条件为 $9+25-m\\le11+m$，给出 $m\\ge11.5$，所以 $m=12$。"
+    },
+    {
+      "type": "equation",
+      "tex": "(c,d)=(12,13)\\,\\mathrm{mm}\\quad\\text{或}\\quad(13,12)\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "回代有 9+13＜11+12。固定最短杆 a 的任一邻杆即可使 a 成为曲柄。选作机架的杆若与 a 相对，则同一组长度会成为双摇杆。"
+    }
+  ]
+}

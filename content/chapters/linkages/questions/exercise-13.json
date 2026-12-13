@@ -1,0 +1,40 @@
+{
+  "number": "5-13",
+  "sectionId": "linkage-design",
+  "publication": "authorized",
+  "textbookPages": "教材第 101 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "设计偏置曲柄滑块机构，已知滑块 $C$ 的行程速度变化系数 $K=1.5$，滑块 $C$ 的行程 $C_1C_2=40\\mathrm{mm}$，滑块在 $C_1$ 处的压力角 $\\alpha=45^\\circ$。"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "在极位，连杆力线沿 AC。C₁ 可取近端，也可取远端。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "$K=1.5$ 给出 $\\theta=36^\\circ$。极位时曲柄与连杆共线，$AC_1$ 与导路的锐夹角就是给定压力角 $45^\\circ$。对 $\\triangle AC_1C_2$ 使用正弦定理。"
+    },
+    {
+      "type": "text",
+      "text": "若 $C_1$ 较近，$\\angle C_1=135^\\circ$，另一内角为 $9^\\circ$。若 $C_1$ 较远，$\\angle C_1=45^\\circ$，另一内角为 $99^\\circ$。令 $a=L_{AB}$、$b=L_{BC}$。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\frac{40}{\\sin36^\\circ}=\\frac{AC_1}{\\sin\\angle C_2}=\\frac{AC_2}{\\sin\\angle C_1},\\quad a=\\frac{|AC_1-AC_2|}{2},\\quad b=\\frac{AC_1+AC_2}{2}"
+    },
+    {
+      "type": "equation",
+      "tex": "\\begin{array}{c|ccc} C_1& a\\,(\\mathrm{mm}) & b\\,(\\mathrm{mm}) & |e|\\,(\\mathrm{mm})\\\\ \\hline \\text{near}&18.7372&29.3829&7.5276\\\\ \\text{far}&9.5471&57.6672&47.5276\\end{array}"
+    },
+    {
+      "type": "text",
+      "text": "用 $|e|=AC_1\\sin45^\\circ$ 复核偏置。各组皆满足 $b>a+|e|$，余弦有实数分支，曲柄可整转。另算两个极位在导路上的坐标差 $\\sqrt{(b+a)^2-e^2}-\\sqrt{(b-a)^2-e^2}=40\\,\\mathrm{mm}$。"
+    }
+  ]
+}

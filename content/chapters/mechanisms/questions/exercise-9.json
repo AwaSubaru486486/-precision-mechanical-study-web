@@ -1,0 +1,46 @@
+{
+  "number": "4-9",
+  "sectionId": "degrees-of-freedom",
+  "publication": "authorized",
+  "textbookPages": "教材第 80–81 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "试计算图4-27所示平面机构的自由度。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-9-diagram.svg",
+      "alt": "a 是凸轮拨杆机构，凸轮接拨杆，拨杆接竖直滚子推杆；b 是测量仪表机构，水平推杆经槽杆和齿轮副驱动指针。",
+      "caption": "图4-27　题4-9图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "a 先把无关的滚子自转去掉。b 先查齿轮啮合和斜槽内的滑块。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "a）凸轮拨杆机构。固定滚子相对推杆的自转，保留凸轮、拨杆、推杆 3 个活动件。凸轮轴与机架、拨杆轴与机架各 1 个转动副，推杆导向 1 个移动副。凸轮接拨杆、拨杆接滚子各 1 个高副。"
+    },
+    {
+      "type": "equation",
+      "tex": "F=3n-2P_L-P_H=3\\times3-2\\times3-2=1"
+    },
+    {
+      "type": "text",
+      "text": "b）测量仪表机构。活动件为水平推杆滑块、连杆、固定铰上的槽杆、槽内滑块、扇形齿轮、指针齿轮，共 6 个。水平导向和槽内导向各计一个移动副，铰接合计六个转动副，齿轮啮合为一个高副。"
+    },
+    {
+      "type": "equation",
+      "tex": "F=3n-2P_L-P_H=3\\times6-2\\times8-1=1"
+    },
+    {
+      "type": "text",
+      "text": "分别锁住 a 的凸轮转角或 b 的推杆输入，正常装配支路上的输出位置即被确定。a 的滚子仍可自转，与主运动无关。"
+    }
+  ]
+}

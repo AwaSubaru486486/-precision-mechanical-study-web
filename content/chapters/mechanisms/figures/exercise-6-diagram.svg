@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 340" role="img" aria-labelledby="title description">
+  <title id="title">唧筒与回转柱塞泵</title>
+  <desc id="description">左为手柄、连杆、活塞杆、机架；右为回转原动件、缸筒、活塞杆和偏心支承。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="690" height="340" fill="#fbfaf6"/>
+  <path class="divider" d="M344.00 35.00 L344.00 316.00"/>
+  <g transform="translate(87.00 208.00) rotate(90.00)">
+  <path class="ground" d="M-59.00 0.00 L59.00 0.00"/>
+  <path class="detail" d="M-54.00 0.00 L-60.00 7.00"/>
+  <path class="detail" d="M-47.00 0.00 L-53.00 7.00"/>
+  <path class="detail" d="M-40.00 0.00 L-46.00 7.00"/>
+  <path class="detail" d="M-33.00 0.00 L-39.00 7.00"/>
+  <path class="detail" d="M-26.00 0.00 L-32.00 7.00"/>
+  <path class="detail" d="M-19.00 0.00 L-25.00 7.00"/>
+  <path class="detail" d="M-12.00 0.00 L-18.00 7.00"/>
+  <path class="detail" d="M-5.00 0.00 L-11.00 7.00"/>
+  <path class="detail" d="M2.00 0.00 L-4.00 7.00"/>
+  <path class="detail" d="M9.00 0.00 L3.00 7.00"/>
+  <path class="detail" d="M16.00 0.00 L10.00 7.00"/>
+  <path class="detail" d="M23.00 0.00 L17.00 7.00"/>
+  <path class="detail" d="M30.00 0.00 L24.00 7.00"/>
+  <path class="detail" d="M37.00 0.00 L31.00 7.00"/>
+  <path class="detail" d="M44.00 0.00 L38.00 7.00"/>
+  <path class="detail" d="M51.00 0.00 L45.00 7.00"/>
+  <path class="detail" d="M58.00 0.00 L52.00 7.00"/>
+  </g>
+  <path class="guide" d="M97.00 99.00 L97.00 268.00"/>
+  <path class="guide" d="M147.00 99.00 L147.00 268.00"/>
+  <rect class="block" x="104.00" y="147.50" width="36" height="117" rx="1.5" transform="rotate(0.00 122.00 206.00)"/>
+  <path class="input" d="M118.00 252.00 L224.00 40.00"/>
+  <path class="ground" d="M208.00 70.00 L229.00 29.00"/>
+  <path class="second" d="M187.00 112.00 L122.00 78.00"/>
+  <path class="link" d="M122.00 78.00 L122.00 263.00"/>
+  <g transform="translate(122.00 238.00) rotate(90.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="122.00" cy="238.00" r="4"/>
+  <circle class="pin" cx="187.00" cy="112.00" r="4"/>
+  <circle class="pin" cx="122.00" cy="78.00" r="4"/>
+  <text class="measure" x="231.00" y="113.00" text-anchor="middle">1</text>
+  <text class="measure" x="155.00" y="74.00" text-anchor="middle">2</text>
+  <text class="measure" x="150.00" y="160.00" text-anchor="middle">3</text>
+  <text class="measure" x="67.00" y="232.00" text-anchor="middle">4</text>
+  <text class="caption" x="173.00" y="302.00" text-anchor="middle">a）唧筒机构</text>
+  <text class="note" x="173.00" y="325.00" text-anchor="middle">1 手柄　2 连杆　3 活塞杆　4 机架</text>
+  <circle class="disc" cx="507.00" cy="156.00" r="110"/>
+  <circle class="block" cx="507.00" cy="156.00" r="99"/>
+  <path class="guide" d="M525.19 166.50 L592.74 205.50"/>
+  <path class="guide" d="M507.00 177.00 L507.00 255.00"/>
+  <path class="guide" d="M488.81 166.50 L421.26 205.50"/>
+  <path class="guide" d="M488.81 145.50 L421.26 106.50"/>
+  <path class="guide" d="M507.00 135.00 L507.00 57.00"/>
+  <path class="guide" d="M525.19 145.50 L592.74 106.50"/>
+  <circle class="pin" cx="507.00" cy="156.00" r="21"/>
+  <g transform="translate(507.00 156.00) rotate(180.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="507.00" cy="156.00" r="4"/>
+  <g transform="translate(507.00 181.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="507.00" cy="181.00" r="4"/>
+  <path class="detail" d="M475.00 181.00 L461.00 268.00 L551.00 268.00 L539.00 181.00"/>
+  <g transform="translate(506.00 268.00) rotate(0.00)">
+  <path class="ground" d="M-52.00 0.00 L52.00 0.00"/>
+  <path class="detail" d="M-47.00 0.00 L-53.00 7.00"/>
+  <path class="detail" d="M-40.00 0.00 L-46.00 7.00"/>
+  <path class="detail" d="M-33.00 0.00 L-39.00 7.00"/>
+  <path class="detail" d="M-26.00 0.00 L-32.00 7.00"/>
+  <path class="detail" d="M-19.00 0.00 L-25.00 7.00"/>
+  <path class="detail" d="M-12.00 0.00 L-18.00 7.00"/>
+  <path class="detail" d="M-5.00 0.00 L-11.00 7.00"/>
+  <path class="detail" d="M2.00 0.00 L-4.00 7.00"/>
+  <path class="detail" d="M9.00 0.00 L3.00 7.00"/>
+  <path class="detail" d="M16.00 0.00 L10.00 7.00"/>
+  <path class="detail" d="M23.00 0.00 L17.00 7.00"/>
+  <path class="detail" d="M30.00 0.00 L24.00 7.00"/>
+  <path class="detail" d="M37.00 0.00 L31.00 7.00"/>
+  <path class="detail" d="M44.00 0.00 L38.00 7.00"/>
+  <path class="detail" d="M51.00 0.00 L45.00 7.00"/>
+  </g>
+  <path class="second" d="M507.00 181.00 L620.00 148.00"/>
+  <rect class="block" x="551.50" y="144.50" width="61" height="31" rx="1.5" transform="rotate(-16.00 582.00 160.00)"/>
+  <path class="second" d="M547.00 170.00 L620.00 148.00"/>
+  <circle class="pin" cx="620.00" cy="148.00" r="4"/>
+  <circle class="pin" cx="507.00" cy="181.00" r="4"/>
+  <text class="measure" x="602.00" y="75.00" text-anchor="middle">1</text>
+  <text class="measure" x="627.00" y="182.00" text-anchor="middle">2</text>
+  <text class="measure" x="548.00" y="196.00" text-anchor="middle">3</text>
+  <text class="measure" x="558.00" y="261.00" text-anchor="middle">4</text>
+  <text class="caption" x="517.00" y="302.00" text-anchor="middle">b）回转柱塞泵机构</text>
+  <text class="note" x="517.00" y="325.00" text-anchor="middle">1 原动件　2 缸筒　3 活塞杆　4 机架</text>
+</svg>

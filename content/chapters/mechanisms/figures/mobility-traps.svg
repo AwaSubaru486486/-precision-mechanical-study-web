@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735 258" role="img" aria-labelledby="title description">
+  <title id="title">复合铰链、局部自由度与虚约束</title>
+  <desc id="description">复合销连接三个构件；滚子自转可从主运动中抽去；两条平行导路对同一滑块的约束重复。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="735" height="258" fill="#fbfaf6"/>
+  <path class="divider" d="M245.00 35.00 L245.00 234.00"/>
+  <path class="divider" d="M490.00 35.00 L490.00 234.00"/>
+  <text class="caption" x="122.00" y="31.00" text-anchor="middle">复合铰链</text>
+  <text class="caption" x="367.00" y="31.00" text-anchor="middle">滚子自转</text>
+  <text class="caption" x="612.00" y="31.00" text-anchor="middle">重复导向</text>
+  <path class="link" d="M122.00 115.00 L54.00 69.00"/>
+  <path class="input" d="M122.00 115.00 L177.00 66.00"/>
+  <path class="second" d="M122.00 115.00 L165.00 170.00"/>
+  <circle class="pin" cx="122.00" cy="115.00" r="4"/>
+  <text class="label" x="108.00" y="116.00" text-anchor="middle">A</text>
+  <text class="note" x="122.00" y="220.00" text-anchor="middle">3 个构件共轴，计 2 个 R</text>
+  <path class="guide" d="M356.00 48.00 L356.00 93.00"/>
+  <path class="guide" d="M378.00 48.00 L378.00 93.00"/>
+  <rect class="block" x="358.00" y="57.00" width="18" height="26" rx="1.5" transform="rotate(0.00 367.00 70.00)"/>
+  <path class="second" d="M367.00 70.00 L368.00 125.00"/>
+  <circle class="disc" cx="368.00" cy="125.00" r="20"/>
+  <circle class="pin" cx="368.00" cy="125.00" r="4"/>
+  <path class="contact" d="M357.71 118.82 A12.00 12.00 0 1 1 363.70 136.20" marker-end="url(#tip)"/>
+  <path class="link" d="M296 173 Q336 169 349 153 Q366 137 387 151 Q409 165 445 173"/>
+  <circle class="pin" cx="368.00" cy="145.00" r="4"/>
+  <text class="note" x="367.00" y="220.00" text-anchor="middle">自转不改变从动件位移</text>
+  <path class="guide" d="M533.00 96.50 L689.00 96.50"/>
+  <path class="guide" d="M533.00 77.50 L689.00 77.50"/>
+  <path class="guide" d="M533.00 162.50 L689.00 162.50"/>
+  <path class="guide" d="M533.00 143.50 L689.00 143.50"/>
+  <rect class="block" x="580.00" y="80.00" width="60" height="78" rx="1.5" transform="rotate(0.00 610.00 119.00)"/>
+  <g transform="translate(669.00 169.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="669.00" cy="169.00" r="4"/>
+  <path class="dim" d="M548.00 199.00 L675.00 199.00" marker-end="url(#tip)" marker-start="url(#tip)"/>
+  <text class="note" x="612.00" y="232.00" text-anchor="middle">同一刚体只去一次独立约束</text>
+</svg>

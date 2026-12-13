@@ -1,0 +1,58 @@
+{
+  "number": "5-15",
+  "sectionId": "linkage-design",
+  "publication": "authorized",
+  "textbookPages": "教材第 101 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "在仪器仪表中常利用曲柄滑块机构，把滑块的直线位移 $s$ 转换为曲柄的角位移 $\\varphi$。（1）推导如图5-40所示曲柄滑块机构的传动特性和传动比。（2）当 $\\varphi=0$ 时，传动比 $i_{\\varphi=0}$ 为多少？"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-15-diagram.svg",
+      "alt": "A 在固定水平导轨下方 e 处，题图标有 A、B、B′、C、C′、O′、曲柄长 a、连杆长 b、位移 s 和角 φ、φ₀、ψ、ψ₀。",
+      "caption": "图5-40　曲柄滑块机构（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "取初始位置 B′、C′ 为零，把 a、b 沿导路和垂直导路分别投影。注意图示正 φ 为顺时针。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "令 A 为原点，水平导路在其上方 $e$ 处，向右为 $s$ 正向。记 A 至 B 相对竖直线的左偏角为 $\\beta=\\varphi_0-\\varphi$，B 高于导路时连杆与水平的倾角为 $\\psi$。取题图装配支路，C 在 B 左边。"
+    },
+    {
+      "type": "equation",
+      "tex": "b\\sin\\psi=a\\cos\\beta-e,\\qquad x_C=-a\\sin\\beta-b\\cos\\psi"
+    },
+    {
+      "type": "equation",
+      "tex": "s=a(\\sin\\varphi_0-\\sin\\beta)+b(\\cos\\psi_0-\\cos\\psi),\\qquad \\sin\\psi_0=\\frac{a\\cos\\varphi_0-e}{b}"
+    },
+    {
+      "type": "text",
+      "text": "以上即传动特性。若用仅含曲柄角的显式形式，在该支路取正的根号："
+    },
+    {
+      "type": "equation",
+      "tex": "s=a(\\sin\\varphi_0-\\sin\\beta)+\\sqrt{b^2-(a\\cos\\varphi_0-e)^2}-\\sqrt{b^2-(a\\cos\\beta-e)^2}"
+    },
+    {
+      "type": "text",
+      "text": "以推杆为主动件，按输入线速度除以输出角速度定义传动比，角用弧度。"
+    },
+    {
+      "type": "equation",
+      "tex": "i=\\frac{\\mathrm ds}{\\mathrm d\\varphi}=a\\left(\\cos\\beta+\\sin\\beta\\tan\\psi\\right),\\qquad i_{\\varphi=0}=a\\left(\\cos\\varphi_0+\\sin\\varphi_0\\tan\\psi_0\\right)"
+    },
+    {
+      "type": "text",
+      "text": "若使用输出角对输入位移的灵敏度，取 $1/i$。令 $\\varphi=0$ 回代得 $s=0$。若另有 $\\varphi_0=0$，零位传动比简化为 $a$；一般偏置装配仍保留上式角度项。"
+    }
+  ]
+}

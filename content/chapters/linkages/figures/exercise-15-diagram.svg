@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 357" role="img" aria-labelledby="title description">
+  <title id="title">曲柄滑块两位置及角度约定</title>
+  <desc id="description">参考位置为 B′、C′，实线位置为 B、C。导路在 A 上方相距 e，O′ 是 A 到导路的垂足。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="712" height="357" fill="#fbfaf6"/>
+  <path class="detail" d="M72 72 Q89 91 77 122 Q69 141 77 171 Q88 206 74 224 Q45 235 43 215 Q33 196 43 165 Q51 145 41 119 Q34 83 50 75Z"/>
+  <g transform="translate(36.00 155.00) rotate(90.00)">
+  <path class="ground" d="M-30.00 0.00 L30.00 0.00"/>
+  <path class="detail" d="M-25.00 0.00 L-31.00 7.00"/>
+  <path class="detail" d="M-18.00 0.00 L-24.00 7.00"/>
+  <path class="detail" d="M-11.00 0.00 L-17.00 7.00"/>
+  <path class="detail" d="M-4.00 0.00 L-10.00 7.00"/>
+  <path class="detail" d="M3.00 0.00 L-3.00 7.00"/>
+  <path class="detail" d="M10.00 0.00 L4.00 7.00"/>
+  <path class="detail" d="M17.00 0.00 L11.00 7.00"/>
+  <path class="detail" d="M24.00 0.00 L18.00 7.00"/>
+  <path class="detail" d="M31.00 0.00 L25.00 7.00"/>
+  </g>
+  <rect class="block" x="80.00" y="130.00" width="22" height="48" rx="1.5" transform="rotate(0.00 91.00 154.00)"/>
+  <path class="axis" d="M40.00 154.00 L643.00 154.00"/>
+  <path class="axis" d="M533.00 48.00 L533.00 296.00"/>
+  <rect class="block" x="140.00" y="142.00" width="122" height="24" rx="1.5" transform="rotate(0.00 201.00 154.00)"/>
+  <path class="input" d="M533.00 296.00 L443.00 80.00"/>
+  <path class="second" d="M443.00 80.00 L155.00 154.00"/>
+  <path class="axis" d="M533.00 296.00 L483.00 66.00 L224.00 154.00"/>
+  <g transform="translate(533.00 296.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="533.00" cy="296.00" r="4"/>
+  <text class="label" x="518.00" y="298.00" text-anchor="middle">A</text>
+  <circle class="pin" cx="443.00" cy="80.00" r="4"/>
+  <text class="label" x="434.00" y="67.00" text-anchor="middle">B</text>
+  <circle class="pin" cx="483.00" cy="66.00" r="4"/>
+  <text class="label" x="493.00" y="55.00" text-anchor="middle">B′</text>
+  <circle class="pin" cx="155.00" cy="154.00" r="4"/>
+  <text class="label" x="155.00" y="181.00" text-anchor="middle">C</text>
+  <circle class="pin" cx="224.00" cy="154.00" r="4"/>
+  <text class="label" x="224.00" y="181.00" text-anchor="middle">C′</text>
+  <text class="label" x="552.00" y="148.00" text-anchor="middle">O′</text>
+  <path class="dim" d="M155.00 154.00 L155.00 111.00"/>
+  <path class="dim" d="M224.00 154.00 L224.00 111.00"/>
+  <path class="dim" d="M155.00 106.00 L224.00 106.00" marker-end="url(#tip)" marker-start="url(#tip)"/>
+  <text class="measure" x="189.50" y="101.00" text-anchor="middle">s</text>
+  <path class="dim" d="M533.00 296.00 L653.00 296.00"/>
+  <path class="dim" d="M533.00 154.00 L653.00 154.00"/>
+  <path class="dim" d="M648.00 296.00 L648.00 154.00" marker-end="url(#tip)" marker-start="url(#tip)"/>
+  <text class="measure" x="648.00" y="220.00" text-anchor="middle">e</text>
+  <path class="dim" d="M514.83 211.94 A86.00 86.00 0 0 1 533.00 210.00"/>
+  <text class="measure" x="521.00" y="205.00" text-anchor="middle">φ₀</text>
+  <path class="dim" d="M469.21 142.75 A166.00 166.00 0 0 1 497.92 133.75"/>
+  <text class="measure" x="482.00" y="124.00" text-anchor="middle">φ</text>
+  <path class="dim" d="M266.00 154.00 A111.00 111.00 0 0 0 262.51 126.40"/>
+  <text class="measure" x="267.00" y="137.00" text-anchor="middle">ψ</text>
+  <path class="dim" d="M355.00 154.00 A131.00 131.00 0 0 0 348.01 111.78"/>
+  <text class="measure" x="345.00" y="167.00" text-anchor="middle">ψ₀</text>
+  <text class="measure" x="461.00" y="25.00" text-anchor="middle">−φ</text>
+  <text class="measure" x="593.00" y="25.00" text-anchor="middle">+φ</text>
+  <path class="dim" d="M477.00 32.00 H445.00" marker-end="url(#tip)"/>
+  <path class="dim" d="M576.00 32.00 H609.00" marker-end="url(#tip)"/>
+  <text class="measure" x="477.00" y="243.00" text-anchor="middle">a</text>
+  <text class="measure" x="346.00" y="99.00" text-anchor="middle">b</text>
+</svg>

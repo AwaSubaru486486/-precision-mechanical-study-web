@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 240" role="img" aria-labelledby="title description">
+  <title id="title">铰链四杆的三类运动</title>
+  <desc id="description">相邻最短杆作曲柄、最短杆作机架、最短杆作连杆，分别得到曲柄摇杆、双曲柄、双摇杆。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="690" height="240" fill="#fbfaf6"/>
+  <path class="divider" d="M229.00 35.00 L229.00 216.00"/>
+  <path class="divider" d="M462.00 35.00 L462.00 216.00"/>
+  <text class="caption" x="111.00" y="33.00" text-anchor="middle">曲柄摇杆</text>
+  <path class="axis" d="M48.00 151.00 L173.00 151.00"/>
+  <path class="input" d="M48.00 151.00 L44.69 113.14"/>
+  <path class="link" d="M44.69 113.14 L137.19 83.96"/>
+  <path class="second" d="M137.19 83.96 L173.00 151.00"/>
+  <g transform="translate(48.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="48.00" cy="151.00" r="4"/>
+  <text class="label" x="33.00" y="154.00" text-anchor="middle">A</text>
+  <g transform="translate(173.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="173.00" cy="151.00" r="4"/>
+  <text class="label" x="188.00" y="154.00" text-anchor="middle">D</text>
+  <circle class="pin" cx="44.69" cy="113.14" r="4"/>
+  <text class="label" x="44.69" y="101.14" text-anchor="middle">B</text>
+  <circle class="pin" cx="137.19" cy="83.96" r="4"/>
+  <text class="label" x="137.19" y="71.96" text-anchor="middle">C</text>
+  <text class="note" x="111.00" y="215.00" text-anchor="middle">最短杆 AB 邻接机架</text>
+  <text class="caption" x="358.00" y="33.00" text-anchor="middle">双曲柄</text>
+  <path class="axis" d="M295.00 151.00 L361.00 151.00"/>
+  <path class="input" d="M295.00 151.00 L284.64 66.63"/>
+  <path class="link" d="M284.64 66.63 L388.64 67.45"/>
+  <path class="second" d="M388.64 67.45 L361.00 151.00"/>
+  <g transform="translate(295.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="295.00" cy="151.00" r="4"/>
+  <text class="label" x="280.00" y="154.00" text-anchor="middle">A</text>
+  <g transform="translate(361.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="361.00" cy="151.00" r="4"/>
+  <text class="label" x="376.00" y="154.00" text-anchor="middle">D</text>
+  <circle class="pin" cx="284.64" cy="66.63" r="4"/>
+  <text class="label" x="284.64" y="54.63" text-anchor="middle">B</text>
+  <circle class="pin" cx="388.64" cy="67.45" r="4"/>
+  <text class="label" x="388.64" y="55.45" text-anchor="middle">C</text>
+  <text class="note" x="358.00" y="215.00" text-anchor="middle">最短杆 AD 作机架</text>
+  <text class="caption" x="576.00" y="33.00" text-anchor="middle">双摇杆</text>
+  <path class="axis" d="M513.00 151.00 L629.00 151.00"/>
+  <path class="input" d="M513.00 151.00 L510.21 71.05"/>
+  <path class="link" d="M510.21 71.05 L550.77 98.35"/>
+  <path class="second" d="M550.77 98.35 L629.00 151.00"/>
+  <g transform="translate(513.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="513.00" cy="151.00" r="4"/>
+  <text class="label" x="498.00" y="154.00" text-anchor="middle">A</text>
+  <g transform="translate(629.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="629.00" cy="151.00" r="4"/>
+  <text class="label" x="644.00" y="154.00" text-anchor="middle">D</text>
+  <circle class="pin" cx="510.21" cy="71.05" r="4"/>
+  <text class="label" x="510.21" y="59.05" text-anchor="middle">B</text>
+  <circle class="pin" cx="550.77" cy="98.35" r="4"/>
+  <text class="label" x="550.77" y="86.35" text-anchor="middle">C</text>
+  <text class="note" x="576.00" y="215.00" text-anchor="middle">最短杆 BC 作连杆</text>
+</svg>

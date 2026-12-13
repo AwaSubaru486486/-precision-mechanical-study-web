@@ -1,0 +1,50 @@
+{
+  "number": "5-8",
+  "sectionId": "crank-conditions",
+  "publication": "authorized",
+  "textbookPages": "教材第 100 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图5-37所示铰链四杆机构中，已知 $L_{BC}=50\\mathrm{mm}$、$L_{CD}=35\\mathrm{mm}$、$L_{AD}=30\\mathrm{mm}$，$AD$ 为机架。问：1）若此机构为曲柄摇杆机构，且 $L_{AB}$ 为曲柄，求 $L_{AB}$ 的最大值。2）若此机构为双曲柄机构，求 $L_{AB}$ 的最小值。3）若机构为双摇杆机构，求 $L_{AB}$ 的值。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-8-diagram.svg",
+      "alt": "固定铰 A 和 D 在同一水平机架上，四杆依次为 AB、BC、CD、DA。",
+      "caption": "图5-37　题5-8图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "按 AB 是否短于机架分段，最长杆也会随 AB 改变。将共线等号与不能闭合的边界标出来。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "设 $x=L_{AB}$，长度都用 mm。四杆能非共线装配须 $0<x<115$。当 $x\\leq30$，最短为 AB，最长为 BC，格拉霍夫条件是 $x+50\\leq30+35$。"
+    },
+    {
+      "type": "equation",
+      "tex": "0<x\\le15\\quad\\Longrightarrow\\quad x_{\\max}=15\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "要求双曲柄时，AD 为最短。$30\\le x\\le50$ 的条件为 $30+50\\le x+35$，即 $x\\ge45$；当 $x>50$ 时须 $30+x\\le50+35$，即 $x\\le55$。"
+    },
+    {
+      "type": "equation",
+      "tex": "45\\le x\\le55\\quad\\Longrightarrow\\quad x_{\\min}=45\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "从可装配的范围剔除以上两段，双摇杆为 $15<x<45$ 或 $55<x<115$。$x=15,45,55$ 是格拉霍夫等号下的共线边界，数值为临界值，连续过点须验证支路。"
+    },
+    {
+      "type": "text",
+      "text": "校核：分别取 x=14、35、50、60 mm，按最短和最长和式可得曲柄摇杆、双摇杆、双曲柄、双摇杆。x 趋近 115 mm 时，最长杆逼近其余三杆之和。"
+    }
+  ]
+}

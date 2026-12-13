@@ -1,0 +1,60 @@
+{
+  "number": "4-7",
+  "sectionId": "degrees-of-freedom",
+  "publication": "authorized",
+  "textbookPages": "教材第 79–80 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图4-25所示为一机构设计方案。设计意图是由曲柄1输入动力驱动机构运动，从而使构件4往复移动。试分析此方案是否可行；如此方案有问题，请提出修改方案。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-7-diagram.svg",
+      "alt": "A、C 是固定铰，曲柄 AB 驱动滑块 2，滑块沿连在 C 上的槽杆 3 移动。其上端 D 又铰接构件 4，而 E 限制构件 4 平移。",
+      "caption": "图4-25　题4-7图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "列出 A、B、C、D 四个铰和两处滑移。"
+    },
+    {
+      "type": "text",
+      "text": "考察定点 C 周围的圆弧运动怎样接到只可直移的构件 4。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "原方案有 4 个活动构件。A、B、C、D 是 4 个转动副，块 2 在槽杆 3 内滑动、构件 4 在 E 中滑动，各为 1 个移动副。"
+    },
+    {
+      "type": "equation",
+      "tex": "F=3n-2P_L-P_H=3\\times4-2\\times6-0=0"
+    },
+    {
+      "type": "text",
+      "text": "方案不能连续运动。D 随杆 3 绕 C 走圆弧，又被只作直移的构件 4 限在一条直线上。圆弧和直线的一般交点是孤立位置，驱动曲柄无法连续改变 D 的位置。"
+    },
+    {
+      "type": "text",
+      "text": "在 D 与构件 4 之间串接一根两端铰接的连杆。原 D 处的一副替换为 D、J 两副，E 仍为固定导路。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-7-correction.svg",
+      "alt": "新增连杆跨接槽杆的 D 和构件 4 的 J，D 还能绕 C 摆动。",
+      "caption": "一种修改方案"
+    },
+    {
+      "type": "equation",
+      "tex": "F=3n-2P_L-P_H=3\\times5-2\\times7-0=1"
+    },
+    {
+      "type": "text",
+      "text": "核验动图时，D 的瞬时位置已由曲柄、槽杆确定。以 D 为圆心作新连杆定长圆与 E 方向的导线取交，J 可随之直移。选取工作范围及装配支路，保证交点连续存在。"
+    }
+  ]
+}

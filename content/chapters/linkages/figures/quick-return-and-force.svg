@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 685 256" role="img" aria-labelledby="title description">
+  <title id="title">极位、传动角与死点</title>
+  <desc id="description">左图用两种极位画出输入扫角差；右图用力线和摇杆夹角解释传动角和反驱死点。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="685" height="256" fill="#fbfaf6"/>
+  <path class="divider" d="M342.00 35.00 L342.00 232.00"/>
+  <text class="caption" x="171.00" y="31.00" text-anchor="middle">极位与输入扫角</text>
+  <text class="caption" x="514.00" y="31.00" text-anchor="middle">压力角与传动角</text>
+  <path class="axis" d="M82.00 166.00 L259.00 185.00"/>
+  <path class="axis" d="M38.80 191.06 L195.21 100.34"/>
+  <path class="input" d="M82.00 166.00 L38.80 191.06"/>
+  <path class="second" d="M82.00 166.00 L128.90 148.84"/>
+  <path class="axis" d="M128.90 148.84 L298.71 86.72"/>
+  <path class="link" d="M195.21 100.34 L259.00 185.00 L298.71 86.72"/>
+  <g transform="translate(82.00 166.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="82.00" cy="166.00" r="4"/>
+  <text class="label" x="69.00" y="183.00" text-anchor="middle">A</text>
+  <g transform="translate(259.00 185.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="259.00" cy="185.00" r="4"/>
+  <text class="label" x="245.00" y="183.00" text-anchor="middle">D</text>
+  <circle class="pin" cx="38.80" cy="191.06" r="4"/>
+  <text class="label" x="38.80" y="179.06" text-anchor="middle">B₁</text>
+  <circle class="pin" cx="128.90" cy="148.84" r="4"/>
+  <text class="label" x="128.90" y="136.84" text-anchor="middle">B₂</text>
+  <circle class="pin" cx="195.21" cy="100.34" r="4"/>
+  <text class="label" x="195.21" y="88.34" text-anchor="middle">C₁</text>
+  <circle class="pin" cx="298.71" cy="86.72" r="4"/>
+  <text class="label" x="298.71" y="74.72" text-anchor="middle">C₂</text>
+  <path class="contact" d="M49.99 184.56 A37.00 37.00 0 1 1 116.75 153.29" marker-end="url(#tip)"/>
+  <path class="axis" d="M109.23 156.04 A29.00 29.00 0 0 1 56.91 180.55" marker-end="url(#tip)"/>
+  <text class="note" x="171.00" y="231.00" text-anchor="middle">输入两段转角为 180° ± θ</text>
+  <path class="axis" d="M392.00 151.00 L594.00 151.00"/>
+  <path class="input" d="M392.00 151.00 L369.90 96.30"/>
+  <path class="link" d="M369.90 96.30 L489.02 125.38"/>
+  <path class="second" d="M489.02 125.38 L594.00 151.00"/>
+  <g transform="translate(392.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="392.00" cy="151.00" r="4"/>
+  <text class="label" x="377.00" y="154.00" text-anchor="middle">A</text>
+  <g transform="translate(594.00 151.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="594.00" cy="151.00" r="4"/>
+  <text class="label" x="609.00" y="154.00" text-anchor="middle">D</text>
+  <circle class="pin" cx="369.90" cy="96.30" r="4"/>
+  <text class="label" x="369.90" y="84.30" text-anchor="middle">B</text>
+  <circle class="pin" cx="489.02" cy="125.38" r="4"/>
+  <text class="label" x="489.02" y="113.38" text-anchor="middle">C</text>
+  <path class="contact" d="M489.02 125.38 L424.91 109.72" marker-end="url(#tip)"/>
+  <path class="detail" d="M513.31 131.30 A25.00 25.00 0 0 1 513.31 131.30"/>
+  <text class="label" x="525.94" y="134.39" text-anchor="middle">γ</text>
+  <path class="dim" d="M489.02 125.38 L476.93 174.92" marker-end="url(#tip)"/>
+  <text class="measure" x="474.32" y="185.61" text-anchor="middle">vC</text>
+  <text class="note" x="514.00" y="231.00" text-anchor="middle">连杆力沿 BC，速度垂直 CD</text>
+</svg>
