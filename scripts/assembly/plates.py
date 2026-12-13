@@ -229,6 +229,179 @@ def beam():
         bevel(cap, .02)
 
 
+def test_bed(depth):
+    """Datum surface z=.32. Counterbored hold-downs and an inset witness scale."""
+    bed = box((0, 0, .16), (8.6, depth, .32), lapis)
+    for x in (-3.94, 3.94):
+        for y in (-depth/2+.28, depth/2-.28):
+            bore(bed, (x, y, .16), .076, .5)
+            bore(bed, (x, y, .32), .17, .18)
+            socket_bolt(x, y, .305)
+    bevel(bed, .065)
+    y = -depth/2
+    bevel(box((0, y-.015, .16), (7.34, .03, .2), graphite), .012)
+    for i in range(-35, 36):
+        length = .13 if i % 5 == 0 else .063
+        box((i/10, y-.032, .24-length/2), (.013, .004, length), ivory)
+
+
+def sleeve(x, y, z, length, outer, inner, mat):
+    part = cylinder((x, y, z), outer, length, mat, "X", 64)
+    bore(part, (x, y, z), inner, length+.1, "X", 64)
+    return bevel(part, min(.022, (outer-inner)/4, length/5))
+
+
+def drum_scale(x, y, z, radius, length):
+    for i in range(40):
+        a = math.tau*i/40
+        tick = length if i % 5 == 0 else length/2
+        mark = box((x+tick/2, y+radius*math.cos(a), z+radius*math.sin(a)),
+                   (tick, .006, .015), ivory)
+        mark.rotation_euler.x = a
+
+
+def specimen():
+    test_bed(3.2)
+    y, z = .43, 1.72
+    # Revolve one continuous turned specimen. Each shoulder blends into the gauge.
+    profile = [(1.46, .15), (1.53, .155), (1.61, .18), (1.73, .256),
+               (1.8, .281), (1.89, .29), (2.82, .29)]
+    rings = [(-x, r) for x, r in reversed(profile)] + profile
+    verts = [(x, y+r*math.cos(i*math.tau/64), z+r*math.sin(i*math.tau/64))
+             for x, r in rings for i in range(64)]
+    faces = []
+    for j in range(len(rings)-1):
+        for i in range(64):
+            a, b = j*64+i, j*64+(i+1)%64
+            faces.append((a, b, b+64, a+64))
+    mesh = bpy.data.meshes.new("Turned tensile bar")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    for face in mesh.polygons:
+        face.use_smooth = True
+    rod = bpy.data.objects.new("Gauge section", mesh)
+    bpy.context.collection.objects.link(rod)
+    rod.data.materials.append(steel)
+    for sign in (-1, 1):
+        # Fixed and sliding heads. A split collet closes around each full shank.
+        x = sign*3.04
+        bevel(box((x, y, .435), (1.41, 1.6, .23), graphite), .045)
+        head = box((x, y, 1.475), (.8, 1.32, 1.85), lapis)
+        bore(head, (x, y, z), .465, 1, "X", 64)
+        for dy in (-.46, .46):
+            bore(head, (x, y+dy, 2.34), .087, .28, sides=6)
+        bevel(head, .085)
+        sleeve(x, y, z, .83, .46, .303, brass)
+        jaw = cylinder((sign*2.32, y, z), .51, .6, graphite, "X", 64)
+        bore(jaw, (sign*2.32, y, z), .292, .7, "X", 64)
+        for a in range(3):
+            slit = box((sign*2.21, y, z), (.45, .04, 1.15), steel)
+            slit.rotation_euler.x = math.pi*a/3
+            subtract(jaw, slit)
+        bevel(jaw, .014)
+        bevel(cylinder((sign*3.27, y, z), .3, .9, steel, "X"), .01)
+        cap = cylinder((sign*3.89, y, z), .53, .34, brass, "X", 64)
+        bore(cap, (sign*4.05, y, z), .17, .15, "X", 6)
+        bevel(cap, .03)
+        drum_scale(sign*3.89-.13, y, z, .53, .24)
+        # The two collars have separate arms. A pointer slides in front of the rule.
+        x = sign*1.16
+        sleeve(x, y, z, .19, .313, .151, brass)
+        bevel(box((x, y, 2.2615), (.19, .21, .457), steel), .018)
+        bevel(cylinder((x, y-.12, 2.225), .067, .03, graphite, "Y"), .009)
+    bevel(box((.13, y, 2.59), (2.77, .21, .2), graphite), .023)
+    for i in range(51):
+        h = .115 if i % 5 == 0 else .06
+        box((-1.15+i*.05, y-.108, 2.66-h/2), (.01, .006, h), ivory)
+    bevel(box((1.16, y-.151, 2.47), (.055, .08, .33), brass), .01)
+    box((1.16, y-.108, 2.4), (.055, .006, .1), brass)
+
+    # Five coupons, a hardness traverse with a row of impressions, and stepped finishes.
+    for i, mat in enumerate((steel, graphite, brass, ivory, lapis)):
+        x = -3.2+i*.36
+        bevel(cylinder((x, -.96, .615), .165, .59, mat), .018)
+    block = box((0, -.96, .53), (2.73, .86, .42), steel)
+    for i in range(9):
+        radius = .104-i*.008
+        bore(block, ((i-4)*.28, -.96, .747), radius, .065, sides=24)
+    bevel(block, .027)
+    for i, mat in enumerate((graphite, steel, brass, lapis)):
+        x, h = 1.94+.427*i, .17+.105*i
+        bevel(box((x, -.96, .32+h/2), (.424, .86, h), steel), .015)
+        bevel(box((x, -.96, .343+h), (.424, .86, .046), mat), .009)
+
+
+def shaft():
+    test_bed(2.42)
+    z = 1.63
+    # Axial drawbar and an open proving ring. The tie ends seat on milled flats.
+    for x, radius in ((-3.37, .24), (1.54, .29)):
+        bevel(box((x, 0, .435), (1, 1.57, .23), graphite), .038)
+        tower = box((x, 0, 1.4), (.56, 1.26, 1.7), lapis)
+        bore(tower, (x, 0, z), radius+.12, .8, "X", 64)
+        bevel(tower, .075)
+        sleeve(x, 0, z, .59, radius+.117, radius+.002, steel)
+        for h in (.82, 1.98):
+            bevel(cylinder((x, -.655, h), .081, .05, graphite, "Y", 6), .009)
+    bevel(cylinder((-3.525, 0, z), .239, 1.29, steel, "X"), .018)
+    nut = cylinder((-3.88, 0, z), .48, .4, brass, "X", 6)
+    bore(nut, (-3.88, 0, z), .24, .6, "X", 64)
+    bevel(nut, .035)
+    ring = cylinder((-2.34, 0, z), .59, .38, steel, "Y", 80)
+    bore(ring, (-2.34, 0, z), .369, .5, "Y", 80)
+    for sign in (-1, 1):
+        subtract(ring, box((-2.34+sign*.64, 0, z), (.2, .5, 1), graphite))
+    bevel(ring, .023)
+    # A tongue between two cheeks. Only the pin runs through all three.
+    tongue = box((-1.305, 0, z), (.99, .36, .54), steel)
+    bore(tongue, (-1.1, 0, z), .173, .5, "Y", 48)
+    bevel(tongue, .038)
+    for y in (-.322, .322):
+        cheek = box((-.985, y, z), (.84, .276, .76), lapis)
+        bore(cheek, (-1.1, y, z), .173, .36, "Y", 48)
+        bevel(cheek, .06)
+    bevel(box((-.43, 0, z), (.27, .92, .76), lapis), .03)
+    bevel(cylinder((-1.1, 0, z), .171, 1, steel, "Y"), .012)
+    cap = cylinder((-1.1, -.56, z), .31, .12, brass, "Y", 64)
+    bore(cap, (-1.1, -.605, z), .105, .086, "Y", 6)
+    bevel(cap, .015)
+    # Torsion drum, index and restraint. The cantilever is clamped to its right.
+    bevel(cylinder((.77, 0, z), .289, 2.13, steel, "X", 64), .018)
+    sleeve(.78, 0, z, .53, .64, .291, graphite)
+    sleeve(.48, 0, z, .07, .648, .291, brass)
+    drum_scale(.55, 0, z, .64, .44)
+    bevel(box((1.32, -.668, z), (.59, .076, .042), brass), .009)
+    beam = box((2.986, 0, z), (2.302, .6, .34), lapis)
+    for i in range(4):
+        bore(beam, (2.12+i*.44, 0, z), .084, .72, "Y")
+    bevel(beam, .025)
+    for i in range(19):
+        length = .16 if i % 5 == 0 else .081
+        box((2+i*.1, -.28+length/2, 1.802), (.011, length, .004), ivory)
+    # Dial stand is behind the beam. The spindle tip touches the free end.
+    x = 3.66
+    bevel(cylinder((x, .66, 1.65), .099, 2.66, steel), .013)
+    sleeve_z = cylinder((x, .66, .48), .217, .32, graphite)
+    bore(sleeve_z, (x, .66, .48), .1, .4)
+    bevel(sleeve_z, .016)
+    clamp = box((x, .53, 2.84), (.35, .7, .24), lapis)
+    bore(clamp, (x, .66, 2.84), .1, .35)
+    bevel(clamp, .02)
+    bevel(cylinder((x, 0, 2.057), .051, .514, steel), .01)
+    bevel(cylinder((x, 0, 2.84), .526, .36, graphite, "Y", 80), .024)
+    bevel(cylinder((x, -.199, 2.84), .461, .038, brass, "Y", 80), .01)
+    cylinder((x, -.22, 2.84), .42, .004, ivory, "Y", 80)
+    for i in range(40):
+        a = i*math.tau/40
+        h = .094 if i % 5 == 0 else .048
+        r = .39-h/2
+        tick = box((x+r*math.sin(a), -.225, 2.84+r*math.cos(a)), (.013, .006, h), graphite)
+        tick.rotation_euler.y = a
+    needle = box((x+.07, -.234, 2.935), (.03, .012, .423), lapis)
+    needle.rotation_euler.y = .635
+    bevel(cylinder((x, -.25, 2.84), .055, .024, graphite, "Y"), .006)
+
+
 direction = Vector((8, -15, 8)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
@@ -317,6 +490,8 @@ def orbit(build, points, target):
 models = {
     stage: (.22, 0, 1.04),
     beam: (0, 0, 1.35),
+    specimen: (0, 0, 1.72),
+    shaft: (0, 0, 1.63),
 }
 parser = argparse.ArgumentParser(prog="plates.py")
 parser.add_argument("mode", nargs="?", choices=["plate", "orbit"], default="plate")
