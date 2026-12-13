@@ -1,0 +1,40 @@
+{
+  "number": "5-14",
+  "sectionId": "linkage-design",
+  "publication": "authorized",
+  "textbookPages": "教材第 101 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "要求设计一曲柄滑块机构，非线性度误差 $\\delta_f\\le2\\%$，已知敏感元件特性为线性，其最大位移 $s_{\\max}=4\\mathrm{mm}$，曲柄工作转角 $\\alpha_g=20^\\circ$。"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "可以选对心结构并设初始曲柄垂直导路。把直线基准和相对误差分母写清楚。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "给出一组满足指标的设计。取对心曲柄滑块，起始曲柄垂直导路，连杆与曲柄的长度比取 4。令 $u$ 自初位向滑块方向增加，取 $0\\le u\\le\\pi/9$。滑块同侧装配，相对初位的正向位移为 $s=a\\,g(u)$。"
+    },
+    {
+      "type": "equation",
+      "tex": "g(u)=\\sin u+\\sqrt{16-\\cos^2u}-\\sqrt{15},\\qquad a=\\frac{4\\,\\mathrm{mm}}{g(\\pi/9)}\\approx11.2016\\,\\mathrm{mm},\\quad b=4a\\approx44.8063\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "以连接工作段两端的标定直线 $s_{\\rm lin}=4u/(\\pi/9)$ mm 为基准，按满量程 4 mm 归一化。对该区间可用 $|g''(u)|<0.35$，弦插值误差的绝对值不超过 $a\\,(0.35)(\\pi/9)^2/8$。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\delta_f=\\max_u\\frac{|s(u)-s_{\\rm lin}(u)|}{4\\,\\mathrm{mm}}<1.50\\%<2\\%"
+    },
+    {
+      "type": "text",
+      "text": "独立数值验算在 0 至 20° 扫查偏差，峰值约 0.336% 满量程。位移随角度单调，4 mm 的全量程与 20° 工作转角均成立。此题给出的运动指标允许多组通过的尺寸。"
+    }
+  ]
+}

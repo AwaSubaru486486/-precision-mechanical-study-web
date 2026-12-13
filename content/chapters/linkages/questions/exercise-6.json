@@ -1,0 +1,40 @@
+{
+  "number": "5-6",
+  "sectionId": "linkage-design",
+  "publication": "authorized",
+  "textbookPages": "教材第 100 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "写出正弦机构和正切机构的传动特性式和传动比表达式，从结构上如何区别正弦机构和正切机构？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "找球头和平面的归属。以摆杆转角为中间变量，沿推杆运动方向求位移。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "令推杆位移为 $s$，转角 $\\varphi$，零位角 $\\varphi_0$，长度参数 $a$。正弦机构的摆杆带球头，推杆接触面为平面；正切机构的推杆带球头，摆杆接触面为平面。"
+    },
+    {
+      "type": "equation",
+      "tex": "s_{\\sin}=a(\\sin\\varphi-\\sin\\varphi_0),\\qquad s_{\\tan}=a(\\tan\\varphi-\\tan\\varphi_0)"
+    },
+    {
+      "type": "text",
+      "text": "用弧度微分。以推杆作为输入，传动比取输入线速度与输出角速度之比；如用角位移对直线位移的灵敏度，则取倒数。"
+    },
+    {
+      "type": "equation",
+      "tex": "i_{\\sin}=\\frac{\\mathrm ds}{\\mathrm d\\varphi}=a\\cos\\varphi,\\qquad i_{\\tan}=\\frac{\\mathrm ds}{\\mathrm d\\varphi}=a\\sec^2\\varphi"
+    },
+    {
+      "type": "text",
+      "text": "以 $\\varphi=0$ 校核，两机构在该点均有 $i=a$，所以理想线性刻度的一阶响应相同。离开零位后二者的变化方向相反。"
+    }
+  ]
+}

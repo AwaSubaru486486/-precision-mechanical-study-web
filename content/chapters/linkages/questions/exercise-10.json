@@ -1,0 +1,46 @@
+{
+  "number": "5-10",
+  "sectionId": "linkage-design",
+  "publication": "authorized",
+  "textbookPages": "教材第 100–101 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "图5-38所示曲柄摇杆机构中，已知机架长 $L_{AD}=500\\mathrm{mm}$，摇杆 $L_{CD}=250\\mathrm{mm}$，要求摇杆 $CD$ 能在水平位置上、下各摆 $10^\\circ$，试确定曲柄与连杆的长度（$L_{AB}=38.93\\mathrm{mm}$，$L_{BC}=557.66\\mathrm{mm}$）。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-10-diagram.svg",
+      "alt": "A 在 D 的正上方，摇杆 CD 从 D 向右伸出，上、下极位相对水平基线各偏转 10°。",
+      "caption": "图5-38　题5-10图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "两个极限位置与机架夹角为 80° 和 100°。先分别算 A 到摇杆端的距离。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "上极位记 $C_1$，下极位记 $C_2$。D 为矩形坐标参考点，DA 竖直，$DC_1$ 与 DA 夹 $80^\\circ$，$DC_2$ 与 DA 夹 $100^\\circ$。因此上极位较近，为折合位；下极位较远，为伸直位。"
+    },
+    {
+      "type": "equation",
+      "tex": "AC_1=\\sqrt{500^2+250^2-2(500)(250)\\cos80^\\circ}=518.7369\\,\\mathrm{mm}"
+    },
+    {
+      "type": "equation",
+      "tex": "AC_2=\\sqrt{500^2+250^2-2(500)(250)\\cos100^\\circ}=596.5836\\,\\mathrm{mm}"
+    },
+    {
+      "type": "equation",
+      "tex": "L_{AB}=\\frac{AC_2-AC_1}{2}=38.9234\\,\\mathrm{mm},\\qquad L_{BC}=\\frac{AC_2+AC_1}{2}=557.6603\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "端点的两距离用未取整的尺寸回代。曲柄保留两位小数为 38.92 mm，教材括注 38.93 mm 与参考答案相同，相差约 0.007 mm。按杆长再验 38.9234+557.6603＜500+250，AB 与机架相邻且为最短杆。"
+    }
+  ]
+}

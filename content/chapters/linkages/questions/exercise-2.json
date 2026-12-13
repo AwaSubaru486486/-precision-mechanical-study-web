@@ -1,0 +1,32 @@
+{
+  "number": "5-2",
+  "sectionId": "crank-conditions",
+  "publication": "authorized",
+  "textbookPages": "教材第 100 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "四杆机构曲柄存在的条件是什么？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "把几何的杆长条件和装配的机架位置同时写出来。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "对能闭合的平面铰链四杆，最短杆 $s$ 与最长杆 $l$ 之和不得大于另外两杆 $p,q$ 之和。最短杆还须是连架杆或机架。有并列最短、平行四边形和等号共线位形时，要看实际构型和通过条件。"
+    },
+    {
+      "type": "equation",
+      "tex": "s+l\\le p+q"
+    },
+    {
+      "type": "text",
+      "text": "严格满足且最短杆固定时得到双曲柄，固定最短杆的邻杆时得到曲柄摇杆。最短杆的对边固定时，最短杆成为连杆，两个连架杆均只摆动。"
+    }
+  ]
+}

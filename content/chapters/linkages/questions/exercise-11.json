@@ -1,0 +1,50 @@
+{
+  "number": "5-11",
+  "sectionId": "linkage-design",
+  "publication": "authorized",
+  "textbookPages": "教材第 101 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "设计一铰链四杆机构，如图5-39所示，已知其摇杆 $CD$ 的长度 $L_{CD}=75\\mathrm{mm}$，机架 $AD$ 的长度 $L_{AD}=100\\mathrm{mm}$，行程速度变化系数 $K=1.5$，摇杆的一个极限位置与机架的夹角 $\\psi'_3=45^\\circ$，求曲柄 $AB$ 及连杆 $BC$ 的长度（解 $L_{AB}=49\\mathrm{mm}$，$L_{BC}=120\\mathrm{mm}$；或 $L_{AB}=22.5\\mathrm{mm}$，$L_{BC}=48.5\\mathrm{mm}$）。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-11-diagram.svg",
+      "alt": "固定铰 D 在左、A 在右，杆 3 即 CD 从 D 向右上倾斜，与机架夹角为 ψ′₃。虚线示意杆 1、2 的相接关系。",
+      "caption": "图5-39　题5-11图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "把图中给定 C 点放在以 D 为圆心的圆上。用 AC 与另一极位的夹角 36° 作射线与圆相交。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "设 $D=(0,0)$、$A=(100,0)$，给定 $C_1=(75\\cos45^\\circ,75\\sin45^\\circ)$，故 $AC_1=70.8407\\,\\mathrm{mm}$。由 $K=1.5$ 得极位夹角 $\\theta=36^\\circ$。"
+    },
+    {
+      "type": "text",
+      "text": "沿 $AC_1$ 从 A 出发转 $36^\\circ$，取与以 D 为圆心、75 mm 为半径的圆前向相交的射线。记单位向量为 $\\mathbf u$，交点是 $A+t\\mathbf u$。"
+    },
+    {
+      "type": "equation",
+      "tex": "t^2+2(A\\cdot\\mathbf u)t+100^2-75^2=0,\\qquad t=25.8167,\\ 169.4642\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "另一个旋转方向的直线距 D 超过 75 mm，没有实交点。把两个可行距离分别与 70.8407 mm 作半和、半差。"
+    },
+    {
+      "type": "equation",
+      "tex": "(L_{AB},L_{BC})=(22.5120,48.3287)\\,\\mathrm{mm}\\quad\\text{或}\\quad(49.3118,120.1524)\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "用 $AC_1$ 与 $AC_2$ 的向量夹角回代为 $36^\\circ$，曲柄两段扫角为 $144^\\circ$ 和 $216^\\circ$。两套尺寸都能通过杆长条件，且曲柄为毗邻机架的最短杆。题注为图解近似。"
+    }
+  ]
+}

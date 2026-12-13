@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 236" role="img" aria-labelledby="title description">
+  <title id="title">曲柄连杆滑块的运动简图</title>
+  <desc id="description">固定件、曲柄、连杆、滑块通过三处转动副和一处移动副连在同一机架上。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="592" height="236" fill="#fbfaf6"/>
+  <path class="guide" d="M318.00 157.00 L526.00 157.00"/>
+  <path class="guide" d="M318.00 129.00 L526.00 129.00"/>
+  <g transform="translate(485.00 157.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  <path class="input" d="M120.00 143.00 L211.00 73.00"/>
+  <path class="second" d="M211.00 73.00 L410.00 143.00"/>
+  <g transform="translate(120.00 143.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="120.00" cy="143.00" r="4"/>
+  <text class="label" x="104.00" y="138.00" text-anchor="middle">A</text>
+  <circle class="pin" cx="211.00" cy="73.00" r="4"/>
+  <text class="label" x="211.00" y="61.00" text-anchor="middle">B</text>
+  <rect class="block" x="389.00" y="130.50" width="42" height="25" rx="1.5" transform="rotate(0.00 410.00 143.00)"/>
+  <circle class="pin" cx="410.00" cy="143.00" r="4"/>
+  <text class="label" x="410.00" y="129.00" text-anchor="middle">C</text>
+  <path class="contact" d="M89.69 118.46 A39.00 39.00 0 0 1 142.92 111.45" marker-end="url(#tip)"/>
+  <text class="label" x="160.00" y="104.00" text-anchor="middle">1</text>
+  <text class="label" x="310.00" y="97.00" text-anchor="middle">2</text>
+  <text class="label" x="444.00" y="135.00" text-anchor="middle">3</text>
+  <text class="label" x="502.00" y="188.00" text-anchor="middle">4（机架）</text>
+  <path class="dim" d="M410.00 184.00 L492.00 184.00" marker-end="url(#tip)" marker-start="url(#tip)"/>
+  <text class="note" x="296.00" y="216.00" text-anchor="middle">A、B、C 为转动副，滑块 3 与机架 4 构成移动副</text>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "number": "4-6",
+  "sectionId": "kinematic-diagram",
+  "publication": "authorized",
+  "textbookPages": "教材第 79–80 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "试画出图4-24所示机构的运动简图，并计算其自由度。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-6-diagram.svg",
+      "alt": "左为唧筒机构，依次标手柄 1、连杆 2、活塞杆 3、机架 4；右为回转柱塞泵机构，依次标原动件 1、缸筒 2、活塞杆 3、机架 4。",
+      "caption": "图4-24　题4-6图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "两小图的关键差异是移动副在哪两个构件之间。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "a）唧筒机构。手柄 1 在机架 4 上定轴回转，连杆 2 在两端分别铰接手柄 1 和活塞杆 3；活塞杆 3 在机架 4 内直线往复。"
+    },
+    {
+      "type": "text",
+      "text": "b）回转柱塞泵。原动件 1 和活塞杆 3 的定铰轴各固定在机架 4 上。缸筒 2 铰在原动件外周，活塞杆 3 相对缸筒 2 形成移动副。因缸筒本身可摆动，不能把它并入机架。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-6-schematics.svg",
+      "alt": "唧筒的移动副接机架，柱塞泵的移动副接活动缸筒。",
+      "caption": "两种机构的运动简图"
+    },
+    {
+      "type": "equation",
+      "tex": "F=3n-2P_L-P_H=3\\times3-2\\times4-0=1"
+    },
+    {
+      "type": "text",
+      "text": "两图各有三个转动副和一个移动副。给定手柄角或泵轮角后，闭环把其余构件的运动约束到同一个自由度。"
+    }
+  ]
+}

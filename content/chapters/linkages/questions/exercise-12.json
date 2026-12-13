@@ -1,0 +1,44 @@
+{
+  "number": "5-12",
+  "sectionId": "linkage-design",
+  "publication": "authorized",
+  "textbookPages": "教材第 101 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "设计一曲柄摇杆机构，已知其摇杆 $CD$ 的长度 $L_{CD}=290\\mathrm{mm}$，摇杆的两极限位置间的夹角 $\\varphi'=32^\\circ$，行程速度变化系数 $K=1.25$，若给定了机架的长度 $L_{AD}=280\\mathrm{mm}$，求连杆及曲柄的长度。"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "用摇杆两极位的端点弦求视角圆弧，再让固定铰 A 距 D 为 280 mm。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "极位夹角 $\\theta=180^\\circ(1.25-1)/(1.25+1)=20^\\circ$。令 D 为原点、极位角的平分线为 x 轴，则 $C_{1,2}=(290\\cos16^\\circ,\\ \\pm290\\sin16^\\circ)$。"
+    },
+    {
+      "type": "equation",
+      "tex": "x_C=278.7659\\,\\mathrm{mm},\\quad y_0=79.9348\\,\\mathrm{mm},\\quad R=\\frac{y_0}{\\sin20^\\circ}=233.7138\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "取能从 A 看见 $C_1C_2$ 弦张角为 $20^\\circ$ 的那段弧。相应圆心可取 $O=(x_C-y_0/\\tan20^\\circ,0)=(59.1467,0)\\,\\mathrm{mm}$。与 $|AD|=280\\,\\mathrm{mm}$ 的圆相交，得到 $A=(230.5807,\\pm158.8476)\\,\\mathrm{mm}$。镜像给相同的杆长。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\{AC_1,AC_2\\}=\\{92.4610,\\ 243.5957\\}\\,\\mathrm{mm}"
+    },
+    {
+      "type": "equation",
+      "tex": "L_{AB}=75.5673\\,\\mathrm{mm},\\qquad L_{BC}=168.0284\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "独立校核：两向量 $AC_1,AC_2$ 的点积除以模长乘积等于 $\\cos20^\\circ$，对应两段曲柄角 $160^\\circ,200^\\circ$，$K=1.25$。另一候选圆在 $|AD|=280$ 上给出 $160^\\circ$ 的端点视角，代回得 $K=17$，应舍去。参考答案约 76.4、167.7 mm，与保持中间精度的解析值不同。"
+    }
+  ]
+}

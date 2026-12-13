@@ -1,0 +1,32 @@
+{
+  "number": "5-3",
+  "sectionId": "crank-conditions",
+  "publication": "authorized",
+  "textbookPages": "教材第 100 页",
+  "statement": [
+    {
+      "type": "text",
+      "text": "何谓四杆机构的压力角和传动角？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先在从动件上标力的作用点，画力线、速度线与从动杆。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "忽略摩擦时，从动件受力点处的作用力线与该点速度线之间所取的锐角，称为压力角 $\\alpha$。传动角 $\\gamma$ 为其余角。以铰链四杆的从动摇杆为例，连杆轴线表示作用力方向，摇杆铰点速度与摇杆垂直，故连杆和从动摇杆的锐夹角就是传动角。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\alpha+\\gamma=90^\\circ,\\qquad |F_t|=|F|\\sin\\gamma"
+    },
+    {
+      "type": "text",
+      "text": "当连杆力的作用线通过从动摇杆的固定铰时，传动角为零，关于该铰的驱动力矩也为零。"
+    }
+  ]
+}

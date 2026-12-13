@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 266" role="img" aria-labelledby="title description">
+  <title id="title">按急回系数选取曲柄摇杆几何</title>
+  <desc id="description">左图画出摇杆的等长极位和等视角定铰候选圆弧；右图展示极位距之差和之和反求曲柄和连杆。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="690" height="266" fill="#fbfaf6"/>
+  <path class="divider" d="M347.00 35.00 L347.00 242.00"/>
+  <text class="caption" x="174.00" y="31.00" text-anchor="middle">由摇杆极位定位机架</text>
+  <text class="caption" x="517.00" y="31.00" text-anchor="middle">由两条距离反求杆长</text>
+  <path class="second" d="M107.00 132.00 L171.00 197.00 L235.00 132.00"/>
+  <g transform="translate(171.00 197.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="171.00" cy="197.00" r="4"/>
+  <text class="label" x="187.00" y="199.00" text-anchor="middle">D</text>
+  <path class="axis" d="M107.00 132.00 L235.00 132.00"/>
+  <path class="axis" d="M107.06 132.14 A69.46 69.46 0 1 1 234.94 132.14"/>
+  <path class="input" d="M230.54 69.22 L107.00 132.00"/>
+  <path class="input" d="M230.54 69.22 L235.00 132.00"/>
+  <circle class="pin" cx="107.00" cy="132.00" r="4"/>
+  <text class="label" x="107.00" y="120.00" text-anchor="middle">C₁</text>
+  <circle class="pin" cx="235.00" cy="132.00" r="4"/>
+  <text class="label" x="222.00" y="150.00" text-anchor="middle">C₂</text>
+  <circle class="pin" cx="230.54" cy="69.22" r="4"/>
+  <text class="label" x="241.54" y="59.22" text-anchor="middle">A</text>
+  <circle class="pin" cx="171.00" cy="105.00" r="4"/>
+  <text class="label" x="158.00" y="103.00" text-anchor="middle">O</text>
+  <path class="axis" d="M171.00 105.00 L171.00 197.00"/>
+  <text class="note" x="174.00" y="244.00" text-anchor="middle">还需用机架长或安装位置筛选 A</text>
+  <path class="input" d="M385.00 91.00 L435.00 91.00"/>
+  <path class="second" d="M435.00 91.00 L642.00 91.00"/>
+  <circle class="pin" cx="385.00" cy="91.00" r="4"/>
+  <text class="label" x="385.00" y="79.00" text-anchor="middle">A</text>
+  <circle class="pin" cx="435.00" cy="91.00" r="4"/>
+  <text class="label" x="435.00" y="79.00" text-anchor="middle">B₁</text>
+  <circle class="pin" cx="642.00" cy="91.00" r="4"/>
+  <text class="label" x="642.00" y="79.00" text-anchor="middle">C₁</text>
+  <path class="dim" d="M385.00 91.00 L385.00 122.00"/>
+  <path class="dim" d="M642.00 91.00 L642.00 122.00"/>
+  <path class="dim" d="M385.00 117.00 L642.00 117.00" marker-end="url(#tip)" marker-start="url(#tip)"/>
+  <text class="measure" x="513.50" y="112.00" text-anchor="middle">b + a</text>
+  <path class="second" d="M374.00 167.00 L581.00 167.00"/>
+  <path class="input" d="M374.00 167.00 L424.00 167.00"/>
+  <circle class="pin" cx="374.00" cy="167.00" r="4"/>
+  <text class="label" x="374.00" y="155.00" text-anchor="middle">B₂</text>
+  <circle class="pin" cx="424.00" cy="167.00" r="4"/>
+  <text class="label" x="424.00" y="155.00" text-anchor="middle">A</text>
+  <circle class="pin" cx="581.00" cy="167.00" r="4"/>
+  <text class="label" x="581.00" y="155.00" text-anchor="middle">C₂</text>
+  <path class="dim" d="M424.00 167.00 L424.00 198.00"/>
+  <path class="dim" d="M581.00 167.00 L581.00 198.00"/>
+  <path class="dim" d="M424.00 193.00 L581.00 193.00" marker-end="url(#tip)" marker-start="url(#tip)"/>
+  <text class="measure" x="502.50" y="188.00" text-anchor="middle">b − a</text>
+  <text class="note" x="517.00" y="244.00" text-anchor="middle">分别取半差、半和，最后验行程</text>
+</svg>

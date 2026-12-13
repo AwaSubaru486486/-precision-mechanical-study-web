@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" role="img" aria-labelledby="title description">
+  <title id="title">凸轮拨杆机构和测量仪表机构</title>
+  <desc id="description">左图凸轮经摆杆拨动竖向滚子推杆。右图水平推杆经滑块与齿轮副驱动表针。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/>
+    </marker>
+  </defs>
+  <style>
+    .link,.second,.input,.detail,.ground,.guide,.dim,.axis,.divider,.contact { fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .link { stroke:#274863; stroke-width:5 }
+    .second { stroke:#276c62; stroke-width:5 }
+    .input { stroke:#a4422a; stroke-width:4 }
+    .detail { stroke:#233b51; stroke-width:1.6 }
+    .ground { stroke:#233b51; stroke-width:2.7 }
+    .guide { stroke:#274863; stroke-width:2.2 }
+    .dim,.axis { stroke:#44657e; stroke-width:1.25 }
+    .axis { stroke-dasharray:5 4 }
+    .divider { stroke:#a6b6bf; stroke-width:1 }
+    .contact { stroke:#9d452d; stroke-width:2 }
+    .pin,.block,.disc { stroke:#243f58; fill:#fbfaf6; stroke-width:1.85 }
+    .disc { fill:#dbeae7 }
+    text { font:600 15px system-ui,"Microsoft YaHei",sans-serif; fill:#172c40; paint-order:stroke; stroke:#fbfaf6; stroke-width:3px; stroke-linejoin:round }
+    .measure { font-size:13px; fill:#243f58 }
+    .caption { font-size:16px; font-weight:700 }
+    .note { font-size:13px; font-weight:500 }
+  </style>
+  <rect width="780" height="310" fill="#fbfaf6"/>
+  <path class="divider" d="M345.00 35.00 L345.00 286.00"/>
+  <path class="link" d="M139 137 Q101 139 81 157 Q47 190 77 231 Q102 262 148 229 L187 181 Q211 136 172 129Z"/>
+  <path class="link" d="M61.00 81.00 L286.00 185.00"/>
+  <path class="second" d="M259.00 149.00 L259.00 55.00"/>
+  <circle class="disc" cx="259.00" cy="149.00" r="18"/>
+  <path class="guide" d="M249.00 66.00 L249.00 102.00"/>
+  <path class="guide" d="M269.00 66.00 L269.00 102.00"/>
+  <g transform="translate(249.00 84.00) rotate(90.00)">
+  <path class="ground" d="M-14.00 0.00 L14.00 0.00"/>
+  <path class="detail" d="M-9.00 0.00 L-15.00 7.00"/>
+  <path class="detail" d="M-2.00 0.00 L-8.00 7.00"/>
+  <path class="detail" d="M5.00 0.00 L-1.00 7.00"/>
+  <path class="detail" d="M12.00 0.00 L6.00 7.00"/>
+  </g>
+  <g transform="translate(269.00 84.00) rotate(-90.00)">
+  <path class="ground" d="M-14.00 0.00 L14.00 0.00"/>
+  <path class="detail" d="M-9.00 0.00 L-15.00 7.00"/>
+  <path class="detail" d="M-2.00 0.00 L-8.00 7.00"/>
+  <path class="detail" d="M5.00 0.00 L-1.00 7.00"/>
+  <path class="detail" d="M12.00 0.00 L6.00 7.00"/>
+  </g>
+  <g transform="translate(61.00 81.00) rotate(90.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="61.00" cy="81.00" r="4"/>
+  <g transform="translate(112.00 190.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="112.00" cy="190.00" r="4"/>
+  <circle class="pin" cx="259.00" cy="149.00" r="4"/>
+  <path class="contact" d="M120.95 154.10 A37.00 37.00 0 0 1 144.04 171.50" marker-end="url(#tip)"/>
+  <text class="caption" x="168.00" y="279.00" text-anchor="middle">a）凸轮拨杆机构</text>
+  <path class="axis" d="M367.00 177.00 L751.00 177.00"/>
+  <path class="dim" d="M366.00 177.00 L405.00 177.00" marker-end="url(#tip)"/>
+  <path class="guide" d="M382.00 192.50 L429.00 192.50"/>
+  <path class="guide" d="M382.00 161.50 L429.00 161.50"/>
+  <rect class="block" x="394.00" y="163.50" width="22" height="27" rx="1.5" transform="rotate(0.00 405.00 177.00)"/>
+  <circle class="pin" cx="405.00" cy="177.00" r="4"/>
+  <path class="link" d="M405.00 177.00 L528.00 158.00"/>
+  <path class="second" d="M528.00 158.00 L507.00 177.00 L636.00 260.00"/>
+  <path class="link" d="M548.00 177.00 L615.00 244.00"/>
+  <rect class="block" x="600.00" y="234.50" width="30" height="19" rx="1.5" transform="rotate(33.00 615.00 244.00)"/>
+  <circle class="pin" cx="615.00" cy="244.00" r="4"/>
+  <path class="guide" d="M573.72 102.30 A79.00 79.00 0 0 1 569.78 252.94"/>
+  <path class="dim" d="M548.00 177.00 L573.72 102.30"/>
+  <path class="dim" d="M548.00 177.00 L569.78 252.94"/>
+  <circle class="pin" cx="660.00" cy="177.00" r="33"/>
+  <path class="input" d="M629.60 220.42 L715.92 94.10"/>
+  <path class="detail" d="M631.64 84.24 L629.30 76.59"/>
+  <path class="detail" d="M641.73 81.74 L640.22 73.88"/>
+  <path class="detail" d="M652.03 80.33 L651.37 72.36"/>
+  <path class="detail" d="M662.42 80.03 L662.62 72.03"/>
+  <path class="detail" d="M672.78 80.85 L673.84 72.92"/>
+  <path class="detail" d="M683.00 82.77 L684.89 74.99"/>
+  <path class="detail" d="M692.95 85.77 L695.67 78.24"/>
+  <path class="detail" d="M702.52 89.82 L706.03 82.63"/>
+  <path class="detail" d="M711.61 94.87 L715.86 88.09"/>
+  <path class="detail" d="M720.10 100.86 L725.06 94.58"/>
+  <path class="detail" d="M727.90 107.73 L733.50 102.02"/>
+  <path class="detail" d="M734.92 115.39 L741.10 110.31"/>
+  <path class="detail" d="M741.09 123.77 L747.77 119.37"/>
+  <path class="detail" d="M746.32 132.75 L753.44 129.10"/>
+  <path class="detail" d="M750.56 142.24 L758.03 139.37"/>
+  <g transform="translate(507.00 177.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="507.00" cy="177.00" r="4"/>
+  <g transform="translate(548.00 177.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="548.00" cy="177.00" r="4"/>
+  <g transform="translate(660.00 177.00) rotate(0.00)">
+  <path class="detail" d="M0.00 1.00 L-10.00 15.00 L10.00 15.00 L0.00 1.00"/>
+  <g transform="translate(0.00 15.00) rotate(0.00)">
+  <path class="ground" d="M-19.00 0.00 L19.00 0.00"/>
+  <path class="detail" d="M-14.00 0.00 L-20.00 7.00"/>
+  <path class="detail" d="M-7.00 0.00 L-13.00 7.00"/>
+  <path class="detail" d="M0.00 0.00 L-6.00 7.00"/>
+  <path class="detail" d="M7.00 0.00 L1.00 7.00"/>
+  <path class="detail" d="M14.00 0.00 L8.00 7.00"/>
+  <path class="detail" d="M21.00 0.00 L15.00 7.00"/>
+  </g>
+  </g>
+  <circle class="pin" cx="660.00" cy="177.00" r="4"/>
+  <circle class="pin" cx="528.00" cy="158.00" r="4"/>
+  <circle class="pin" cx="615.00" cy="244.00" r="4"/>
+  <text class="caption" x="564.00" y="279.00" text-anchor="middle">b）测量仪表机构</text>
+</svg>
