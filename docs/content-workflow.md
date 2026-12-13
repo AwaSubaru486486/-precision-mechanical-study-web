@@ -1,5 +1,7 @@
 # 内容实作手册
 
+新章先读[章节制作与验收指南](chapter-standard.md)，在同一张工作单里确定资料、教学动作、实验工况与验算依据。下面的最小数据示例只验证内容格式。
+
 面向编写、校核和维护者。先读[课程建设约定](learning-guide.md)，字段以[数据契约](course-data.md)和[实际校验规则](../scripts/course/contract.ts)为准。正式教材按书的目录逐章增加，范围取自 [course.json](../content/course.json)。每批一至两章完成一次内容与前端联调。
 
 ## 拿到资料后先做什么

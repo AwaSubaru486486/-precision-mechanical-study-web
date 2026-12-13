@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdtemp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { expect, it } from "vitest";
@@ -40,5 +40,24 @@ it("内容实作手册的三份示例按原样生成目录、小节、复习与�
     expect(entry.questions[0]).toMatchObject({ id: question.id, sectionId: section.id });
   } finally {
     await rm(root, { recursive: true, force: true });
+  }
+});
+
+it("交接入口与章节手册的仓库链接可定位到文件或目录", async () => {
+  const root = new URL("../../", import.meta.url);
+  const docs = (await readdir(new URL("docs/", root))).filter(name => name.endsWith(".md"));
+  const guide = "docs/chapter-standard.md";
+  const entryPoints = ["README.md", "AGENTS.md"];
+  for (const path of [...entryPoints, ...docs.map(name => "docs/" + name)]) {
+    const file = new URL(path, root);
+    const text = await readFile(file, "utf8");
+    if (entryPoints.includes(path)) expect(text, path).toContain("](" + guide + ")");
+    // Only check local Markdown destinations. No external requests, no shell commands.
+    for (const [, href] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^(?:[a-z]+:|#)/i.test(href)) continue;
+      const target = new URL(href, file);
+      expect(target.href.startsWith(root.href), path + " → " + href).toBe(true);
+      await expect(access(target), path + " → " + href).resolves.toBeUndefined();
+    }
   }
 });

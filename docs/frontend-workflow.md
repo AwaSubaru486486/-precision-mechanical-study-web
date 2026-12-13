@@ -1,6 +1,6 @@
 # 扩展 V4 的页面与机械互动
 
-新章只增加讲解、图解和习题时，先走[内容流程](content-workflow.md)。确实需要新的操作、状态或视觉解释，再按下面的入口扩充。读[工程导览](architecture.md)确认数据从哪里来、怎样恢复进度，再用[第一章案例](first-chapter-integration.md)校验原有学习体验。
+新增正式章节先读[章节制作与验收指南](chapter-standard.md)。已有章节补讲解、图解和习题时，先走[内容流程](content-workflow.md)，再核对相关的实验、错因和分步图解。读[工程导览](architecture.md)确认数据从哪里来、怎样恢复进度，再用[第一章案例](first-chapter-integration.md)校验原有学习体验。
 
 ## 先确定学习者要弄懂什么
 

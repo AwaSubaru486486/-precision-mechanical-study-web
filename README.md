@@ -24,6 +24,8 @@
 
 **从 [AGENTS.md](AGENTS.md) 开始。** 新任务显式从最新 `origin/main` 建工作树，续作先找交接分支与提交号。`main` 是公开发布分支。不要根据默认检出分支猜测当前版本。查看 [main 版 README](https://github.com/AwaSubaru486486/-precision-mechanical-study-web/blob/main/README.md)。
 
+**[按绪论和第 1 章的水准制作下一章](docs/chapter-standard.md)**　从一圈丝杠进给到一根梁的受力平衡，逐节说明怎样选教学动作、制作实体和线稿、固定读数、联动公式与错因，再用可复算的结果验收。末尾有可直接派发的任务说明。
+
 | 这次接到的任务 | 操作指南 | 可核对的实例 |
 | --- | --- | --- |
 | 新会话接手、恢复中断任务、换模型、多人协作 | [接手与交接](docs/agent-workflow.md) | [可复制的交接模板](docs/agent-workflow.md#交接模板) |
@@ -56,6 +58,8 @@ npm run dev
 | [content/](content) | 版本与章节目录，每章正文、独立题目文件、可公开配图 |
 | [scripts/course/](scripts/course) 与 [shared/](shared) | 构建时用 Zod 校验结构、引用和路径，用 KaTeX 试排公式。生成 `generated/course/` 或 `generated/sample/` |
 | [src/](src) | React、TypeScript 与 Vite。读取 `catalog.json` 后按需加载页面和章节。本机记录沿用 v1，线上无需常驻后端服务 |
+| [src/chapters/](src/chapters) | 一章一目录，集中放该章的模型分镜、目录热点、实验、错因和题图解析。与 `content/chapters/` 以章 ID 相连 |
+| [src/experiments/](src/experiments)、[src/studio/](src/studio)、[src/figures/](src/figures) | 共享实验台、演示播放器、题图批注与分步解析。章节只提供自身的图形、参数和行为 |
 | [src/assembly/](src/assembly) 与 [scripts/assembly/](scripts/assembly) | 首页拆解、传动及模型生成。日常改题与写章节无需重新渲染模型 |
 | [tests/](tests) | Vitest 验证生成规则、手册示例、组件与计算。Playwright 验证合成站、正式教材和跨页面学习流程 |
 | [docs/](docs) | 项目取舍、操作手册、核对记录与联调案例 |
