@@ -495,3 +495,31 @@ body:has(.cover-mast) .scroll-edges::after { opacity: .10; }
   white-space:nowrap;
   text-align:right;
 }
+
+@media print {
+  .mast, .skip, footer, .scroll-edges, dialog,
+  .chapter-review .review-jump, .chapter-review > .review-back,
+  .chapter-review button, .chapter-review input, .chapter-review textarea {
+    display:none !important;
+  }
+  body:has(.chapter-review), body:has(.cram) { color:#17191f; background:#fff; }
+  .chapter-review, .cram { width:auto; max-width:none; min-height:0; margin:0; padding:0; }
+  .chapter-review .review-head {
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+    gap:20px; margin:0 0 20px; padding:12px 0; border-color:#777;
+  }
+  .chapter-review .review-head h1 { font-size:30pt; }
+  .chapter-review article > section { margin:22px auto; max-width:none; }
+  .chapter-review section h2 { font-size:19pt; }
+  .chapter-review a, .chapter-review p { color:#17191f; }
+  .chapter-review :is(.review-roadmap li, figure, .equation, .katex-display, details, summary) {
+    break-inside:avoid; page-break-inside:avoid;
+  }
+  .chapter-review :is(.review-formulas > div, .review-method, .concept-comparison, .recall-line, .concept-comparison tr) {
+    break-inside:avoid; page-break-inside:avoid;
+  }
+  .chapter-review .recall-line[data-covered] > div { visibility:visible !important; }
+  .chapter-review .equation { overflow:visible; border-color:#aaa; background:#fff; }
+  .chapter-review details:not([open]) > :not(summary) { display:block !important; }
+  .chapter-review details[open] { background:#fff; }
+}

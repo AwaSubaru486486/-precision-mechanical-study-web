@@ -1,5 +1,8 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { createProgressStore, loadProgress, saveProgress } from "../../src/progress";
+import {
+  createProgressStore, exportStudyBackup, importStudyBackup, loadProgress, mergeStudyBackup, saveProgress,
+  type InkStroke,
+} from "../../src/progress";
 
 const old={last:"read/a/b",completed:{"a/b":true},answers:{"a/q":"42"}};
 afterEach(()=>vi.unstubAllGlobals());
@@ -107,4 +110,75 @@ it("摘录标记可独立恢复和删除，损坏的标记不影响已有笔记"
   b.update({type:"highlights",key:"one",checked:false});
   expect(loadProgress()).toMatchObject({...old,notes:{"a/b":"验算"},highlights:{two:true}});
   expect(loadProgress().highlights).toEqual({two:true});
+});
+
+it("备份往返保留进度、笔记、标记、错题和题图笔迹", () => {
+  const key = ["precision-ink", "v1", import.meta.env.MODE, import.meta.env.BASE_URL, "figure.svg"].join("/");
+  const progress = {
+    ...old, notes: { "a/b": "验算" }, highlights: { "a/b/block/0": true },
+    mistakes: { "exercise/a/q": true }, noteCopies: { "a/b": ["第二稿"] },
+  };
+  const ink = { [key]: [{ tool: "pen" as const, points: [[0.1, 0.2] as [number, number], [0.8, 0.9] as [number, number]] }] };
+  expect(importStudyBackup(exportStudyBackup(progress, ink))).toEqual({
+    format: "precision-mechanical-study-backup", version: 1, progress, ink,
+  });
+});
+
+it("导入题图笔迹时去重合并，不覆盖现有笔迹", async () => {
+  const key = ["precision-ink", "v1", import.meta.env.MODE, import.meta.env.BASE_URL, "figure.svg"].join("/");
+  const current: InkStroke[] = [{ tool: "pen", points: [[0.1, 0.2]] }];
+  const added: InkStroke[] = [{ tool: "arrow", points: [[0.3, 0.4]] }];
+  const values = new Map<string, string>([[key, JSON.stringify(current)]]);
+  const progressKey = "precision-study/v1/" + import.meta.env.BASE_URL + "/" + import.meta.env.MODE;
+  const storage = {
+    getItem: (name: string) => values.get(name) ?? null,
+    setItem: (name: string, value: string) => { values.set(name, value); },
+  };
+  vi.stubGlobal("localStorage", storage);
+  const backup = importStudyBackup(exportStudyBackup(old, { [key]: [...current, ...added] }));
+  expect(await mergeStudyBackup(backup)).toBe(1);
+  expect(JSON.parse(values.get(key)!)).toEqual([...current, ...added]);
+  expect(JSON.parse(values.get(progressKey)!)).toMatchObject(old);
+});
+
+it("拒绝坏 JSON、未知字段和异常记录且不触碰原学习数据", () => {
+  let raw = JSON.stringify({ ...old, revision: 4 });
+  vi.stubGlobal("localStorage", {
+    getItem: () => raw,
+    setItem: (_: string, value: string) => { raw = value; },
+  });
+  expect(() => importStudyBackup("{bad")).toThrow("有效的 JSON");
+  const valid = JSON.parse(exportStudyBackup({ ...old, notes: {} }, {}));
+  valid.progress.answers = { "a/q": 42 };
+  expect(() => importStudyBackup(JSON.stringify(valid))).toThrow("progress.answers");
+  valid.progress.answers = {};
+  valid.extra = true;
+  expect(() => importStudyBackup(JSON.stringify(valid))).toThrow("Unexpected backup field");
+  expect(raw).toBe(JSON.stringify({ ...old, revision: 4 }));
+});
+
+it("导入合并缺失条目、保留本机冲突值并递增原有 revision", async () => {
+  let raw = JSON.stringify({
+    ...old, revision: 7, notes: { "a/b": "本机笔记" }, answers: { "a/q": "本机答案" },
+  });
+  vi.stubGlobal("localStorage", {
+    getItem: () => raw,
+    setItem: (_: string, value: string) => { raw = value; },
+  });
+  const backup = importStudyBackup(exportStudyBackup({
+    ...old, last: "read/c/d", completed: { "a/b": true, "c/d": true },
+    notes: { "a/b": "备份笔记", "c/d": "新笔记" }, answers: { "a/q": "备份答案", "c/q": "新答案" },
+  }, {}));
+  await mergeStudyBackup(backup);
+  expect(loadProgress()).toMatchObject({
+    last: "read/a/b", completed: { "a/b": true, "c/d": true },
+    notes: { "a/b": "本机笔记", "c/d": "新笔记" },
+    answers: { "a/q": "本机答案", "c/q": "新答案" },
+  });
+  expect(JSON.parse(raw).revision).toBe(8);
+});
+
+it("兼容没有可选字段的 precision-study/v1 原记录", () => {
+  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify(old) });
+  expect(loadProgress()).toMatchObject({ ...old, mistakes: {}, notes: {} });
 });

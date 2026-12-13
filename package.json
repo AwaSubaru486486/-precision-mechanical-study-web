@@ -16,6 +16,8 @@
     "typecheck:checks": "tsc -p tsconfig.checks.json",
     "typecheck": "tsc -p tsconfig.app.json && npm run typecheck:content && npm run typecheck:checks",
     "test": "vitest run tests/content tests/frontend",
+    "check:fonts": "node scripts/check-fonts.mjs",
+    "check:a11y": "node scripts/check-a11y-theme.mjs",
     "build": "npm run build:content && npm run typecheck && vite build",
     "build:sample": "npm run build:content:sample && npm run typecheck && vite build --mode sample",
     "preview": "vite preview",

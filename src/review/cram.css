@@ -123,3 +123,32 @@
   .cram-focus em { align-self:flex-start; margin-top:4px; }
   .cram-focus > a { gap:10px; }
 }
+
+@media print {
+  .cram { width:auto; padding:0; color:#17191f; background:#fff; }
+  .cram > header { margin:0 0 16px; border-bottom:1px solid #777; padding:0 0 12px; }
+  .cram > header h1 { font-size:30pt; }
+  .chapter-picker, .folio-column nav, .selector, .cram-links { display:none !important; }
+  .folio-desk { display:block; }
+  .folio-desk aside {
+    display:block; position:static; padding:0 0 12px; color:#17191f; background:#fff;
+    border-bottom:1px solid #999; margin-bottom:18px;
+  }
+  .folio-desk aside > div { display:block; }
+  .folio-desk aside h2 { margin:3px 0; font-size:18pt; }
+  .folio-column article { margin:0; }
+  .folio-column h2 { margin:20px 0 8px; font-size:18pt; }
+  .folio-column p, .folio-column a, .folio-column strong { color:#17191f; }
+  .cram-focus > a, .personal > a { color:#17191f; }
+  .cram :is(.equation,.review-formulas > div,.review-method,.concept-comparison,.recall-line,
+    .formula,.formula-item,.formula-card,.practice-item,figure,details,li,.personal > a) {
+    break-inside:avoid; page-break-inside:avoid;
+  }
+  .cram .equation { overflow:visible; border-color:#aaa; background:#fff; }
+  .cram .recall-line[data-covered] > div { visibility:visible !important; }
+  .cram :is(.recall-toggle,.recall-line button) { display:none !important; }
+  .cram details:not([open]) > :not(summary) { display:block !important; }
+  .cram details[open] { background:#fff; padding-inline:0; }
+  .cram a, .cram summary { text-decoration:none; }
+  .cram button, .cram input, .cram textarea { display:none !important; }
+}

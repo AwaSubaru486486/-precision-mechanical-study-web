@@ -7,8 +7,19 @@ export interface Progress {
   notes?: Record<string, string>;
   noteCopies?: Record<string, string[]>;
 }
+export type InkStroke = {
+  tool: "arrow" | "pen";
+  points: [number, number][];
+};
+export type StudyBackup = {
+  format: "precision-mechanical-study-backup";
+  version: 1;
+  progress: Progress;
+  ink: Record<string, InkStroke[]>;
+};
 const storageKey =
   "precision-study/v1/" + import.meta.env.BASE_URL + "/" + import.meta.env.MODE;
+const inkStoragePrefix = ["precision-ink", "v1", import.meta.env.MODE, import.meta.env.BASE_URL].join("/") + "/";
 type Issue = "unavailable" | "damaged";
 type Snapshot = {
   progress: Progress; issue?: Issue; raw?: string;
@@ -27,6 +38,130 @@ function copies(value: unknown) {
   const valid = Object.entries(value).filter(([, entries]) =>
     Array.isArray(entries) && entries.length && entries.every(t => typeof t === "string"));
   return valid.length ? {noteCopies:Object.fromEntries(valid)} : {};
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function assertKeys(value: Record<string, unknown>, allowed: string[], label: string) {
+  const unexpected = Object.keys(value).find(key => !allowed.includes(key));
+  if (unexpected) throw new TypeError(`Unexpected ${label} field: ${unexpected}`);
+}
+
+function strictDictionary<T extends "boolean" | "string">(value: unknown, type: T, label: string) {
+  if (!isRecord(value) || Object.values(value).some(item => typeof item !== type))
+    throw new TypeError(`Invalid ${label} field`);
+  return value as Record<string, T extends "boolean" ? boolean : string>;
+}
+
+function strictProgress(value: unknown): Progress {
+  if (!isRecord(value)) throw new TypeError("Invalid progress field");
+  assertKeys(value, ["last", "completed", "answers", "mistakes", "highlights", "notes", "noteCopies"], "progress");
+  if (typeof value.last !== "string") throw new TypeError("Invalid progress.last field");
+  const result: Progress = {
+    last: value.last,
+    completed: strictDictionary(value.completed, "boolean", "progress.completed"),
+    answers: strictDictionary(value.answers, "string", "progress.answers"),
+  };
+  for (const field of ["mistakes", "highlights"] as const) {
+    if (value[field] !== undefined) result[field] = strictDictionary(value[field], "boolean", `progress.${field}`);
+  }
+  if (value.notes !== undefined) result.notes = strictDictionary(value.notes, "string", "progress.notes");
+  if (value.noteCopies !== undefined) {
+    if (!isRecord(value.noteCopies) || Object.values(value.noteCopies).some(entries =>
+      !Array.isArray(entries) || entries.length === 0 || entries.some(entry => typeof entry !== "string")))
+      throw new TypeError("Invalid progress.noteCopies field");
+    result.noteCopies = value.noteCopies as Record<string, string[]>;
+  }
+  return result;
+}
+
+function strictInk(value: unknown): Record<string, InkStroke[]> {
+  if (!isRecord(value)) throw new TypeError("Invalid ink field");
+  const result: Record<string, InkStroke[]> = {};
+  for (const [key, strokes] of Object.entries(value)) {
+    if (!key.startsWith(inkStoragePrefix) || key.length === inkStoragePrefix.length ||
+        !Array.isArray(strokes) || !strokes.every(stroke =>
+          isRecord(stroke) && Object.keys(stroke).every(field => field === "tool" || field === "points") &&
+          (stroke.tool === "arrow" || stroke.tool === "pen") && Array.isArray(stroke.points) &&
+          stroke.points.every(point => Array.isArray(point) && point.length === 2 &&
+            point.every(coordinate => typeof coordinate === "number" && Number.isFinite(coordinate) && coordinate >= 0 && coordinate <= 1))
+        )) throw new TypeError(`Invalid ink entry: ${key}`);
+    result[key] = strokes as InkStroke[];
+  }
+  return result;
+}
+
+export function readStudyInk(): Record<string, InkStroke[]> {
+  const ink: Record<string, InkStroke[]> = {};
+  for (let index = 0; index < localStorage.length; index++) {
+    const key = localStorage.key(index);
+    if (!key?.startsWith(inkStoragePrefix)) continue;
+    let value: unknown;
+    try {
+      value = JSON.parse(localStorage.getItem(key) ?? "");
+    } catch {
+      throw new TypeError(`Cannot read saved ink: ${key}`);
+    }
+    ink[key] = strictInk({ [key]: value })[key];
+  }
+  return ink;
+}
+
+export function exportStudyBackup(progress: Progress, ink: Record<string, InkStroke[]>): string {
+  return JSON.stringify({
+    format: "precision-mechanical-study-backup",
+    version: 1,
+    progress: strictProgress(progress),
+    ink: strictInk(ink),
+  } satisfies StudyBackup, null, 2);
+}
+
+export function importStudyBackup(raw: string): StudyBackup {
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    throw new TypeError("备份文件不是有效的 JSON。");
+  }
+  if (!isRecord(value)) throw new TypeError("备份文件格式无效。");
+  assertKeys(value, ["format", "version", "progress", "ink"], "backup");
+  if (value.format !== "precision-mechanical-study-backup" || value.version !== 1)
+    throw new TypeError("备份版本不受支持。");
+  return {
+    format: value.format,
+    version: 1,
+    progress: strictProgress(value.progress),
+    ink: strictInk(value.ink),
+  };
+}
+
+function mergeProgress(current: Progress, incoming: Progress): Progress {
+  const mergeMap = <T,>(saved: Record<string, T> | undefined, added: Record<string, T> | undefined) =>
+    ({ ...added, ...saved });
+  const noteCopies = { ...incoming.noteCopies, ...current.noteCopies };
+  for (const [key, values] of Object.entries(incoming.noteCopies ?? {})) {
+    noteCopies[key] = [...new Set([...(current.noteCopies?.[key] ?? []), ...values])];
+  }
+  return {
+    last: current.last || incoming.last,
+    completed: mergeMap(current.completed, incoming.completed),
+    answers: mergeMap(current.answers, incoming.answers),
+    mistakes: mergeMap(current.mistakes, incoming.mistakes),
+    highlights: mergeMap(current.highlights, incoming.highlights),
+    notes: mergeMap(current.notes, incoming.notes),
+    ...(Object.keys(noteCopies).length ? { noteCopies } : {}),
+  };
+}
+
+function validInkValue(value: unknown): value is InkStroke[] {
+  try {
+    strictInk({ [inkStoragePrefix + "figure"]: value });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function readSnapshot(previous?: Snapshot): Snapshot {
@@ -80,10 +215,69 @@ type Change =
   | { type: "visit"; path: string }
   | { type: "notes"; key: string; text: string; previous?: string; resolved?: string[] }
   | { type: "answers"; key: string; text: string }
-  | { type: "completed" | "mistakes" | "highlights"; key: string; checked: boolean };
+  | { type: "completed" | "mistakes" | "highlights"; key: string; checked: boolean }
+  | { type: "backup"; progress: Progress };
 export type UpdateProgress = (change: Change) => void;
 
+export async function mergeStudyBackup(backup: StudyBackup): Promise<number> {
+  const progress = strictProgress(backup.progress);
+  const incoming = strictInk(backup.ink);
+  const store = createProgressStore();
+  if (store.getSnapshot().issue) throw new Error("学习记录存储不可用，未导入备份。");
+  let mergedInk = 0;
+  for (const [key, strokes] of Object.entries(incoming)) {
+    const saved = localStorage.getItem(key);
+    let existing: unknown;
+    if (saved !== null) {
+      try {
+        existing = JSON.parse(saved);
+      } catch {
+        continue;
+      }
+      if (!validInkValue(existing)) continue;
+    }
+    const existingStrokes = existing as InkStroke[] | undefined;
+    const combined = [...(existingStrokes ?? [])];
+    const known = new Set(combined.map(stroke => JSON.stringify(stroke)));
+    for (const stroke of strokes) {
+      const signature = JSON.stringify(stroke);
+      if (!known.has(signature)) {
+        combined.push(stroke);
+        known.add(signature);
+      }
+    }
+    if (combined.length !== existingStrokes?.length) {
+      localStorage.setItem(key, JSON.stringify(combined));
+      mergedInk++;
+    }
+  }
+  if (typeof window === "undefined") {
+    store.update({ type: "backup", progress });
+    if (store.getSnapshot().issue) throw new Error("学习记录存储不可用，未导入进度。");
+    return mergedInk;
+  }
+  await new Promise<void>((resolve, reject) => {
+    const previousRaw = store.getSnapshot().raw;
+    let unsubscribe = () => {};
+    const finish = () => {
+      const snapshot = store.getSnapshot();
+      if (snapshot.issue) {
+        unsubscribe();
+        reject(new Error("学习记录存储不可用，未导入进度。"));
+      } else if (snapshot.raw && snapshot.raw !== previousRaw) {
+        unsubscribe();
+        window.dispatchEvent(new StorageEvent("storage", { key: storageKey }));
+        resolve();
+      }
+    };
+    unsubscribe = store.subscribe(finish);
+    store.update({ type: "backup", progress });
+  });
+  return mergedInk;
+}
+
 function apply(progress: Progress, change: Change): Progress {
+  if (change.type === "backup") return mergeProgress(progress, change.progress);
   if (change.type === "visit") return progress.last === change.path ? progress : { ...progress, last: change.path };
 
   if ("checked" in change) {

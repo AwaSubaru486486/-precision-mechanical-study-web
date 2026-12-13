@@ -3,6 +3,7 @@ import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, Check, History, NotebookPen, Search, X } from "lucide-react";
 import { chapterLabel, type ChapterSummary, type Progress } from "../course/data";
 import { exercisePath, readingPath } from "../course/courseIndex";
+import { exportStudyBackup, importStudyBackup, mergeStudyBackup, readStudyInk } from "../progress";
 import { ThemeToggle } from "./ThemeToggle";
 import "./navigation.css";
 
@@ -89,6 +90,8 @@ export function Navigation({ page, chapters, progress }: {
   const history = mode === "history";
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const [backupStatus, setBackupStatus] = useState<{ text: string; error?: boolean }>();
+  const backupFile = useRef<HTMLInputElement>(null);
   const home = page === "home";
   function open(records: boolean) {
     setMode(records ? "history" : "search");
@@ -129,6 +132,33 @@ export function Navigation({ page, chapters, progress }: {
       .sort((a,b)=>rank(a)-rank(b));
   const current = matches[active];
   const preview = !history && !!term && current;
+  function downloadBackup() {
+    try {
+      const backup = new Blob([exportStudyBackup(progress, readStudyInk())], { type: "application/json" });
+      const url = URL.createObjectURL(backup);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "precision-study-backup.json";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setBackupStatus({ text: "学习记录备份已导出。" });
+    } catch (error) {
+      setBackupStatus({ text: error instanceof Error ? error.message : "无法导出学习记录。", error: true });
+    }
+  }
+  async function uploadBackup(file?: File) {
+    if (!file) return;
+    try {
+      const backup = importStudyBackup(await file.text());
+      if (!window.confirm("将合并备份中的学习记录。已有笔记、答案和笔迹优先，不会删除现有内容。继续导入？")) return;
+      const addedInk = await mergeStudyBackup(backup);
+      setBackupStatus({ text: `备份已导入；新增 ${addedInk} 组题图笔迹，现有记录已保留。` });
+    } catch (error) {
+      setBackupStatus({ text: error instanceof Error ? error.message : "无法导入学习记录。", error: true });
+    } finally {
+      if (backupFile.current) backupFile.current.value = "";
+    }
+  }
   useLayoutEffect(()=>{
     if (mode==="search") panel.current?.querySelector<HTMLElement>(".finder-list")?.scrollTo(0,0);
   },[mode,term]);
@@ -181,6 +211,13 @@ export function Navigation({ page, chapters, progress }: {
         <div className="finder-content" data-preview={preview?true:undefined}>
         <div className="finder-list" id="finder-results">
           <p role="status">{history ? "本机保存的学习进度与解题记录" : matches.length + " 个结果"}{!history && matches.length>0 && <span className="finder-hint">↑ ↓ 选择　↵ 打开</span>}</p>
+          {history && <div className="finder-backup">
+            <button type="button" onClick={downloadBackup}>导出记录</button>
+            <button type="button" onClick={() => backupFile.current?.click()}>导入记录</button>
+            <input ref={backupFile} type="file" accept="application/json,.json" aria-label="选择学习记录备份文件"
+              onChange={event => void uploadBackup(event.currentTarget.files?.[0])}/>
+            {backupStatus && <span role={backupStatus.error ? "alert" : "status"}>{backupStatus.text}</span>}
+          </div>}
           {matches.map((item,i) => {
             const note = history && item.hasNote;
             const status = item.path === progress.last && !item.bookmark ? "上次学习" : item.status;
