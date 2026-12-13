@@ -90,8 +90,8 @@ export const trials = {
     calculate:v=>{
       const [m,t,d]=rigs.pair.decode(v),r=combinedShaft(m,t,d);
       return [<>σ = {reading(r.normal)} MPa　τ = {reading(r.tau)} MPa</>,
-        <>σᵣ₃ = √(σ² + 4τ²) ≈ {reading(r.third)} MPa</>,
-        <>σᵣ₄ = √(σ² + 3τ²) ≈ {reading(r.fourth)} MPa</>,
+        <>σᵣ₃ = √(σ² + 4τ²) ≈ {reading(r.third,6,2)} MPa</>,
+        <>σᵣ₄ = √(σ² + 3τ²) ≈ {reading(r.fourth,6,2)} MPa</>,
         <>φ = {reading(r.degrees,5,3)}°　{r.twistOK?"满足":"超过"} 1° 限值</>];
     },
   },

@@ -131,6 +131,8 @@ it("纯弯两理论相同，弯扭组合可能得出不同的强度判定，转�
   expect(both.margin3).toBeLessThan(0);
   expect(both.margin4).toBeGreaterThan(0);
   expect(combinedShaft(100,100,20).fourth).toBeCloseTo(168.43376);
+  // 160.012 MPa would look acceptable if rounded before testing the limit.
+  expect(combinedShaft(95,95,20).margin4).toBeCloseTo(-.01207175,7);
   expect(combinedShaft(0,120,20)).toMatchObject({twistOK:false});
   expect(combinedShaft(0,120,20).margin3).toBeGreaterThan(0);
 });

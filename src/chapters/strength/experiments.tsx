@@ -186,14 +186,14 @@ function Pair(props:Setting) {
   const [m,t,d]=rigs.pair.decode(props.value), r=combinedShaft(m,t,d);
   return <Board control={<Controls {...props} id="pair">
     取弯矩、扭矩沿轴恒定的实心圆轴。长 200 mm，G = 80 GPa。外缘同一点合成应力，余量为 160 MPa 减去当量应力。另验总扭转角不超过 1°。
-  </Controls>} result={<>φ {reading(r.degrees,5,3)}°　扭转刚度{status(r.twistOK)}</>}
-    record={<>第三 {reading(r.third)} MPa　第四 {reading(r.fourth)} MPa</>}>
+  </Controls>} result={<>第三{status(r.margin3>=0)}　第四{status(r.margin4>=0)}<br/>φ {reading(r.degrees,5,3)}°　扭转刚度{status(r.twistOK)}</>}
+    record={<>第三 {reading(r.third,6,2)} MPa　第四 {reading(r.fourth,6,2)} MPa</>}>
     <text x="17" y="21">外缘</text>
-    <text x="155" y="21" textAnchor="end">当量 / MPa</text>
+    <text x="168" y="21" textAnchor="end">当量 / MPa</text>
     <text x="406" y="21" textAnchor="end">余量 / MPa</text>
     {[r.third,r.fourth].map((stress,i)=><g key={i} transform={'translate(17 '+(61+i*69)+')'}>
-      <text>{i?"第四":"第三"}<tspan x="138" textAnchor="end">{stress.toFixed(1)}</tspan>
-        <tspan x="389" textAnchor="end">{(i?r.margin4:r.margin3).toFixed(1)}</tspan></text>
+      <text>{i?"第四":"第三"}<tspan x="151" textAnchor="end">{stress.toFixed(2)}</tspan>
+        <tspan x="389" textAnchor="end">{(i?r.margin4:r.margin3).toFixed(2)}</tspan></text>
       <path d="M0 17H396" stroke="var(--line)" strokeWidth="10"/>
       <path d={'M0 17h'+stress*1.28} stroke={stress>160?hot:blue} strokeWidth="11"/>
     </g>)}
