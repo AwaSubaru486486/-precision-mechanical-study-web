@@ -95,11 +95,15 @@ test("搜索显示真实段落，方向键切换预览，回车打开所选段�
   const pane=page.locator(".finder-preview");
   await expect(pane).toContainText("逆时针");
   await expect(page.locator(".finder-list mark").first()).toHaveText("力矩");
+  const count=await page.locator(".finder-row a").count();
   await input.press("ArrowUp");
+  await expect(page.locator(".finder-row [data-active]")).toHaveAttribute("id","match-"+(count-1));
+  await input.press("ArrowDown");
+  await expect(page.locator(".finder-row [data-active]")).toHaveAttribute("id","match-0");
+  await expect(pane).toContainText("逆时针");
+  await input.press("ArrowDown");
   await expect(page.locator(".finder-row [data-active]")).toHaveAttribute("id","match-1");
   await expect(pane.locator("b")).toContainText("合力的作用线");
-  await input.press("ArrowDown");
-  await expect(pane).toContainText("逆时针");
   await input.fill("１－９");
   await expect(page.locator(".finder-list mark").first()).toHaveText("1-9");
   await expect(pane).toContainText("水平梁");

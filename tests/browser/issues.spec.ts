@@ -156,10 +156,12 @@ test("习题册返回后保留筛选与展开状态，已完成的待答题让�
   await expect(entries.first()).toContainText("习题 1-9");
   await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
   await page.getByRole("button",{name:/待作答/}).click();
+  await expect(entries.nth(5)).toContainText("习题 1-6");
+  const pending=await entries.count();
   await entries.nth(5).click();
   await draft.fill("列方程");
   await page.goBack();
-  await expect(entries).toHaveCount(9);
+  await expect(entries).toHaveCount(pending-1);
   await expect(entries.nth(5)).toContainText("习题 1-7");
   await expect(entries.nth(5)).toBeInViewport();
   await expect(page.locator(".sheet-grid")).toHaveAttribute("data-expanded","true");
