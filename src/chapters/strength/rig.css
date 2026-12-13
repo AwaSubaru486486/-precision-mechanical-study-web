@@ -12,7 +12,9 @@
 .tracing-table:has(.shaft-control) .tracing { --signal:var(--vermilion); }
 .shaft-control input { touch-action:pan-y pinch-zoom; }
 .shaft-control input:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
-.shaft-grip { cursor:ew-resize; touch-action:pan-y pinch-zoom; }
+/* Chromium resolves pan gestures on the outer SVG, before the group captures the pointer. */
+.principle > svg:has(.shaft-grip) { touch-action:pan-y pinch-zoom; }
+.shaft-grip { cursor:ew-resize; }
 @container (max-width:340px) {
   .shaft-control .dial { grid-template-columns:4.7em 1fr 6.2em; gap:4px; font-size:12px; }
   .shaft-control + output { font-size:12px; }
