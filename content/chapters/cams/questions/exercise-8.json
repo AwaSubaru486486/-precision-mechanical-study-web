@@ -1,0 +1,72 @@
+{
+  "number": "6-8",
+  "sectionId": "cam-sizing",
+  "textbookPages": "教材第 112 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "凸轮机构的从动件运动规律如图6-15所示。要求绘制对心尖底从动件盘形凸轮轮廓，基圆半径 $r_b=22\\mathrm{mm}$，凸轮转向为逆时针。试问："
+    },
+    {
+      "type": "text",
+      "text": "1）在升程段，轮廓上哪点压力角最大？数值是多少？"
+    },
+    {
+      "type": "text",
+      "text": "2）在升程如许用压力角 $[\\alpha]=25^\\circ$，问允许基圆半径最小值是多少？"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-8-diagram.svg",
+      "alt": "位移图以角度为横轴。从 0° 到 90° 线性上升至 10 mm，到 180° 保持，至 240° 线性回到零，休止至 360°。",
+      "caption": "图6-15　题6-8图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "凸轮原来逆时针转，作图时从初始尖点位置起顺时针取同样的角。"
+    },
+    {
+      "type": "text",
+      "text": "升程内的 $\\mathrm ds/\\mathrm d\\varphi$ 恒定，找 $r_b+s$ 最小的位置。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "从初始导路取 $A$，过 $A$ 作半径 22 mm 的基圆。沿顺时针取 0°、90°、180°、240°、360° 四段接点，沿反转后的径向将位移叠在基圆上。"
+    },
+    {
+      "type": "equation",
+      "tex": "r(\\varphi)=22+s(\\varphi),\\quad s(\\varphi)=\\begin{cases}20\\varphi/\\pi&0\\le\\varphi\\le\\pi/2\\\\10&\\pi/2\\le\\varphi\\le\\pi\\\\10-30(\\varphi-\\pi)/\\pi&\\pi\\le\\varphi\\le4\\pi/3\\\\0&4\\pi/3\\le\\varphi\\le2\\pi\\end{cases}"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-8-profile.svg",
+      "alt": "基圆 22 mm。由顶点 A 顺时针啮合：变径升程至右侧 B，半径 32 mm 的圆弧至下方 C，再下降至基圆 D，沿基圆到 A。",
+      "caption": "题6-8 的凸轮轮廓，保留理想位移图的接头折角"
+    },
+    {
+      "type": "text",
+      "text": "升程中 $s$ 从 0 增到 10 mm，斜率恒为 $20/\\pi\\ \\mathrm{mm/rad}$。所以 $\\tan\\alpha=(20/\\pi)/(22+s)$ 单调下降，最大值为升程起点的右侧极限。停程侧的速度为零，折角处需按所问的升程侧取法线。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\alpha_{\\max}=\\arctan\\left(\\frac{20/\\pi}{22}\\right)=16.1390^\\circ\\approx16.14^\\circ"
+    },
+    {
+      "type": "text",
+      "text": "按升程起点的同一判据，令最大压力角恰好等于 25° 反求几何下界。"
+    },
+    {
+      "type": "equation",
+      "tex": "r_{b,\\min}=\\frac{20/\\pi}{\\tan25^\\circ}=13.6524\\,\\mathrm{mm}\\approx13.65\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "回代所得半径，起点升程侧为 25°，升程其余位置均小于此值。题设只约束升程压力角，实际选尺寸还需另查回程、轴径和接头冲击。"
+    }
+  ]
+}

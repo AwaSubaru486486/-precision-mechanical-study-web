@@ -87,6 +87,15 @@ for (const id of course.chapters) {
         expect(question.solution[step.start], key).toBeDefined();
         expect(step.title.trim(), key).not.toBe("");
       }
+      const extra = guides[qid].supplement;
+      if (extra) {
+        expect(question.solution[extra.block], key).toMatchObject({type:"figure",asset:extra.asset});
+        expect(plan!.supplement?.asset, key).toBe("assets/" + id + "/" + extra.asset);
+        expect(extra.steps, key).toHaveLength(plan!.steps.length);
+        const diagram = figures["../../content/chapters/" + id + "/figures/" + extra.asset];
+        const box = diagram.match(/<svg\b[^>]*\bviewBox=["']([^"']+)["']/)?.[1];
+        expect(box?.trim().split(/[\s,]+/).map(Number), key).toEqual(extra.viewBox);
+      }
     }
     expect(Object.keys(guides).sort()).toEqual(illustrated.sort());
   });
@@ -99,12 +108,15 @@ for (const id of course.chapters) {
     for (const section of chapter.sections) {
       const key = id + "/" + section.id;
       const lab = labs[section.id];
-      expect(Number.isFinite(lab.initial), key).toBe(true);
-      expect(lab.Drawing, key).toBeTypeOf("function");
       if (lab.afterFirstEquation) expect(section.blocks.some(b => b.type === "equation"), key).toBe(true);
-      if (lab.trial) {
-        expect(lab.trial.options[lab.trial.correct], key).toBeTruthy();
-        expect(Number.isFinite(lab.trial.target), key).toBe(true);
+      if (lab.alternative) expect(new Set(lab.alternative.labels).size, key).toBe(2);
+      for (const bench of lab.alternative ? [lab,lab.alternative] : [lab]) {
+        expect(Number.isFinite(bench.initial), key).toBe(true);
+        expect(bench.Drawing, key).toBeTypeOf("function");
+        if (bench.trial) {
+          expect(bench.trial.options[bench.trial.correct], key).toBeTruthy();
+          expect(Number.isFinite(bench.trial.target), key).toBe(true);
+        }
       }
       const check = section.learning!.check;
       const sketch = sketches[section.id]({arrow:"url(#a)", force:"url(#f)"});

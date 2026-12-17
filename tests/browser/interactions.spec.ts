@@ -38,6 +38,90 @@ for (const {id, illustrated} of chapters) {
   }
 }
 
+test("题 6-8 可在同一解析步骤切换位移图与轮廓图，单独对照原图",async({page})=>{
+  await page.goto("./#exercise/cams/exercise-8");
+  await page.getByText("查看分步解析",{exact:true}).click();
+  const layer=page.locator(".solution-layer:visible");
+  const button=(name:string)=>page.getByRole("button",{name,exact:true});
+  await expect(layer).toHaveAttribute("viewBox","0 0 680 276");
+  await button("下一步图解").click();
+  await expect(layer).toContainText("0° 右侧");
+  await button("看补图").click();
+  await expect(layer).toHaveAttribute("viewBox","0 0 460 452");
+  await expect(layer).toContainText("16.14°");
+  await button("对照原图").click();
+  await expect(layer).toHaveCount(0);
+  await button("恢复辅助线").click();
+  await button("下一步图解").click();
+  await expect(layer).toContainText("13.65 mm");
+  await button("看题图").click();
+  await expect(layer).toHaveAttribute("viewBox","0 0 680 276");
+  await expect(layer).toContainText("tan 25°");
+});
+
+test("题 6-8 的补图两处入口共用标记，切回题图保留独立笔迹",async({page})=>{
+  await page.goto("./#exercise/cams/exercise-8");
+  await page.getByText("查看分步解析",{exact:true}).click();
+  const main=page.locator(".exercise-figures .drawing > button");
+  const inline=page.locator(".solution-row .drawing > button");
+  const dialog=page.getByRole("dialog");
+  const marks=dialog.locator(".ink-paper polyline");
+  const close=()=>dialog.getByRole("button",{name:"关闭大图"}).click();
+  async function draw() {
+    const box=(await dialog.locator(".ink-paper svg").boundingBox())!;
+    await page.mouse.move(box.x+.15*box.width,box.y+.42*box.height);
+    await page.mouse.down();
+    await page.mouse.move(box.x+.6*box.width,box.y+.48*box.height,{steps:6});
+    await page.mouse.up();
+  }
+  await main.click();
+  await draw();
+  await expect(marks).toHaveCount(1);
+  await close();
+  await page.getByRole("button",{name:"看补图"}).click();
+  await main.click();
+  await expect(marks).toHaveCount(0);
+  await draw();
+  await close();
+  await inline.click();
+  await expect(marks).toHaveCount(1);
+  await dialog.getByRole("button",{name:"撤销"}).click();
+  await close();
+  await main.click();
+  await expect(marks).toHaveCount(0);
+  await close();
+  await page.getByRole("button",{name:"看题图"}).click();
+  await main.click();
+  await expect(marks).toHaveCount(1);
+});
+
+test("belts 选择平带与 V 带时隔离定格读数，拖动式带正反行程守恒",async({page})=>{
+  const button=(name:string)=>page.getByRole("button",{name,exact:true});
+  await page.goto("./#read/belts/overview");
+  await button("定格对照").click();
+  await button("V 带楔紧").click();
+  await expect(page.locator(".tracing")).toHaveCount(0);
+  await button("0.60").click();
+  await button("验证").click();
+  await expect(page.locator(".forecast-result")).toContainText("猜对了");
+  await button("平带包角").click();
+  await expect(page.locator(".forecast-result")).toHaveCount(0);
+  await expect(page.getByRole("slider",{name:"中心距 a"})).toHaveValue("245");
+  await page.goto("./#read/belts/other-belts");
+  const reading=page.locator(".experiment-line output");
+  await expect(reading).toContainText("24.00");
+  await expect(page.locator(".drive-readings")).toContainText("12.566");
+  await button("定格对照").click();
+  await button("36°").click();
+  await button("验证").click();
+  await expect(reading).toContainText("36.00");
+  await page.getByRole("slider",{name:"输入转角"}).press("Home");
+  await expect(reading).toContainText("-36.00");
+  await button("交换读数").click();
+  await expect(reading).toContainText("24.00");
+  await expect(page.locator(".tracing-value")).toContainText("-36.00");
+});
+
 test("目录聚焦不同小节时只标出本章的结构，移出后收起",async({page},info)=>{
   await page.goto("./#library");
   const section = (id:string)=>page.locator('.contents a[href$="/'+id+'"]');

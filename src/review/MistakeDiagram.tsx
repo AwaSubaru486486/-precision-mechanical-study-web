@@ -1,10 +1,10 @@
 import { useId, type ReactNode } from "react";
-import type { Card } from "./RoundSession";
 import { designs, lookup } from "../chapters";
 import { useFile } from "../course/useFile";
+import "./mistake-diagram.css";
 
 type Sketch = { label:string; hints:Record<string,string>; drawing:ReactNode };
-export type Sketches = Record<string, (markers: { arrow: string; force: string }) => Sketch>;
+export type Sketches = Record<string, (markers: { arrow: string; force: string; option?: string }) => Sketch>;
 
 async function loadSketches(id: string) {
   return (await designs.get(id)?.mistakes())?.default;
@@ -12,15 +12,15 @@ async function loadSketches(id: string) {
 
 // Begin loading at the start of the round, so changing questions does not
 // briefly collapse the feedback. Text remains available if the image fails.
-export function useSketch(card?: Card) {
-  const [, chapter, section] = card?.path.split("/") ?? [];
+export function useSketch(path?: string) {
+  const [, chapter, section] = path?.split("/") ?? [];
   const { value } = useFile(chapter, loadSketches);
   return lookup(value, section);
 }
 
 export function MistakeDiagram({draw, option}:{draw:Sketches[string]; option:string}) {
   const id=useId();
-  const guide = draw({arrow:"url(#"+id+"line)", force:"url(#"+id+"force)"});
+  const guide = draw({arrow:"url(#"+id+"line)", force:"url(#"+id+"force)", option});
   const hint=lookup(guide.hints, option);
   if (!hint) return null;
   return <figure className="mistake-diagram">

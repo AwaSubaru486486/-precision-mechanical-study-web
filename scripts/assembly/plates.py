@@ -570,6 +570,201 @@ def fourbar():
         journal(pivot, -.646, -.158, .245)
 
 
+def rim(x, y, z, outer, inner, depth, mat):
+    ring = cylinder((x, y, z), outer, depth, mat, "Y", 128)
+    bore(ring, (x, y, z), inner, depth+.2, "Y", 128)
+    return bevel(ring, .008)
+
+
+def graduations(x, y, z, radius, count, major, mat, start=0, arc=360):
+    for i in range(count + int(arc < 360)):
+        a = math.radians(start+arc*i/count)
+        length = (.21 if i % major == 0 else .105)*radius
+        r = radius-length/2
+        mark = box((x+r*math.cos(a), y, z+r*math.sin(a)), (length, .009, .014), mat)
+        mark.rotation_euler.y = -a
+
+
+def strip(name, sections, mat):
+    """Join successive four-corner sections, including the last to the first."""
+    faces = []
+    for i in range(len(sections)):
+        end = 4*((i+1) % len(sections))
+        for j in range(4):
+            k = (j+1) % 4
+            faces.append((4*i+j, 4*i+k, end+k, end+j))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata([p for section in sections for p in section], [], faces)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    return obj
+
+
+def coil(x, z, radius, height, turns):
+    curve = bpy.data.curves.new("Return spring", "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth, curve.bevel_resolution = .020, 4
+    spring = curve.splines.new("POLY")
+    steps = turns*48
+    spring.points.add(steps)
+    for i, point in enumerate(spring.points):
+        angle = i*math.tau/48
+        point.co = (x+radius*math.cos(angle), radius*math.sin(angle), z+height*i/steps, 1)
+    obj = bpy.data.objects.new("Compression spring", curve)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(steel)
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.convert(target="MESH")
+
+
+def cam():
+    # Same coordinates and harmonic rise/dwell/return/dwell as drives.ts.
+    # The machined edge lies 8 mm INSIDE the pitch curve along its normal.
+    bed()
+    x, z, scale = -1.02, 2.03, .032
+    e, u0 = 6, math.sqrt(36**2-6**2)
+    upright((x, z), y=.58)
+    edge = []
+    for deg in range(360):
+        t = min(deg, 120) if deg < 180 else max(300-deg, 0)
+        u = u0+10*(1-math.cos(math.radians(1.5*t)))
+        du = (15 if deg < 180 else -15)*math.sin(math.radians(1.5*t))
+        ratio = 8/math.hypot(u, e-du)
+        a, b = e-ratio*(e-du), u*(1-ratio)
+        angle = math.radians(60-deg)
+        edge.append((x+scale*(a*math.cos(angle)-b*math.sin(angle)),
+                     z+scale*(a*math.sin(angle)+b*math.cos(angle))))
+    # Clockwise order viewed from the front.
+    n = len(edge)
+    mesh = bpy.data.meshes.new("Inward roller envelope")
+    mesh.from_pydata([(a, y, b) for y in (-.16, .16) for a, b in edge], [],
+                     [tuple(reversed(range(n))), tuple(range(n, 2*n)),
+                      *((i, (i+1)%n, n+(i+1)%n, i+n) for i in range(n))])
+    mesh.update()
+    disc = bpy.data.objects.new("Profiled cam", mesh)
+    bpy.context.collection.objects.link(disc)
+    disc.data.materials.append(lapis)
+    bore(disc, (x, 0, z), .126, .6, "Y")
+    for i in range(8):
+        theta = math.tau*i/8
+        bore(disc, (x+.7*math.cos(theta), 0, z+.7*math.sin(theta)), .108, .6, "Y")
+    for theta in (-.46, .04, .54):
+        bore(disc, (x+1.102*math.cos(theta), 0, z+1.102*math.sin(theta)), .196, .6, "Y", 48)
+    bevel(disc, .018)
+    rim(x, -.195, z, .527, .277, .07, steel)
+    graduations(x, -.232, z, .5, 72, 6, graphite)
+    journal((x, z), -.262, .86, .307)
+    box((x+.176, -.236, z+.305), (.14, .012, .039), brass).rotation_euler.y = -math.pi/3
+
+    # Slotted stand with adjustable guide, split fork, bronze roller and return spring.
+    rod = x+scale*e
+    center = z+scale*(u0+10)
+    bevel(box((1.74, .25, .46), (1.18, 1.24, .24), steel), .039)
+    for dx in (-.42, .42):
+        socket_bolt(1.74+dx, .25, .645)
+    pillar = box((1.74, .25, 2.61), (.54, .62, 4.06), graphite)
+    subtract(pillar, bevel(box((1.74, .25, 2.58), (.253, 1, 3.2), steel), .118))
+    bevel(pillar, .046)
+    cross = box((.505, 0, 4.68), (3.24, .68, .38), lapis)
+    bore(cross, (rod, 0, 4.68), .224, .8)
+    bevel(cross, .036)
+    for dx in (1.59, 1.9):
+        socket_bolt(dx, .08, 4.936)
+    for h, radius, length, mat in [(4.68, .218, .54, steel), (4.46, .26, .084, brass),
+                                   (4.907, .26, .074, brass)]:
+        sleeve = cylinder((rod, 0, h), radius, length, mat)
+        bore(sleeve, (rod, 0, h), .103, .9)
+        bevel(sleeve, .012)
+    bevel(cylinder((rod, 0, center), .256, .39, brass, "Y", 96), .012)
+    for y in (-.29, .29):
+        link((rod, center), (rod, center+.32), y, .154, steel)
+    journal((rod, center), -.416, .39, .138)
+    bevel(cylinder((rod, 0, center+.339), .33, .082, graphite), .012)
+    cylinder((rod, 0, (center+.38+5.19)/2), .097, 5.19-center-.38, steel)
+    coil(rod, center+.4, .187, 4.397-center-.4, 4)
+    bevel(cylinder((rod, 0, 5.118), .167, .145, brass), .012)
+    bevel(box((.198, -.459, center+.339), (2.05, .081, .055), steel), .012)
+    bevel(box((rod, -.28, center+.339), (.11, .436, .057), steel), .01)
+    bevel(box((1.293, -.266, 4.12), (.416, .17, 1.38), steel), .022)
+    for i in range(21):
+        length = .27 if i % 5 == 0 else .13
+        box((1.118+length/2, -.355, center+.339+(i-10)*scale), (length, .012, .014), graphite)
+    box((1.158, -.459, center+.339), (.24, .118, .074), brass)
+
+
+def belt():
+    # Radii 48/78 mm, centre distance 245 mm, 0.02 world units/mm.
+    # The back of the flat belt just kisses each instrument roller.
+    bed()
+    x1, x2, z = -2.55, 2.35, 2.26
+    r1, r2 = .96, 1.56
+    tilt = math.asin((r2-r1)/(x2-x1))
+    rubber = finish("Woven neoprene", (.019, .024, .033), .08, .58)
+    for y in (.24, .79):
+        bevel(box((2.23, y, .416), (3.09, .18, .152), steel), .023)
+    upright((x1, z), y=.58)
+    upright((x2, z), .492, .58)
+    for x in (.92, 3.64):
+        bevel(box((x, .53, .59), (.31, .76, .196), graphite), .018)
+    cylinder((2.42, .52, .59), .084, 3.25, steel, "X")
+    for i in range(31):
+        cylinder((.97+i*.09, .52, .59), .099, .036, brass, "X")
+    bevel(cylinder((4.01, .52, .59), .223, .27, lapis, "X"), .018)
+    for i in range(61):
+        box((.75+.05*i, -.11, .346), (.014, .24 if i%5 == 0 else .126, .012), ivory)
+    for x, r, holes in [(x1, r1, 6), (x2, r2, 8)]:
+        wheel = cylinder((x, 0, z), r, .49, lapis, "Y", 144)
+        bore(wheel, (x, 0, z), .125, .72, "Y")
+        for i in range(holes):
+            a = math.tau*i/holes
+            bore(wheel, (x+.596*r*math.cos(a), 0, z+.596*r*math.sin(a)), .185*r, .8, "Y", 48)
+        bevel(wheel, .019)
+        for y in (-.267, .267):
+            rim(x, y, z, r+.035, r-.116, .046, steel)
+        rim(x, -.278, z, .36, .242, .075, graphite)
+        journal((x, z), -.337, .86, .29)
+        # Removable timing rims at the front of the smooth track, 32:52.
+        teeth = round(r/.03)
+        rim(x, -.334, z, r-.076, r-.17, .093, brass)
+        for i in range(teeth):
+            a = math.tau*i/teeth
+            tooth = box((x+(r-.052)*math.cos(a), -.333, z+(r-.052)*math.sin(a)),
+                        (.077, .094, .081), brass)
+            tooth.rotation_euler.y = -a
+            bevel(tooth, .009)
+
+    path = []
+    for x, radius, start, stop in [(x1, r1, math.pi/2+tilt, 1.5*math.pi-tilt),
+                                   (x2, r2, 1.5*math.pi-tilt, 2.5*math.pi+tilt)]:
+        for i in range(97):
+            a = start+(stop-start)*i/96
+            path.append([(x+(radius+d)*math.cos(a), y, z+(radius+d)*math.sin(a))
+                         for d, y in [(0,-.226), (.074,-.226), (.074,.226), (0,.226)]])
+    bevel(strip("Endless belt", path, rubber), .009)
+    bevel(box((-.535, .57, 2.24), (.29, .32, 3.8), graphite), .025)
+    for side in (1, -1):
+        nx, nz = -math.sin(tilt), side*math.cos(tilt)
+        radius = r1+(r2-r1)*.45+.074+.22
+        x, h = x1+(x2-x1)*.45+nx*radius, z+nz*radius
+        bevel(cylinder((x, 0, h), .22, .475, brass, "Y", 80), .014)
+        journal((x, h), -.282, .66, .141)
+        center = (x, z+side*.473)
+        link((x, h), center, -.455, .128, steel)
+        journal((x, h), -.59, -.25, .133)
+        bevel(cylinder((x, -.49, center[1]), .434, .22, graphite, "Y"), .019)
+        cylinder((x, -.607, center[1]), .388, .035, ivory, "Y")
+        rim(x, -.613, center[1], .42, .375, .045, steel)
+        graduations(x, -.627, center[1], .35, 24, 4, graphite, 15, 150)
+        a = math.radians(95-42*side)
+        box((x+.115*math.cos(a), -.64, center[1]+.115*math.sin(a)),
+            (.367, .027, .035), lapis).rotation_euler.y = -a
+        cylinder((x, -.668, center[1]), .061, .048, brass, "Y")
+
+
 direction = Vector((8, -15, 8)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
@@ -662,6 +857,8 @@ models = {
     shaft: (0, 0, 1.63),
     mechanism: (0, 0, 2.12),
     fourbar: (0, 0, 2.45),
+    cam: (0, 0, 2.53),
+    belt: (0, 0, 2.10),
 }
 parser = argparse.ArgumentParser(prog="plates.py")
 parser.add_argument("mode", nargs="?", choices=["plate", "orbit"], default="plate")

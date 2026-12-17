@@ -1,5 +1,5 @@
 import type { Guide } from "../figures/solutionPlates";
-import { Solution, type GuideState } from "../figures/Solution";
+import { Solution, solutionView, type GuideState } from "../figures/Solution";
 import { useSectionTurn } from "./useSectionTurn";
 import { Blocks } from "./Blocks";
 import { exercisePath, readingPath, type Lesson } from "../course/courseIndex";
@@ -123,7 +123,8 @@ export function Study({
   const figure = question?.publication === "authorized"
     ? question.statement.find(b => b.type === "figure" && b.asset === plate?.asset)
     : undefined;
-  const overlay = plate && guide && !guide.original ? {guide:plate, step:guide.step} : undefined;
+  const {alternate,overlay} = solutionView(plate,question?.solution ?? [],guide);
+  const selected = guide?.supplement && alternate ? alternate : figure;
   const plan = designs.get(data.id)?.plan;
   return (
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
@@ -173,7 +174,9 @@ export function Study({
               <>
                 <section className="exercise-statement" aria-label="题目">
                   <div className="exercise-copy"><Blocks items={question.statement.filter(block => block.type !== "figure")} /></div>
-                  <div className="exercise-figures"><Blocks overlay={overlay} items={question.statement.filter(block => block.type === "figure")} /></div>
+                  <div className="exercise-figures"><Blocks key={selected?.type==="figure"?selected.asset:undefined}
+                    overlay={overlay} items={question.statement.filter(block => block.type === "figure")
+                      .map(block=>block===figure && selected ? selected : block)} /></div>
                 </section>
                 {question.given && (
                   <>
@@ -210,7 +213,7 @@ export function Study({
               <Blocks items={question.hints} />
             </details>
             <Solution items={question.solution} state={guide} set={setGuide}
-              plan={plate} figure={figure?.type === "figure" ? figure : undefined}/>
+              plan={plate} figure={selected?.type === "figure" ? selected : undefined} alternate={alternate} overlay={overlay}/>
             <a className="action" href={"#" + readingPath(data.id, section.id)}>
               回到小节 <ChevronRight size={16} />
             </a>
@@ -230,7 +233,7 @@ export function Study({
                   <h2>本节小结</h2>
                   <ul>{section.learning.summary.map(line => <li key={line}><span><InlineMath text={line} /></span></li>)}</ul>
                 </section>
-                <LessonCheck check={section.learning.check} answer={correct=>mark(!correct)} />
+                <LessonCheck path={mistakeKey} check={section.learning.check} answer={correct=>mark(!correct)} />
                 {marked && <p className="flagged">已记入本机错题，答对后自动移出。</p>}
               </>
             )}

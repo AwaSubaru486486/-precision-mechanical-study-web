@@ -7,16 +7,23 @@
 .solution-bar { position:sticky; top:0; background:var(--paper); z-index:2; }
 .solution-nav { display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding-block:4px; }
 .solution-nav span { font:14px var(--mono); }
-.solution-paper button { border:0; background:none; padding:0; color:var(--mute); display:flex; align-items:center; min-height:42px; gap:12px; text-align:left; }
+.solution-nav button, .solution-row > button { border:0; background:none; padding:0; color:var(--mute); display:flex; align-items:center; min-height:42px; gap:12px; text-align:left; }
+.solution-row .drawing-view img { display:block; object-fit:contain; margin:0 auto; }
 .solution-nav button { justify-content:center; min-width:42px; border-radius:8px; }
 .solution-nav button:disabled { opacity:.4; cursor:default; }
 .solution-nav button:last-child { margin-left:auto; padding-inline:9px; font-size:14px; color:var(--blue); }
+.solution-nav .solution-swap { margin-left:auto; padding-inline:6px; font-size:14px; color:var(--blue); }
+.solution-nav .solution-swap + button { margin-left:0; }
+@media(max-width:380px) {
+  .solution-nav:has(.solution-swap) { gap:3px; }
+  .solution-nav:has(.solution-swap) button { padding-inline:3px; }
+}
 .solution-nav button:enabled:is(:hover,:focus-visible) { background:var(--tint,#e8edff); }
 .solution-row { padding:12px 0; border-bottom:1px solid var(--line); }
-.solution-row button { width:100%; font-weight:600; font-size:17px; }
-.solution-row button i { font:italic 23px var(--serif); }
-.solution-row button:is(:hover,:focus-visible,[aria-pressed=true]) { color:var(--blue); }
-.solution-row button[aria-pressed=true]::after { content:""; width:7px; height:7px; border-radius:50%; background:var(--vermilion); margin-left:auto; flex:none; }
+.solution-row > button { width:100%; font-weight:600; font-size:17px; }
+.solution-row > button i { font:italic 23px var(--serif); }
+.solution-row > button:is(:hover,:focus-visible,[aria-pressed=true]) { color:var(--blue); }
+.solution-row > button[aria-pressed=true]::after { content:""; width:7px; height:7px; border-radius:50%; background:var(--vermilion); margin-left:auto; flex:none; }
 .answer-page .solution-row p { margin:6px 0 12px; }
 .solution-paper small { display:block; margin-block:12px; color:var(--mute); font-size:13px; }
 @media(min-width:980px) and (min-height:760px) {

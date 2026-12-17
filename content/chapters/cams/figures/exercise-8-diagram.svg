@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 276" role="img" aria-labelledby="title description">
+  <title id="title">题 6-8 位移图</title>
+  <desc id="description">零到九十度升至十毫米，九十到一百八十度休止，到二百四十度返回零，再休止至三百六十度。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .body{fill:#dbeae7;stroke:#274863;stroke-width:2.3}
+    .part{fill:#e3e9ec;stroke:#274863;stroke-width:2}
+    .line,.axis,.dim,.motion,.curve,.highlight,.guide,.fine{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2.1}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}
+    .dim{stroke:#355771;stroke-width:1.3}.motion{stroke:#a4422a;stroke-width:1.8;marker-end:url(#red-arrow)}
+    .curve{stroke:#173e80;stroke-width:2.8}.highlight{stroke:#a4422a;stroke-width:2.4}
+    .guide{stroke:#50746b;stroke-width:1.5;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="680" height="276" fill="#fbfaf6"/>
+  <path class="dim" d="M65 230L652 230" marker-end="url(#arrow)"/>
+  <path class="dim" d="M65 230L65 43" marker-end="url(#arrow)"/>
+  <path class="curve" d="M65 230 L203 85 L341 85 L433 230 L617 230" />
+  <path class="axis" d="M203 85L203 230" />
+  <path class="axis" d="M341 85L341 230" />
+  <path class="fine" d="M341 85L471.33 85" />
+  <path class="dim" d="M471.33 230L471.33 85" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="484.33" y="156" text-anchor="start" class="small">10</text>
+  <text x="37" y="45" text-anchor="middle" class="small">s/mm</text>
+  <text x="640" y="265" text-anchor="middle" class="small">φ/(°)</text>
+  <path class="dim" d="M65 230L65 236" />
+  <text x="65" y="255" text-anchor="middle" class="small">0</text>
+  <path class="dim" d="M203 230L203 236" />
+  <text x="203" y="255" text-anchor="middle" class="small">90</text>
+  <path class="dim" d="M341 230L341 236" />
+  <text x="341" y="255" text-anchor="middle" class="small">180</text>
+  <path class="dim" d="M433 230L433 236" />
+  <text x="433" y="255" text-anchor="middle" class="small">240</text>
+  <path class="dim" d="M617 230L617 236" />
+  <text x="617" y="255" text-anchor="middle" class="small">360</text>
+</svg>

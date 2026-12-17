@@ -1,0 +1,46 @@
+{
+  "number": "6-9",
+  "sectionId": "analytical-profile",
+  "textbookPages": "教材第 112 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "如图6-10所示偏置直动尖底从动件凸轮机构。从动件运动规律为 $s=10\\times(1-\\cos\\varphi)\\,\\mathrm{mm}$，凸轮基圆 $r_b=50\\mathrm{mm}$，偏距 $e=30\\mathrm{mm}$，凸轮转向为逆时针。试计算：当凸轮转角 $\\varphi=60^\\circ$ 时，与从动件相接触的凸轮轮廓 $A$ 点的坐标。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-9-diagram.svg",
+      "alt": "O 为凸轮中心，初始竖直导路在 O 的右侧，距 O 为 e。初始尖点 A₀ 落在基圆上，导路反转后经过 C 和 A，O 到 A 的向径为 r_A，θ_A 从 OA₀ 顺时针量。",
+      "caption": "图6-10　偏置直动尖底从动件的极坐标（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "题图的极角零线为 $OA_0$。先算位移，再求导路反转前后，点相对各自偏距半径的投影。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "取初始导路在右侧，沿导路向上为正。初始尖点 $A_0$ 的直角坐标为 $(30,40)$ mm，因为 $q=\\sqrt{50^2-30^2}=40\\mathrm{mm}$。凸轮转过 60° 时 $s=10(1-\\cos60^\\circ)=5\\mathrm{mm}$。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\delta_0=\\operatorname{atan2}(40,30)=53.1301^\\circ,\\qquad \\delta=\\operatorname{atan2}(45,30)=56.3099^\\circ"
+    },
+    {
+      "type": "text",
+      "text": "反转后导路及偏距半径顺时针转 60°，所以从题图的 $OA_0$ 顺时针量到 $OA$ 时，先加 60°，再扣去提升引起的角度差 $\\delta-\\delta_0$。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\theta_A=53.1301^\\circ+60^\\circ-56.3099^\\circ=56.8202^\\circ,\\qquad r_A=\\sqrt{30^2+45^2}=54.0833\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "所求极坐标为 $(\\theta_A,r_A)=(56.82^\\circ,54.08\\mathrm{mm})$。独立验算是将未反转的点 $(30,45)$ 顺时针转 60° 得 $(53.9711,-3.4808)$ mm，再逆转即恢复偏距 30 mm 与高度 45 mm。"
+    }
+  ]
+}

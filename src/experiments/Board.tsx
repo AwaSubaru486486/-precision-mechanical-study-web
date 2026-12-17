@@ -33,6 +33,13 @@ export function Board({ children, result, control, record = result }: {
 }
 
 export type Setting = { value: number; set: (n: number) => void };
+export function Choices({names,active,choose}: {
+  names:readonly string[]; active:(i:number)=>boolean; choose:(i:number)=>void;
+}) {
+  return <div className="mechanism-choices">{names.map((name,i)=>
+    <button type="button" key={name} aria-pressed={active(i)} onClick={()=>choose(i)}>{name}</button>)}</div>;
+}
+
 type DialProps = Setting & { name: string; min: number; max: number; step?: number; unit: string };
 export function Dial({ name, min, max, step=1, value, set, unit }: DialProps) {
   return <label className="dial">
