@@ -1,6 +1,7 @@
 import { type PointerEvent as ReactPointerEvent, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Box, Cog, DraftingCompass, Play, Plus, X, ZoomIn } from "lucide-react";
 import { renderSequence } from "./renderSequence";
+import { observeViewport } from "../navigation/observeViewport";
 import { Transmission } from "./Transmission";
 import drawing from "./assets/drawing.webp";
 import train from "./assets/train.webp";
@@ -251,11 +252,10 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     const size = new ResizeObserver(geometry);
     size.observe(section);
     size.observe(panel);
-    const intersection = new IntersectionObserver(entries => {
+    const stopObserving = observeViewport([section], entries => {
       visible = entries[0].isIntersecting;
       if (visible) follow(true);
     });
-    intersection.observe(section);
     preference.addEventListener("change", geometry);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", geometry);
@@ -266,7 +266,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
       sequence.dispose();
       cancelAnimationFrame(frame);
       size.disconnect();
-      intersection.disconnect();
+      stopObserving?.();
       preference.removeEventListener("change", geometry);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", geometry);

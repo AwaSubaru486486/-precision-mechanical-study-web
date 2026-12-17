@@ -69,6 +69,23 @@ test("封面与目录无需公式库，进入正文后才加载公式并保留�
   expect(requests).toHaveLength(1);
 });
 
+test("缺少视口观察器时目录仍可访问，阅读进度跟随页面且不会写入已学完", async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(window,"IntersectionObserver",{value:undefined}));
+  await page.goto("./#library");
+  const link = page.locator('a[href="#read/statics/equilibrium"]');
+  await expect(link).toHaveCSS("opacity","1");
+  const completed = await page.getByRole("progressbar").getAttribute("value");
+  await link.click();
+  await page.getByRole("button",{name:"专注阅读"}).click();
+  const line = page.locator(".reading-line");
+  await expect(line).toBeAttached();
+  await page.evaluate(async () => { await document.fonts.ready; scrollTo(0, document.body.scrollHeight); });
+  await expect.poll(() => line.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)).toBeCloseTo(1);
+  await page.getByRole("link",{name:"返回章节目录"}).click();
+  await expect(line).toHaveCount(0);
+  await expect(page.getByRole("progressbar")).toHaveAttribute("value",completed!);
+});
+
 test("同一帧内连续拨动输入轮也能累计整圈，转轴与齿轮中心重合", async ({page}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");

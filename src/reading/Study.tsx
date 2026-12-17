@@ -9,11 +9,59 @@ import { ReadingSelection } from "./ReadingSelection";
 import { ReadingMap } from "./ReadingMap";
 import { LessonCheck } from "./LessonCheck";
 import { InlineMath } from "./InlineMath";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Play, ArrowUpRight, PenLine, Bookmark, Check, ChevronDown, ChevronRight, ChevronLeft } from "lucide-react";
 import { type UpdateProgress, chapterLabel, type ChapterData, type Progress } from "../course/data";
 import { useRoundSession } from "../review/RoundSession";
 import { Missing } from "../Missing";
+
+// Exercises and focus mode have no desktop outline. Keep this readout
+// separate from "已学完" and remeasure when a hint or solution unfolds.
+function ReadingLine() {
+  const line = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const bar = line.current!;
+    let frame = 0;
+    function read() {
+      frame = 0;
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      const ratio = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(read); };
+    const size = new ResizeObserver(queue);
+    size.observe(document.body);
+    read();
+    window.addEventListener("scroll", queue, {passive:true});
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      size.disconnect();
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, []);
+  return <div ref={line} className="reading-line" aria-hidden="true"/>;
+}
+
+// Native details owns keyboard, focus and open state. Move the following
+// controls from their old positions without animating the solution's height.
+function fold(event: MouseEvent<HTMLDivElement>) {
+  const summary = event.target instanceof Element && event.target.closest("summary");
+  const details = summary && summary.parentElement;
+  if (!details || details.parentElement !== event.currentTarget || !event.detail ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const before = details.offsetHeight;
+  requestAnimationFrame(() => {
+    if (!details.isConnected) return;
+    const shift = before - details.offsetHeight;
+    if (!shift || Math.abs(shift) > innerHeight) return;
+    for (let row = details.nextElementSibling; row; row = row.nextElementSibling) {
+      row.animate([{transform:`translateY(${shift}px)`}, {transform:"none"}],
+        {duration:180, easing:"cubic-bezier(.18,.82,.23,1)"});
+    }
+  });
+}
 
 // Give the title break opportunities between words, including in the mobile spread.
 function LessonTitle({ text }: { text: string }) {
@@ -128,6 +176,7 @@ export function Study({
   const plan = designs.get(data.id)?.plan;
   return (
     <main id="main" className={"reading wrap " + (question ? "exercise-reading" : "lesson-reading")} data-focus={focus || undefined}>
+      {(question || focus) && <ReadingLine/>}
       <article>
         <nav className="paper-bar" aria-label={question ? "习题导航" : "章节导航"}>
           {saved?.lesson === mistakeKey ? (
@@ -191,7 +240,7 @@ export function Study({
               </p>
             )}
             </div>
-            <div className="answer-page">
+            <div className="answer-page" onClickCapture={fold}>
             <details className="answer">
               <summary>
                 <span className="answer-title">

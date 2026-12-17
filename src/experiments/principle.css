@@ -58,8 +58,27 @@
 .experiment-line { justify-content:space-between; margin-top:20px; border-block:1px solid var(--line); }
 .experiment-line output { font:14px var(--mono),"Study Hei",sans-serif; color:var(--ink); white-space:nowrap; }
 .switch-drawing { padding:0 6px 0 0; border:0; background:none; justify-content:center; }
-.switch-drawing svg { transition:transform .26s var(--ease); }
-.switch-drawing:hover svg { transform:translateX(5px); }
+.experiment-line { position:relative; }
+.experiment-line::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:1px; pointer-events:none;
+  background:var(--signal); opacity:0;
+}
+.principle:has(:is(.dial input,.beam-direct,.switch-drawing):is(:active,:focus-visible)) .experiment-line::after {
+  opacity:1; transform:none;
+}
+.dial input { touch-action:pan-y pinch-zoom; }
+@media(prefers-reduced-motion:no-preference) {
+  .experiment-line::after { transform:scaleX(.93); transition:opacity .15s,transform .18s var(--ease); }
+  .switch-drawing svg { transition:transform .21s var(--spring); }
+  .switch-drawing:active svg { transform:translateX(4px) scale(.92); }
+  .tracing svg { animation:trace-register .21s var(--ease); }
+  @keyframes trace-register { from { opacity:0; clip-path:inset(0 75% 0 0); } to { clip-path:inset(-6%); } }
+  .tracing-tools button:enabled:active svg { transform:scale(.92); }
+  .tracing-table .live-label { animation:register .18s var(--ease); }
+  @media (hover:hover) and (pointer:fine) {
+    .switch-drawing:hover:not(:active) svg { transform:translateX(5px); }
+  }
+}
 .dial, .beam-handle, .switch-drawing { color:var(--board); font-weight:500; gap:8px; white-space:nowrap; }
 .dial { flex:1; min-width:0; }
 .dial input {
@@ -99,8 +118,8 @@
   .forecast-actions button[aria-pressed=true] { animation:latch .26s var(--ease); }
   .forecast-actions button:last-child:enabled svg { animation:unlock .26s var(--spring); }
   @keyframes unlock { from { opacity:0; transform:translateX(-7px); } }
-  .dial input::-webkit-slider-thumb { transition:box-shadow .17s, transform .18s var(--spring); }
-  .dial input::-moz-range-thumb { transition:box-shadow .17s, transform .18s var(--spring); }
+  .dial input::-webkit-slider-thumb { transition:transform .16s var(--spring); }
+  .dial input::-moz-range-thumb { transition:transform .16s var(--spring); }
   .dial input:is(:focus-visible,:active)::-webkit-slider-thumb { box-shadow:0 0 0 6px #e84b2726; transform:scale(1.18); }
   .dial input:is(:focus-visible,:active)::-moz-range-thumb { box-shadow:0 0 0 6px #e84b2726; transform:scale(1.18); }
 }
@@ -139,7 +158,7 @@
 @media (prefers-reduced-motion:no-preference) {
   .tracing-tools:has(.lucide-arrow-left-right) button svg { animation:register .25s var(--ease); }
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .tracing-tools button:enabled svg { transition:transform .22s var(--spring); }
   .tracing-tools button:enabled:hover .lucide-pin { transform:translateY(-2px) rotate(-28deg); }
   .tracing-tools button:enabled:active .lucide-pin { transform:translateY(2px); transition-duration:65ms; }
@@ -204,5 +223,5 @@
 @media (prefers-reduced-motion:no-preference) {
   .beam-direct :is(.beam-arm,.beam-span,.beam-force,.support-pair > g),.beam-symbol { transition:opacity .17s,filter .17s,background-color .17s; }
   .beam-direct .beam-arm path { transition:d .23s var(--ease); }
-  .beam-direct:active .beam-arm path { transition:none; }
+  .beam-direct:active .beam-arm path, .principle:has(.dial input:active) :is(.elastic-axis,.beam-load,.rotate-step,.move-force) { transition:none; }
 }

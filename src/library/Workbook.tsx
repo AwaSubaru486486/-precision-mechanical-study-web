@@ -1,4 +1,5 @@
 import type { ReadingPlace } from "../navigation/readingPlace";
+import { observeViewport } from "../navigation/observeViewport";
 import { ArrowUpRight, Check, GalleryHorizontalEnd, List } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { assetUrl, chapterLabel, type ChapterSummary, type Progress } from "../course/data";
@@ -19,11 +20,11 @@ function Sheet({ chapter, filter, progress, expanded }: { chapter: ChapterSummar
   const shown = exercises.length > 0;
   useEffect(() => {
     if (nearby || !shown || !sheet.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
+    const stop = observeViewport([sheet.current], ([entry]) => {
       if (entry.isIntersecting) setNearby(true);
     }, { rootMargin: "240px 0px" });
-    observer.observe(sheet.current);
-    return () => observer.disconnect();
+    if (!stop) setNearby(true);
+    return stop;
   }, [nearby, shown]);
 
   // Keep all links available to search and keyboard users before previews arrive.

@@ -56,8 +56,8 @@ export function Navigation({ page, chapters, progress }: {
     const position = (el: HTMLElement | null) => {
       cursor.style.opacity = el ? "1" : "0";
       if (el) {
-        cursor.style.width = el.offsetWidth + "px";
-        cursor.style.transform = `translateX(${el.offsetLeft}px)`;
+        const scale = el.offsetWidth / (cursor.offsetWidth || 1);
+        cursor.style.transform = `translateX(${el.offsetLeft}px) scaleX(${scale})`;
       }
     };
     const reset = () => position(nav.querySelector("a:focus-visible") ?? nav.querySelector("[aria-current]"));
@@ -116,7 +116,7 @@ export function Navigation({ page, chapters, progress }: {
   }, []);
   useEffect(() => {
     if (mode) panel.current?.showModal();
-    if (mode === "search") input.current?.focus();
+    if (mode === "search") input.current?.focus({ preventScroll:true });
   }, [mode]);
   const term = history ? "" : normalize(query);
   const all = mode ? entries(chapters, progress, term) : [];

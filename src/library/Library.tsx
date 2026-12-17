@@ -1,6 +1,7 @@
 import { ChapterPlate } from "./ChapterPlate";
 import { ArrowUpRight, Check, Layers3, NotebookPen } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { observeViewport } from "../navigation/observeViewport";
 import { chapterLabel, type ChapterSummary, type PlannedChapter, type Progress } from "../course/data";
 import { readingPath } from "../course/courseIndex";
 import "./library.css";
@@ -8,6 +9,20 @@ import "./library.css";
 type IndexProps = { chapters: ChapterSummary[]; planned?: PlannedChapter[]; progress: Progress };
 
 export function Directory({ chapters, planned, progress, home }: IndexProps & { home: boolean }) {
+  const directory = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rows = directory.current!.querySelectorAll(".volume");
+    return observeViewport(rows, (entries, observer) => {
+      let order = 0;
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
+        observer.unobserve(target);
+        target.style.setProperty("--stagger", ([0, 50, 90][order++] ?? 120) + "ms");
+        target.dataset.arrived = "";
+      }
+    }, {rootMargin:"40px 0px"});
+  }, [chapters, planned]);
   const [hover, setHover] = useState<string>();
   const [focus, setFocus] = useState<string>();
   const keys = chapters.flatMap(c => c.sections.map(s => c.id + "/" + s.id));
@@ -19,7 +34,7 @@ export function Directory({ chapters, planned, progress, home }: IndexProps & { 
     ...chapters.map((chapter, index) => ({ kind: "ready" as const, order: chapter.number ?? -1000 + index, chapter })),
     ...(planned ?? []).map(chapter => ({ kind: "planned" as const, order: chapter.number, chapter })),
   ].sort((a, b) => a.order - b.order);
-  return <section className="directory">
+  return <section className="directory" ref={directory}>
     <header className="collection-title">
       {home ? <h2>课程目录</h2> : <h1><span className="route-title">章节目录</span></h1>}
       <div className="progress-readout">
