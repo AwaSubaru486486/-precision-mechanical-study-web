@@ -1,0 +1,36 @@
+{
+  "number": "14-6",
+  "sectionId": "detachable-joints",
+  "textbookPages": "教材第 339 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "键的用途是什么？平键联结进行强度校核计算包括哪些内容？试分别列出其强度条件。"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "轴径 d 对应的力臂为 d/2，区分挤压面 kl 与剪切面 bl。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "键一般连接轴与轴上零件实现周向固定、传递转矩；有些键也可按结构完成轴向导向或固定。普通平键的轴向位置另由轴肩、挡圈等确定。"
+    },
+    {
+      "type": "text",
+      "text": "由转矩 T 得圆周力 $F=2T/d$。主要失效为侧面压溃，严重过载时键体剪断，所以要分别计算。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\sigma_p=\\frac{2T}{dkl}\\le[\\sigma_p],\\qquad \\tau=\\frac{2T}{dbl}\\le[\\tau]"
+    },
+    {
+      "type": "text",
+      "text": "k 是接触高度，近似 h/2；b 为键宽；l 为工作长度，圆头 A 型取 L−b、方头 B 型取 L。比较许用值时统一 T 为 N·mm、尺寸为 mm，应力为 MPa。"
+    }
+  ]
+}

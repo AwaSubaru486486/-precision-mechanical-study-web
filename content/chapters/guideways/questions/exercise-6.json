@@ -1,0 +1,44 @@
+{
+  "number": "12-6",
+  "sectionId": "rolling-guideways",
+  "textbookPages": "教材第 293 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "试从理论上分析滚柱导轨的承载能力与滚柱数目 $z$ 及滚柱直径 $d$ 成正比。"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "取钢制平导轨和钢滚柱，固定滚柱长度和许用接触应力；从赫兹线接触公式解出许用线载荷。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "设每根滚柱有效接触长度 b，单位长度载荷 q，则单根承载 qb。z 根均载滚柱的总载荷为 $G=zqb$。滚柱与平面接触的等效曲率半径为 $\\rho=d/2$。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\sigma_H=0.418\\sqrt{\\frac{qE}{\\rho}}\\le[\\sigma_H]"
+    },
+    {
+      "type": "text",
+      "text": "这里采用教材参考解的同材钢、线接触系数，E 为弹性模量，反求允许的 q。"
+    },
+    {
+      "type": "equation",
+      "tex": "q_{\\max}=\\frac{[\\sigma_H]^2d}{2(0.418)^2E}"
+    },
+    {
+      "type": "equation",
+      "tex": "G_{\\max}=\\frac{zbd[\\sigma_H]^2}{2(0.418)^2E}\\approx2.86\\frac{zbd[\\sigma_H]^2}{E}"
+    },
+    {
+      "type": "text",
+      "text": "在 b、E、许用接触应力及均载条件固定时，Gmax 分别与 z 和 d 成正比。加倍直径，单根允许载荷加倍；不同长度或不同材料须重算。"
+    }
+  ]
+}

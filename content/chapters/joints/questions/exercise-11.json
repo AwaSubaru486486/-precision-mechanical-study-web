@@ -1,0 +1,66 @@
+{
+  "number": "14-11",
+  "sectionId": "detachable-joints",
+  "textbookPages": "教材第 339 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "在一直径 $d=35\\mathrm{mm}$ 的轴端，安装一钢制直齿圆柱齿轮（见图14-37），轮毂宽度 $B=1.5d$，试选择键的尺寸，并计算其能传递的最大转矩。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-11-diagram.svg",
+      "alt": "钢制齿轮轮毂剖面与轴，轴末端有双圆头键，轴径 Φ35、轮毂宽 B。",
+      "caption": "图14-37　题14-11图（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "图中键为双圆头。根据轴径选择 b、h，轮毂宽度限制公称长 L，然后将有效接触面积代入挤压与剪切两个许用条件。题设载荷性质需要给出取值假设。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "轴径 d=35 mm，按普通平键标准截面选 b=10 mm、h=8 mm。图示为双圆头 A 型键。轮毂宽度及取用公称键长为"
+    },
+    {
+      "type": "equation",
+      "tex": "B=1.5d=52.5\\,\\mathrm{mm},\\qquad L=45\\,\\mathrm{mm}\\le B"
+    },
+    {
+      "type": "text",
+      "text": "A 型键有效直侧长度扣除两半圆头，按教材近似取接触高度为半键高。"
+    },
+    {
+      "type": "equation",
+      "tex": "l=L-b=35\\,\\mathrm{mm},\\qquad k=h/2=4\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "题目未指定载荷性质或许用应力。沿参考解的轻微冲击、钢轮毂静联接条件，取 [σp]=110 MPa、[τ]=90 MPa。以 N·mm 为转矩单位，分别由挤压和剪切许用条件求极限。"
+    },
+    {
+      "type": "equation",
+      "tex": "T_p=\\frac{[\\sigma_p]dkl}{2}=\\frac{110\\times35\\times4\\times35}{2}=269500\\,\\mathrm{N\\,mm}"
+    },
+    {
+      "type": "equation",
+      "tex": "T_\\tau=\\frac{[\\tau]dbl}{2}=\\frac{90\\times35\\times10\\times35}{2}=551250\\,\\mathrm{N\\,mm}"
+    },
+    {
+      "type": "text",
+      "text": "挤压先达到极限，键联接最大转矩取较小者 269.5 N·m。注意 1 N·m=1000 N·mm。"
+    },
+    {
+      "type": "equation",
+      "tex": "F=2T/d=15400\\,\\mathrm N,\\quad \\sigma_p=110\\,\\mathrm{MPa},\\quad \\tau=44\\,\\mathrm{MPa}"
+    },
+    {
+      "type": "text",
+      "text": "回代剪应力小于许用 90 MPa，挤压等于选定许用值。参考答案前文 k=4 mm，但末式用 7 mm 计算且误标单位；本解采用题设 A 型键和一致的接触高度。实际载荷若为平稳或冲击，应据具体工况重选应力及计算允许转矩。"
+    }
+  ]
+}

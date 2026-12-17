@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 392" role="img" aria-labelledby="title">
+  <title id="title">键的端形、工作面和花键</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="392" fill="#fbfaf6" />
+  <text x="132" y="27" text-anchor="middle" class="title">A 型双圆头</text>
+  <rect class="key" x="40" y="54" width="184" height="42" rx="21" />
+  <line class="dim" x1="40" y1="111" x2="224" y2="111" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="132.0" y="105.0" text-anchor="middle" class="small">L</text>
+  <line class="dim" x1="61" y1="137" x2="203" y2="137" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="132.0" y="131.0" text-anchor="middle" class="small">l=L−b</text>
+  <line class="dim" x1="239" y1="54" x2="239" y2="96" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="252.0" y="78.0" text-anchor="middle" class="small">b</text>
+  <text x="375" y="27" text-anchor="middle" class="title">B 型方头</text>
+  <rect class="key" x="285" y="54" width="180" height="42" rx="0" />
+  <line class="dim" x1="285" y1="111" x2="465" y2="111" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="375.0" y="105.0" text-anchor="middle" class="small">L=l</text>
+  <text x="615" y="27" text-anchor="middle" class="title">C 型单圆头</text>
+  <path class="key" d="M542 54 H705 V96 H542 A21 21 0 0 1 542 54 Z" />
+  <line class="dim" x1="521" y1="111" x2="705" y2="111" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="613.0" y="105.0" text-anchor="middle" class="small">L</text>
+  <text x="615" y="137" text-anchor="middle" class="small">l=L−b/2</text>
+  <line class="divider" x1="20" y1="166" x2="730" y2="166" />
+  <text x="135" y="198" text-anchor="middle" class="title">半圆键</text>
+  <rect class="fixed" x="38" y="229" width="194" height="53" rx="0" />
+  <path class="part" d="M38 282 H232 V330 H38 Z" />
+  <path class="key" d="M89 266 H181 A46 46 0 0 1 89 266 Z" />
+  <line class="axis" x1="76" y1="266" x2="194" y2="266" />
+  <text x="135" y="357" text-anchor="middle" class="small">侧面工作，轴槽较深</text>
+  <line class="divider" x1="252" y1="180" x2="252" y2="373" />
+  <text x="375" y="198" text-anchor="middle" class="title">斜键（楔键）</text>
+  <rect class="fixed" x="278" y="229" width="194" height="48" rx="0" />
+  <rect class="part" x="278" y="294" width="194" height="43" rx="0" />
+  <path class="key" d="M288 285 L462 273 V294 H288 Z" />
+  <line class="contact" x1="288" y1="285" x2="462" y2="273" />
+  <line class="contact" x1="288" y1="294" x2="462" y2="294" />
+  <line class="move" x1="265" y1="289" x2="310" y2="289" />
+  <text x="375" y="357" text-anchor="middle" class="small">上下面楔紧，可能产生偏心</text>
+  <line class="divider" x1="497" y1="180" x2="497" y2="373" />
+  <text x="626" y="198" text-anchor="middle" class="title">花键</text>
+  <circle class="fixed" cx="626" cy="280" r="66" />
+  <path class="part" d="M661.9,267.4 L677.7,268.4 L677.7,291.6 L661.9,292.6 L660.3,296.4 L670.7,308.4 L654.4,324.7 L642.4,314.3 L638.6,315.9 L637.6,331.7 L614.4,331.7 L613.4,315.9 L609.6,314.3 L597.6,324.7 L581.3,308.4 L591.7,296.4 L590.1,292.6 L574.3,291.6 L574.3,268.4 L590.1,267.4 L591.7,263.6 L581.3,251.6 L597.6,235.3 L609.6,245.7 L613.4,244.1 L614.4,228.3 L637.6,228.3 L638.6,244.1 L642.4,245.7 L654.4,235.3 L670.7,251.6 L660.3,263.6 Z" />
+  <line class="contact" x1="663.1" y1="288.3" x2="677.7" y2="291.6" />
+  <line class="contact" x1="646.4" y1="312.1" x2="654.4" y2="324.7" />
+  <line class="contact" x1="617.7" y1="317.1" x2="614.4" y2="331.7" />
+  <line class="contact" x1="593.9" y1="300.4" x2="581.3" y2="308.4" />
+  <line class="contact" x1="588.9" y1="271.7" x2="574.3" y2="268.4" />
+  <line class="contact" x1="605.6" y1="247.9" x2="597.6" y2="235.3" />
+  <line class="contact" x1="634.3" y1="242.9" x2="637.6" y2="228.3" />
+  <line class="contact" x1="658.1" y1="259.6" x2="670.7" y2="251.6" />
+  <text x="626" y="357" text-anchor="middle" class="small">多个齿的侧面分担载荷</text>
+</svg>
