@@ -67,7 +67,7 @@ export function usePageEffects(navigation: Navigation) {
           if (target.open) target.querySelector("textarea")?.focus({preventScroll:true});
           delete target.dataset.direct;
         });
-        return ()=>cancelAnimationFrame(frame);
+        return ()=>{ cancelAnimationFrame(frame); delete target.dataset.direct; };
       }
       if (target && section === undefined) target.scrollIntoView({block:"center",behavior:"instant"});
       const focus=target || heading;
