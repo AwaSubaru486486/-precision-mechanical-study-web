@@ -27,16 +27,18 @@ type Snapshot = {
   localNotes?: Extract<Change, {type:"notes"}>[];
 };
 const empty = (): Progress => ({last: "", completed: {}, answers: {}});
+const validRecordKey = (key: string) => !Object.hasOwn(Object.prototype, key);
 
 function dictionary<T extends "boolean" | "string">(value: unknown, type: T) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  return Object.fromEntries(Object.entries(value).filter(([, item]) => typeof item === type)) as Record<string, T extends "boolean" ? boolean : string>;
+  return Object.fromEntries(Object.entries(value).filter(([key, item]) =>
+    validRecordKey(key) && typeof item === type)) as Record<string, T extends "boolean" ? boolean : string>;
 }
 
 function copies(value: unknown) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const valid = Object.entries(value).filter(([, entries]) =>
-    Array.isArray(entries) && entries.length && entries.every(t => typeof t === "string"));
+  const valid = Object.entries(value).filter(([key, entries]) =>
+    validRecordKey(key) && Array.isArray(entries) && entries.length && entries.every(t => typeof t === "string"));
   return valid.length ? {noteCopies:Object.fromEntries(valid)} : {};
 }
 
@@ -50,7 +52,7 @@ function assertKeys(value: Record<string, unknown>, allowed: string[], label: st
 }
 
 function strictDictionary<T extends "boolean" | "string">(value: unknown, type: T, label: string) {
-  if (!isRecord(value) || Object.values(value).some(item => typeof item !== type))
+  if (!isRecord(value) || Object.entries(value).some(([key, item]) => !validRecordKey(key) || typeof item !== type))
     throw new TypeError(`Invalid ${label} field`);
   return value as Record<string, T extends "boolean" ? boolean : string>;
 }
@@ -69,8 +71,8 @@ function strictProgress(value: unknown): Progress {
   }
   if (value.notes !== undefined) result.notes = strictDictionary(value.notes, "string", "progress.notes");
   if (value.noteCopies !== undefined) {
-    if (!isRecord(value.noteCopies) || Object.values(value.noteCopies).some(entries =>
-      !Array.isArray(entries) || entries.length === 0 || entries.some(entry => typeof entry !== "string")))
+    if (!isRecord(value.noteCopies) || Object.entries(value.noteCopies).some(([key, entries]) =>
+      !validRecordKey(key) || !Array.isArray(entries) || entries.length === 0 || entries.some(entry => typeof entry !== "string")))
       throw new TypeError("Invalid progress.noteCopies field");
     result.noteCopies = value.noteCopies as Record<string, string[]>;
   }
@@ -215,69 +217,71 @@ type Change =
   | { type: "visit"; path: string }
   | { type: "notes"; key: string; text: string; previous?: string; resolved?: string[] }
   | { type: "answers"; key: string; text: string }
-  | { type: "completed" | "mistakes" | "highlights"; key: string; checked: boolean }
-  | { type: "backup"; progress: Progress };
+  | { type: "completed" | "mistakes" | "highlights"; key: string; checked: boolean };
 export type UpdateProgress = (change: Change) => void;
 
 export async function mergeStudyBackup(backup: StudyBackup): Promise<number> {
   const progress = strictProgress(backup.progress);
   const incoming = strictInk(backup.ink);
-  const store = createProgressStore();
-  if (store.getSnapshot().issue) throw new Error("学习记录存储不可用，未导入备份。");
-  let mergedInk = 0;
-  for (const [key, strokes] of Object.entries(incoming)) {
-    const saved = localStorage.getItem(key);
-    let existing: unknown;
-    if (saved !== null) {
-      try {
-        existing = JSON.parse(saved);
-      } catch {
-        continue;
-      }
+  function merge() {
+    const base = readSnapshot();
+    if (base.issue) throw new Error("学习记录存储不可用，未导入备份。");
+    const changes: { key: string; before: string | null; after: string }[] = [];
+    for (const [key, strokes] of Object.entries(incoming)) {
+      const before = localStorage.getItem(key);
+      const existing: unknown = before === null ? [] : parseInk(before);
       if (!validInkValue(existing)) continue;
-    }
-    const existingStrokes = existing as InkStroke[] | undefined;
-    const combined = [...(existingStrokes ?? [])];
-    const known = new Set(combined.map(stroke => JSON.stringify(stroke)));
-    for (const stroke of strokes) {
-      const signature = JSON.stringify(stroke);
-      if (!known.has(signature)) {
-        combined.push(stroke);
-        known.add(signature);
+      const combined = [...existing];
+      const known = new Set(combined.map(stroke => JSON.stringify(stroke)));
+      for (const stroke of strokes) {
+        const signature = JSON.stringify(stroke);
+        if (!known.has(signature)) {
+          combined.push(stroke);
+          known.add(signature);
+        }
       }
+      if (combined.length !== existing.length) changes.push({ key, before, after: JSON.stringify(combined) });
     }
-    if (combined.length !== existingStrokes?.length) {
-      localStorage.setItem(key, JSON.stringify(combined));
-      mergedInk++;
-    }
-  }
-  if (typeof window === "undefined") {
-    store.update({ type: "backup", progress });
-    if (store.getSnapshot().issue) throw new Error("学习记录存储不可用，未导入进度。");
-    return mergedInk;
-  }
-  await new Promise<void>((resolve, reject) => {
-    const previousRaw = store.getSnapshot().raw;
-    let unsubscribe = () => {};
-    const finish = () => {
-      const snapshot = store.getSnapshot();
-      if (snapshot.issue) {
-        unsubscribe();
-        reject(new Error("学习记录存储不可用，未导入进度。"));
-      } else if (snapshot.raw && snapshot.raw !== previousRaw) {
-        unsubscribe();
-        window.dispatchEvent(new StorageEvent("storage", { key: storageKey }));
-        resolve();
+    let written = 0;
+    try {
+      for (const { key, after } of changes) {
+        localStorage.setItem(key, after);
+        written++;
       }
-    };
-    unsubscribe = store.subscribe(finish);
-    store.update({ type: "backup", progress });
-  });
-  return mergedInk;
+      if (persist(mergeProgress(base.progress, progress), base).issue) throw new Error("Progress write failed");
+    } catch {
+      // localStorage is atomic per key. Restore earlier keys if a later write
+      // fails, provided another tab has not replaced the value in the meantime.
+      let restored = true;
+      for (const { key, before, after } of changes.slice(0, written).reverse()) {
+        try {
+          if (localStorage.getItem(key) !== after) continue;
+          if (before === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, before);
+        } catch {
+          restored = false;
+        }
+      }
+      throw new Error(restored
+        ? "学习记录存储不可用，未导入备份。"
+        : "导入未完成，部分题图笔迹可能已经合并。");
+    }
+    if (typeof window !== "undefined") {
+      for (const { key } of changes) window.dispatchEvent(new StorageEvent("storage", { key }));
+      window.dispatchEvent(new StorageEvent("storage", { key: storageKey }));
+    }
+    return changes.length;
+  }
+  const locks = typeof window !== "undefined" ? window.navigator.locks : undefined;
+  return locks ? locks.request(storageKey, merge) : merge();
+}
+
+function parseInk(raw: string): unknown {
+  try { return JSON.parse(raw); }
+  catch { return undefined; }
 }
 
 function apply(progress: Progress, change: Change): Progress {
-  if (change.type === "backup") return mergeProgress(progress, change.progress);
   if (change.type === "visit") return progress.last === change.path ? progress : { ...progress, last: change.path };
 
   if ("checked" in change) {
@@ -333,7 +337,8 @@ export function createProgressStore() {
   }
   function receive(event: StorageEvent) {
     if (pending.length) return;
-    if ((event.key === storageKey || event.key === null) && !current.issue) {
+    if (!current.issue && (event.key === storageKey || event.key === null) &&
+        (event.storageArea == null || event.storageArea === localStorage)) {
       const latest = readSnapshot(current);
       if (latest === current) return;
       // After Web Locks hands off, another renderer can still see the old
@@ -362,7 +367,7 @@ export function createProgressStore() {
     subscribe(listener: () => void) {
       if (!listeners.size) {
         window.addEventListener("storage", receive);
-        window.addEventListener("pagehide", flush);
+      window.addEventListener("pagehide", flush);
       }
       listeners.add(listener);
       return () => {

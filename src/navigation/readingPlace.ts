@@ -30,8 +30,10 @@ export function restorePlace(root: HTMLElement, place: ReadingPlace) {
   const items = root.querySelectorAll<HTMLElement>(
     anchor?.kind === "heading" ? ".lesson-pages h2" : workbook ? ".sheet .entry" : ".related a"
   );
-  const item = anchor && ([...items].find(el => el instanceof HTMLAnchorElement && el.hash === anchor.href)
-    ?? items[Math.min(anchor.index,items.length-1)]);
+  const item = anchor && (anchor.kind === "exercise"
+    ? [...items].find(el => el instanceof HTMLAnchorElement && el.hash === anchor.href)
+      ?? items[Math.min(anchor.index, items.length - 1)]
+    : items[anchor.index]);
   if (!item || !anchor) {
     scrollTo({top:workbook && !items.length ? 0 : place.offset,behavior:"instant"});
     return;
@@ -39,13 +41,14 @@ export function restorePlace(root: HTMLElement, place: ReadingPlace) {
 
   // offsetTop is independent of the page's entry transform. Re-anchor while
   // fonts, diagrams and lazy workbook previews above the target settle.
-  function align() {
+  const align = () => {
     let y=0;
-    for (let el: HTMLElement | null = item!; el; el=el.offsetParent as HTMLElement | null) y+=el.offsetTop;
-    const top = anchor!.kind === "exercise" ? Math.max(0,Math.min(anchor!.top,innerHeight-80)) : anchor!.top;
+    for (let el: HTMLElement | null = item; el; el=el.offsetParent as HTMLElement | null) y+=el.offsetTop;
+    const top = anchor.kind === "exercise" ? Math.max(0,Math.min(anchor.top,innerHeight-80)) : anchor.top;
     scrollTo({top:y-top,behavior:"instant"});
-  }
+  };
   align();
+  if (typeof ResizeObserver === "undefined") return;
   const observer = new ResizeObserver(align);
   observer.observe(root);
   observer.observe(item);

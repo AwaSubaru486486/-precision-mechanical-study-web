@@ -22,6 +22,7 @@
   .drawing-dialog header strong { font-size:14px; text-align:left; }
 }
 .ink-frame { width:min(100%,92dvh); max-height:55dvh; margin:auto; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+.ink-frame:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
 .drawing-dialog .ink-frame[data-zoom] .ink-paper { max-width:none; }
 .ink-paper svg[data-pan] { touch-action:none; cursor:grab; }
 .ink-paper svg[data-pan]:active { cursor:grabbing; }

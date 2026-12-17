@@ -262,6 +262,18 @@ describe("course data build", () => {
 
     await expect(buildCourse(source, output)).rejects.toThrow("sample-diagram.svg");
   });
+
+  it.each([
+    '<foreignObject/>',
+    '<use href="external.svg#outline"/>',
+    '<rect fill="url(external.svg#paint)"/>',
+  ])("keeps the published drawing when its replacement contains unsupported SVG markup (%s)", async markup => {
+    await buildCourse(source, output);
+    const previous = await readFile(join(output, publishedFigure));
+    await writeFile(join(source, figureFile), `<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`);
+    await expect(buildCourse(source, output)).rejects.toThrow("expected a static SVG with local fragment references");
+    expect(await readFile(join(output, publishedFigure))).toEqual(previous);
+  });
 });
 
 describe("公式在替换课程前通过网页渲染检查", () => {

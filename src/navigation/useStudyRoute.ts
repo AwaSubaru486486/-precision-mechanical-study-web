@@ -30,9 +30,10 @@ export function useStudyRoute(index?: CourseIndex) {
     let turn: ViewTransition | undefined;
     let controller: AbortController | undefined;
     let clicked: HTMLAnchorElement | null = null;
+    let opening: HTMLAnchorElement | null = null;
+    let bookmarkFrame = 0;
     function remember(event: MouseEvent) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      clicked?.removeAttribute("data-opening");
       clicked = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
       // Following a finder link on the current page produces no hashchange.
       const bookmark = clicked?.dataset.bookmark;
@@ -41,19 +42,24 @@ export function useStudyRoute(index?: CourseIndex) {
         clicked = null;
         // Let the native dialog close and restore its trigger first.
         const here = visible;
-        requestAnimationFrame(() => {
+        cancelAnimationFrame(bookmarkFrame);
+        bookmarkFrame = requestAnimationFrame(() => {
           if (currentRoute() === here)
             setNavigation(old=>({...old,from:here,origin:undefined,place:undefined,bookmark}));
         });
       }
     }
     async function change() {
+      cancelAnimationFrame(bookmarkFrame);
       turn?.skipTransition();
       controller?.abort();
+      opening?.removeAttribute("data-opening");
       const request = new AbortController();
       controller = request;
       const route = currentRoute();
       const link = clicked?.hash.slice(1) === route ? clicked : null;
+      clicked = null;
+      opening = link;
       let view: Page;
       try {
         link?.setAttribute("data-opening", "");
@@ -61,9 +67,12 @@ export function useStudyRoute(index?: CourseIndex) {
       } catch {
         view = {kind: "error"};
       } finally {
-        link?.removeAttribute("data-opening");
+        if (controller === request) {
+          opening?.removeAttribute("data-opening");
+          opening = null;
+        }
       }
-      if (request.signal.aborted) return;
+      if (request.signal.aborted || currentRoute() !== route) return;
       const bookmark=link?.dataset.bookmark;
       const label = link?.querySelector("strong") ?? (link?.closest(".mast nav") ? link : null);
       const range = document.createRange();
@@ -73,7 +82,6 @@ export function useStudyRoute(index?: CourseIndex) {
         x: rect.left, y: rect.top, fontSize: parseFloat(getComputedStyle(label).fontSize),
         text: label.textContent?.trim() ?? "",
       } : undefined;
-      clicked = null;
       const target=route.split("/")[0];
       const source=visible.split("/")[0];
       const returning=source==="lab" ||
@@ -96,22 +104,21 @@ export function useStudyRoute(index?: CourseIndex) {
       // Snapshot only after the chapter is ready. Repeated navigation supersedes a pending turn.
       if (!(source==="cram" && target==="cram") && (link || source==="lab") && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         turn = document.startViewTransition(() => {
-          if (!request.signal.aborted) flushSync(enter);
+          if (!request.signal.aborted && currentRoute() === route) flushSync(enter);
         });
         // A second click can cancel the snapshot before the browser paints it.
-        void turn.ready.catch(error => {
-          // Rotating a phone or resizing the viewport may invalidate the snapshot.
-          // The route has already updated, so the ordinary DOM remains interactive.
-          if (error.name !== "AbortError" && error.name !== "InvalidStateError") throw error;
-        });
+        // The update callback also runs if the browser skips snapshotting.
+        void turn.ready.catch(() => {});
       } else enter();
     }
     document.addEventListener("click", remember, true);
     window.addEventListener("hashchange", change);
     void change();
     return () => {
+      cancelAnimationFrame(bookmarkFrame);
       turn?.skipTransition();
       controller?.abort();
+      opening?.removeAttribute("data-opening");
       window.history.scrollRestoration=restore;
       document.removeEventListener("click", remember, true);
       window.removeEventListener("hashchange", change);

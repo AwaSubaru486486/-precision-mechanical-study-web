@@ -1,22 +1,23 @@
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { exercisePath } from "../course/courseIndex";
 import { Equation, InlineMath } from "../reading/InlineMath";
 import type { ChapterData, ContentBlock } from "../course/data";
 
 function RecallToggle({active, set, label}: {active:boolean; set:(next:boolean)=>void; label:string}) {
-  return <button className="recall-toggle" aria-pressed={active} onClick={()=>set(!active)}>
-    {active?<Eye size={16}/>:<EyeOff size={16}/>}{active?"全部显示":label}
+  return <button className="recall-toggle" onClick={()=>set(!active)}>
+    {active?<Eye size={16} aria-hidden="true"/>:<EyeOff size={16} aria-hidden="true"/>}{active?"全部显示":label}
   </button>;
 }
 
 // Keep the original layout while recalling a column. Each cover opens independently.
 export function Recall({children, name}: {children:ReactNode; name:string}) {
   const [open,setOpen]=useState(false);
+  const content = useId();
   return <div className="recall-line" data-covered={!open || undefined}>
-    <div aria-hidden={!open}>{children}</div>
-    <button aria-label={(open?"重新遮住":"揭开")+name} aria-expanded={open} onClick={()=>setOpen(!open)}>
-      {open?<EyeOff size={15}/>:<span>点击揭开</span>}
+    <div id={content} aria-hidden={!open}>{children}</div>
+    <button aria-label={(open?"重新遮住":"揭开")+name} aria-expanded={open} aria-controls={content} onClick={()=>setOpen(!open)}>
+      {open?<EyeOff size={15} aria-hidden="true"/>:<span>点击揭开</span>}
     </button>
   </div>;
 }
