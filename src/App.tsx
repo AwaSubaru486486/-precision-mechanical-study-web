@@ -35,7 +35,7 @@ function App() {
     : from ? "open" : "initial";
   const first = index?.lessons[0];
   const last = index?.resumable.has(progress.last) ? progress.last : undefined;
-  const directory = <Directory chapters={chapters} progress={progress} home={page === "home"}/>;
+  const directory = <Directory chapters={chapters} planned={catalog?.planned} progress={progress} home={page === "home"}/>;
   let body;
   if (catalogState.error || view?.kind === "error")
     body = (

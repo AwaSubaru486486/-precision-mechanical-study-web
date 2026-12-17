@@ -188,6 +188,17 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
     }
   }
 
+  if (course.planned?.length) {
+    for (const stub of course.planned) {
+      addUnique(chapterIds, stub.id, "course.json", "chapter ID");
+      if (!editions.has(stub.editionId)) {
+        throw new Error(`course.json: unknown edition ID "${stub.editionId}"`);
+      }
+      addUnique(chapterNumbers, `${stub.editionId}/${stub.number}`, "course.json", "edition/chapter number");
+    }
+    catalog.planned = course.planned;
+  }
+
   await writeJson(join(output, "catalog.json"), catalog);
   return catalog;
 }

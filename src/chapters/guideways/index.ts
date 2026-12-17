@@ -3,8 +3,9 @@ import solid from "../../plates/guideway.webp";
 import ink from "../../plates/guideway-ink.webp";
 
 export default {
+  guides: () => import("./guides"),
   experiments: () => import("./experiments"),
-  mistakes: async () => ({ default: {} }),
+  mistakes: () => import("./mistakes"),
   plan: {
     model:"guideway", name:"复合导轨试验台", glyph:"S", subtitle:"从偏心推力到半速滚动", lesson:"sliding-guideways",
     solid,ink,

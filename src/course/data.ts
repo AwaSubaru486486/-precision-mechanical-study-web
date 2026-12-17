@@ -4,6 +4,7 @@ export type {
   ChapterData,
   ContentBlock,
   ChapterSummary,
+  PlannedChapter,
 } from "../../scripts/course/contract";
 
 export function chapterLabel(chapter: Pick<ChapterData, "number" | "title">, includeTitle = false) {

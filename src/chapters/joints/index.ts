@@ -3,8 +3,9 @@ import solid from "../../plates/joint.webp";
 import ink from "../../plates/joint-ink.webp";
 
 export default {
+  guides: () => import("./guides"),
   experiments: () => import("./experiments"),
-  mistakes: async () => ({ default: {} }),
+  mistakes: () => import("./mistakes"),
   plan: {
     model:"joint", name:"轴毂与镜筒装配台", glyph:"T", subtitle:"从平键传矩到镜片固紧", lesson:"detachable-joints",
     solid,ink,

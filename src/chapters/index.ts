@@ -4,7 +4,9 @@ import type { Guide } from "../figures/solutionPlates";
 import type { Sketches } from "../review/MistakeDiagram";
 import belts from "./belts";
 import cams from "./cams";
+import guideways from "./guideways";
 import introduction from "./introduction";
+import joints from "./joints";
 import linkages from "./linkages";
 import materials from "./materials";
 import mechanisms from "./mechanisms";
@@ -45,6 +47,8 @@ export const designs: ReadonlyMap<string, ChapterDesign> = new Map<string, Chapt
   ["linkages", linkages],
   ["cams", cams],
   ["belts", belts],
+  ["guideways", guideways],
+  ["joints", joints],
 ]);
 
 // A course ID or answer text can also be a property name on Object.prototype.

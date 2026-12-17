@@ -15,6 +15,10 @@
 .progress-readout progress::-webkit-progress-value { background:var(--blue); }
 .progress-readout progress::-moz-progress-bar { background:var(--blue); }
 .volume { display:grid; grid-template-columns:39% 1fr; gap:7%; border-bottom:1px solid var(--ink); padding:clamp(26px,3.2vw,51px) 0; }
+.volume-planned { border-bottom-color:var(--line); padding:clamp(18px,2.2vw,30px) 0; align-items:center; }
+.volume-planned .jacket { position:static; }
+.volume-planned .jacket h3 { color:var(--mute); font-size:clamp(20px,2vw,30px); margin:0; }
+.planned-note { margin:0; font-size:15px; line-height:1.7; color:var(--mute); }
 .jacket { position:sticky; align-self:start; top:22px; }
 .jacket h3 { font:600 clamp(24px,2.45vw,40px)/1.32 var(--serif); text-wrap:balance; }
 .jacket h3 span { color:var(--copper); font:500 14px "Study Hei",sans-serif; display:block; margin-bottom:8px; }
