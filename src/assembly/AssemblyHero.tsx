@@ -1,6 +1,7 @@
 import { type PointerEvent as ReactPointerEvent, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Box, Cog, DraftingCompass, Play, Plus, X, ZoomIn } from "lucide-react";
 import { renderSequence } from "./renderSequence";
+import { banks, reflections } from "./reflections";
 import { observeViewport } from "../navigation/observeViewport";
 import { Transmission } from "./Transmission";
 import drawing from "./assets/drawing.webp";
@@ -13,11 +14,6 @@ import "./assembly.css";
 
 const images = import.meta.glob<string>("./assets/planetary-*.webp", { eager: true, import: "default" });
 const frames = Object.keys(images).sort().map(path => images[path]);
-
-// Both banks are rendered from the cover camera. Never move the reflection
-// images across the surface: blend adjacent light angles in place.
-const banks = ["face", "shell"] as const;
-const reflections = import.meta.glob<string>("./assets/light-*.webp", { eager: true, import: "default" });
 
 const detailedFrames = [coverDetail, ...frames.slice(1, -1), explodedDetail];
 
@@ -64,8 +60,7 @@ function Reticle() {
 }
 
 export function AssemblyHero({ href, action, opening }: { href: string; action: string; opening: boolean }) {
-  // A shutter handoff replaces the cover entrance for this mount. Removing
-  // the shutter must not restart title, guide and poster animations.
+  // Keep the cover entrance disabled after the opening hands over its last frame.
   const [enter] = useState(!opening);
   const [part, setPart] = useState<number | null>(null);
   const [view, setView] = useState(0);
@@ -170,9 +165,7 @@ export function AssemblyHero({ href, action, opening }: { href: string; action: 
     function reflect(e:PointerEvent) {
       if (!pointer.matches || preference.matches || progress!==0 || e.pointerType!=="mouse" ||
           panel.dataset.zoom || panel.dataset.view!=="0") return;
-      // The shutter covers the housing during calibration. Track the mouse
-      // through the glass so the reflected light is in place at handoff.
-      if (!(e.target instanceof Element) || !(section.contains(e.target) || e.target.closest(".opening"))) {
+      if (!(e.target instanceof Element) || !section.contains(e.target)) {
         reset();
         return;
       }
@@ -287,8 +280,7 @@ export function AssemblyHero({ href, action, opening }: { href: string; action: 
         <canvas width={768} height={496} ref={canvas} aria-hidden="true" />
         <img src={frames[0]} fetchPriority="high" decoding="async" alt="两级行星减速器。每级包含一个太阳轮、三个行星轮、一个固定内齿圈和行星架。" ref={poster} width="1536" height="992" />
         <span ref={shine} className="reflections" aria-hidden="true">
-          {banks.map(bank => [0,1,2].map(i => <span key={bank+i} data-bank={bank}
-            style={{backgroundImage:`url(${reflections[`./assets/light-${bank}-${i}.webp`]})`}}/>))}
+          {reflections.map(({bank, src}) => <span key={src} data-bank={bank} style={{backgroundImage:`url(${src})`}}/>)}
         </span>
         {view !== 0 && <div className="inspection-pass" key={view} aria-hidden="true">
           <span className="technical-lines" style={{backgroundImage:"url("+(dense ? drawingDetail : drawing)+")"}}/>

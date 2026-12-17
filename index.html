@@ -6,6 +6,7 @@
     <link rel="preload" href="/src/fonts/noto-sc-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/noto-sans-sc-study.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link id="opening-drawing" rel="preload" href="/src/assembly/assets/drawing.webp" as="image" media="not all" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#113fdd" />
@@ -22,18 +23,18 @@
           const key = "precision-intro:%BASE_URL%";
           let seen;
           try { seen = sessionStorage.getItem(key); } catch {}
-          if (!seen || new URLSearchParams(location.search).has("intro")) root.dataset.intro = key;
+          if (!seen || new URLSearchParams(location.search).has("intro")) {
+            root.dataset.intro = key;
+            document.getElementById("opening-drawing").media = "all";
+          }
         }
       })();
     </script>
     <style>
-      html { color-scheme: light; background: #f7f6f2; }
-      html[data-theme="dark"] { color-scheme: dark; background: #14171d; }
-      html[data-theme="dark"][data-intro] { background: #101621; }
+      html { color-scheme: light; background: #f7f6f2; --studio: #071338; }
+      html[data-theme="dark"] { color-scheme: dark; background: #14171d; --studio: #080d18; }
       html[data-intro] #root:empty::before {
-        content: ""; position: fixed; inset: 0;
-        background: linear-gradient(#7283a212 1px,transparent 1px) center / 32px 32px,
-          linear-gradient(90deg,#7283a212 1px,transparent 1px) center / 32px 32px;
+        content: ""; position: fixed; inset: 0; background: var(--studio);
       }
     </style>
     <meta

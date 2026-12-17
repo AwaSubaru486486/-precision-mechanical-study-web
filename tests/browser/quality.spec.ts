@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("首页光圈等待封面和图版，结束后同一会话仅按需重播", async ({ page }) => {
+test("开屏等全部图层解码后显影，落位与首页模型重合，同一会话仅按需重播", async ({ page }) => {
   await page.emulateMedia({ colorScheme:"dark", reducedMotion:"no-preference" });
   let release!: () => void;
   const detail = new Promise<void>(resolve => { release = resolve; });
@@ -8,11 +8,31 @@ test("首页光圈等待封面和图版，结束后同一会话仅按需重播",
   await page.goto("./#home", {waitUntil:"domcontentloaded"});
   const opening = page.locator(".opening");
   await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
-  await expect(opening.locator(".intro-lights [data-ready]")).toHaveCount(3);
-  await expect(opening.locator(".intro-readings")).toContainText("075%");
-  await expect(opening).toHaveAttribute("data-stage","measure");
+  await expect(opening.locator(".opening-drawing img")).toHaveAttribute("src", /drawing-/);
+  await expect(opening.locator(".opening-train")).toHaveAttribute("src", /train-/);
+  await expect(opening.locator(".opening-light")).toHaveCount(6);
+  await expect(opening.locator(".opening-credit")).toContainText("87");
+  await expect(opening).toHaveAttribute("data-stage","scan");
   await expect(page.getByText("正在读取课程…")).toHaveCount(0);
+  // Freeze only these two acts to measure the final pose even on a busy runner.
+  const pause = await page.addStyleTag({ content:`
+    .opening[data-stage=metal] .opening-scan, .opening[data-stage=handoff] .opening-flight {
+      animation-play-state:paused !important;
+    }` });
   release();
+  await expect(opening).toHaveAttribute("data-stage","metal");
+  await expect(opening.locator(".opening-credit")).toContainText("100");
+  await opening.locator(".opening-scan").evaluate(el => el.getAnimations()[0].finish());
+  await expect(opening).toHaveAttribute("data-stage","handoff");
+  const difference = await opening.locator(".opening-flight").evaluate(el => {
+    const flight = el.getAnimations()[0];
+    flight.currentTime = Number(flight.effect!.getTiming().duration) * .9;
+    const a = el.getBoundingClientRect();
+    const b = document.querySelector(".assembly-window img")!.getBoundingClientRect();
+    return Math.max(Math.abs(a.x-b.x), Math.abs(a.y-b.y), Math.abs(a.width-b.width), Math.abs(a.height-b.height));
+  });
+  expect(difference).toBeLessThan(.1);
+  await pause.evaluate(el => (el as HTMLStyleElement).remove());
   await expect(opening).toHaveCount(0);
   expect(await page.evaluate(() => document.fonts.status)).toBe("loaded");
   const images = page.locator(".assembly-window img, .volume:first-of-type .plate-art img");
@@ -22,7 +42,7 @@ test("首页光圈等待封面和图版，结束后同一会话仅按需重播",
   await expect(page.locator(".assembly-pin")).toBeVisible();
   await expect(opening).toHaveCount(0);
   await page.getByRole("button", {name:"重播开屏"}).click();
-  await expect(opening).toHaveAttribute("data-stage","measure");
+  await expect(opening).toHaveAttribute("data-stage","scan");
   await expect(opening).toHaveCount(0);
   await expect(page.locator(".assembly-pin h1")).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -42,7 +62,8 @@ test("开屏避开直达链接，减少动效时只等待资源并直接交接",
   const catalog = new Promise<void>(resolve => { release = resolve; });
   await page.route("**/catalog.json", async route => { await catalog; await route.continue(); });
   await page.goto("./", {waitUntil:"domcontentloaded"});
-  await expect(opening).toHaveAttribute("data-stage","measure");
+  await expect(opening).toHaveAttribute("data-stage","scan");
+  await expect(opening.locator(".opening-light")).toHaveCount(0);
   expect(await opening.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
   await expect(page.locator(".notice")).toHaveCount(0);
   release();
@@ -52,6 +73,53 @@ test("开屏避开直达链接，减少动效时只等待资源并直接交接",
   await expect(page.locator(".listing")).toBeVisible();
   await page.goBack();
   await expect(page.locator(".assembly-pin")).toBeVisible();
+  await expect(opening).toHaveCount(0);
+});
+
+test("解码未完成时不会提前显影，滚动、键盘与跳转都能打断开屏", async ({ page }) => {
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = async function () {
+      await decode.call(this);
+      if (this.closest(".plate-art")) await new Promise(() => {});
+    };
+  });
+  const opening = page.locator(".opening");
+  await page.goto("./?intro#");
+  await expect(opening.locator(".opening-credit")).toContainText("87");
+  await expect(opening).toHaveAttribute("data-stage","scan");
+  await page.evaluate(() => scrollTo(0, 12));
+  await expect(opening).toHaveCount(0);
+  for (const key of ["Tab", "Control+k"]) {
+    await page.reload();
+    await expect(opening).toBeVisible();
+    await page.keyboard.press(key);
+    await expect(opening).toHaveCount(0);
+  }
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.reload();
+  await expect(opening).toBeVisible();
+  await page.evaluate(() => { location.hash = "#library"; });
+  await expect(opening).toHaveCount(0);
+  await expect(page.locator(".listing")).toBeVisible();
+});
+
+test("开屏等待目录超时后可在原页重新读取", async ({ page }) => {
+  await page.clock.install();
+  let release!: () => void;
+  const catalog = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/catalog.json", async route => {
+    await catalog;
+    await route.abort();
+  }, { times:1 });
+  await page.goto("./", {waitUntil:"domcontentloaded"});
+  const opening = page.locator(".opening");
+  await expect(opening).toBeVisible();
+  await page.clock.fastForward(8000);
+  await expect(opening).toHaveCount(0);
+  await page.getByRole("button", {name:"重新读取"}).click();
+  release();
+  await expect(page.locator(".assembly-pin h1")).toBeVisible();
   await expect(opening).toHaveCount(0);
 });
 
