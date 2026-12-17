@@ -87,7 +87,7 @@ function App() {
   } else if (view.kind === "home")
     body = (
       <main id="main">
-        <AssemblyHero key={take} href={"#" + (last ?? first?.path ?? "library")}
+        <AssemblyHero key={take} opening={!!opening} href={"#" + (last ?? first?.path ?? "library")}
           action={last ? "继续学习" : first ? "开始研读" : "查看目录"} />
         <div className="wrap dashboard">
           {directory}
@@ -130,7 +130,7 @@ function App() {
           : "浏览器存储不可用，本次记录仅在当前页面保留。"}</p>
       )}
       <div ref={surface} className="route-content" data-entry={entry}>{body}</div>
-      <footer className="wrap">
+      <footer className="wrap" style={{visibility:opening ? "hidden" : undefined}}>
         <span>
           <LibraryBig size={15} />
           精密机械设计

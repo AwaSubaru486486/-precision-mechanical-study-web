@@ -63,7 +63,10 @@ function Reticle() {
   </svg>;
 }
 
-export function AssemblyHero({ href, action }: { href: string; action: string }) {
+export function AssemblyHero({ href, action, opening }: { href: string; action: string; opening: boolean }) {
+  // A shutter handoff replaces the cover entrance for this mount. Removing
+  // the shutter must not restart title, guide and poster animations.
+  const [enter] = useState(!opening);
   const [part, setPart] = useState<number | null>(null);
   const [view, setView] = useState(0);
   const [loupe, setLoupe] = useState(false);
@@ -273,7 +276,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     };
   }, []);
   return <section className="assembly-story" ref={track} aria-label="两级行星减速器拆解">
-    <div className="assembly-pin wrap" ref={pin} data-enter data-view={view} data-zoom={loupe || undefined}
+    <div className="assembly-pin wrap" ref={pin} data-enter={enter || undefined} data-view={view} data-zoom={loupe || undefined}
       onKeyDown={e => {if(e.key==="Escape"){setLoupe(false);setPart(null);}}}>
       <h1 aria-label="精密机械设计">
         {Array.from("精密机械设计").map((letter, i) => <span aria-hidden="true" key={letter}

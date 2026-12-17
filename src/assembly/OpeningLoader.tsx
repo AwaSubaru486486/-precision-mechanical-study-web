@@ -118,14 +118,13 @@ export function OpeningLoader({ mounted, failed, replay, finish }: OpeningProps)
   const [motion] = useState(() => matchMedia("(prefers-reduced-motion: reduce)"));
   const [reduced, setReduced] = useState(motion.matches);
   const pivot = useRef<HTMLDivElement>(null);
+  const detail = useRef<HTMLImageElement>(null);
   const progress = ready.length / channels.length;
 
   useLayoutEffect(() => {
     if (failed) { finish(false); return; }
     if (!mounted) return;
     const poster = document.querySelector<HTMLImageElement>(".assembly-window img")!;
-    const detail = new Image();
-    detail.src = coverDetail;
     const plates = [...document.querySelectorAll<HTMLImageElement>(".directory .plate-art img")]
       .filter((image, i) => i < 2 || image.getBoundingClientRect().top < innerHeight);
     // Start layout before reading FontFaceSet.ready. Include the first spread
@@ -135,9 +134,18 @@ export function OpeningLoader({ mounted, failed, replay, finish }: OpeningProps)
     function confirm(channel: Channel) {
       if (active) setReady(old => [...old, channel]);
     }
+    async function decodePoster() {
+      // A resize can switch between the standard and high-DPI posters while
+      // decode is pending. A missing file still belongs to the timeout path.
+      while (active) {
+        const source = poster.src;
+        try { await poster.decode(); return; }
+        catch (error) { if (source === poster.src) throw error; }
+      }
+    }
     confirm("CATALOG");
     void document.fonts.ready.then(() => confirm("FONTS"));
-    void Promise.all([poster.decode(), detail.decode()]).then(() => confirm("ASSEMBLY"), () => {});
+    void Promise.all([decodePoster(), detail.current!.decode()]).then(() => confirm("ASSEMBLY"), () => {});
     void Promise.all(plates.map(image => {
       image.loading = "eager";
       return image.decode();
@@ -170,7 +178,7 @@ export function OpeningLoader({ mounted, failed, replay, finish }: OpeningProps)
   useEffect(() => {
     if (progress !== 1) return;
     const elapsed = performance.now() - started;
-    const quick = !replay && elapsed < 200;
+    const quick = !replay && !new URLSearchParams(location.search).has("intro") && elapsed < 400;
     setFast(quick);
     let timer = 0;
     function done() {
@@ -200,9 +208,11 @@ export function OpeningLoader({ mounted, failed, replay, finish }: OpeningProps)
     data-stage={stage} data-fast={fast || undefined} data-image={ready.includes("ASSEMBLY") || undefined}
     style={{"--travel": progress} as CSSProperties}
     onPointerMove={event => {
-      if (event.pointerType !== "mouse" || reduced || !pivot.current || stage !== "measure") return;
+      if (event.pointerType !== "mouse" || reduced || !pivot.current || stage !== "measure" ||
+          !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
       pivot.current.style.transform = `perspective(900px) rotateX(${(0.5-event.clientY/innerHeight)*5}deg) rotateY(${(event.clientX/innerWidth-.5)*5}deg)`;
     }}>
+    <img hidden ref={detail} src={coverDetail} alt="" decoding="async"/>
     <div className="intro-sheet" aria-hidden="true"/>
     <div className="intro-grid" aria-hidden="true"/>
     <div className="intro-frame" aria-hidden="true">

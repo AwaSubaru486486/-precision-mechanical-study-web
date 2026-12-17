@@ -105,6 +105,9 @@
   @keyframes iris-index { to { transform:rotate(5deg); } }
   .iris-pivot { transition:transform .21s var(--ease); }
   .intro-lights i::after { transition:opacity .18s,transform .21s var(--spring); }
+  .intro-lights span:nth-child(2) i::after { transition-delay:40ms; }
+  .intro-lights span:nth-child(3) i::after { transition-delay:75ms; }
+  .intro-lights span:nth-child(4) i::after { transition-delay:105ms; }
   .intro-lights :not([data-ready]) i::after { transform:translateY(-5px) rotate(-45deg); }
   .opening:not([data-stage=measure]) :is(.iris-scale,.iris-gear) {
     transform:rotate(0deg); transition:transform var(--lock) var(--spring);
@@ -156,6 +159,10 @@
   .intro-title span { margin-top:3px; }
   .intro-lights { top:calc(100% + 9svh); }
   .intro-readings { font-size:16px; }
+}
+@media(max-height:520px) and (min-width:530px) {
+  .intro-readings { inset:50% calc(50% - 39vw) auto; }
+  .intro-lights { top:calc(100% + 5svh); }
 }
 @media(max-height:360px) {
   .intro-title span { display:none; }
