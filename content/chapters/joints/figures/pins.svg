@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 514" role="img" aria-labelledby="title">
+  <title id="title">定位销与保安销剪切</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="514" fill="#fbfaf6" />
+  <text x="188" y="29" text-anchor="middle" class="title">圆柱销和圆锥销</text>
+  <rect class="part" x="50" y="77" width="58" height="135" rx="3" />
+  <rect class="fixed" x="170" y="77" width="58" height="135" rx="3" />
+  <rect class="key" x="108" y="121" width="62" height="34" rx="0" />
+  <line class="axis" x1="40" y1="138" x2="239" y2="138" />
+  <line class="leader" x1="140" y1="131" x2="141" y2="60" />
+  <text x="141" y="57" text-anchor="middle" class="small">圆柱销</text>
+  <rect class="fixed" x="242" y="77" width="69" height="135" rx="0" />
+  <path class="key" d="M230 119 L324 124 V149 L230 154 Z" />
+  <line class="axis" x1="232" y1="136" x2="328" y2="136" />
+  <line class="leader" x1="285" y1="132" x2="290" y2="60" />
+  <text x="290" y="57" text-anchor="middle" class="small">圆锥销 1:50</text>
+  <text x="188" y="247" text-anchor="middle" class="small">分别用过盈或锥度固定</text>
+  <line class="divider" x1="365" y1="25" x2="365" y2="269" />
+  <text x="555" y="29" text-anchor="middle" class="title">剪切方向</text>
+  <rect class="part" x="400" y="73" width="310" height="51" rx="0" />
+  <rect class="fixed" x="400" y="124" width="310" height="51" rx="0" />
+  <rect class="key" x="544" y="59" width="23" height="131" rx="0" />
+  <line class="contact" x1="543" y1="124" x2="567" y2="124" />
+  <line class="force" x1="425" y1="98" x2="490" y2="98" />
+  <line class="force" x1="685" y1="149" x2="620" y2="149" />
+  <text x="555" y="210" text-anchor="middle" class="small">单剪  n=1</text>
+  <text x="555" y="257" text-anchor="middle" class="small">双剪为两个相互平行的剪切截面</text>
+  <line class="divider" x1="20" y1="278" x2="730" y2="278" />
+  <text x="375" y="312" text-anchor="middle" class="title">双剪销装配</text>
+  <rect class="fixed" x="173" y="340" width="404" height="40" rx="0" />
+  <rect class="part" x="173" y="380" width="404" height="48" rx="0" />
+  <rect class="fixed" x="173" y="428" width="404" height="40" rx="0" />
+  <rect class="key" x="360" y="334" width="30" height="140" rx="0" />
+  <line class="contact" x1="360" y1="380" x2="390" y2="380" />
+  <line class="contact" x1="360" y1="428" x2="390" y2="428" />
+  <line class="force" x1="215" y1="360" x2="277" y2="360" />
+  <line class="force" x1="215" y1="448" x2="277" y2="448" />
+  <line class="force" x1="535" y1="404" x2="465" y2="404" />
+  <text x="300" y="350" text-anchor="middle" class="red">F/2</text>
+  <text x="300" y="440" text-anchor="middle" class="red">F/2</text>
+  <text x="542" y="393" text-anchor="middle" class="red">F</text>
+  <text x="375" y="493" text-anchor="middle" class="small">两处剪切面均匀分担外力</text>
+</svg>

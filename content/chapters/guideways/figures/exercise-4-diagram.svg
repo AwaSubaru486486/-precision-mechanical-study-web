@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 603" role="img" aria-labelledby="title">
+  <title id="title">图12-12 力封式滚珠导轨</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="690" height="603" fill="#fbfaf6" />
+  <text x="345" y="28" text-anchor="middle" class="title">B—B 截面</text>
+  <path class="steel" d="M68 44 H622 V96 H218 V109 H206 L179 82 L152 109 H140 V96 H68 Z" />
+  <path class="fixed" d="M68 158 H140 V147 H152 L179 174 L206 147 H218 V158 H456 V147 H468 L495 174 L522 147 H534 V158 H622 V198 H68 Z" />
+  <circle class="ball" cx="179" cy="128" r="32" />
+  <line class="axis" x1="144" y1="128" x2="214" y2="128" />
+  <line class="axis" x1="179" y1="93" x2="179" y2="163" />
+  <circle class="ball" cx="495" cy="128" r="32" />
+  <line class="axis" x1="460" y1="128" x2="530" y2="128" />
+  <line class="axis" x1="495" y1="93" x2="495" y2="163" />
+  <rect class="key" x="214" y="123" width="245" height="10" rx="0" />
+  <line class="axis" x1="68" y1="151" x2="622" y2="151" />
+  <text x="53" y="155" text-anchor="middle" class="small">O</text>
+  <text x="640" y="155" text-anchor="middle" class="small">O</text>
+  <circle class="key" cx="156.4" cy="105.4" r="3" />
+  <circle class="key" cx="201.6" cy="105.4" r="3" />
+  <circle class="key" cx="495" cy="96" r="3" />
+  <text x="151" y="90" text-anchor="middle" class="small">a</text>
+  <text x="206" y="90" text-anchor="middle" class="small">b</text>
+  <text x="508" y="88" text-anchor="middle" class="small">c</text>
+  <line class="dim" x1="117" y1="105.4" x2="117" y2="150.6" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="103.0" y="132.0" text-anchor="middle" class="small">rₙ</text>
+  <line class="dim" x1="565" y1="96" x2="565" y2="150.6" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="582.0" y="127.3" text-anchor="middle" class="small">rₘ</text>
+  <line class="leader" x1="302" y1="125" x2="292" y2="68" />
+  <text x="292" y="64" text-anchor="middle" class="small">1 隔离架</text>
+  <rect class="gap" x="329" y="111" width="17" height="86" rx="2" />
+  <line class="leader" x1="339" y1="110" x2="385" y2="68" />
+  <text x="385" y="64" text-anchor="middle" class="small">2 限动销</text>
+  <text x="345" y="229" text-anchor="middle" class="title">A—A 平面</text>
+  <rect class="fixed" x="68" y="244" width="554" height="307" rx="6" />
+  <rect class="gap" x="100" y="265" width="490" height="266" rx="14" />
+  <circle class="ball" cx="170" cy="302" r="20" />
+  <line class="axis" x1="147" y1="302" x2="193" y2="302" />
+  <line class="axis" x1="170" y1="279" x2="170" y2="325" />
+  <rect class="line" x="473" y="268" width="44" height="68" rx="22" />
+  <circle class="ball" cx="495" cy="302" r="20" />
+  <line class="axis" x1="472" y1="302" x2="518" y2="302" />
+  <line class="axis" x1="495" y1="279" x2="495" y2="325" />
+  <circle class="ball" cx="170" cy="493" r="20" />
+  <line class="axis" x1="147" y1="493" x2="193" y2="493" />
+  <line class="axis" x1="170" y1="470" x2="170" y2="516" />
+  <rect class="line" x="473" y="459" width="44" height="68" rx="22" />
+  <circle class="ball" cx="495" cy="493" r="20" />
+  <line class="axis" x1="472" y1="493" x2="518" y2="493" />
+  <line class="axis" x1="495" y1="470" x2="495" y2="516" />
+  <rect class="line" x="327" y="330" width="22" height="131" rx="11" />
+  <circle class="steel" cx="338" cy="395" r="8" />
+  <line class="axis" x1="338" y1="323" x2="338" y2="470" />
+  <line class="dim" x1="370" y1="330" x2="370" y2="461" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="384.0" y="399.5" text-anchor="middle" class="small">b</text>
+  <line class="dim" x1="546" y1="459" x2="546" y2="527" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="560.0" y="497.0" text-anchor="middle" class="small">B</text>
+  <line class="leader" x1="338" y1="395" x2="299" y2="367" />
+  <text x="294" y="363" text-anchor="end" class="small">dₛₕ</text>
+  <line class="axis" x1="50" y1="395" x2="105" y2="395" />
+  <line class="axis" x1="582" y1="395" x2="642" y2="395" />
+  <text x="48" y="386" text-anchor="middle" class="small">B</text>
+  <text x="640" y="386" text-anchor="middle" class="small">B</text>
+  <text x="170" y="580" text-anchor="middle" class="small">圆形分球孔</text>
+  <text x="495" y="580" text-anchor="middle" class="small">平椭圆分球孔</text>
+  <line x1="179" y1="82" x2="154" y2="49" class="leader" />
+  <text x="149" y="47" class="small" text-anchor="middle">n</text>
+  <line x1="495" y1="96" x2="520" y2="53" class="leader" />
+  <text x="526" y="51" class="small" text-anchor="middle">m</text>
+  <line x1="31" y1="128" x2="68" y2="128" class="axis" />
+  <line x1="622" y1="128" x2="659" y2="128" class="axis" />
+  <text x="30" y="120" class="small" text-anchor="middle">A</text>
+  <text x="660" y="120" class="small" text-anchor="middle">A</text>
+</svg>

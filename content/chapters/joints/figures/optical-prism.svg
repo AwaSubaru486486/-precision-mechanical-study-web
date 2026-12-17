@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 330" role="img" aria-labelledby="title">
+  <title id="title">非圆形光学零件基准与弹性固紧</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="330" fill="#fbfaf6" />
+  <text x="185" y="32" text-anchor="middle" class="title">棱镜的基准与夹紧</text>
+  <rect class="fixed" x="42" y="63" width="289" height="218" rx="3" />
+  <path class="glass" d="M93 96 V242 H271 Z" />
+  <rect class="part" x="76" y="104" width="17" height="26" rx="0" />
+  <rect class="part" x="76" y="195" width="17" height="26" rx="0" />
+  <rect class="part" x="130" y="242" width="26" height="17" rx="0" />
+  <rect class="key" x="201" y="175" width="22" height="101" rx="4" />
+  <path class="part" d="M101 248 L260 102 L276 119 L116 265 Z" />
+  <circle class="key" cx="110" cy="255" r="8" />
+  <circle class="key" cx="268" cy="112" r="8" />
+  <line class="force" x1="196" y1="166" x2="196" y2="217" />
+  <line class="leader" x1="84" y1="113" x2="36" y2="46" />
+  <text x="40" y="43" text-anchor="start" class="small">定位板</text>
+  <line class="leader" x1="230" y1="150" x2="285" y2="62" />
+  <text x="285" y="58" text-anchor="middle" class="small">夹板</text>
+  <text x="185" y="305" text-anchor="middle" class="small">定位点决定位置，夹板维持贴合</text>
+  <line class="divider" x1="371" y1="22" x2="371" y2="325" />
+  <text x="560" y="32" text-anchor="middle" class="title">玻璃标尺的弹簧固紧</text>
+  <rect class="steel" x="403" y="72" width="314" height="52" rx="0" />
+  <rect class="fixed" x="403" y="232" width="314" height="48" rx="0" />
+  <rect class="glass" x="430" y="151" width="259" height="60" rx="3" />
+  <path class="contact" d="M444 113 Q480 176 516 113" />
+  <rect class="part" x="471" y="72" width="18" height="41" rx="0" />
+  <line class="force" x1="480" y1="126" x2="480" y2="150" />
+  <line class="detail" x1="471" y1="155" x2="476" y2="150" />
+  <line class="detail" x1="471" y1="167" x2="476" y2="162" />
+  <line class="detail" x1="471" y1="179" x2="476" y2="174" />
+  <line class="detail" x1="471" y1="191" x2="476" y2="186" />
+  <line class="detail" x1="471" y1="203" x2="476" y2="198" />
+  <path class="contact" d="M589 113 Q625 176 661 113" />
+  <rect class="part" x="616" y="72" width="18" height="41" rx="0" />
+  <line class="force" x1="625" y1="126" x2="625" y2="150" />
+  <line class="detail" x1="616" y1="155" x2="621" y2="150" />
+  <line class="detail" x1="616" y1="167" x2="621" y2="162" />
+  <line class="detail" x1="616" y1="179" x2="621" y2="174" />
+  <line class="detail" x1="616" y1="191" x2="621" y2="186" />
+  <line class="detail" x1="616" y1="203" x2="621" y2="198" />
+  <rect class="part" x="423" y="151" width="8" height="60" rx="0" />
+  <line class="move" x1="690" y1="181" x2="707" y2="181" />
+  <line class="axis" x1="435" y1="145" x2="677" y2="145" />
+  <line class="leader" x1="623" y1="136" x2="686" y2="55" />
+  <text x="686" y="52" text-anchor="end" class="small">弯片簧</text>
+  <text x="560" y="305" text-anchor="middle" class="small">压力均匀，并允许纵向热伸缩</text>
+</svg>

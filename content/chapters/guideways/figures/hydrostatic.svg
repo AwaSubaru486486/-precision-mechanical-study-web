@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 542" role="img" aria-labelledby="title">
+  <title id="title">液体与气体静压导轨原理</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="542" fill="#fbfaf6" />
+  <text x="180" y="31" text-anchor="middle" class="title">开式液体静压</text>
+  <rect class="steel" x="54" y="80" width="249" height="60" rx="0" />
+  <rect class="oil" x="94" y="130" width="169" height="13" rx="0" />
+  <rect class="oil" x="54" y="150" width="249" height="8" rx="0" />
+  <rect class="fixed" x="54" y="158" width="249" height="20" rx="0" />
+  <line class="line" x1="54" y1="158" x2="303" y2="158" />
+  <line class="force" x1="180" y1="42" x2="180" y2="80" />
+  <text x="197" y="57" text-anchor="middle" class="red">F</text>
+  <line class="move" x1="180" y1="80" x2="180" y2="139" />
+  <path class="line" d="M180 80 V64 H23 V204 H116" />
+  <circle class="gap" cx="68" cy="204" r="16" />
+  <path class="part" d="M56 212 L68 194 L80 212 Z" />
+  <rect class="gap" x="18" y="194" width="22" height="20" rx="0" />
+  <path class="detail" d="M20 195 L38 213 M20 213 L38 195" />
+  <text x="68" y="238" text-anchor="middle" class="small">供油泵</text>
+  <text x="29" y="183" text-anchor="middle" class="small">节流</text>
+  <text x="180" y="271" text-anchor="middle" class="small">单面油膜平衡外载</text>
+  <line class="divider" x1="355" y1="32" x2="355" y2="285" />
+  <text x="540" y="31" text-anchor="middle" class="title">闭式液体静压</text>
+  <path class="steel" d="M397 65 H684 V115 H451 V174 H625 V226 H397 Z" />
+  <path class="fixed" d="M460 124 H684 V241 H635 V183 H460 Z" />
+  <rect class="oil" x="461" y="115" width="175" height="9" rx="0" />
+  <rect class="oil" x="461" y="174" width="164" height="9" rx="0" />
+  <line class="move" x1="555" y1="78" x2="555" y2="119" />
+  <path class="line" d="M555 78 V53 H385 V203 H540 V178" />
+  <line class="move" x1="540" y1="203" x2="540" y2="179" />
+  <text x="540" y="270" text-anchor="middle" class="small">相对两侧油膜约束倾覆</text>
+  <line class="divider" x1="24" y1="293" x2="733" y2="293" />
+  <text x="375" y="323" text-anchor="middle" class="title">负压吸浮气垫</text>
+  <rect class="steel" x="124" y="363" width="494" height="68" rx="0" />
+  <rect class="fixed" x="124" y="463" width="494" height="24" rx="0" />
+  <rect class="oil" x="124" y="436" width="494" height="20" rx="0" />
+  <rect class="gap" x="325" y="416" width="93" height="20" rx="0" />
+  <path class="line" d="M200 349 V410 H248 V443 M542 349 V410 H493 V443" />
+  <line class="move" x1="248" y1="405" x2="248" y2="452" />
+  <line class="move" x1="493" y1="405" x2="493" y2="452" />
+  <path class="line" d="M371 418 V350" />
+  <line class="force" x1="371" y1="415" x2="371" y2="355" />
+  <text x="200" y="344" text-anchor="middle" class="green">供气 +p</text>
+  <text x="542" y="344" text-anchor="middle" class="green">供气 +p</text>
+  <text x="371" y="344" text-anchor="middle" class="red">抽气 −p</text>
+  <line class="move" x1="248" y1="461" x2="248" y2="432" />
+  <line class="move" x1="493" y1="461" x2="493" y2="432" />
+  <line class="force" x1="371" y1="432" x2="371" y2="461" />
+  <text x="375" y="521" text-anchor="middle" class="small">正压提供浮力，负压保持贴附趋势</text>
+</svg>

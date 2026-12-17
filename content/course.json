@@ -16,6 +16,52 @@
     "mechanisms",
     "linkages",
     "cams",
-    "belts"
+    "belts",
+    "guideways",
+    "joints"
+  ],
+  "planned": [
+    {
+      "id": "gears",
+      "editionId": "qiu-2",
+      "number": 7,
+      "title": "齿轮传动",
+      "note": "本章内容留空，待后续补充。"
+    },
+    {
+      "id": "screws",
+      "editionId": "qiu-2",
+      "number": 9,
+      "title": "螺旋传动",
+      "note": "本章内容留空，待后续补充。"
+    },
+    {
+      "id": "shafts",
+      "editionId": "qiu-2",
+      "number": 10,
+      "title": "轴、联轴器、离合器",
+      "note": "本章内容留空，待后续补充。"
+    },
+    {
+      "id": "bearings",
+      "editionId": "qiu-2",
+      "number": 11,
+      "title": "支承",
+      "note": "本章内容留空，待后续补充。"
+    },
+    {
+      "id": "elastic-elements",
+      "editionId": "qiu-2",
+      "number": 13,
+      "title": "弹性元件",
+      "note": "本章内容留空，待后续补充。"
+    },
+    {
+      "id": "tolerances",
+      "editionId": "qiu-2",
+      "number": 15,
+      "title": "零件的精度设计与互换性",
+      "note": "本章内容留空，待后续补充。"
+    }
   ]
 }

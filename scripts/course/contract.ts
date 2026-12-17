@@ -43,12 +43,20 @@ const contentBlock = z.discriminatedUnion("type", [
 const exerciseBlock = z.discriminatedUnion("type", [textBlock, equationBlock, figureBlock]);
 
 const edition = z.strictObject({ id, title: nonEmpty, edition: nonEmpty });
+const plannedChapter = z.strictObject({
+  id,
+  editionId: id,
+  number: z.number().int().positive(),
+  title: nonEmpty,
+  note: nonEmpty.optional(),
+});
 
 export const courseSource = z.strictObject({
   version: z.literal(dataVersion),
   title: nonEmpty,
   editions: z.array(edition),
   chapters: z.array(id),
+  planned: z.array(plannedChapter).optional(),
 });
 
 const section = z.strictObject({
@@ -125,6 +133,7 @@ export const questionSource = z.discriminatedUnion("publication", [
 ]);
 
 export type CourseSource = z.infer<typeof courseSource>;
+export type PlannedChapter = z.infer<typeof plannedChapter>;
 export type ChapterSource = z.infer<typeof chapterSource>;
 export type QuestionSource = z.infer<typeof questionSource>;
 export type ContentBlock = z.infer<typeof contentBlock>;
@@ -145,6 +154,7 @@ export interface CourseCatalog {
   title: string;
   editions: CourseSource["editions"];
   chapters: ChapterSummary[];
+  planned?: PlannedChapter[];
 }
 
 export interface ChapterData {

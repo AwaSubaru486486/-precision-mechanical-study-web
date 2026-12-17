@@ -1,0 +1,46 @@
+{
+  "number": "12-1",
+  "sectionId": "sliding-guideways",
+  "textbookPages": "教材第 293 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "在导轨的结构设计中，为什么要尽量减小驱动元件与导轨面间的距离 $h$（见图12-11）？"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-1-diagram.svg",
+      "alt": "图中 L、b、d、h、α 及两端法向力、摩擦和外载方向。",
+      "caption": "图12-11（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先对运动件隔离受力，再固定驱动力方向为水平，观察偏心矩和端部摩擦。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "偏距 h 使驱动力在导向面内产生附加的倾覆矩。按图取水平驱动，忽略重力和间隙，两个对角接触点产生大小相同的反力。"
+    },
+    {
+      "type": "equation",
+      "tex": "Fh=NL,\\qquad N_1=N_2=N=Fh/L"
+    },
+    {
+      "type": "text",
+      "text": "两端各有一个阻碍左移的摩擦力，故总附加摩擦为 $2f_vFh/L$。将它代入沿轴的平衡方程。"
+    },
+    {
+      "type": "equation",
+      "tex": "F=\\frac{F_a}{1-2f_vh/L},\\qquad 2f_vh/L<1"
+    },
+    {
+      "type": "text",
+      "text": "h 减小，分母增大，驱动力需要量和附加摩擦都减小。设计宜使 $2f_vh/L<0.5$。驱动力斜向时还要检查 α、b 的影响。"
+    }
+  ]
+}
