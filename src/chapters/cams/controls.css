@@ -1,0 +1,14 @@
+.drive-meter, .drive-readings {
+  display:flex;
+  align-items:center;
+  gap:4px 10px;
+  font:14px/1.7 var(--mono),"Study Hei",sans-serif;
+}
+.experiment-line .drive-meter .dial { min-width:0; }
+.drive-meter .dial > span { flex:none; min-width:5.7em; }
+.drive-meter > span { min-width:6.5em; white-space:nowrap; text-align:right; }
+.drive-readings { justify-content:space-between; flex-wrap:wrap; margin-top:6px; }
+.drive-readings > span, .drive-unit { white-space:nowrap; }
+@container (max-width:380px) {
+  .drive-meter, .drive-readings { font-size:13px; gap:3px 7px; }
+}
