@@ -42,6 +42,28 @@ async function readJson<T extends z.ZodType>(root: string, file: string, schema:
   return result.data;
 }
 
+const drawingElements = new Set([
+  "svg", "g", "defs", "desc", "title", "style", "path", "line", "polyline", "polygon",
+  "rect", "circle", "ellipse", "text", "tspan", "marker", "pattern", "clipPath", "mask",
+  "linearGradient", "radialGradient", "stop", "symbol", "use",
+]);
+
+// Published diagrams are standalone SVG documents on the site's origin.
+// Accept the static drawing vocabulary and local fragment references only.
+function checkDrawing(file: string, bytes: Buffer) {
+  const source = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  const markup = source.replace(/<!--[\s\S]*?-->/g, "").replace(/^\s*<\?xml\s+[^?]*\?>/, "");
+  const local = /^#[\w.-]+$/;
+  const tags = [...markup.matchAll(/<([\w:-]+)(?=[\s/>])/g)];
+  const links = [...markup.matchAll(/\s(?:[\w-]+:)?(?:href|src)\s*=\s*(["'])(.*?)\1/gis)];
+  if (tags[0]?.[1] !== "svg" || tags.some(([, tag]) => !drawingElements.has(tag)) ||
+      /<!|<\?|&#|\son[\w:-]+\s*=|\sxml:base\s*=|@(?:import|font-face)|(?:-webkit-)?image-set\s*\(|\\/i.test(markup) ||
+      links.some(([, , value]) => !local.test(value.trim())) ||
+      /\burl\s*\((?!\s*(["']?)#[\w.-]+\1\s*\))/i.test(markup)) {
+    throw new Error(`${file}: expected a static SVG with local fragment references`);
+  }
+}
+
 function addUnique<T>(seen: Set<T>, value: T, file: string, label: string): void {
   if (seen.has(value)) {
     throw new Error(`${file}: duplicate ${label} "${value}"`);
@@ -182,7 +204,9 @@ async function compile(source: string, output: string): Promise<CourseCatalog> {
       const assetDirectory = join(output, "assets", chapterId);
       await mkdir(assetDirectory, { recursive: true });
       for (const asset of assets) {
-        const bytes = await readSource(source, `${chapterDirectory}/figures/${asset}`);
+        const file = `${chapterDirectory}/figures/${asset}`;
+        const bytes = await readSource(source, file);
+        if (asset.endsWith(".svg")) checkDrawing(file, bytes);
         await writeFile(join(assetDirectory, asset), bytes);
       }
     }

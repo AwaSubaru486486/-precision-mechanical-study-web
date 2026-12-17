@@ -81,7 +81,7 @@ function Round({cards, chapter, close, mark, initial, pause}: {
     }}>
     <header>
       <span><Layers size={18}/>{chapter}　/　本章快测</span>
-      <button aria-label="关闭快测" onClick={() => dialog.current?.close()}><X size={21}/></button>
+      <button aria-label="关闭快测" onClick={() => dialog.current?.close()}><X size={21} aria-hidden="true"/></button>
     </header>
     <div className="round-meter" aria-hidden="true">
       {deck.map((c,i) => <i key={c.path} data-status={
