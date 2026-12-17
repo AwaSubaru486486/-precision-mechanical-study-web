@@ -10,6 +10,7 @@ async function readData(file: string, signal: AbortSignal): Promise<unknown> {
     const response = await fetch(assetUrl(file), { signal: controller.signal });
     if (!response.ok) throw new Error("读取课程文件失败");
     const data = await response.json();
+    controller.signal.throwIfAborted();
     if (data?.version !== 1) throw new Error("课程数据版本需要更新");
     return data;
   } finally {
@@ -32,7 +33,8 @@ function uniqueRows<T extends {id: string}>(rows: T[]) {
 function validSummary(ch: ChapterSummary, editions: Set<string>) {
   if (!editions.has(ch.editionId) || typeof ch.title !== "string" ||
       !(ch.number === null || (Number.isInteger(ch.number) && ch.number > 0)) ||
-      typeof ch.file !== "string" || !/^chapters\/[a-z0-9-]+\.json$/.test(ch.file) ||
+      ch.file !== `chapters/${ch.id}.json` ||
+      !(ch.hasReview === undefined || ch.hasReview === true) ||
       !uniqueRows(ch.sections) || !ch.sections.length || !uniqueRows(ch.questions)) return false;
   const ids = new Set(ch.sections.map(s => s.id));
   return ch.sections.every(s => typeof s.title === "string" && (s.goal === undefined || typeof s.goal === "string") &&
@@ -44,8 +46,13 @@ export async function readCatalog(signal: AbortSignal): Promise<CourseCatalog> {
   const catalog = await readData("catalog.json", signal) as CourseCatalog;
   if (typeof catalog.title === "string" && uniqueRows(catalog.editions) && uniqueRows(catalog.chapters)) {
     const editions = new Set(catalog.editions.map(e => e.id));
+    const chapterIds = new Set(catalog.chapters.map(ch => ch.id));
     if (catalog.editions.every(e => typeof e.title === "string" && typeof e.edition === "string") &&
-        catalog.chapters.every(ch => validSummary(ch, editions))) return catalog;
+        catalog.chapters.every(ch => validSummary(ch, editions)) &&
+        (catalog.planned === undefined || (uniqueRows(catalog.planned) && catalog.planned.every(ch =>
+          !chapterIds.has(ch.id) && editions.has(ch.editionId) &&
+          Number.isInteger(ch.number) && ch.number > 0 && typeof ch.title === "string" &&
+          (ch.note === undefined || typeof ch.note === "string"))))) return catalog;
   }
   throw new Error("课程目录不完整");
 }
@@ -57,10 +64,14 @@ function checkChapter(value: unknown, chapter: ChapterSummary) {
       !Array.isArray(data.sections) || data.sections.length !== chapter.sections.length ||
       !Array.isArray(data.questions) || data.questions.length !== chapter.questions.length ||
       Boolean(data.review) !== Boolean(chapter.hasReview) ||
-      !chapter.sections.every(({ id, title, goal }, i) => {
+      !chapter.sections.every(({ id, title, goal, headings }, i) => {
         const s = data.sections[i];
-        return s?.id === id && s.title === title && s.learning?.goal === goal &&
-          Array.isArray(s.blocks) && s.blocks.length > 0;
+        if (s?.id !== id || s.title !== title || s.learning?.goal !== goal ||
+            !Array.isArray(s.blocks) || !s.blocks.length || s.blocks.some(block => !block?.type)) return false;
+        // Earlier catalogs may omit the optional search headings.
+        if (!headings) return true;
+        const titles = s.blocks.flatMap(block => block.type === "heading" ? [block.text] : []);
+        return titles.length === headings.length && titles.every((title, index) => title === headings[index]);
       }) ||
       !chapter.questions.every(({ id, sectionId, number }, i) => {
         const q = data.questions[i];
@@ -116,12 +127,20 @@ export async function readChapter(chapter: ChapterSummary, signal: AbortSignal):
       request.controller.abort();
     }
   };
-  signal.addEventListener("abort", leave, { once: true });
+  let cancel: () => void = () => {};
   try {
-    const value = await request.promise;
+    const value = await new Promise<ChapterData>((resolve, reject) => {
+      cancel = () => {
+        leave();
+        reject(signal.reason);
+      };
+      signal.addEventListener("abort", cancel, { once: true });
+      request.promise.then(resolve, reject);
+    });
     signal.throwIfAborted();
     return value;
   } finally {
-    signal.removeEventListener("abort", leave);
+    signal.removeEventListener("abort", cancel);
+    if (!signal.aborted) leave();
   }
 }

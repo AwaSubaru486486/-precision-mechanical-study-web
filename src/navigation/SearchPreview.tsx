@@ -1,9 +1,15 @@
-import { Fragment, lazy, Suspense } from "react";
+import { Fragment, lazy, Suspense, type ComponentType } from "react";
 import { inlineParts } from "../../shared/formulas";
 import type { ChapterData, ChapterSummary, ContentBlock } from "../course/data";
 import { useChapter } from "../course/useFile";
 
-const Formula = lazy(()=>import("../reading/InlineMath").then(module=>({default:module.InlineMath})));
+const Formula = lazy<ComponentType<{ text: string }>>(async () => {
+  try {
+    return { default: (await import("../reading/InlineMath")).InlineMath };
+  } catch {
+    return { default: ({ text }: { text: string }) => <>{text}</> };
+  }
+});
 
 export function normalize(text:string) {
   return text.normalize("NFKC").replace(/\s+/g,"").replace(/[−–—]/g,"-").toLowerCase();
@@ -49,10 +55,12 @@ function excerpt(chapter:ChapterData,hit:Hit) {
   }
   const section=chapter.sections.find(s=>s.id===id);
   if (!section) return;
-  if (!hit.bookmark) return firstParagraph(section.blocks) ?? section.learning?.goal;
-  const i=Number(hit.bookmark.slice("heading-".length));
+  const heading = /^heading-(\d+)$/.exec(hit.bookmark ?? "");
+  if (!heading) return firstParagraph(section.blocks) ?? section.learning?.goal;
+  const i = Number(heading[1]);
   const blocks=section.blocks;
   const headings=blocks.flatMap((block,index)=>block.type==="heading"?[index]:[]);
+  if (headings[i] === undefined) return firstParagraph(blocks) ?? section.learning?.goal;
   const part=blocks.slice(headings[i]+1,headings[i+1]);
   return firstParagraph(part) ?? part.find(b=>b.type==="figure")?.alt ?? part.find(b=>b.type==="comparison")?.title;
 }

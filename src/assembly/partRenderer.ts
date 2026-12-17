@@ -22,36 +22,40 @@ const yieldToFrames = () => new Promise<void>(resolve => setTimeout(resolve, 0))
 
 async function prepare(film: ImageBitmap, depth?: ImageBitmap) {
   const {width, height} = film;
-  const source = new OffscreenCanvas(width, height);
-  const plate = source.getContext("2d", {willReadFrequently:true})!;
-  plate.globalCompositeOperation = "copy";
-  const z = new Uint8Array(width*height);
-  if (depth) {
-    plate.drawImage(depth, 0, 0);
-    depth.close();
-    const rgba = plate.getImageData(0,0,width,height).data;
-    for (let i=0;i<z.length;i++) z[i] = rgba[4*i];
-    await yieldToFrames();
-  }
-  const scales: Uint32Array[] = [];
-  for (const k of depth ? [1,2,4] : [1]) {
-    const w = width/k, h = Math.ceil(height/k);
-    plate.drawImage(film, 0, 0, w, height/k);
-    const pixels = new Uint32Array(plate.getImageData(0,0,w,h).data.buffer);
-    if (!depth) {
-      // The small boot atlas packs depth in the alpha channel. Unpack it
-      // once, then use the exact same projection and occlusion tests.
-      for (let i=0; i<pixels.length; i++) {
-        z[i] = pixels[i] >>> 24;
-        if (z[i]) pixels[i] |= 0xff000000;
-      }
+  let source: OffscreenCanvas | undefined;
+  try {
+    source = new OffscreenCanvas(width, height);
+    const plate = source.getContext("2d", {willReadFrequently:true});
+    if (!plate) throw new Error("Missing atlas context");
+    plate.globalCompositeOperation = "copy";
+    const z = new Uint8Array(width*height);
+    if (depth) {
+      plate.drawImage(depth, 0, 0);
+      const rgba = plate.getImageData(0,0,width,height).data;
+      for (let i=0;i<z.length;i++) z[i] = rgba[4*i];
+      await yieldToFrames();
     }
-    scales.push(pixels);
-    if (k < 4 && depth) await yieldToFrames();
+    const scales: Uint32Array[] = [];
+    for (const k of depth ? [1,2,4] : [1]) {
+      const w = width/k, h = Math.ceil(height/k);
+      plate.drawImage(film, 0, 0, w, height/k);
+      const pixels = new Uint32Array(plate.getImageData(0,0,w,h).data.buffer);
+      if (!depth) {
+        // The boot atlas stores depth in its alpha channel.
+        for (let i=0; i<pixels.length; i++) {
+          z[i] = pixels[i] >>> 24;
+          if (z[i]) pixels[i] |= 0xff000000;
+        }
+      }
+      scales.push(pixels);
+      if (k < 4 && depth) await yieldToFrames();
+    }
+    return createRenderer(width, z, scales, depth ? 0 : 2);
+  } finally {
+    film.close();
+    depth?.close();
+    if (source) source.width = source.height = 0;
   }
-  film.close();
-  source.width = source.height = 0;
-  return createRenderer(width, z, scales, depth ? 0 : 2);
 }
 
 function createRenderer(width: number, z: Uint8Array, scales: Uint32Array[], shift: number) {
@@ -151,9 +155,15 @@ void bootstrap().catch(() => { /* Full maps can run independently. */ });
 
 self.onmessage = async ({ data }: MessageEvent<Request>) => {
   if ("film" in data) {
+    const [film, depth] = await Promise.allSettled([decode(data.film), decode(data.depth)]);
+    if (film.status === "rejected" || depth.status === "rejected") {
+      if (film.status === "fulfilled") film.value.close();
+      if (depth.status === "fulfilled") depth.value.close();
+      postMessage("error");
+      return;
+    }
     try {
-      const [film, depth] = await Promise.all([decode(data.film), decode(data.depth)]);
-      render = await prepare(film, depth);
+      render = await prepare(film.value, depth.value);
       postMessage("ready");
     } catch {
       postMessage("error");

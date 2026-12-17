@@ -1,19 +1,20 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 // A fixed copy inside the modal can cross the scroll frame's clip. Keep the
 // live annotation surface at its final coordinates, even on the first stroke.
 export function useFigureZoom() {
   const dialog = useRef<HTMLDialogElement>(null);
   const thumbnail = useRef<HTMLButtonElement>(null);
-  const pending = useRef<() => void>();
+  const pending = useRef<(finish: boolean) => void>();
+  useLayoutEffect(() => () => pending.current?.(false), []);
 
   function interrupt() {
-    if (!dialog.current?.hasAttribute("data-closing")) pending.current?.();
+    if (!dialog.current?.hasAttribute("data-closing")) pending.current?.(true);
   }
   function change(out:boolean) {
     const panel = dialog.current;
     const trigger = thumbnail.current;
-    if (!panel || !trigger || panel.hasAttribute("data-closing")) return;
+    if (!panel || !trigger || panel.open !== out || panel.hasAttribute("data-closing")) return;
     interrupt();
     const start = trigger.querySelector("img")?.getBoundingClientRect();
     if (!out) panel.showModal();
@@ -51,19 +52,21 @@ export function useFigureZoom() {
     const animation = copy.animate(out?[large,small]:[small,large], {
       id:"figure-zoom",duration:out?205:290,easing:out?"cubic-bezier(.48,0,.38,1)":"cubic-bezier(.19,.8,.22,1)",
     });
-    function settle() {
+    const complete = () => settle(true);
+    function settle(shouldFinish: boolean) {
       if (pending.current !== settle) return;
       pending.current = undefined;
-      window.removeEventListener("resize",settle);
+      window.removeEventListener("resize",complete);
+      animation.onfinish = animation.oncancel = null;
       animation.cancel();
       copy!.removeAttribute("style");
       delete panel!.dataset.flying;
       delete panel!.dataset.closing;
-      finish();
+      if (shouldFinish) finish();
     }
     pending.current = settle;
-    animation.onfinish = animation.oncancel = settle;
-    window.addEventListener("resize",settle,{once:true});
+    animation.onfinish = animation.oncancel = complete;
+    window.addEventListener("resize",complete,{once:true});
   }
   return {dialog,thumbnail,open:()=>change(false),close:()=>change(true),interrupt};
 }

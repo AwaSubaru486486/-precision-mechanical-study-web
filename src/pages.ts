@@ -2,6 +2,10 @@ import type { CourseIndex } from "./course/courseIndex";
 import type { ChapterData, ChapterSummary } from "./course/data";
 import { designs, experimentFor, guideFor } from "./chapters";
 
+// The chapter contains the reading text, solution and static figures even
+// when an optional interactive module fails to load.
+const staticFallback = () => undefined;
+
 // Prepare code and chapter together before taking the transition snapshot. A stale
 // link must not request a chapter or take the place of the last valid lesson.
 export async function loadPage(
@@ -32,8 +36,8 @@ export async function loadPage(
     } else {
       const [{ Study }, data, experiment, guide] = await Promise.all([
         import("./reading/Study"), read(chapter),
-        page === "read" ? experimentFor(cid, id) : undefined,
-        page === "exercise" ? guideFor(cid, id) : undefined,
+        page === "read" ? experimentFor(cid, id).catch(staticFallback) : undefined,
+        page === "exercise" ? guideFor(cid, id).catch(staticFallback) : undefined,
       ]);
       return { kind: "study", Page: Study, data, id, experiment, guide, exercise: page === "exercise" } as const;
     }

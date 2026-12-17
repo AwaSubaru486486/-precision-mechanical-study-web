@@ -52,14 +52,25 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
     }
   },[scale]);
   const [stored,setStored]=useState(true);
+  const persisted = useRef(true);
   useLayoutEffect(()=>{
     function update(changed:string, items:Stroke[], saved:boolean) {
       if (changed!==key) return;
       setMarks(items);
       setStored(saved);
+      persisted.current = saved;
     }
+    function receive(event: StorageEvent) {
+      if (persisted.current && (event.key === key || event.key === null) &&
+          (event.storageArea == null || event.storageArea === localStorage)) update(key, read(key), true);
+    }
+    update(key, read(key), true);
     pads.add(update);
-    return ()=>{ pads.delete(update); };
+    window.addEventListener("storage", receive);
+    return ()=>{
+      pads.delete(update);
+      window.removeEventListener("storage", receive);
+    };
   },[key]);
   const [draft,draw]=useState<Stroke>();
   const surface=useRef<SVGSVGElement>(null);
@@ -144,17 +155,18 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
     <div className="ink-tools" role="group" aria-label="图上标记">
       {(["arrow","pen"] as const).map(mode=>(
         <button key={mode} aria-pressed={visible && !pan && mode===tool} onClick={()=>{show(true); setPan(false); setTool(mode);}}>
-          {mode==="arrow"?<><MoveUpRight size={18}/>箭头</>:<><Pencil size={16}/>画笔</>}
+          {mode==="arrow"?<><MoveUpRight size={18} aria-hidden="true"/>箭头</>:<><Pencil size={16} aria-hidden="true"/>画笔</>}
         </button>
       ))}
-      {zoom && <button aria-label="平移题图" aria-pressed={pan || !visible} onClick={()=>setPan(true)}><Hand size={18}/></button>}
-      <button disabled={!visible || !marks.length} onClick={()=>commit(marks.slice(0,-1))}><Undo2 size={17}/>撤销</button>
+      {zoom && <button aria-label="平移题图" aria-pressed={pan || !visible} onClick={()=>setPan(true)}><Hand size={18} aria-hidden="true"/></button>}
+      <button disabled={!visible || !marks.length} onClick={()=>commit(marks.slice(0,-1))}><Undo2 size={17} aria-hidden="true"/>撤销</button>
       <button aria-pressed={zoom} aria-label={zoom?"恢复大小":"放大两倍"} onClick={()=>{setScale(zoom?1:2);setPan(!zoom);}}>{zoom?"1×":"2×"}</button>
       <button aria-pressed={!visible} onClick={()=>show(!visible)}>
-        {visible?<><Eye size={18}/>原图</>:<><EyeOff size={18}/>标记</>}
+        {visible?<><Eye size={18} aria-hidden="true"/>原图</>:<><EyeOff size={18} aria-hidden="true"/>标记</>}
       </button>
     </div>
-    <div className="ink-frame" ref={frame} data-zoom={zoom || undefined}>
+    <div className="ink-frame" ref={frame} data-zoom={zoom || undefined}
+      tabIndex={zoom ? 0 : undefined} role={zoom ? "region" : undefined} aria-label={zoom ? "放大的题图" : undefined}>
     <div className="ink-paper" style={{width:scale*100+"%"}}>
       <img src={assetUrl(asset)} alt={alt} draggable="false"/>
       <svg ref={surface} aria-hidden="true" data-visible={visible || undefined} data-pan={zoom && (pan || !visible) || undefined}
