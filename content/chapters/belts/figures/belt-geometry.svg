@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 364" role="img" aria-labelledby="title description">
+  <title id="title">开口式带传动几何</title>
+  <desc id="description">两个相切圆的外公切线和包角，中心距与两轮直径。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .wheel,.part{stroke:#274863;stroke-width:2;fill:#dbeae7}.part{fill:#e3e9ec}
+    .line,.axis,.dim,.motion,.belt,.tight,.guide,.fine,.tooth,.slip{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}.dim{stroke:#355771;stroke-width:1.3}
+    .motion{stroke:#a4422a;stroke-width:1.9;marker-end:url(#red-arrow)}.belt{stroke:#345b78;stroke-width:5}.tight{stroke:#a4422a;stroke-width:5}
+    .guide{stroke:#50746b;stroke-width:1.6;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .tooth{stroke:#345b78;stroke-width:3.2}.slip{stroke:#a4422a;stroke-width:7}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}.point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="620" height="364" fill="#fbfaf6"/>
+  <circle class="wheel" cx="145" cy="172" r="54"/>
+  <circle class="wheel" cx="475" cy="172" r="95"/>
+  <circle class="pin" cx="145" cy="172" r="7"/>
+  <circle class="pin" cx="475" cy="172" r="9"/>
+  <path class="belt" d="M138.29 118.42L463.2 77.74" />
+  <path class="belt" d="M463.2 266.26L138.29 225.58" />
+  <path class="belt" d="M138.29 225.58 A54 54 0 0 1 138.29 118.42" />
+  <path class="belt" d="M463.2 77.74 A95 95 0 1 1 463.2 266.26" />
+  <path class="axis" d="M52 172L590 172" />
+  <path class="axis" d="M145 75L145 312" />
+  <path class="axis" d="M475 55L475 312" />
+  <path class="fine" d="M145 172L138.29 118.42" />
+  <path class="fine" d="M145 172L138.29 225.58" />
+  <path class="fine" d="M475 172L463.2 77.74" />
+  <path class="fine" d="M475 172L463.2 266.26" />
+  <circle class="point" cx="138.29" cy="118.42" r="4"/>
+  <circle class="point" cx="463.2" cy="77.74" r="4"/>
+  <circle class="point" cx="463.2" cy="266.26" r="4"/>
+  <circle class="point" cx="138.29" cy="225.58" r="4"/>
+  <text class="" x="125.29" y="109.42" text-anchor="middle">A</text>
+  <text class="" x="455.2" y="65.74" text-anchor="middle">B</text>
+  <text class="" x="454.2" y="285.26" text-anchor="middle">C</text>
+  <text class="" x="125.29" y="241.58" text-anchor="middle">D</text>
+  <text class="small" x="159" y="190" text-anchor="middle">O₁</text>
+  <text class="small" x="458" y="190" text-anchor="middle">O₂</text>
+  <path class="dim" d="M141.15 202.76 A31 31 0 0 1 141.15 141.24" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="dim" d="M469.04 124.37 A48 48 0 1 1 469.04 219.63" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="105" y="174" text-anchor="middle">α₁</text>
+  <text class="small" x="532" y="172" text-anchor="middle">α₂</text>
+  <path class="guide" d="M145 172L475 131" />
+  <path class="dim" d="M242.24 159.82 A98 98 0 0 1 243 172" />
+  <text class="small" x="250" y="160" text-anchor="middle">θ</text>
+  <path class="dim" d="M145 306L475 306" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="310" y="299" text-anchor="middle">a</text>
+  <path class="dim" d="M98.96 200.23L191.04 143.77" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="169" y="131" text-anchor="middle">D₁</text>
+  <path class="dim" d="M402.34 233.2L547.66 110.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="533" y="105" text-anchor="middle">D₂</text>
+  <text class="small" x="310" y="345" text-anchor="middle">α₁ + α₂ = 2π</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 268" role="img" aria-labelledby="title description">
+  <title id="title">三类凸轮机构</title>
+  <desc id="description">三幅独立机构，标出输入和导向运动。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .body{fill:#dbeae7;stroke:#274863;stroke-width:2.3}
+    .part{fill:#e3e9ec;stroke:#274863;stroke-width:2}
+    .line,.axis,.dim,.motion,.curve,.highlight,.guide,.fine{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2.1}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}
+    .dim{stroke:#355771;stroke-width:1.3}.motion{stroke:#a4422a;stroke-width:1.8;marker-end:url(#red-arrow)}
+    .curve{stroke:#173e80;stroke-width:2.8}.highlight{stroke:#a4422a;stroke-width:2.4}
+    .guide{stroke:#50746b;stroke-width:1.5;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="660" height="268" fill="#fbfaf6"/>
+  <text x="110" y="25" text-anchor="middle" class="title">盘形凸轮</text>
+  <text x="330" y="25" text-anchor="middle" class="title">移动凸轮</text>
+  <text x="550" y="25" text-anchor="middle" class="title">圆柱沟槽凸轮</text>
+  <path class="fine" d="M220 38L220 250" />
+  <path class="fine" d="M440 38L440 250" />
+  <path class="body" d="M58 183C42 159 61 130 88 127C99 119 103 103 117 95C149 98 179 133 178 160C175 200 137 221 92 215C77 211 65 199 58 183Z" />
+  <circle class="pin" cx="111" cy="170" r="17"/>
+  <path class="axis" d="M88 170L134 170" />
+  <path class="axis" d="M111 140L111 194" />
+  <rect class="part" x="87" y="52" width="15" height="37" />
+  <rect class="part" x="124" y="52" width="15" height="37" />
+  <path class="part" d="M106 43H120V83L113 95L106 83Z" />
+  <circle class="point" cx="113" cy="95" r="4"/>
+  <path class="motion" d="M148 74L148 42" />
+  <path class="motion" d="M73 207 A58 58 0 0 1 52 155" />
+  <text x="112" y="244" text-anchor="middle" class="small">尖底 · 直动</text>
+  <path class="body" d="M253 193L253 171L310 162L356 122H405V193Z" />
+  <circle class="pin" cx="357" cy="105" r="17"/>
+  <rect class="part" x="351" y="49" width="12" height="39" />
+  <rect class="part" x="332" y="58" width="14" height="26" />
+  <rect class="part" x="368" y="58" width="14" height="26" />
+  <path class="motion" d="M278 215L389 215" />
+  <path class="motion" d="M391 100L391 62" />
+  <text x="330" y="244" text-anchor="middle" class="small">滚子 · 直动</text>
+  <path class="body" d="M483 106H600C640 106 640 201 600 201H483C442 201 442 106 483 106Z" />
+  <path class="line" d="M483 106C523 106 523 201 483 201C443 201 443 106 483 106Z" />
+  <path class="curve" d="M513 110C560 116 565 155 610 166" />
+  <path class="curve" d="M510 120C550 127 568 165 607 177" />
+  <path class="axis" d="M478 154L642 154" />
+  <rect class="part" x="468" y="50" width="151" height="12" />
+  <rect class="part" x="490" y="42" width="28" height="28" />
+  <rect class="part" x="574" y="42" width="28" height="28" />
+  <path class="line" d="M557 62L557 137" />
+  <circle class="pin" cx="557" cy="137" r="8"/>
+  <path class="motion" d="M538 83L593 83" />
+  <path class="motion" d="M633 126Q651 154 632 182" />
+  <text x="550" y="244" text-anchor="middle" class="small">槽闭合 · 轴向直动</text>
+</svg>

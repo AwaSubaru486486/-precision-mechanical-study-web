@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 275" role="img" aria-labelledby="title description">
+  <title id="title">带传动的静止与工作状态</title>
+  <desc id="description">静止时两边相等，工作时小轮顺时针输入，上边带速向右，下边带速向左。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .wheel,.part{stroke:#274863;stroke-width:2;fill:#dbeae7}.part{fill:#e3e9ec}
+    .line,.axis,.dim,.motion,.belt,.tight,.guide,.fine,.tooth,.slip{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}.dim{stroke:#355771;stroke-width:1.3}
+    .motion{stroke:#a4422a;stroke-width:1.9;marker-end:url(#red-arrow)}.belt{stroke:#345b78;stroke-width:5}.tight{stroke:#a4422a;stroke-width:5}
+    .guide{stroke:#50746b;stroke-width:1.6;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .tooth{stroke:#345b78;stroke-width:3.2}.slip{stroke:#a4422a;stroke-width:7}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}.point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="710" height="275" fill="#fbfaf6"/>
+  <text class="title" x="176" y="27" text-anchor="middle">静止预紧</text>
+  <text class="title" x="530" y="27" text-anchor="middle">传递转矩</text>
+  <circle class="wheel" cx="92" cy="139" r="43"/>
+  <circle class="wheel" cx="257" cy="139" r="61"/>
+  <circle class="pin" cx="92" cy="139" r="7"/>
+  <circle class="pin" cx="257" cy="139" r="9"/>
+  <path class="belt" d="M87.31 96.26L250.35 78.36" />
+  <path class="belt" d="M250.35 199.64L87.31 181.74" />
+  <path class="belt" d="M87.31 181.74 A43 43 0 0 1 87.31 96.26" />
+  <path class="belt" d="M250.35 78.36 A61 61 0 1 1 250.35 199.64" />
+  <circle class="wheel" cx="444" cy="139" r="43"/>
+  <circle class="wheel" cx="610" cy="139" r="61"/>
+  <circle class="pin" cx="444" cy="139" r="7"/>
+  <circle class="pin" cx="610" cy="139" r="9"/>
+  <path class="belt" d="M439.34 96.25L603.39 78.36" />
+  <path class="tight" d="M603.39 199.64L439.34 181.75" />
+  <path class="belt" d="M439.34 181.75 A43 43 0 0 1 439.34 96.25" />
+  <path class="belt" d="M603.39 78.36 A61 61 0 1 1 603.39 199.64" />
+  <path class="fine" d="M352 42L352 242" />
+  <path class="dim" d="M135 85L207 77" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="170" y="65" text-anchor="middle">F₀</text>
+  <path class="dim" d="M135 193L207 201" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="170" y="223" text-anchor="middle">F₀</text>
+  <text class="small" x="176" y="254" text-anchor="middle">两边拉力相等</text>
+  <path class="motion" d="M481 78L555 70" />
+  <path class="motion" d="M555 207L481 199" />
+  <text class="small" x="518" y="59" text-anchor="middle">F₂ 松边</text>
+  <text class="red" x="516" y="229" text-anchor="middle">F₁ 紧边</text>
+  <path class="motion" d="M443.36 117.01 A22 22 0 0 1 449.88 160.2" />
+  <text class="small" x="445" y="144" text-anchor="middle">ω₁</text>
+  <path class="motion" d="M609.15 110.01 A29 29 0 0 1 617.76 166.94" />
+  <text class="small" x="608" y="143" text-anchor="middle">ω₂</text>
+  <text class="small" x="528" y="254" text-anchor="middle">Fₜ = F₁ − F₂</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 440" role="img" aria-labelledby="title description">
+  <title id="title">题 6-9 · 偏置反转工位</title>
+  <desc id="description">按初始导路和反转后的导路作几何图，A 为实际轮廓点，极角从 OA₀ 顺时针量。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .body{fill:#dbeae7;stroke:#274863;stroke-width:2.3}
+    .part{fill:#e3e9ec;stroke:#274863;stroke-width:2}
+    .line,.axis,.dim,.motion,.curve,.highlight,.guide,.fine{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2.1}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}
+    .dim{stroke:#355771;stroke-width:1.3}.motion{stroke:#a4422a;stroke-width:1.8;marker-end:url(#red-arrow)}
+    .curve{stroke:#173e80;stroke-width:2.8}.highlight{stroke:#a4422a;stroke-width:2.4}
+    .guide{stroke:#50746b;stroke-width:1.5;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="490" height="440" fill="#fbfaf6"/>
+  <text x="210" y="25" text-anchor="middle" class="title">题 6-9 · 偏置反转工位</text>
+  <path class="curve" d="M291.5 135 L295.01 137.72 L298.43 140.52 L301.76 143.42 L304.99 146.39 L308.12 149.45 L311.15 152.59 L314.09 155.8 L316.92 159.09 L319.66 162.45 L322.3 165.87 L324.84 169.36 L327.27 172.92 L329.6 176.54 L331.83 180.22 L333.96 183.96 L335.98 187.75 L337.9 191.6 L339.71 195.51 L341.41 199.46 L343 203.47 L344.48 207.52 L345.86 211.62 L347.11 215.77 L348.26 219.95 L349.29 224.18 L350.2 228.45 L350.99 232.76 L351.66 237.1 L352.21 241.47 L352.63 245.88 L352.92 250.31 L353.08 254.77 L353.12 259.25 L353.02 263.75 L352.78 268.26 L352.41 272.79 L351.89 277.33 L351.23 281.87 L350.43 286.42 L349.49 290.97 L348.39 295.5 L347.15 300.03 L345.75 304.54 L344.2 309.03 L342.5 313.5 L340.64 317.93 L338.63 322.33 L336.46 326.69 L334.13 330.99 L331.64 335.25 L328.99 339.44 L326.19 343.57 L323.23 347.62 L320.11 351.59 L316.84 355.48 L313.42 359.27 L309.84 362.96 L306.11 366.55 L302.23 370.02 L298.21 373.38 L294.05 376.6 L289.75 379.69 L285.31 382.64 L280.74 385.45 L276.05 388.09 L271.24 390.58 L266.32 392.9 L261.28 395.05 L256.14 397.02 L250.91 398.81 L245.59 400.4 L240.18 401.81 L234.7 403.01 L229.15 404 L223.54 404.79 L217.88 405.37 L212.18 405.73 L206.45 405.87 L200.69 405.79 L194.92 405.49 L189.14 404.96 L183.36 404.21 L177.6 403.23 L171.87 402.02 L166.16 400.58 L160.5 398.91 L154.9 397.02 L149.35 394.9 L143.89 392.56 L138.5 390 L133.21 387.22 L128.02 384.23 L122.94 381.03 L117.99 377.62 L113.16 374.01 L108.48 370.21 L103.94 366.21 L99.56 362.04 L95.35 357.68 L91.31 353.16 L87.45 348.48 L83.78 343.64 L80.3 338.66 L77.03 333.54 L73.96 328.29 L71.1 322.93 L68.46 317.45 L66.04 311.87 L63.85 306.21 L61.89 300.46 L60.16 294.65 L58.66 288.77 L57.4 282.84 L56.38 276.88 L55.6 270.89 L55.06 264.88 L54.76 258.86 L54.7 252.85 L54.88 246.85 L55.29 240.87 L55.94 234.93 L56.82 229.03 L57.93 223.19 L59.27 217.41 L60.83 211.7 L62.61 206.08 L64.6 200.54 L66.79 195.11 L69.2 189.78 L71.79 184.57 L74.58 179.48 L77.55 174.53 L80.7 169.7 L84.02 165.03 L87.5 160.5 L91.14 156.13 L94.92 151.92 L98.85 147.87 L102.9 143.99 L107.08 140.29 L111.38 136.77 L115.78 133.42 L120.28 130.26 L124.87 127.28 L129.55 124.49 L134.3 121.89 L139.11 119.47 L143.99 117.25 L148.91 115.22 L153.87 113.37 L158.87 111.72 L163.9 110.26 L168.94 108.98 L174 107.89 L179.06 106.98 L184.12 106.25 L189.17 105.71 L194.2 105.34 L199.22 105.14 L204.2 105.12 L209.16 105.27 L214.07 105.57 L218.95 106.05 L223.77 106.67 L228.54 107.46 L233.26 108.39 L237.91 109.47 L242.5 110.69 L247.02 112.05 L251.47 113.54 L255.85 115.17 L260.15 116.92 L264.37 118.79 L268.51 120.78 L272.56 122.88 L276.53 125.1 L280.4 127.42 L284.19 129.85 L287.89 132.38 L291.5 135 Z" />
+  <circle class="axis" cx="215" cy="237" r="127.5"/>
+  <circle class="guide" cx="215" cy="237" r="76.5"/>
+  <path class="axis" d="M45 237L470 237" marker-end="url(#arrow)"/>
+  <path class="axis" d="M215 397L215 52" marker-end="url(#arrow)"/>
+  <text x="478" y="231" text-anchor="middle" class="small">X</text>
+  <text x="223" y="54" text-anchor="middle" class="small">Y</text>
+  <path class="guide" d="M291.5 237L291.5 42" />
+  <rect class="part" x="273.5" y="48" width="12" height="47" />
+  <rect class="part" x="297.5" y="48" width="12" height="47" />
+  <path class="part" d="M286.5 35 H296.5 V125 L291.5 135 L286.5 125Z" />
+  <path class="guide" d="M253.25 303.25L436.54 197.43" />
+  <path class="dim" d="M215 237L291.5 135" />
+  <path class="dim" d="M215 237L352.63 245.88" />
+  <path class="dim" d="M215 237L253.25 303.25" />
+  <path class="dim" d="M215 237L291.5 237" />
+  <path class="highlight" d="M341.58 252.25L352.63 245.88" />
+  <path class="dim" d="M241.78 283.38 L243.77 282.16 L245.72 280.87 L247.6 279.48 L249.42 278.02 L251.18 276.48 L252.87 274.87 L254.48 273.18 L256.02 271.42 L257.48 269.6 L258.87 267.72 L260.16 265.77 L261.38 263.77 L262.5 261.73 L263.53 259.63 L264.47 257.49 L265.32 255.32 L266.07 253.1 L266.73 250.86 L267.28 248.59 L267.74 246.3 L268.09 243.99 L268.35 241.67 L268.5 239.34 L268.55 237" marker-start="url(#arrow)"/>
+  <path class="dim" d="M304.06 242.74 L304.23 239.06 L304.24 235.37 L304.09 231.69 L303.8 228.01 L303.35 224.35 L302.75 220.71 L302 217.1 L301.11 213.52 L300.06 209.99 L298.88 206.5 L297.54 203.06 L296.07 199.68 L294.46 196.36 L292.71 193.11 L290.83 189.94 L288.83 186.85 L286.69 183.84 L284.43 180.92 L282.06 178.1 L279.57 175.38 L276.97 172.77 L274.26 170.26 L271.45 167.87 L268.55 165.6" marker-start="url(#arrow)"/>
+  <path class="dim" d="M237.95 237 L237.93 236.11 L237.88 235.23 L237.8 234.35 L237.68 233.47 L237.52 232.59 L237.34 231.73 L237.12 230.87 L236.86 230.02 L236.58 229.18 L236.26 228.35 L235.91 227.54 L235.53 226.74 L235.12 225.95 L234.67 225.18 L234.2 224.43 L233.7 223.7 L233.17 222.99 L232.62 222.29 L232.04 221.63 L231.43 220.98 L230.8 220.36 L230.15 219.76 L229.47 219.19 L228.77 218.64" marker-end="url(#arrow)"/>
+  <path class="dim" d="M215 237L124.84 327.16" marker-end="url(#arrow)"/>
+  <text x="153" y="294" text-anchor="middle" class="small">rᵦ</text>
+  <circle class="point" cx="291.5" cy="135" r="4"/>
+  <circle class="point" cx="352.63" cy="245.88" r="4"/>
+  <circle class="point" cx="291.5" cy="237" r="4"/>
+  <circle class="point" cx="253.25" cy="303.25" r="4"/>
+  <circle class="point" cx="341.58" cy="252.25" r="4"/>
+  <circle class="pin" cx="215" cy="237" r="4"/>
+  <text x="203" y="255" text-anchor="middle" class="small">O</text>
+  <text x="276.5" y="126" text-anchor="middle" class="small">A₀</text>
+  <text x="364.63" y="263.88" text-anchor="middle" class="red">A</text>
+  <text x="304.5" y="227" text-anchor="middle" class="small">C₀</text>
+  <text x="264.25" y="318.25" text-anchor="middle" class="small">C</text>
+  <text x="253.25" y="228" text-anchor="middle" class="small">e</text>
+  <path class="dim" d="M234 269.91 A38 38 0 0 0 252.92 239.45" marker-end="url(#arrow)"/>
+  <text x="248" y="260" class="small">δ</text>
+  <text x="270" y="274" text-anchor="middle" class="small">φ</text>
+  <text x="284" y="206" text-anchor="middle" class="small">θₐ</text>
+  <text x="227" y="217" text-anchor="middle" class="small">δ₀</text>
+  <text x="286.81" y="257.44" text-anchor="middle" class="small">rₐ</text>
+  <text x="361.11" y="237.06" text-anchor="middle" class="red">s</text>
+  <path class="motion" d="M116 119 Q103 134 97 159" />
+  <text x="91" y="114" text-anchor="middle" class="red">ω</text>
+  <path class="motion" d="M331 54 Q380 65 411 95" />
+  <text x="382" y="52" text-anchor="middle" class="red">−ω</text>
+  <text x="300" y="429" text-anchor="middle" class="small">基圆 rᵦ　虚线为反转导路与偏距圆</text>
+</svg>

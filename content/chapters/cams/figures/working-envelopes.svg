@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 280" role="img" aria-labelledby="title description">
+  <title id="title">三类工作轮廓的几何构造</title>
+  <desc id="description">尖底经过离散点、滚子圆的内侧相切以及平底直线的外切轮廓。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .body{fill:#dbeae7;stroke:#274863;stroke-width:2.3}
+    .part{fill:#e3e9ec;stroke:#274863;stroke-width:2}
+    .line,.axis,.dim,.motion,.curve,.highlight,.guide,.fine{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2.1}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}
+    .dim{stroke:#355771;stroke-width:1.3}.motion{stroke:#a4422a;stroke-width:1.8;marker-end:url(#red-arrow)}
+    .curve{stroke:#173e80;stroke-width:2.8}.highlight{stroke:#a4422a;stroke-width:2.4}
+    .guide{stroke:#50746b;stroke-width:1.5;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="690" height="280" fill="#fbfaf6"/>
+  <text x="120" y="27" text-anchor="middle" class="title">尖底连点</text>
+  <path class="fine" d="M232 43L232 270" />
+  <path class="curve" d="M52.68 158.78 L54.93 155.47 L57.33 152.27 L59.9 149.2 L62.61 146.26 L65.47 143.46 L68.46 140.81 L71.59 138.31 L74.83 135.97 L78.19 133.8 L81.65 131.79 L85.2 129.96 L88.85 128.32 L92.57 126.85 L96.36 125.57 L100.21 124.49 L104.11 123.59 L108.04 122.9 L112.01 122.4 L116 122.1 L120 122 L124 122.1 L127.99 122.4 L131.96 122.9 L135.89 123.59 L139.79 124.49 L143.64 125.57 L147.43 126.85 L151.15 128.32 L154.8 129.96 L158.35 131.79 L161.81 133.8 L165.17 135.97 L168.41 138.31 L171.54 140.81 L174.53 143.46 L177.39 146.26 L180.1 149.2 L182.67 152.27 L185.07 155.47 L187.32 158.78" />
+  <path class="guide" d="M52.68 158.78L9.77 131.22" />
+  <circle class="point" cx="52.68" cy="158.78" r="4"/>
+  <path class="guide" d="M81.65 131.79L57.2 87.04" />
+  <circle class="point" cx="81.65" cy="131.79" r="4"/>
+  <path class="guide" d="M120 122L120 71" />
+  <circle class="point" cx="120" cy="122" r="4"/>
+  <path class="guide" d="M158.35 131.79L182.8 87.04" />
+  <circle class="point" cx="158.35" cy="131.79" r="4"/>
+  <path class="guide" d="M187.32 158.78L230.23 131.22" />
+  <circle class="point" cx="187.32" cy="158.78" r="4"/>
+  <text x="120" y="254" text-anchor="middle" class="small">尖点经过轮廓</text>
+  <text x="345" y="27" text-anchor="middle" class="title">滚子内包络</text>
+  <path class="fine" d="M457 43L457 270" />
+  <path class="guide" d="M257.66 157.55 L259.99 153.24 L262.54 149.05 L265.29 145 L268.23 141.08 L271.37 137.32 L274.7 133.72 L278.2 130.29 L281.87 127.05 L285.69 123.98 L289.67 121.12 L293.78 118.45 L298.02 116 L302.37 113.76 L306.84 111.74 L311.4 109.94 L316.04 108.38 L320.75 107.05 L325.53 105.95 L330.36 105.1 L335.22 104.49 L340.1 104.12 L345 104 L349.9 104.12 L354.78 104.49 L359.64 105.1 L364.47 105.95 L369.25 107.05 L373.96 108.38 L378.6 109.94 L383.16 111.74 L387.63 113.76 L391.98 116 L396.22 118.45 L400.33 121.12 L404.31 123.98 L408.13 127.05 L411.8 130.29 L415.3 133.72 L418.63 137.32 L421.77 141.08 L424.71 145 L427.46 149.05 L430.01 153.24 L432.34 157.55" />
+  <path class="curve" d="M282.62 170.25 L284.28 167.17 L286.1 164.18 L288.06 161.28 L290.17 158.49 L292.41 155.8 L294.79 153.23 L297.29 150.78 L299.9 148.46 L302.64 146.27 L305.48 144.23 L308.41 142.32 L311.44 140.57 L314.55 138.97 L317.74 137.53 L321 136.24 L324.31 135.13 L327.68 134.18 L331.09 133.4 L334.54 132.79 L338.01 132.35 L341.5 132.09 L345 132 L348.5 132.09 L351.99 132.35 L355.46 132.79 L358.91 133.4 L362.32 134.18 L365.69 135.13 L369 136.24 L372.26 137.53 L375.45 138.97 L378.56 140.57 L381.59 142.32 L384.52 144.23 L387.36 146.27 L390.1 148.46 L392.71 150.78 L395.21 153.23 L397.59 155.8 L399.83 158.49 L401.94 161.28 L403.9 164.18 L405.72 167.17 L407.38 170.25" />
+  <circle class="fine" cx="262.54" cy="149.05" r="28"/>
+  <circle class="point" cx="262.54" cy="149.05" r="4"/>
+  <circle class="fine" cx="298.02" cy="116" r="28"/>
+  <circle class="point" cx="298.02" cy="116" r="4"/>
+  <circle class="fine" cx="345" cy="104" r="28"/>
+  <circle class="point" cx="345" cy="104" r="4"/>
+  <circle class="fine" cx="391.98" cy="116" r="28"/>
+  <circle class="point" cx="391.98" cy="116" r="4"/>
+  <circle class="fine" cx="427.46" cy="149.05" r="28"/>
+  <circle class="point" cx="427.46" cy="149.05" r="4"/>
+  <path class="highlight" d="M345 104L345 132" />
+  <text x="374" y="121" text-anchor="middle" class="red">rᵣ</text>
+  <text x="345" y="254" text-anchor="middle" class="small">中心轨迹与内包络</text>
+  <text x="570" y="27" text-anchor="middle" class="title">平底线族包络</text>
+
+  <path class="curve" d="M502.27 167.53 L504.08 164.18 L506.05 160.94 L508.18 157.79 L510.47 154.76 L512.9 151.84 L515.48 149.05 L518.2 146.39 L521.04 143.87 L524.01 141.5 L527.09 139.27 L530.28 137.21 L533.56 135.3 L536.94 133.57 L540.4 132 L543.94 130.61 L547.54 129.39 L551.2 128.36 L554.9 127.51 L558.64 126.85 L562.41 126.38 L566.2 126.09 L570 126 L573.8 126.09 L577.59 126.38 L581.36 126.85 L585.1 127.51 L588.8 128.36 L592.46 129.39 L596.06 130.61 L599.6 132 L603.06 133.57 L606.44 135.3 L609.72 137.21 L612.91 139.27 L615.99 141.5 L618.96 143.87 L621.8 146.39 L624.52 149.05 L627.1 151.84 L629.53 154.76 L631.82 157.79 L633.95 160.94 L635.92 164.18 L637.73 167.53" />
+  <path class="guide" d="M487.47 183.74L533.47 125.77" />
+  <circle class="point" cx="510.47" cy="154.76" r="4"/>
+  <path class="guide" d="M503.63 149.66L570.26 117.47" />
+  <circle class="point" cx="536.94" cy="133.57" r="4"/>
+  <path class="guide" d="M533 126L607 126" />
+  <circle class="point" cx="570" cy="126" r="4"/>
+  <path class="guide" d="M569.74 117.47L636.37 149.66" />
+  <circle class="point" cx="603.06" cy="133.57" r="4"/>
+  <path class="guide" d="M606.53 125.77L652.53 183.74" />
+  <circle class="point" cx="629.53" cy="154.76" r="4"/>
+  <text x="570" y="254" text-anchor="middle" class="small">相邻直线的切点</text>
+</svg>

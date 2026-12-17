@@ -1,0 +1,36 @@
+{
+  "number": "6-6",
+  "sectionId": "cam-sizing",
+  "textbookPages": "教材第 112 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "在从动件运动规律已确定的情况下，凸轮基圆半径与机构压力角有什么关系？如何确定凸轮基圆半径？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "先通过角度微分写出对心直动机构任一位置的压力角，再在全工作段找最大值。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "对心直动尖底，或按中心轨迹计算的对心直动滚子，在同一转角和同一运动规律下，分母 $r_b+s$ 随基圆半径增大，压力角绝对值减小。"
+    },
+    {
+      "type": "equation",
+      "tex": "\\lvert\\tan\\alpha\\rvert=\\frac{\\lvert\\mathrm ds/\\mathrm d\\varphi\\rvert}{r_b+s}"
+    },
+    {
+      "type": "text",
+      "text": "按轴径、轮毂和装配空间初估，可参考教材的 $r_b\\ge(0.8\\text{～}1)d_z$。再按许用压力角扫描。用上式还可在每个位置反求所需的半径，取最大下界。"
+    },
+    {
+      "type": "text",
+      "text": "选定后重算压力角、轮廓曲率和滚子包络，检查全圈以及转折接头。若空间不容许加大半径，可考虑调整偏置、行程角或运动规律，并重校回程。"
+    }
+  ]
+}
