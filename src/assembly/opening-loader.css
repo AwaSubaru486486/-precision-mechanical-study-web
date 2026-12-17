@@ -11,6 +11,9 @@
   font:12px/1.25 var(--mono); font-variant-numeric:tabular-nums;
 }
 .opening[data-fast] { --lock:180ms; --release:320ms; }
+/* Short covers expose the counter at the fold. Let its italic digits settle
+   offscreen without hiding the pre-rendered chapter plates from decoding. */
+#root:has(.opening[data-stage=measure]) .progress-readout { opacity:0; }
 .opening > * { position:absolute; pointer-events:none; }
 .intro-sheet {
   width:calc(var(--diameter) * .59); aspect-ratio:1; border-radius:50%;

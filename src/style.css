@@ -476,8 +476,9 @@ body:has(.cover-mast) .scroll-edges::after { opacity: .10; }
   .focus-switch:active { transform:scale(.94); }
   @supports (interpolate-size: allow-keywords) {
     details { interpolate-size:allow-keywords; }
-    details:not(.answer-page details)::details-content { height:0; overflow:clip; transition:height .26s var(--ease),content-visibility .26s allow-discrete; }
-    details:not(.answer-page details)[open]::details-content { height:auto; }
+    /* Keep the answer exclusion below the direct-bookmark override. */
+    details:where(:not(.answer-page details))::details-content { height:0; overflow:clip; transition:height .26s var(--ease),content-visibility .26s allow-discrete; }
+    details:where(:not(.answer-page details))[open]::details-content { height:auto; }
     details[data-direct]::details-content { transition:none; }
   }
 }
