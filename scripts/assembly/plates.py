@@ -765,6 +765,176 @@ def belt():
         cylinder((x, -.668, center[1]), .061, .048, brass, "Y")
 
 
+def guideway():
+    bed()
+    # Raised bridge. A ground prism at the front and a flat rear way avoid
+    # locating across the width twice. Cut the matching seat with the same tool.
+    for x in (-3.47, 1.34):
+        bevel(box((x, .46, 1.13), (.52, .84, 1.58), graphite), .055)
+        bevel(box((x, .46, .45), (.96, 1, .22), steel), .024)
+        for dx in (-.34, .34):
+            socket_bolt(x+dx, .49, .62)
+    bevel(box((-1.06, .41, 2.07), (5.94, 1.18, .30), lapis), .045)
+    bevel(box((-1.06, .78, 2.31), (5.89, .32, .18), steel), .018)
+
+    def prism():
+        bar = box((-1.06, .07, 2.22), (5.89, .38, .38), steel)
+        bar.rotation_euler.x = math.pi/4
+        return bar
+
+    bevel(prism(), .009)
+    shoe = box((-.94, .41, 2.585), (2.28, 1.32, .37), graphite)
+    subtract(shoe, prism())
+    bevel(shoe, .027)
+    bevel(box((-.94, .41, 2.93), (2.42, 1.43, .32), lapis), .045)
+    for x in (-1.86, -.02):
+        for y in (-.02, .84):
+            socket_bolt(x, y, 3.155)
+    for y in (.24, .56):
+        box((-.94, y, 3.09), (2.38, .062, .008), graphite)
+    # Tapered gib, adjusting spindle and eccentric pusher.
+    gib = bevel(box((-.94, -.247, 2.535), (2.34, .131, .14), brass), .012)
+    gib.rotation_euler.z = .034
+    bevel(box((.33, -.165, 2.706), (.18, .235, .41), steel), .014)
+    cylinder((.51, -.222, 2.535), .052, .60, graphite, "X")
+    bevel(cylinder((.82, -.222, 2.535), .115, .15, brass, "X", 6), .012)
+    bevel(box((-1.62, .14, 3.39), (.42, .52, .60), steel), .04)
+    cylinder((-2.83, .14, 3.47), .109, 2.52, steel, "X")
+    sleeve(-1.91, .14, 3.47, .16, .191, .11, brass)
+    bevel(cylinder((-4.02, .14, 3.47), .25, .27, lapis, "X"), .03)
+    for i in range(29):
+        box((-3.66+i*.18, -.186, 2.106), (.017, .014, .15 if i%4 == 0 else .072), ivory)
+
+    # Lower pair: open race, perforated bronze retainer, movable pressure plate.
+    bevel(box((-1.04, -.60, .51), (5.84, .76, .34), steel), .036)
+    for x in (-3.79, 1.71):
+        bevel(box((x, -.60, .898), (.22, .72, .436), graphite), .025)
+        socket_bolt(x, -.6, 1.18)
+    cage = box((-1.04, -.60, .88), (3.96, .72, .074), brass)
+    for i in range(8):
+        x = -2.72+i*.48
+        bore(cage, (x, -.6, .88), .212, .25, sides=48)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=.2,
+                                            location=(x, -.6, .88))
+        bpy.context.object.data.materials.append(steel)
+        bpy.ops.object.shade_smooth()
+    bevel(cage, .012)
+    bevel(box((-1.04, -.60, 1.15), (4.54, .74, .14), steel), .016)
+    bevel(box((-1.04, -.60, 1.36), (4.32, .80, .28), lapis), .034)
+    for x in (-2.76, .68):
+        bevel(box((x, -.605, 1.54), (.54, .72, .08), brass), .017)
+        socket_bolt(x, -.605, 1.65)
+    for i in range(23):
+        box((-2.69+i*.15, -1.004, 1.33), (.021, .012, .147 if i%5 == 1 else .068), ivory)
+
+    # Parallel leaf suspension and travel indicator carried by the back column.
+    x = 3.02
+    bevel(box((x, .65, 1.89), (.43, .41, 3.10), graphite), .043)
+    for z in (.55, 2.24):
+        bevel(box((x, -.285, z), (1.83, .89, .32), lapis), .036)
+        for dx in (-.59, .59):
+            bevel(box((x+dx, -.285, z), (.28, .95, .34), steel), .024)
+            if z > 2:
+                socket_bolt(x+dx, -.285, z+.224)
+            else:
+                bevel(cylinder((x+dx, -.8, z), .104, .1, graphite, "Y", 6), .012)
+    for dx in (-.59, .59):
+        bevel(box((x+dx, -.285, 1.39), (.063, .72, 1.38), brass), .012)
+    z = 3.43
+    bevel(cylinder((x, .195, z), .817, .64, graphite, "Y", 128), .036)
+    rim(x, -.164, z, .804, .709, .125, steel)
+    cylinder((x, -.165, z), .711, .068, ivory, "Y", 128)
+    graduations(x, -.206, z, .672, 60, 5, graphite)
+    box((x+.116, -.226, z+.165), (.047, .024, .707), lapis).rotation_euler.y = .615
+    cylinder((x, -.25, z), .099, .082, brass, "Y")
+    bevel(box((x-.52, -.025, 2.527), (1.04, .22, .15), steel), .017)
+    cylinder((x-.997, -.025, 2.527), .075, .255, brass, "X")
+    bevel(box((x-1.20, -.025, 2.46), (.15, .30, .69), graphite), .021)
+
+
+def joint():
+    bed()
+    # A sunk parallel key. Both parts are broached, leaving clearance above
+    # the key. Shaft radius .72, key .4 x .32, working flank height .16.
+    x, z = -2.53, 2.10
+    bevel(box((x, .68, 1.27), (1.32, .52, 1.86), graphite), .05)
+    bevel(cylinder((x, .51, z), .945, .68, steel, "Y", 96), .034)
+    hub = cylinder((x, -.11, z), 1.45, .81, lapis, "Y", 128)
+    bore(hub, (x, -.11, z), .72, 1.4, "Y", 128)
+    subtract(hub, box((x, -.11, z+.74), (.40, 1.3, .32), brass))
+    for i in range(8):
+        a = (i+.5)*math.pi/4
+        bore(hub, (x+1.116*math.cos(a), -.11, z+1.116*math.sin(a)), .162, 1.1, "Y", 48)
+    bevel(hub, .023)
+    for y in (-.54, .32):
+        rim(x, y, z, 1.468, 1.35, .088, steel)
+    shaft = cylinder((x, -.224, z), .72, 1.36, steel, "Y", 128)
+    subtract(shaft, box((x, -.26, z+.79), (.40, 1.45, .46), brass))
+    bevel(shaft, .014)
+    bevel(box((x, -.292, z+.72), (.4, 1.26, .32), brass), .012)
+    bevel(cylinder((x, -1.063, z), .43, .318, graphite, "Y", 96), .027)
+    rim(x, -1.233, z, .342, .259, .047, brass)
+    bore_face = cylinder((x, -1.244, z), .252, .086, steel, "Y")
+    bore(bore_face, (x, -1.287, z), .145, .09, "Y", 6)
+    bevel(bore_face, .008)
+
+    # Locating dowel and screws through a bridge clamp; lap joint below.
+    x = .04
+    bevel(box((x, .58, 1.59), (1.46, .61, 2.50), graphite), .054)
+    bevel(box((x, .14, 2.63), (1.74, 1.3, .42), lapis), .036)
+    clamp = box((x, -.086, 2.97), (1.78, .83, .24), steel)
+    bore(clamp, (x, -.086, 2.97), .132, .5)
+    bevel(clamp, .028)
+    bevel(cylinder((x, -.086, 3.04), .131, .56, brass), .012)
+    for dx in (-.594, .594):
+        bevel(cylinder((x+dx, -.086, 3.115), .202, .05, brass), .01)
+        socket_bolt(x+dx, -.086, 3.215)
+    for dx, height, mat in [(-.356, 1.86, steel), (.356, 2.06, lapis)]:
+        bevel(box((x+dx, -.02, height), (1.17, .76, .16), mat), .017)
+    box((x, -.02, 1.96), (.458, .76, .04), brass)
+    # Press fit specimen on a short pedestal.
+    bevel(box((x, -.358, .48), (.74, .88, .28), steel), .026)
+    bevel(cylinder((x, -.358, 1.05), .257, 1.94, steel, "X"), .018)
+    sleeve(x, -.358, 1.05, 1.09, .471, .257, brass)
+    for dx in (-.424, .424):
+        sleeve(x+dx, -.358, 1.05, .043, .48, .47, graphite)
+
+    # Convex optic, relieved mounting seat and notched retaining ring.
+    x, z = 2.571, 2.10
+    bevel(box((x, .19, .58), (1.36, 1.04, .48), graphite), .049)
+    rim(x, .12, z, 1.426, 1.151, 1.36, graphite)
+    for y in (-.468, .09, .158, .67):
+        rim(x, y, z, 1.442, 1.42, .045, steel)
+    rim(x, .026, z, 1.153, 1.013, .098, brass)
+    rim(x, -.363, z, 1.12, 1.022, .074, graphite)
+    glass = finish("Coated crown glass", (.049, .245, .37), .36, .106)
+    shader = glass.node_tree.nodes["Principled BSDF"]
+    shader.inputs["Coat Weight"].default_value = .71
+    shader.inputs["Transmission Weight"].default_value = .32
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=64,
+                                        location=(x, -.18, z), radius=1.145)
+    bpy.context.object.scale.y = .292
+    bpy.context.object.data.materials.append(glass)
+    bpy.ops.object.shade_smooth()
+    for i in range(6):
+        rim(x, -.52+i*.035, z, 1.158, 1.125, .019, steel)
+    retainer = cylinder((x, -.524, z), 1.123, .253, brass, "Y", 128)
+    bore(retainer, (x, -.524, z), .968, .54, "Y", 128)
+    for side in (-1, 1):
+        subtract(retainer, box((x+side, -.64, z), (.40, .12, .097), steel))
+    bevel(retainer, .009)
+    for i in range(3):
+        a = math.pi/2+i*math.tau/3
+        tab = bevel(box((x+1.125*math.cos(a), -.686, z+1.125*math.sin(a)),
+                        (.54, .066, .159), steel), .019)
+        tab.rotation_euler.y = -a
+        cx, cz = x+1.294*math.cos(a), z+1.294*math.sin(a)
+        cylinder((cx, -.619, cz), .094, .184, steel, "Y")
+        head = cylinder((cx, -.749, cz), .116, .083, lapis, "Y")
+        bore(head, (cx, -.79, cz), .058, .094, "Y", 6)
+        bevel(head, .009)
+
+
 direction = Vector((8, -15, 8)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
@@ -859,6 +1029,8 @@ models = {
     fourbar: (0, 0, 2.45),
     cam: (0, 0, 2.53),
     belt: (0, 0, 2.10),
+    guideway: (0, 0, 1.97),
+    joint: (0, 0, 1.85),
 }
 parser = argparse.ArgumentParser(prog="plates.py")
 parser.add_argument("mode", nargs="?", choices=["plate", "orbit"], default="plate")
