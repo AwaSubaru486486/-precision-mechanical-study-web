@@ -59,6 +59,42 @@ test("题 6-8 可在同一解析步骤切换位移图与轮廓图，单独对照
   await expect(layer).toContainText("tan 25°");
 });
 
+test("题 6-8 的补图两处入口共用标记，切回题图保留独立笔迹",async({page})=>{
+  await page.goto("./#exercise/cams/exercise-8");
+  await page.getByText("查看分步解析",{exact:true}).click();
+  const main=page.locator(".exercise-figures .drawing > button");
+  const inline=page.locator(".solution-row .drawing > button");
+  const dialog=page.getByRole("dialog");
+  const marks=dialog.locator(".ink-paper polyline");
+  const close=()=>dialog.getByRole("button",{name:"关闭大图"}).click();
+  async function draw() {
+    const box=(await dialog.locator(".ink-paper svg").boundingBox())!;
+    await page.mouse.move(box.x+.15*box.width,box.y+.42*box.height);
+    await page.mouse.down();
+    await page.mouse.move(box.x+.6*box.width,box.y+.48*box.height,{steps:6});
+    await page.mouse.up();
+  }
+  await main.click();
+  await draw();
+  await expect(marks).toHaveCount(1);
+  await close();
+  await page.getByRole("button",{name:"看补图"}).click();
+  await main.click();
+  await expect(marks).toHaveCount(0);
+  await draw();
+  await close();
+  await inline.click();
+  await expect(marks).toHaveCount(1);
+  await dialog.getByRole("button",{name:"撤销"}).click();
+  await close();
+  await main.click();
+  await expect(marks).toHaveCount(0);
+  await close();
+  await page.getByRole("button",{name:"看题图"}).click();
+  await main.click();
+  await expect(marks).toHaveCount(1);
+});
+
 test("belts 选择平带与 V 带时隔离定格读数，拖动式带正反行程守恒",async({page})=>{
   const button=(name:string)=>page.getByRole("button",{name,exact:true});
   await page.goto("./#read/belts/overview");

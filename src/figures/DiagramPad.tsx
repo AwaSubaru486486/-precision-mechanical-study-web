@@ -7,6 +7,10 @@ type Tool = "arrow" | "pen";
 type Point = [number,number];
 type Stroke = { tool: Tool; points: Point[] };
 
+// A solution plate can also appear in the question pane. A localStorage
+// write does not notify the other mounted copy in the same document.
+const pads = new Set<(key:string, marks:Stroke[], stored:boolean)=>void>();
+
 function read(key: string): Stroke[] {
   try {
     const items = JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -48,6 +52,15 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
     }
   },[scale]);
   const [stored,setStored]=useState(true);
+  useLayoutEffect(()=>{
+    function update(changed:string, items:Stroke[], saved:boolean) {
+      if (changed!==key) return;
+      setMarks(items);
+      setStored(saved);
+    }
+    pads.add(update);
+    return ()=>{ pads.delete(update); };
+  },[key]);
   const [draft,draw]=useState<Stroke>();
   const surface=useRef<SVGSVGElement>(null);
   const arrow=useId();
@@ -58,12 +71,12 @@ export function DiagramPad({asset,alt}: {asset:string; alt:string}) {
     return ()=>observer.disconnect();
   },[]);
   function commit(items: Stroke[]) {
-    setMarks(items);
+    let saved=true;
     try {
       if (items.length) localStorage.setItem(key,JSON.stringify(items));
       else localStorage.removeItem(key);
-      setStored(true);
-    } catch { setStored(false); }
+    } catch { saved=false; }
+    for (const update of pads) update(key,items,saved);
   }
   function fingers(){
     const [p,q]=touches.current.values();
