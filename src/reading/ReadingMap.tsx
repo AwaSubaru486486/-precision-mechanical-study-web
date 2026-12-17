@@ -32,8 +32,8 @@ export function ReadingMap({ focus, toggle }: { focus: boolean; toggle: () => vo
       const rect = article.getBoundingClientRect();
       const readHeight = Math.max(1, rect.height - innerHeight + limit);
       const progress = Math.min(1, Math.max(0, (limit - rect.top) / readHeight));
-      rail.current!.style.setProperty("--read", String(progress));
       const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      rail.current!.style.setProperty("--read", String(end ? 1 : progress));
       setCurrent(end ? anchors.length - 1 : Math.max(0, last));
     }
     const queue = () => { if (!frame) frame = requestAnimationFrame(read); };

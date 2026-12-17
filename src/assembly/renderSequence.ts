@@ -17,7 +17,7 @@ export function renderSequence(
   let available = false, full = false;
   let busy = false, failed = false, disposed = false;
   let motionWidth = 0, detailWidth = 0;
-  let target = 0, timer = 0, resting = false;
+  let target = 0, timer = 0, startupTimer = 0, resting = false;
   let images: string[], reduced = false;
   let photo = -1, decoded = false, revision = 0;
   let displayed = 0;
@@ -53,11 +53,20 @@ export function renderSequence(
     paint(true, 1);
   }
 
+  function stopWorker() {
+    clearTimeout(startupTimer);
+    downloads.abort();
+    if (worker) {
+      worker.onmessage = worker.onerror = worker.onmessageerror = null;
+      worker.terminate();
+      worker = undefined;
+    }
+    spares.length = 0;
+  }
+
   function fallback() {
     if (disposed || failed) return;
-    downloads.abort();
-    worker?.terminate();
-    worker = undefined;
+    stopWorker();
     failed = true;
     selectPhoto(Math.round(target * (images.length - 1)));
     showPhoto();
@@ -76,7 +85,11 @@ export function renderSequence(
     const slot = fine ? 1 : 0;
     const image = spares[slot]?.width === width ? spares[slot] : undefined;
     spares[slot] = undefined;
-    worker.postMessage({ t: target, width, fine, image }, image ? [image.data.buffer] : []);
+    try {
+      worker.postMessage({ t: target, width, fine, image }, image ? [image.data.buffer] : []);
+    } catch {
+      fallback();
+    }
   }
 
   async function read(url: string) {
@@ -91,12 +104,15 @@ export function renderSequence(
       if (!context || typeof OffscreenCanvas === "undefined") return fallback();
       worker = new Worker(new URL("./partRenderer.ts", import.meta.url), { type: "module" });
       worker.onerror = fallback;
+      worker.onmessageerror = fallback;
+      startupTimer = window.setTimeout(fallback, 20_000);
       worker.onmessage = ({ data }: MessageEvent<Result>) => {
         if (disposed || failed) return;
         if (data === "error") return fallback();
         if (data === "preview" || data === "ready") {
           available = true;
           full = data === "ready";
+          if (full) clearTimeout(startupTimer);
           return request();
         }
         busy = false;
@@ -137,6 +153,7 @@ export function renderSequence(
       detailWidth = Math.min(1920, Math.max(1536, pixels));
     },
     draw(t: number, reduceMotion: boolean) {
+      if (disposed) return;
       clearTimeout(timer);
       reduced = reduceMotion;
       target = t;
@@ -155,9 +172,8 @@ export function renderSequence(
     },
     dispose() {
       disposed = true;
-      downloads.abort();
       clearTimeout(timer);
-      worker?.terminate();
+      stopWorker();
     },
   };
 }

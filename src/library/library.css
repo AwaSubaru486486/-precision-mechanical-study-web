@@ -16,9 +16,31 @@
 .progress-readout progress::-moz-progress-bar { background:var(--blue); }
 .volume { display:grid; grid-template-columns:39% 1fr; gap:7%; border-bottom:1px solid var(--ink); padding:clamp(26px,3.2vw,51px) 0; }
 .volume-planned { border-bottom-color:var(--line); padding:clamp(18px,2.2vw,30px) 0; align-items:center; }
-.volume-planned .jacket { position:static; }
+.volume-planned .jacket { position:static; align-self:center; }
 .volume-planned .jacket h3 { color:var(--mute); font-size:clamp(20px,2vw,30px); margin:0; }
-.planned-note { margin:0; font-size:15px; line-height:1.7; color:var(--mute); }
+.volume-planned .contents { align-self:center; }
+.planned-note {
+  display:flex; align-items:center; gap:16px; margin:0;
+  font-size:14px; line-height:1.7; color:var(--mute);
+}
+.planned-note::before {
+  content:""; flex:none; width:46px; height:36px;
+  color:var(--mute); border-block:1px solid var(--line);
+  background:
+    linear-gradient(var(--copper) 0 0) center / 12px 1px no-repeat,
+    linear-gradient(var(--copper) 0 0) center / 1px 12px no-repeat,
+    radial-gradient(circle,transparent 12px,currentColor 12px 13px,transparent 13px),
+    linear-gradient(var(--line) 1px,transparent 1px) center / 8px 8px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) center / 8px 8px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* Leave the hit areas and the sticky jacket in place throughout entry. */
+  .volume[data-arrived] { animation:volume-ink .26s var(--stagger) var(--ease) backwards; }
+  .volume[data-arrived] .print-grid,.volume[data-arrived] .planned-note::before {
+    animation:register .26s var(--stagger) var(--ease) backwards;
+  }
+  @keyframes volume-ink { from { opacity:.46; } }
+}
 .jacket { position:sticky; align-self:start; top:22px; }
 .jacket h3 { font:600 clamp(24px,2.45vw,40px)/1.32 var(--serif); text-wrap:balance; }
 .jacket h3 span { color:var(--copper); font:500 14px "Study Hei",sans-serif; display:block; margin-bottom:8px; }
@@ -57,17 +79,23 @@
 .plate-label button { color:var(--mute); background:none; border:none; padding:0; touch-action:pan-y pinch-zoom; }
 .plate-label::before { content:""; flex:1; height:1px; background:var(--line); order:1; }
 .plate-label button { order:2; }
-.plate-label button:active { transform:none; }
+.plate-label button:enabled:active { transform:none; }
 .cut-track { position:absolute; top:12%; height:72%; width:100%; right:0; pointer-events:none; }
 .plate-label i { position:absolute; top:0; height:100%; width:1px; background:var(--vermilion); pointer-events:none; }
 .plate-label i::before,.plate-label i::after { content:""; position:absolute; left:-4px; border:solid transparent; border-width:7px 4.5px 0; border-top-color:var(--vermilion); }
 .plate-label i::after { bottom:0; transform:rotate(180deg); }
-.plate:not(:has(:active)) .plate-art img { transition:clip-path .68s var(--ease); }
-.plate:not(:has(:active)) i { transition:left .68s var(--ease),opacity .32s; }
-@media(hover:hover) and (pointer:fine) {
-  .plate-art,.plate-label svg { transition:transform .44s var(--ease); }
-  .plate-art:hover { transform:translateY(-3px) rotate(-2deg) scale(1.045); }
+.plate-label i { box-shadow:0 0 0 1px #fff7; }
+@media(prefers-reduced-motion:no-preference) {
+  .plate:not(:has(:active)) .plate-art img { transition:clip-path .29s var(--ease); }
+  .plate-label i { transition:opacity .15s; }
+  .plate-label svg,.plate-art { transition:transform .25s var(--ease); }
+  .plate-label button:active svg { transform:scale(.9); }
+  .plate-art:active { transform:scale(.988); transition-duration:100ms; }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .plate-art:hover:not(:active) { transform:perspective(900px) translateY(-3px) rotateX(2deg) rotateY(-4deg) scale(1.035); }
   .plate:has(a:hover) .plate-label a svg { transform:translate(3px,-3px); }
+  .plate-label button:hover svg { transform:scale(1.12); }
   .plate-label button:hover { color:var(--board); }
 }
 .contents { align-self:start; --row-indent:12px; }
@@ -204,6 +232,10 @@
   .collection-title { padding-bottom:20px; }
   .directory .collection-title h2, .collection-title h1 { font-size:clamp(32px,9vw,46px); }
   .volume { display:block; padding-bottom:8px; }
+  .volume-planned { padding-block:22px; }
+  .volume-planned .jacket { margin-bottom:10px; }
+  .planned-note { gap:12px; font-size:13px; }
+  .planned-note::before { width:36px; height:30px; }
   .jacket { position:relative; top:0; margin:0 0 16px; }
   .jacket h3 { flex:1; font-size:clamp(21px,5.5vw,29px); }
   .jacket h3 span { font-size:13px; }

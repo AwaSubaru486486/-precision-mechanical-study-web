@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const findings = { colors: [], accessibility: [], content: [] };
@@ -33,11 +34,44 @@ function withoutPrintRules(css) {
       else if (css[end] === "}") depth--;
       end++;
     }
-    result += css.slice(start, match.index) + "\n";
+    result += css.slice(start, match.index) + css.slice(match.index, end).replace(/[^\r\n]/g, " ");
     start = end;
     marker.lastIndex = end;
   }
   return result + css.slice(start);
+}
+
+function checksButtonName(file, source) {
+  const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  function hasText(node) {
+    if (ts.isJsxText(node) || ts.isStringLiteralLike(node)) return !!node.text.trim();
+    if (ts.isJsxExpression(node)) return !!node.expression && hasText(node.expression);
+    if (ts.isJsxFragment(node)) return node.children.some(hasText);
+    if (ts.isJsxElement(node)) {
+      const tag = node.openingElement;
+      const hidden = tag.attributes.properties.some(attribute => ts.isJsxAttribute(attribute) &&
+        attribute.name.getText(tree) === "aria-hidden" && /(?:^|[{'"])true(?:['"}]|$)/.test(attribute.initializer?.getText(tree) ?? ""));
+      return tag.tagName.getText(tree) !== "svg" && !hidden && node.children.some(hasText);
+    }
+    if (ts.isConditionalExpression(node)) return hasText(node.whenTrue) || hasText(node.whenFalse);
+    if (ts.isParenthesizedExpression(node)) return hasText(node.expression);
+    if (ts.isJsxSelfClosingElement(node) || node.kind === ts.SyntaxKind.NullKeyword ||
+        node.kind === ts.SyntaxKind.FalseKeyword || node.kind === ts.SyntaxKind.TrueKeyword) return false;
+    return true; // A variable, function call or expression may supply visible text.
+  }
+  function visit(node) {
+    const tag = ts.isJsxElement(node) ? node.openingElement : ts.isJsxSelfClosingElement(node) ? node : null;
+    if (tag?.tagName.getText(tree) === "button") {
+      const named = tag.attributes.properties.some(attribute => ts.isJsxSpreadAttribute(attribute) ||
+        ["aria-label", "aria-labelledby", "title"].includes(attribute.name.getText(tree)));
+      if (!named && !(ts.isJsxElement(node) && node.children.some(hasText))) {
+        const { line } = tree.getLineAndCharacterOfPosition(tag.getStart(tree));
+        findings.accessibility.push(`${file}:${line + 1}: icon-only button without aria-label/aria-labelledby/title`);
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(tree);
 }
 
 const sourceFiles = await filesUnder(join(root, "src"));
@@ -68,15 +102,7 @@ for (const path of sourceFiles.filter(file => [".css", ".tsx"].includes(extname(
       findings.accessibility.push(`${file}:${line}: img without alt`);
     }
   }
-  const buttons = [...source.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
-  for (const match of buttons) {
-    const [, attributes, body] = match;
-    const text = body.replace(/<[^>]*>/g, "").replace(/\{[^}]*\}/g, "").trim();
-    if (!hasAttribute(attributes, "aria-label") && !hasAttribute(attributes, "title") && !text) {
-      const line = source.slice(0, match.index).split("\n").length;
-      findings.accessibility.push(`${file}:${line}: icon-only button without aria-label/title`);
-    }
-  }
+  checksButtonName(file, source);
   for (const match of source.matchAll(/<svg\b[^>]*>/g)) {
     const tag = match[0];
     if (/\baria-hidden\s*=\s*["'{]true["'}]/i.test(tag) || hasAttribute(tag, "aria-label") ||

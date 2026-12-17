@@ -201,11 +201,11 @@
   .cover-start, .cover-model { z-index:0; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .assembly-pin h1 span { animation: plate-title .72s var(--ease) backwards; }
-  .assembly-window img { animation: settle-model .55s var(--ease) backwards; }
-  .vernier { animation: calibrate 1.5s var(--ease) backwards; }
-  .locator path { animation: plot-guide .72s .38s var(--ease) backwards; }
-  .locator button, .locator b, .cover-start, .cover-model { animation: ink-in .58s .45s var(--ease) backwards; }
+  .assembly-pin[data-enter] h1 span { animation: plate-title .72s var(--ease) backwards; }
+  [data-enter] .assembly-window img { animation: settle-model .55s var(--ease) backwards; }
+  [data-enter] .vernier { animation: calibrate 1.5s var(--ease) backwards; }
+  [data-enter] .locator path { animation: plot-guide .72s .38s var(--ease) backwards; }
+  [data-enter] :is(.locator button, .locator b, .cover-start, .cover-model, .view-tools) { animation: ink-in .58s .45s var(--ease) backwards; }
   .locator > p, .assembly-caption [data-active] { animation: ink-in .3s var(--ease) backwards; }
   .assembly-hint svg { animation: nudge 1.65s ease-in-out 3; }
   @keyframes nudge { 50% { transform:translateY(5px); } }
@@ -271,7 +271,6 @@ button.assembly-hint { background:transparent; border:0; padding:0; width:fit-co
 }
 
 @media(prefers-reduced-motion:no-preference) {
-  .view-tools { animation:ink-in .58s .45s var(--ease) backwards; }
   .inspection-pass { animation:expose .53s var(--ease); }
   @keyframes expose { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
 }

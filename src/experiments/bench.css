@@ -95,6 +95,19 @@
   min-height: 30px;
   margin: 2px 0 0;
   accent-color: #ffa76d;
+  touch-action: pan-y pinch-zoom;
+}
+.bench :focus-visible { outline-color:var(--porcelain); }
+.bench-controls label { position:relative; }
+.bench-controls label::before {
+  content:""; position:absolute; inset:-12px 0 auto; height:2px;
+  background:var(--brass); opacity:0; pointer-events:none;
+}
+.bench-controls label:has(input:is(:focus-visible,:active))::before { opacity:1; transform:none; }
+@media(prefers-reduced-motion:no-preference) {
+  .bench-controls label::before {
+    transform:scaleX(.92); transition:opacity .15s, transform .18s var(--ease);
+  }
 }
 .bench-controls .reset {
   width: 44px;

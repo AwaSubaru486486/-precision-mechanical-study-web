@@ -31,7 +31,8 @@
 .round-meter { display:flex; gap:4px; margin:24px var(--gutter) 0; }
 .round-meter i { flex:1; background:var(--subtle-line, #d8dee8); height:4px; }
 .round-meter [data-status=active] { background:var(--board); }
-.round-meter [data-status=correct] { background:#368368; }
+.round-meter [data-status=correct] { background:var(--round-correct, #368368); }
+:root[data-theme="dark"] .quick-round { --round-correct:#76d6ae; }
 .round-meter [data-status=wrong] { background:var(--vermilion); }
 .round-card { padding:23px var(--gutter) 31px; }
 .round-index { font-size:14px; line-height:1.55; color:var(--mute); gap:16px; }

@@ -1,5 +1,60 @@
 import { expect, test } from "@playwright/test";
 
+test("首页光圈等待封面和图版，结束后同一会话仅按需重播", async ({ page }) => {
+  await page.emulateMedia({ colorScheme:"dark", reducedMotion:"no-preference" });
+  let release!: () => void;
+  const detail = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/cover-detail-*.webp", async route => { await detail; await route.continue(); });
+  await page.goto("./#home", {waitUntil:"domcontentloaded"});
+  const opening = page.locator(".opening");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await expect(opening.locator(".intro-lights [data-ready]")).toHaveCount(3);
+  await expect(opening.locator(".intro-readings")).toContainText("075%");
+  await expect(opening).toHaveAttribute("data-stage","measure");
+  await expect(page.getByText("正在读取课程…")).toHaveCount(0);
+  release();
+  await expect(opening).toHaveCount(0);
+  expect(await page.evaluate(() => document.fonts.status)).toBe("loaded");
+  const images = page.locator(".assembly-window img, .volume:first-of-type .plate-art img");
+  await expect(images).toHaveCount(3);
+  expect(await images.evaluateAll(list => list.every(img => (img as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  await page.reload();
+  await expect(page.locator(".assembly-pin")).toBeVisible();
+  await expect(opening).toHaveCount(0);
+  await page.getByRole("button", {name:"重播开屏"}).click();
+  await expect(opening).toHaveAttribute("data-stage","measure");
+  await expect(opening).toHaveCount(0);
+  await expect(page.locator(".assembly-pin h1")).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.goto("./?intro");
+  await expect(opening).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(opening).toHaveCount(0);
+});
+
+test("开屏避开直达链接，减少动效时只等待资源并直接交接", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  await page.goto("./?intro#read/statics/equilibrium");
+  await expect(page.locator(".reading h1")).toBeVisible();
+  const opening = page.locator(".opening");
+  await expect(opening).toHaveCount(0);
+  let release!: () => void;
+  const catalog = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/catalog.json", async route => { await catalog; await route.continue(); });
+  await page.goto("./", {waitUntil:"domcontentloaded"});
+  await expect(opening).toHaveAttribute("data-stage","measure");
+  expect(await opening.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
+  await expect(page.locator(".notice")).toHaveCount(0);
+  release();
+  await expect(page.locator(".assembly-window img")).toBeVisible();
+  await expect(opening).toHaveCount(0);
+  await page.locator('.mast a[href="#library"]').click();
+  await expect(page.locator(".listing")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".assembly-pin")).toBeVisible();
+  await expect(opening).toHaveCount(0);
+});
+
 test("封面与目录无需公式库，进入正文后才加载公式并保留可读数学标记", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", request => {
@@ -12,6 +67,23 @@ test("封面与目录无需公式库，进入正文后才加载公式并保留�
   await page.locator('a[href="#read/statics/equilibrium"]').click();
   await expect(page.locator("main math").first()).toBeAttached();
   expect(requests).toHaveLength(1);
+});
+
+test("缺少视口观察器时目录仍可访问，阅读进度跟随页面且不会写入已学完", async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(window,"IntersectionObserver",{value:undefined}));
+  await page.goto("./#library");
+  const link = page.locator('a[href="#read/statics/equilibrium"]');
+  await expect(link).toHaveCSS("opacity","1");
+  const completed = await page.getByRole("progressbar").getAttribute("value");
+  await link.click();
+  await page.getByRole("button",{name:"专注阅读"}).click();
+  const line = page.locator(".reading-line");
+  await expect(line).toBeAttached();
+  await page.evaluate(async () => { await document.fonts.ready; scrollTo(0, document.body.scrollHeight); });
+  await expect.poll(() => line.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)).toBeCloseTo(1);
+  await page.getByRole("link",{name:"返回章节目录"}).click();
+  await expect(line).toHaveCount(0);
+  await expect(page.getByRole("progressbar")).toHaveAttribute("value",completed!);
 });
 
 test("同一帧内连续拨动输入轮也能累计整圈，转轴与齿轮中心重合", async ({page}) => {

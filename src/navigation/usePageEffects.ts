@@ -1,23 +1,32 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { restorePlace } from "./readingPlace";
+import { observeViewport } from "./observeViewport";
 import type { Navigation } from "./useStudyRoute";
 
 export function usePageEffects(navigation: Navigation) {
   const { from, origin } = navigation;
   const surface = useRef<HTMLDivElement>(null);
   const edges = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    // Reserve only a real scrollbar when the dialog locks the document.
+    // An unconditional stable gutter leaves a stripe on overlay scrollbars.
+    const resize = new ResizeObserver(() => {
+      if (!document.querySelector("dialog[open]"))
+        root.toggleAttribute("data-gutter", innerWidth > root.clientWidth);
+    });
+    resize.observe(root);
+    return () => resize.disconnect();
+  }, []);
   useEffect(() => {
     const overlay = edges.current!;
     const mast = document.querySelector(".mast")!;
     const footer = document.querySelector("footer")!;
-    const observer = new IntersectionObserver(entries => {
+    return observeViewport([mast, footer], entries => {
       for (const item of entries) {
         overlay.toggleAttribute(item.target === mast ? "data-above" : "data-below", !item.isIntersecting);
       }
     });
-    observer.observe(mast);
-    observer.observe(footer);
-    return () => observer.disconnect();
   }, []);
   const focused = useRef<Navigation>();
   useLayoutEffect(() => {
@@ -58,7 +67,7 @@ export function usePageEffects(navigation: Navigation) {
           if (target.open) target.querySelector("textarea")?.focus({preventScroll:true});
           delete target.dataset.direct;
         });
-        return ()=>cancelAnimationFrame(frame);
+        return ()=>{ cancelAnimationFrame(frame); delete target.dataset.direct; };
       }
       if (target && section === undefined) target.scrollIntoView({block:"center",behavior:"instant"});
       const focus=target || heading;

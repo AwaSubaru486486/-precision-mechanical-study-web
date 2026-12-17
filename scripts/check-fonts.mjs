@@ -141,14 +141,33 @@ const engineeringSymbols = Array.from(
   character => character.codePointAt(0),
 );
 const contentCodepoints = new Set();
-for (const path of await filesUnder(join(root, "content"))) {
-  const text = await readFile(path, "utf8");
+function addCodepoints(text, points) {
   for (const character of text) {
     const cp = character.codePointAt(0);
     if (cp > 0x7f && (/\p{Script=Han}|\p{Script=Greek}|\p{Math}|\p{Symbol}|\p{Number}/u.test(character) ||
-        engineeringSymbols.includes(cp))) contentCodepoints.add(cp);
+        engineeringSymbols.includes(cp))) points.add(cp);
   }
 }
+
+for (const path of await filesUnder(join(root, "content"))) {
+  addCodepoints(await readFile(path, "utf8"), contentCodepoints);
+}
+const readJson = async (...parts) => JSON.parse(await readFile(join(root, "content", ...parts), "utf8"));
+const { chapters } = await readJson("course.json");
+const chapterCoverage = await Promise.all(chapters.map(async id => {
+  const chapter = await readJson("chapters", id, "chapter.json");
+  const lessonPoints = new Set();
+  const checkPoints = new Set();
+  for (const section of chapter.sections) {
+    const { learning, ...lesson } = section;
+    addCodepoints(JSON.stringify(lesson), lessonPoints);
+    if (!learning) continue;
+    const { check, ...notes } = learning;
+    addCodepoints(JSON.stringify(notes), lessonPoints);
+    addCodepoints(JSON.stringify(check), checkPoints);
+  }
+  return { id, lessonPoints, checkPoints };
+}));
 const chapterCodepoints = new Set([...chapterChars, ...engineeringSymbols]);
 const show = set => [...set].sort((a, b) => a - b).map(cp => String.fromCodePoint(cp)).join("");
 
@@ -160,4 +179,9 @@ for (const relativeFont of fonts) {
   console.log(`\n${relativeFont}`);
   console.log(`  content missing (${missingContent.length}): ${show(missingContent) || "(none)"}`);
   console.log(`  chapters 2-8 / engineering missing (${missingChapter.length}): ${show(missingChapter) || "(none)"}`);
+  const count = points => `${[...points].filter(cp => !coverage.has(cp)).length}/${points.size}`;
+  console.log("  published chapter missing/total (lesson, self-check):");
+  for (const { id, lessonPoints, checkPoints } of chapterCoverage) {
+    console.log(`    ${id}: ${count(lessonPoints)}, ${count(checkPoints)}`);
+  }
 }

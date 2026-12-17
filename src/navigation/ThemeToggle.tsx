@@ -12,16 +12,9 @@ function savedTheme() {
 
 function reveal(button: HTMLElement, apply: () => void) {
   const root = document.documentElement;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) {
     apply();
     return () => {};
-  }
-  if (!document.startViewTransition || !CSS.registerProperty) {
-    root.dataset.themeTransition = "fade";
-    apply();
-    const clear = () => { delete root.dataset.themeTransition; };
-    const timer = window.setTimeout(clear, 260);
-    return () => { clearTimeout(timer); clear(); };
   }
 
   const rect = button.getBoundingClientRect();

@@ -3,6 +3,9 @@
   <head>
     <link rel="icon" type="image/svg+xml" href="/src/wheel.svg" />
     <link rel="license" href="/src/fonts/noto-sc-OFL.txt" />
+    <link rel="preload" href="/src/fonts/noto-sc-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/noto-sans-sc-study.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#113fdd" />
@@ -15,11 +18,23 @@
         const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
         root.dataset.theme = dark ? "dark" : "light";
         if (dark) document.querySelector('meta[name="theme-color"]').content = "#101621";
+        if (!location.hash || location.hash === "#home") {
+          const key = "precision-intro:%BASE_URL%";
+          let seen;
+          try { seen = sessionStorage.getItem(key); } catch {}
+          if (!seen || new URLSearchParams(location.search).has("intro")) root.dataset.intro = key;
+        }
       })();
     </script>
     <style>
       html { color-scheme: light; background: #f7f6f2; }
       html[data-theme="dark"] { color-scheme: dark; background: #14171d; }
+      html[data-theme="dark"][data-intro] { background: #101621; }
+      html[data-intro] #root:empty::before {
+        content: ""; position: fixed; inset: 0;
+        background: linear-gradient(#7283a212 1px,transparent 1px) center / 32px 32px,
+          linear-gradient(90deg,#7283a212 1px,transparent 1px) center / 32px 32px;
+      }
     </style>
     <meta
       name="description"

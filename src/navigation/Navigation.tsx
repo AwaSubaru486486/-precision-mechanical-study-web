@@ -56,8 +56,8 @@ export function Navigation({ page, chapters, progress }: {
     const position = (el: HTMLElement | null) => {
       cursor.style.opacity = el ? "1" : "0";
       if (el) {
-        cursor.style.width = el.offsetWidth + "px";
-        cursor.style.transform = `translateX(${el.offsetLeft}px)`;
+        const scale = el.offsetWidth / (cursor.offsetWidth || 1);
+        cursor.style.transform = `translateX(${el.offsetLeft}px) scaleX(${scale})`;
       }
     };
     const reset = () => position(nav.querySelector("a:focus-visible") ?? nav.querySelector("[aria-current]"));
@@ -116,7 +116,7 @@ export function Navigation({ page, chapters, progress }: {
   }, []);
   useEffect(() => {
     if (mode) panel.current?.showModal();
-    if (mode === "search") input.current?.focus();
+    if (mode === "search") input.current?.focus({ preventScroll:true });
   }, [mode]);
   const term = history ? "" : normalize(query);
   const all = mode ? entries(chapters, progress, term) : [];
@@ -149,6 +149,7 @@ export function Navigation({ page, chapters, progress }: {
   async function uploadBackup(file?: File) {
     if (!file) return;
     try {
+      if (file.size > 8 * 1024 * 1024) throw new Error("备份文件超过 8 MB 上限，无法导入。");
       const backup = importStudyBackup(await file.text());
       if (!window.confirm("将合并备份中的学习记录。已有笔记、答案和笔迹优先，不会删除现有内容。继续导入？")) return;
       const addedInk = await mergeStudyBackup(backup);

@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { readChapter } from "../../src/course/courseFiles";
+import { readCatalog, readChapter } from "../../src/course/courseFiles";
 import type { ChapterSummary } from "../../src/course/data";
 
 const summary: ChapterSummary = {
@@ -57,4 +57,48 @@ it("相同章号下的旧小节清单和错误题号不能混入缓存", async (
   await expect(readChapter(entry, signal)).rejects.toThrow("章节与课程目录不一致");
   await expect(readChapter(entry, signal)).rejects.toThrow("章节与课程目录不一致");
   await expect(readChapter(entry, signal)).resolves.toMatchObject(payload);
+});
+
+it("预览取消立即结算，正文仍可等待同一传输", async () => {
+  let finish!: (response: Response) => void;
+  const fetch = vi.fn(() => new Promise<Response>(resolve => { finish = resolve; }));
+  vi.stubGlobal("fetch", fetch);
+  const entry = { ...summary };
+  const preview = new AbortController();
+  const first = readChapter(entry, preview.signal);
+  const reader = readChapter(entry, new AbortController().signal);
+  preview.abort();
+  await expect(first).rejects.toMatchObject({ name: "AbortError" });
+  finish(Response.json(chapter));
+  await expect(reader).resolves.toMatchObject({ id: entry.id });
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+it("目录拒绝格式错误的待补章节和指向其他章的章节文件", async () => {
+  const catalog = {
+    version: 1, title: "测试", editions: [{ id: "edition", title: "教材", edition: "第一版" }],
+    chapters: [summary],
+  };
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(Response.json({ ...catalog, planned: {} }))
+    .mockResolvedValueOnce(Response.json({ ...catalog, chapters: [{ ...summary, file: "chapters/other.json" }] }))
+    .mockResolvedValueOnce(Response.json(catalog));
+  vi.stubGlobal("fetch", fetch);
+  const {signal} = new AbortController();
+  await expect(readCatalog(signal)).rejects.toThrow("课程目录不完整");
+  await expect(readCatalog(signal)).rejects.toThrow("课程目录不完整");
+  await expect(readCatalog(signal)).resolves.toEqual(catalog);
+});
+
+it("目录同名小节的旧标题锚点不会写入章节缓存", async () => {
+  const entry = { ...summary, sections: [{ ...summary.sections[0], headings: ["新标题"] }] };
+  const data = (text: string) => ({
+    ...chapter, sections: [{ ...chapter.sections[0], blocks: [{ type: "heading", text }] }],
+  });
+  vi.stubGlobal("fetch", vi.fn()
+    .mockResolvedValueOnce(Response.json(data("旧标题")))
+    .mockResolvedValueOnce(Response.json(data("新标题"))));
+  const {signal} = new AbortController();
+  await expect(readChapter(entry, signal)).rejects.toThrow("章节与课程目录不一致");
+  await expect(readChapter(entry, signal)).resolves.toEqual(data("新标题"));
 });

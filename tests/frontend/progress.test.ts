@@ -182,3 +182,32 @@ it("兼容没有可选字段的 precision-study/v1 原记录", () => {
   vi.stubGlobal("localStorage", { getItem: () => JSON.stringify(old) });
   expect(loadProgress()).toMatchObject({ ...old, mistakes: {}, notes: {} });
 });
+
+it("已有记录保留正常笔记键，导入拒绝与内建属性同名的字典键", () => {
+  const noteCopies = { toString: ["异常键"], "a/b": ["原稿"] };
+  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({ ...old, noteCopies }) });
+  expect(loadProgress().noteCopies).toEqual({ "a/b": ["原稿"] });
+  const valid = JSON.parse(exportStudyBackup(old, {}));
+  valid.progress.noteCopies = noteCopies;
+  expect(() => importStudyBackup(JSON.stringify(valid))).toThrow("progress.noteCopies");
+});
+
+it("备份写入进度失败时恢复已更新的题图并移除本次新增的题图", async () => {
+  const ink = (file: string) =>
+    ["precision-ink", "v1", import.meta.env.MODE, import.meta.env.BASE_URL, file].join("/");
+  const existingKey = ink("existing.svg"), newKey = ink("new.svg");
+  const original = JSON.stringify([{ tool: "pen", points: [[0.1, 0.2]] }]);
+  const added: InkStroke[] = [{ tool: "arrow", points: [[0.3, 0.4]] }];
+  const storage = new Map<string, string>([[existingKey, original]]);
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      if (key.startsWith("precision-study/")) throw new Error("quota");
+      storage.set(key, value);
+    },
+    removeItem: (key: string) => storage.delete(key),
+  });
+  const backup = importStudyBackup(exportStudyBackup(old, { [existingKey]: added, [newKey]: added }));
+  await expect(mergeStudyBackup(backup)).rejects.toThrow("未导入备份");
+  expect([...storage]).toEqual([[existingKey, original]]);
+});

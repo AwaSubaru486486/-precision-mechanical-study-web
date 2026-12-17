@@ -1,6 +1,11 @@
 /* One wide opening, a reading column with a live outline, or a two-page problem spread. */
 .reading.wrap { max-width:1320px; display:block; padding-block:26px 78px; }
 .reading article { padding-bottom:22px; }
+.reading-line {
+  position:fixed; z-index:4; inset:0 0 auto; height:2px; pointer-events:none;
+  background:var(--board); transform-origin:left;
+}
+@media print { .reading-line { display:none; } }
 .paper-bar, .paper-bar div, .paper-bar a, .key-idea strong, .answer-title, .focus-switch {
   display:flex; align-items:center; gap:8px;
 }
@@ -45,7 +50,7 @@
 .reading-map h3 span { font:12px var(--mono); color:var(--board); }
 .reading-map::before,.reading-map::after { content:""; position:absolute; }
 .reading-map::before { inset:0 0 auto; height:8px; background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 6px); }
-.reading-map::after { inset:0 0 auto; height:8px; transform:scaleX(var(--read,0)); transform-origin:left;
+.reading-map::after { inset:0 0 auto; height:8px; clip-path:inset(0 calc((1 - var(--read,0)) * 100%) 0 0);
   background:repeating-linear-gradient(to right,var(--board) 0 1px,transparent 1px 6px); }
 @media(min-width:801px) {
   .reading:not([data-focus]) .reading-map { padding-top:23px; }
@@ -53,7 +58,8 @@
 }
 @media(max-width:800px) {
   .reading-map::before { display:none; }
-  .reading-map::after { inset:auto 0 0; height:2px; background:var(--board); }
+  .reading:not([data-focus]) .reading-map::after { inset:auto 0 0; height:2px; background:var(--board); }
+  [data-focus] .reading-map::after { display:none; }
 }
 .reading-map ol {
   margin:0 0 16px; padding:0; list-style:none; position:relative; isolation:isolate;
@@ -104,7 +110,7 @@
 @media (prefers-reduced-motion:no-preference) {
   .reading-map ol::before { transition:transform .31s var(--ease); }
   .reading-map ol::after {
-    transition:transform 220ms cubic-bezier(.2,.8,.24,1.05), height .17s var(--ease), background-color .16s, box-shadow .18s;
+    transition:transform 220ms cubic-bezier(.2,.8,.24,1.05);
   }
   .reading-map li button span:first-child { transition:transform .22s var(--ease), color .14s, background-color .14s, box-shadow .17s; }
   .reading-map li button[data-preview] span:last-child { transform:translateX(3px); }
@@ -178,11 +184,39 @@
   min-height:224px; margin:6px 0 16px; font-weight:400; font-size:17px; line-height:36px;
 }
 .answer textarea::placeholder { color:var(--placeholder, #63718a); }
-.answer-page details { padding-block:9px; border-color:var(--line); }
+.answer-page details { position:relative; padding-block:9px; border-color:var(--line); }
 .answer-page details:first-of-type { border-top:1px solid var(--line); }
 .answer-page summary { color:var(--blue); }
 .answer-page details[open] { background:none; padding-inline:0; }
 .answer-page details p { font-size:17px; }
+.answer-page summary:focus-visible,.solution-row > button:focus-visible { outline-offset:-2px; }
+.answer-page textarea:focus-visible { outline-offset:-2px; border-left-color:var(--board); }
+.answer-page summary::after { color:var(--mute); }
+.answer-page details[open] > summary::after { color:var(--vermilion); }
+@media(prefers-reduced-motion:no-preference) {
+  .answer-page details[open] > :not(summary) { animation:none; }
+  .answer-page details::details-content {
+    opacity:0; clip-path:inset(0 0 100%);
+    transition:opacity .15s, clip-path .18s var(--ease), content-visibility .18s allow-discrete;
+  }
+  .answer-page details:not([open])::details-content {
+    position:absolute; inset-inline:0; pointer-events:none;
+  }
+  .answer-page details[open]::details-content { opacity:1; clip-path:inset(-6px); }
+  .answer-page details[data-direct]::details-content { transition:none; }
+  .solution-row > button i { transition:transform .18s var(--spring); }
+  .solution-row > button[aria-pressed=true] i { transform:translateX(2px); }
+  .solution-row > button[aria-pressed=true]::after { animation:stamp .21s var(--spring); }
+  .check-options button > span:first-child { position:relative; }
+  .check-options button > span:first-child::before {
+    content:""; position:absolute; inset:-3px; border:1px solid var(--board); border-radius:12px;
+    transform:scale(.94); opacity:0; transition:opacity .15s, transform .18s var(--spring);
+  }
+  .check-options button[aria-pressed=true] > span:first-child::before { opacity:.65; transform:none; }
+  .check-options .reconsider > span:first-child::before { border-color:var(--copper); }
+  .mistake-diagram svg { animation:uncover-sketch .24s var(--ease); }
+  @keyframes uncover-sketch { from { opacity:.45; clip-path:inset(0 65% 0 0); } to { clip-path:inset(0); } }
+}
 .inline-math { white-space:nowrap; }
 .inline-math .katex { font-size:1.07em; }
 @media(min-width:980px) and (min-height:760px) {
@@ -350,8 +384,8 @@
 }
 /* A directory entry opens vertically. Adjacent lessons move in reading order. */
 .route-content { --reading-x: 0px; --reading-y: 12px; }
-.route-content[data-entry="previous"] { --reading-x: -18px; --reading-y: 0px; }
-.route-content[data-entry="next"] { --reading-x: 18px; --reading-y: 0px; }
+.route-content[data-entry="previous"] { --reading-x: max(-4vw,-18px); --reading-y: 0px; }
+.route-content[data-entry="next"] { --reading-x: min(4vw,18px); --reading-y: 0px; }
 .route-content h1:focus { outline: none; }
 .adjacent a:active, .review-roadmap a:active { background: var(--pressed, #dbe5ff); }
 @media (prefers-reduced-motion: no-preference) {

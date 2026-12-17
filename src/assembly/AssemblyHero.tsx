@@ -1,6 +1,7 @@
 import { type PointerEvent as ReactPointerEvent, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Box, Cog, DraftingCompass, Play, Plus, X, ZoomIn } from "lucide-react";
 import { renderSequence } from "./renderSequence";
+import { observeViewport } from "../navigation/observeViewport";
 import { Transmission } from "./Transmission";
 import drawing from "./assets/drawing.webp";
 import train from "./assets/train.webp";
@@ -62,7 +63,10 @@ function Reticle() {
   </svg>;
 }
 
-export function AssemblyHero({ href, action }: { href: string; action: string }) {
+export function AssemblyHero({ href, action, opening }: { href: string; action: string; opening: boolean }) {
+  // A shutter handoff replaces the cover entrance for this mount. Removing
+  // the shutter must not restart title, guide and poster animations.
+  const [enter] = useState(!opening);
   const [part, setPart] = useState<number | null>(null);
   const [view, setView] = useState(0);
   const [loupe, setLoupe] = useState(false);
@@ -166,6 +170,12 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     function reflect(e:PointerEvent) {
       if (!pointer.matches || preference.matches || progress!==0 || e.pointerType!=="mouse" ||
           panel.dataset.zoom || panel.dataset.view!=="0") return;
+      // The shutter covers the housing during calibration. Track the mouse
+      // through the glass so the reflected light is in place at handoff.
+      if (!(e.target instanceof Element) || !(section.contains(e.target) || e.target.closest(".opening"))) {
+        reset();
+        return;
+      }
       if (!lights.hasAttribute("data-ready") && fallback.getAnimations().some(a=>a.playState==="running")) return;
       const rect = fallback.getBoundingClientRect();
       const x=(e.clientX-rect.left)/rect.width, y=(e.clientY-rect.top)/rect.height;
@@ -178,7 +188,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     function reset(){
       if (lights.style.opacity==="1") lights.style.opacity="0";
     }
-    section.addEventListener("pointermove", reflect);
+    window.addEventListener("pointermove", reflect);
     section.addEventListener("pointerleave", reset);
     function follow(redraw = false) {
       if (disposed) return;
@@ -245,29 +255,28 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     const size = new ResizeObserver(geometry);
     size.observe(section);
     size.observe(panel);
-    const intersection = new IntersectionObserver(entries => {
+    const stopObserving = observeViewport([section], entries => {
       visible = entries[0].isIntersecting;
       if (visible) follow(true);
     });
-    intersection.observe(section);
     preference.addEventListener("change", geometry);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", geometry);
     return () => {
-      section.removeEventListener("pointermove", reflect);
+      window.removeEventListener("pointermove", reflect);
       section.removeEventListener("pointerleave", reset);
       disposed = true;
       sequence.dispose();
       cancelAnimationFrame(frame);
       size.disconnect();
-      intersection.disconnect();
+      stopObserving?.();
       preference.removeEventListener("change", geometry);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", geometry);
     };
   }, []);
   return <section className="assembly-story" ref={track} aria-label="两级行星减速器拆解">
-    <div className="assembly-pin wrap" ref={pin} data-enter data-view={view} data-zoom={loupe || undefined}
+    <div className="assembly-pin wrap" ref={pin} data-enter={enter || undefined} data-view={view} data-zoom={loupe || undefined}
       onKeyDown={e => {if(e.key==="Escape"){setLoupe(false);setPart(null);}}}>
       <h1 aria-label="精密机械设计">
         {Array.from("精密机械设计").map((letter, i) => <span aria-hidden="true" key={letter}
