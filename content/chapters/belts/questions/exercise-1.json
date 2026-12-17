@@ -1,0 +1,44 @@
+{
+  "number": "8-1",
+  "sectionId": "belt-mechanics",
+  "textbookPages": "教材第 191 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "带传动所能传递的最大有效圆周力与哪些因素有关？为什么？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "在临界状态，先列紧边与松边的拉力比，再把初拉力用两边拉力的和表示。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "对摩擦型带，在给定初拉力且采用教材的平均弹性变形近似时，紧边和松边分别为 $F_1=F_0+F_t/2$、$F_2=F_0-F_t/2$。在将要全面打滑的接触弧处，欧拉关系为"
+    },
+    {
+      "type": "equation",
+      "tex": "F_1=F_2\\mathrm e^{f_v\\alpha}"
+    },
+    {
+      "type": "text",
+      "text": "其中 $f_v$ 为当量摩擦系数（平带取材料摩擦系数，V 带还考虑楔形作用），$\\alpha$ 为包角（弧度）。将拉力代入并整理，有"
+    },
+    {
+      "type": "equation",
+      "tex": "F_{t,\\max}=2F_0\\frac{\\mathrm e^{f_v\\alpha}-1}{\\mathrm e^{f_v\\alpha}+1}"
+    },
+    {
+      "type": "text",
+      "text": "固定其余条件时，初拉力越大、当量摩擦系数越大或有效包角越大，允许的最大有效圆周力越大。两轮条件相同时通常由小轮较小的包角限制。"
+    },
+    {
+      "type": "text",
+      "text": "验算极限：当摩擦系数或包角趋零，分子趋零，圆周力也趋零；当 $f_v\\alpha$ 增大，极限力逼近 $2F_0$。不能无限增大初拉力，还需控制轴载荷和带内应力。"
+    }
+  ]
+}

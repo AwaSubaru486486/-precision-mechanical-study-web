@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 302" role="img" aria-labelledby="title description">
+  <title id="title">同步带节距和节圆</title>
+  <desc id="description">示出带背、带齿、承载芯绳所在节线，及带轮节圆相对于齿顶圆的节顶距。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .wheel,.part{stroke:#274863;stroke-width:2;fill:#dbeae7}.part{fill:#e3e9ec}
+    .line,.axis,.dim,.motion,.belt,.tight,.guide,.fine,.tooth,.slip{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}.dim{stroke:#355771;stroke-width:1.3}
+    .motion{stroke:#a4422a;stroke-width:1.9;marker-end:url(#red-arrow)}.belt{stroke:#345b78;stroke-width:5}.tight{stroke:#a4422a;stroke-width:5}
+    .guide{stroke:#50746b;stroke-width:1.6;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .tooth{stroke:#345b78;stroke-width:3.2}.slip{stroke:#a4422a;stroke-width:7}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}.point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="690" height="302" fill="#fbfaf6"/>
+  <text class="title" x="184" y="26" text-anchor="middle">同步带纵向截面</text>
+  <rect class="part" x="36" y="101" width="295" height="35" />
+  <path class="guide" d="M36 115L331 115" />
+  <path class="part" d="M47 136 L54 151 H74 L81 136Z" />
+  <path class="axis" d="M64 112L64 162" />
+  <path class="part" d="M91 136 L98 151 H118 L125 136Z" />
+  <path class="axis" d="M108 112L108 162" />
+  <path class="part" d="M135 136 L142 151 H162 L169 136Z" />
+  <path class="axis" d="M152 112L152 162" />
+  <path class="part" d="M179 136 L186 151 H206 L213 136Z" />
+  <path class="axis" d="M196 112L196 162" />
+  <path class="part" d="M223 136 L230 151 H250 L257 136Z" />
+  <path class="axis" d="M240 112L240 162" />
+  <path class="part" d="M267 136 L274 151 H294 L301 136Z" />
+  <path class="axis" d="M284 112L284 162" />
+  <path class="dim" d="M108 81L152 81" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="dim" d="M108 81L108 109" />
+  <path class="dim" d="M152 81L152 109" />
+  <text class="small" x="130" y="73" text-anchor="middle">pᵦ</text>
+  <path class="fine" d="M65 101L56 65" />
+  <text class="small" x="53" y="57" text-anchor="middle">带背</text>
+  <path class="fine" d="M275 115L306 70" />
+  <text class="small" x="285" y="59" text-anchor="middle">节线 / 强力层</text>
+  <path class="fine" d="M285 150L308 183" />
+  <text class="small" x="305" y="198" text-anchor="middle">带齿</text>
+  <path class="fine" d="M350 37L350 292" />
+  <text class="title" x="523" y="26" text-anchor="middle">带轮节圆与齿顶圆</text>
+  <path class="wheel" d="M600.26 152.77 L604.68 156.47 L604.68 171.53 L600.26 175.23 L600.26 175.23 L603.58 179.94 L599.68 194.49 L594.45 196.91 L594.45 196.91 L596.43 202.32 L588.9 215.36 L583.23 216.35 L583.23 216.35 L583.74 222.09 L573.09 232.74 L567.35 232.23 L567.35 232.23 L566.36 237.9 L553.32 245.43 L547.91 243.45 L547.91 243.45 L545.49 248.68 L530.94 252.58 L526.23 249.26 L526.23 249.26 L522.53 253.68 L507.47 253.68 L503.77 249.26 L503.77 249.26 L499.06 252.58 L484.51 248.68 L482.09 243.45 L482.09 243.45 L476.68 245.43 L463.64 237.9 L462.65 232.23 L462.65 232.23 L456.91 232.74 L446.26 222.09 L446.77 216.35 L446.77 216.35 L441.1 215.36 L433.57 202.32 L435.55 196.91 L435.55 196.91 L430.32 194.49 L426.42 179.94 L429.74 175.23 L429.74 175.23 L425.32 171.53 L425.32 156.47 L429.74 152.77 L429.74 152.77 L426.42 148.06 L430.32 133.51 L435.55 131.09 L435.55 131.09 L433.57 125.68 L441.1 112.64 L446.77 111.65 L446.77 111.65 L446.26 105.91 L456.91 95.26 L462.65 95.77 L462.65 95.77 L463.64 90.1 L476.68 82.57 L482.09 84.55 L482.09 84.55 L484.51 79.32 L499.06 75.42 L503.77 78.74 L503.77 78.74 L507.47 74.32 L522.53 74.32 L526.23 78.74 L526.23 78.74 L530.94 75.42 L545.49 79.32 L547.91 84.55 L547.91 84.55 L553.32 82.57 L566.36 90.1 L567.35 95.77 L567.35 95.77 L573.09 95.26 L583.74 105.91 L583.23 111.65 L583.23 111.65 L588.9 112.64 L596.43 125.68 L594.45 131.09 L594.45 131.09 L599.68 133.51 L603.58 148.06 L600.26 152.77Z" />
+  <circle class="guide" cx="515" cy="164" r="96"/>
+  <circle class="pin" cx="515" cy="164" r="18"/>
+  <path class="axis" d="M515 57L515 271" />
+  <path class="axis" d="M406 164L624 164" />
+  <path class="dim" d="M419.19 157.97 A96 96 0 0 1 610.24 151.97" />
+  <path class="belt" d="M410.21 157.41 A105 105 0 0 1 619.17 150.84" />
+  <path class="dim" d="M434.7 216.61L595.3 111.39" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="562" y="119" text-anchor="middle">d</text>
+  <path class="dim" d="M438.27 116.96L591.73 211.04" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="small" x="570" y="207" text-anchor="middle">dₐ</text>
+  <path class="fine" d="M515 68L648 68" />
+  <path class="fine" d="M515 74L648 74" />
+  <path class="dim" d="M648 48L648 68" marker-end="url(#arrow)"/>
+  <path class="dim" d="M648 94L648 74" marker-end="url(#arrow)"/>
+  <text class="small" x="656" y="52" text-anchor="start">δ</text>
+  <text class="small" x="515" y="280" text-anchor="middle">节圆 d = z pᵦ / π</text>
+  <text class="small" x="182" y="244" text-anchor="middle">节线上相邻齿间距为 pᵦ</text>
+</svg>

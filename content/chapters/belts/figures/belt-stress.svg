@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 282" role="img" aria-labelledby="title description">
+  <title id="title">带外层应力分布</title>
+  <desc id="description">带一周经过紧边、松边和曲率不同的轮缘。最危险点及应力构成突出显示。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#355771"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8 2 4Z" fill="#a4422a"/></marker>
+  </defs>
+  <style>
+    .wheel,.part{stroke:#274863;stroke-width:2;fill:#dbeae7}.part{fill:#e3e9ec}
+    .line,.axis,.dim,.motion,.belt,.tight,.guide,.fine,.tooth,.slip{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#274863;stroke-width:2}.axis{stroke:#657e90;stroke-width:1.1;stroke-dasharray:5 4}.dim{stroke:#355771;stroke-width:1.3}
+    .motion{stroke:#a4422a;stroke-width:1.9;marker-end:url(#red-arrow)}.belt{stroke:#345b78;stroke-width:5}.tight{stroke:#a4422a;stroke-width:5}
+    .guide{stroke:#50746b;stroke-width:1.6;stroke-dasharray:6 4}.fine{stroke:#708894;stroke-width:1.1}
+    .tooth{stroke:#345b78;stroke-width:3.2}.slip{stroke:#a4422a;stroke-width:7}
+    .pin{fill:#fbfaf6;stroke:#274863;stroke-width:2}.point{fill:#a4422a;stroke:#fbfaf6;stroke-width:1.2}
+    text{font:600 15px system-ui,"Microsoft YaHei",sans-serif;fill:#172c40;paint-order:stroke;stroke:#fbfaf6;stroke-width:2.5;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500}.title{font-size:16px;font-weight:700}.red{fill:#a4422a}
+  </style>
+  <rect width="700" height="282" fill="#fbfaf6"/>
+  <text class="title" x="229" y="26" text-anchor="middle">材料点的一周</text>
+  <circle class="wheel" cx="124" cy="129" r="46"/>
+  <circle class="wheel" cx="338" cy="129" r="66"/>
+  <circle class="pin" cx="124" cy="129" r="7"/>
+  <circle class="pin" cx="338" cy="129" r="9"/>
+  <path class="belt" d="M119.7 83.2L331.83 63.29" />
+  <path class="tight" d="M331.83 194.71L119.7 174.8" />
+  <path class="belt" d="M119.7 174.8 A46 46 0 0 1 119.7 83.2" />
+  <path class="belt" d="M331.83 63.29 A66 66 0 1 1 331.83 194.71" />
+  <circle class="point" cx="119.7" cy="174.8" r="4"/>
+  <path class="motion" d="M254 195L191 186" />
+  <path class="motion" d="M188 66L253 59" />
+  <path class="motion" d="M127.57 108.31 A21 21 0 0 1 127.57 149.69" />
+  <path class="dim" d="M119.7 174.8L85 227" marker-end="url(#arrow)"/>
+  <text class="red" x="86" y="247" text-anchor="middle">最大应力位置</text>
+  <text class="small" x="225" y="53" text-anchor="middle">松边</text>
+  <text class="small" x="226" y="220" text-anchor="middle">紧边</text>
+  <text class="small" x="124" y="133" text-anchor="middle">D₁</text>
+  <text class="small" x="338" y="133" text-anchor="middle">D₂</text>
+  <path class="fine" d="M430 38L430 270" />
+  <text class="title" x="568" y="26" text-anchor="middle">带外层应力组成</text>
+  <rect class="part" x="467" y="154" width="73" height="81" />
+  <rect class="wheel" x="467" y="129" width="73" height="25" />
+  <rect class="part" x="467" y="77" width="73" height="52" />
+  <rect class="part" x="592" y="193" width="73" height="42" />
+  <rect class="wheel" x="592" y="168" width="73" height="25" />
+  <text class="small" x="503.5" y="198" text-anchor="middle">σ₁</text>
+  <text class="small" x="503.5" y="145" text-anchor="middle">σc</text>
+  <text class="small" x="503.5" y="107" text-anchor="middle">σb1</text>
+  <text class="small" x="628.5" y="218" text-anchor="middle">σ₂</text>
+  <text class="small" x="628.5" y="185" text-anchor="middle">σc</text>
+  <path class="dim" d="M454 235L679 235" />
+  <text class="small" x="503.5" y="252" text-anchor="middle">紧边入小轮</text>
+  <text class="small" x="628.5" y="252" text-anchor="middle">松边直段</text>
+  <text class="red" x="503.5" y="65" text-anchor="middle">σmax</text>
+</svg>
