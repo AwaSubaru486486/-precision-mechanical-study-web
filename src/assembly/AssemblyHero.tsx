@@ -166,6 +166,12 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     function reflect(e:PointerEvent) {
       if (!pointer.matches || preference.matches || progress!==0 || e.pointerType!=="mouse" ||
           panel.dataset.zoom || panel.dataset.view!=="0") return;
+      // The shutter covers the housing during calibration. Track the mouse
+      // through the glass so the reflected light is in place at handoff.
+      if (!(e.target instanceof Element) || !(section.contains(e.target) || e.target.closest(".opening"))) {
+        reset();
+        return;
+      }
       if (!lights.hasAttribute("data-ready") && fallback.getAnimations().some(a=>a.playState==="running")) return;
       const rect = fallback.getBoundingClientRect();
       const x=(e.clientX-rect.left)/rect.width, y=(e.clientY-rect.top)/rect.height;
@@ -178,7 +184,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     function reset(){
       if (lights.style.opacity==="1") lights.style.opacity="0";
     }
-    section.addEventListener("pointermove", reflect);
+    window.addEventListener("pointermove", reflect);
     section.addEventListener("pointerleave", reset);
     function follow(redraw = false) {
       if (disposed) return;
@@ -254,7 +260,7 @@ export function AssemblyHero({ href, action }: { href: string; action: string })
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", geometry);
     return () => {
-      section.removeEventListener("pointermove", reflect);
+      window.removeEventListener("pointermove", reflect);
       section.removeEventListener("pointerleave", reset);
       disposed = true;
       sequence.dispose();

@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { indexCourse } from "./course/courseIndex";
 import { usePageEffects } from "./navigation/usePageEffects";
 import { Navigation } from "./navigation/Navigation";
 import { Missing } from "./Missing";
-import { LibraryBig } from "lucide-react";
+import { Aperture, LibraryBig } from "lucide-react";
 import { Directory } from "./library/Library";
 import { useCatalog } from "./course/useFile";
 import { createProgressStore } from "./progress";
 import { useStudyRoute } from "./navigation/useStudyRoute";
 import { AssemblyHero } from "./assembly/AssemblyHero";
+import { OpeningLoader } from "./assembly/OpeningLoader";
 
 const sample = import.meta.env.MODE === "sample";
 
@@ -23,6 +24,21 @@ function App() {
   const { progress, issue } = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const page = route.split("/")[0];
   const chapters = catalog?.chapters ?? [];
+  const [opening, setOpening] = useState<"first" | "replay" | null>(
+    () => document.documentElement.dataset.intro && route === "home" ? "first" : null,
+  );
+  const [expired, setExpired] = useState(false);
+  const [take, setTake] = useState(0);
+  const finish = useCallback((timeout: boolean) => {
+    setOpening(null);
+    setExpired(timeout);
+    delete document.documentElement.dataset.intro;
+  }, []);
+  function replay() {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setTake(value => value + 1);
+    setOpening("replay");
+  }
   useEffect(() => {
     if (view?.kind === "study" || view?.kind === "review")
       store.update({ type: "visit", path: route });
@@ -37,15 +53,20 @@ function App() {
   const last = index?.resumable.has(progress.last) ? progress.last : undefined;
   const directory = <Directory chapters={chapters} planned={catalog?.planned} progress={progress} home={page === "home"}/>;
   let body;
-  if (catalogState.error || view?.kind === "error")
+  if (catalogState.error || view?.kind === "error" || (expired && !catalog))
     body = (
       <main id="main" className="wrap notice">
         <h1>课程文件读取失败</h1>
-        <button className="action" onClick={catalogState.error ? catalogState.retry : () => window.location.reload()}>
+        <button className="action" onClick={() => {
+          if (view?.kind === "error") window.location.reload();
+          else { setExpired(false); catalogState.retry(); }
+        }}>
           重新读取
         </button>
       </main>
     );
+  else if (opening && !view)
+    body = null;
   else if (!catalog || !index || !view)
     body = (
       <main id="main" className="wrap notice" role="status">
@@ -66,7 +87,7 @@ function App() {
   } else if (view.kind === "home")
     body = (
       <main id="main">
-        <AssemblyHero href={"#" + (last ?? first?.path ?? "library")}
+        <AssemblyHero key={take} href={"#" + (last ?? first?.path ?? "library")}
           action={last ? "继续学习" : first ? "开始研读" : "查看目录"} />
         <div className="wrap dashboard">
           {directory}
@@ -114,9 +135,14 @@ function App() {
           <LibraryBig size={15} />
           精密机械设计
         </span>
+        {view?.kind === "home" && <button className="intro-replay" type="button" onClick={replay}>
+          <Aperture size={16}/>重播开屏
+        </button>}
         {sample ? <span>试用样例 · 合成数据</span> : <span className="edition-stamp">V4</span>}
       </footer>
       <div ref={edges} className="scroll-edges" aria-hidden="true" />
+      {opening && <OpeningLoader mounted={view?.kind === "home"} replay={opening === "replay"}
+        failed={!!catalogState.error || view?.kind === "error"} finish={finish}/>}
     </>
   );
 }
