@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 560" role="img" aria-labelledby="title">
+  <title id="title">圆形光学元件典型固紧方式</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="560" fill="#fbfaf6" />
+  <g transform="translate(17 10)">
+    <text x="174" y="28" text-anchor="middle" class="title">滚边法</text>
+    <path class="steel" d="M30 59 H311 V101 H273 V91 H85 V101 H30 Z" />
+    <path class="steel" d="M30 221 H311 V179 H273 V189 H85 V179 H30 Z" />
+    <path class="glass" d="M137.5 91.0 Q116.5 140 137.5 189.0 H210.5 Q231.5 140 210.5 91.0 Z" />
+    <line class="axis" x1="17" y1="140" x2="325" y2="140" />
+    <line class="ghost" x1="17" y1="121" x2="325" y2="121" />
+    <line class="ghost" x1="17" y1="159" x2="325" y2="159" />
+    <rect class="fixed" x="113" y="91" width="24" height="16" rx="0" />
+    <rect class="fixed" x="113" y="172" width="24" height="17" rx="0" />
+    <path class="steel" d="M235 91 H262 L227 111 L210 109 V101 Z M235 189 H262 L227 169 L210 171 V179 Z" />
+    <text x="174" y="149" text-anchor="middle" class="small">透镜</text>
+    <text x="174" y="242" text-anchor="middle" class="small">虚线为简化通光范围</text>
+    <line class="leader" x1="227" y1="108" x2="267" y2="44" />
+    <text x="267" y="40" text-anchor="middle" class="small">滚弯凸边</text>
+  </g>
+  <line class="divider" x1="375" y1="18" x2="375" y2="267" />
+  <g transform="translate(392 10)">
+    <text x="174" y="28" text-anchor="middle" class="title">压圈法</text>
+    <path class="steel" d="M30 59 H311 V101 H273 V91 H85 V101 H30 Z" />
+    <path class="steel" d="M30 221 H311 V179 H273 V189 H85 V179 H30 Z" />
+    <path class="glass" d="M137.5 91.0 Q116.5 140 137.5 189.0 H210.5 Q231.5 140 210.5 91.0 Z" />
+    <line class="axis" x1="17" y1="140" x2="325" y2="140" />
+    <line class="ghost" x1="17" y1="121" x2="325" y2="121" />
+    <line class="ghost" x1="17" y1="159" x2="325" y2="159" />
+    <rect class="fixed" x="113" y="91" width="24" height="16" rx="0" />
+    <rect class="fixed" x="113" y="172" width="24" height="17" rx="0" />
+    <path class="key" d="M224 91 H263 V107 H211 V101 Z M224 189 H263 V173 H211 V179 Z" />
+    <line class="detail" x1="231" y1="93" x2="235" y2="98" />
+    <line class="detail" x1="231" y1="187" x2="235" y2="182" />
+    <line class="detail" x1="238" y1="93" x2="242" y2="98" />
+    <line class="detail" x1="238" y1="187" x2="242" y2="182" />
+    <line class="detail" x1="245" y1="93" x2="249" y2="98" />
+    <line class="detail" x1="245" y1="187" x2="249" y2="182" />
+    <line class="detail" x1="252" y1="93" x2="256" y2="98" />
+    <line class="detail" x1="252" y1="187" x2="256" y2="182" />
+    <line class="detail" x1="259" y1="93" x2="263" y2="98" />
+    <line class="detail" x1="259" y1="187" x2="263" y2="182" />
+    <text x="174" y="149" text-anchor="middle" class="small">透镜</text>
+    <text x="174" y="242" text-anchor="middle" class="small">虚线为简化通光范围</text>
+    <line class="leader" x1="241" y1="101" x2="267" y2="44" />
+    <text x="267" y="40" text-anchor="middle" class="small">螺纹压圈</text>
+  </g>
+  <line class="divider" x1="20" y1="275" x2="730" y2="275" />
+  <g transform="translate(17 285)">
+    <text x="174" y="28" text-anchor="middle" class="title">弹性元件法</text>
+    <path class="steel" d="M30 59 H311 V101 H273 V91 H85 V101 H30 Z" />
+    <path class="steel" d="M30 221 H311 V179 H273 V189 H85 V179 H30 Z" />
+    <path class="glass" d="M137.5 91.0 Q116.5 140 137.5 189.0 H210.5 Q231.5 140 210.5 91.0 Z" />
+    <line class="axis" x1="17" y1="140" x2="325" y2="140" />
+    <line class="ghost" x1="17" y1="121" x2="325" y2="121" />
+    <line class="ghost" x1="17" y1="159" x2="325" y2="159" />
+    <rect class="fixed" x="113" y="91" width="24" height="16" rx="0" />
+    <rect class="fixed" x="113" y="172" width="24" height="17" rx="0" />
+    <path class="contact" d="M273 95 H245 L231 104 H214" />
+    <path class="contact" d="M273 185 H245 L231 176 H214" />
+    <rect class="key" x="257" y="88" width="16" height="13" rx="0" />
+    <rect class="key" x="257" y="179" width="16" height="13" rx="0" />
+    <text x="174" y="149" text-anchor="middle" class="small">透镜</text>
+    <text x="174" y="242" text-anchor="middle" class="small">虚线为简化通光范围</text>
+    <line class="leader" x1="240" y1="103" x2="270" y2="45" />
+    <text x="270" y="41" text-anchor="middle" class="small">弹性压板</text>
+  </g>
+  <line class="divider" x1="375" y1="285" x2="375" y2="550" />
+  <g transform="translate(392 285)">
+    <text x="174" y="28" text-anchor="middle" class="title">胶接法</text>
+    <path class="steel" d="M30 59 H311 V101 H273 V91 H85 V101 H30 Z" />
+    <path class="steel" d="M30 221 H311 V179 H273 V189 H85 V179 H30 Z" />
+    <path class="glass" d="M137.5 91.0 Q116.5 140 137.5 189.0 H210.5 Q231.5 140 210.5 91.0 Z" />
+    <line class="axis" x1="17" y1="140" x2="325" y2="140" />
+    <line class="ghost" x1="17" y1="121" x2="325" y2="121" />
+    <line class="ghost" x1="17" y1="159" x2="325" y2="159" />
+    <rect class="fixed" x="113" y="91" width="24" height="16" rx="0" />
+    <rect class="fixed" x="113" y="172" width="24" height="17" rx="0" />
+    <path class="oil" d="M211 100 L238 91 V107 L225 116 Z M211 180 L238 189 V173 L225 164 Z" />
+    <text x="174" y="149" text-anchor="middle" class="small">透镜</text>
+    <text x="174" y="242" text-anchor="middle" class="small">虚线为简化通光范围</text>
+    <line class="leader" x1="225" y1="107" x2="267" y2="44" />
+    <text x="267" y="40" text-anchor="middle" class="small">胶层</text>
+  </g>
+</svg>

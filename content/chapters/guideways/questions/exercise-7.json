@@ -1,0 +1,58 @@
+{
+  "number": "12-7",
+  "sectionId": "other-guideways",
+  "textbookPages": "教材第 293 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "试推导图12-22a所示之弹性导轨的刚度计算公式 $F^\\prime=2bh^3E/L^3$。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-7-diagram.svg",
+      "alt": "双片簧、刚性工作台、外力 F 与位移 λ、工作长度 L。",
+      "caption": "图12-22a（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "单片工作台端不转动，端部受剪切力 F/2 并有约束弯矩。用根部位移和转角为零及活动端转角零积分。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "两片簧对称受力，每片承担横向力 F/2。取根部为 x=0，工作台端为 x=L，矩形截面 $I=bh^3/12$。取使挠度为正的弯矩号。"
+    },
+    {
+      "type": "equation",
+      "tex": "EI y^{\\prime\\prime}=\\frac{F}{2}(L-x)-M_B"
+    },
+    {
+      "type": "text",
+      "text": "根部条件 $y(0)=0$、$y^\\prime(0)=0$，积分后利用工作台约束 $y^\\prime(L)=0$，得到端部反弯矩。"
+    },
+    {
+      "type": "equation",
+      "tex": "y^\\prime(x)=\\frac{(FL/2-M_B)x-Fx^2/4}{EI},\\qquad M_B=FL/4"
+    },
+    {
+      "type": "equation",
+      "tex": "\\lambda=y(L)=\\frac{FL^3}{24EI}"
+    },
+    {
+      "type": "text",
+      "text": "总力与共同位移的比值是两片簧并联刚度。"
+    },
+    {
+      "type": "equation",
+      "tex": "F^\\prime=\\frac{F}{\\lambda}=\\frac{24EI}{L^3}=\\frac{2Ebh^3}{L^3}"
+    },
+    {
+      "type": "text",
+      "text": "EI/L³ 的量纲为 N/mm。若加倍厚度，刚度变为八倍；若加倍长度，刚度变为八分之一。该推导假定小挠度、材料在线弹性范围。"
+    }
+  ]
+}

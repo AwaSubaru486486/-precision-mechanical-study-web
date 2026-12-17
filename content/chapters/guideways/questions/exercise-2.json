@@ -1,0 +1,54 @@
+{
+  "number": "12-2",
+  "sectionId": "sliding-guideways",
+  "textbookPages": "教材第 293 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "在图12-6b中，设工作台导轨的长度为 $L$，驱动力 $F_d$ 平行于导向面 $A$，$F_d$ 的作用点离两导轨中点的距离为 $X$，试计算当 $X$ 为多大时导轨将被卡住（计算时不考虑机座1上、下导轨面处的摩擦力）？"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-2-diagram.svg",
+      "alt": "图12-6b的两轨外侧导向面 A，承载面 B、C，并给出俯视图的 L 与 X、驱动力 Fd。",
+      "caption": "图12-6b 及题设俯视定位（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "沿导向平面看工作台，两处对角反力的力臂应取有效导向长度 L，摩擦是两处之和。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "只考虑两侧导向面 A 的摩擦。偏心量 X 对中线产生倾覆矩 $F_dX$。由两端接触处的横向平衡和转矩平衡，两个等大反力 N 构成力偶。"
+    },
+    {
+      "type": "equation",
+      "tex": "N=\\frac{F_d|X|}{L}"
+    },
+    {
+      "type": "text",
+      "text": "矩形导向面摩擦因数 f（也可记为 μ）。两处摩擦都与移动方向相反。"
+    },
+    {
+      "type": "equation",
+      "tex": "F_f=2fN=\\frac{2fF_d|X|}{L}"
+    },
+    {
+      "type": "text",
+      "text": "当总最大摩擦不小于驱动力时，增大驱动力也无法使它摆脱自锁边界。"
+    },
+    {
+      "type": "equation",
+      "tex": "|X|\\ge\\frac{L}{2f}\\quad\\text{卡滞临界及其外部}"
+    },
+    {
+      "type": "text",
+      "text": "例如 L=120 mm、f=0.2，临界偏距为 300 mm。X=0 时不会产生这项偏心附加摩擦；若把驱动力放到中心线另一侧，接触对角互换，判据取绝对值。"
+    }
+  ]
+}

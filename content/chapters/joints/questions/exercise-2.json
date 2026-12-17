@@ -1,0 +1,32 @@
+{
+  "number": "14-2",
+  "sectionId": "overview",
+  "textbookPages": "教材第 339 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "设计连接结构时，应满足哪些基本要求？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "将传力、位置和使用期间的稳定分别列出。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "承受规定载荷并有足够强度；保持被联接件所需的相对位置和联接精度。"
+    },
+    {
+      "type": "text",
+      "text": "经振动和冲击仍保持可靠连接。结构便于加工、装配、调试，满足使用和维修需求。"
+    },
+    {
+      "type": "text",
+      "text": "若具体仪器要求密封、导电、绝缘、低应力等，还须对这类特殊指标进行检查。"
+    }
+  ]
+}

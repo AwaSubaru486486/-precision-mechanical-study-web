@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 325" role="img" aria-labelledby="title">
+  <title id="title">图12-21 运动件长度计算简图</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="740" height="325" fill="#fbfaf6" />
+  <rect class="part" x="105" y="116" width="400" height="33" rx="0" />
+  <path class="ghost" d="M225 116 H625 V149 H225" />
+  <rect class="fixed" x="72" y="217" width="592" height="20" rx="0" />
+  <line class="line" x1="72" y1="217" x2="664" y2="217" />
+  <circle class="ball" cx="185" cy="183" r="34" />
+  <line class="axis" x1="148" y1="183" x2="222" y2="183" />
+  <line class="axis" x1="185" y1="146" x2="185" y2="220" />
+  <circle class="ball" cx="485" cy="183" r="34" />
+  <line class="axis" x1="448" y1="183" x2="522" y2="183" />
+  <line class="axis" x1="485" y1="146" x2="485" y2="220" />
+  <circle class="ghost" cx="245" cy="183" r="34" />
+  <line class="ghost" x1="245" y1="148" x2="245" y2="219" />
+  <circle class="ghost" cx="545" cy="183" r="34" />
+  <line class="ghost" x1="545" y1="148" x2="545" y2="219" />
+  <line class="detail" x1="105" y1="109" x2="105" y2="66" />
+  <line class="detail" x1="505" y1="109" x2="505" y2="66" />
+  <line class="dim" x1="105" y1="74" x2="505" y2="74" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="305.0" y="68.0" text-anchor="middle" class="small">L</text>
+  <line class="detail" x1="105" y1="98" x2="105" y2="93" />
+  <line class="detail" x1="225" y1="116" x2="225" y2="93" />
+  <line class="dim" x1="105" y1="98" x2="225" y2="98" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="165.0" y="92.0" text-anchor="middle" class="small">Smax</text>
+  <line class="detail" x1="485" y1="113" x2="485" y2="92" />
+  <line class="dim" x1="485" y1="98" x2="505" y2="98" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="495.0" y="90.0" text-anchor="middle" class="small">e</text>
+  <line class="detail" x1="185" y1="217" x2="185" y2="276" />
+  <line class="detail" x1="485" y1="217" x2="485" y2="276" />
+  <line class="dim" x1="185" y1="269" x2="485" y2="269" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="335.0" y="263.0" text-anchor="middle" class="small">l</text>
+  <line class="detail" x1="245" y1="217" x2="245" y2="248" />
+  <line class="dim" x1="185" y1="242" x2="245" y2="242" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="215.0" y="236.0" text-anchor="middle" class="small">Smax/2</text>
+  <text x="105" y="165" text-anchor="middle" class="small">a</text>
+  <text x="185" y="164" text-anchor="middle" class="small">b</text>
+  <text x="225" y="164" text-anchor="middle" class="small">a′</text>
+  <text x="245" y="164" text-anchor="middle" class="small">c</text>
+  <text x="305" y="164" text-anchor="middle" class="small">b′</text>
+  <line class="move" x1="245" y1="183" x2="277" y2="183" />
+  <text x="270" y="174" text-anchor="middle" class="green">vᵣ</text>
+  <line class="move" x1="245" y1="149" x2="309" y2="149" />
+  <text x="320" y="142" text-anchor="middle" class="green">vₘ</text>
+  <text x="389" y="302" text-anchor="middle" class="small">固定承导面；滚珠中心只移动上轨的一半</text>
+  <line x1="225" y1="116" x2="225" y2="93" class="detail" />
+  <line x1="245" y1="149" x2="245" y2="93" class="axis" />
+  <line x1="225" y1="98" x2="245" y2="98" class="dim" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="235" y="90" class="small" text-anchor="middle">e</text>
+  <line x1="545" y1="183" x2="577" y2="183" class="move" />
+  <text x="578" y="175" class="green" text-anchor="middle">uᵣ</text>
+  <line x1="545" y1="149" x2="609" y2="149" class="move" />
+  <text x="609" y="142" class="green" text-anchor="middle">uₘ</text>
+</svg>

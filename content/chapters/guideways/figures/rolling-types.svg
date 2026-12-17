@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 545" role="img" aria-labelledby="title">
+  <title id="title">滚珠、滚柱和滚动轴承导轨</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="545" fill="#fbfaf6" />
+  <text x="188" y="30" text-anchor="middle" class="title">V 形滚珠</text>
+  <path class="part" d="M39 50 H336 V113 H143 V124 H128 L107 103 L86 124 H71 V113 H39 Z" />
+  <path class="fixed" d="M39 161 H71 V150 H86 L107 171 L128 150 H143 V161 H239 V150 H254 L275 171 L296 150 H311 V161 H336 V230 H39 Z" />
+  <circle class="ball" cx="107" cy="137" r="24" />
+  <line class="axis" x1="80" y1="137" x2="134" y2="137" />
+  <line class="axis" x1="107" y1="110" x2="107" y2="164" />
+  <rect class="key" x="145" y="132" width="100" height="10" rx="0" />
+  <circle class="ball" cx="275" cy="137" r="24" />
+  <line class="axis" x1="248" y1="137" x2="302" y2="137" />
+  <line class="axis" x1="275" y1="110" x2="275" y2="164" />
+  <text x="198" y="250" text-anchor="middle" class="small">V 面与平面接触半径可能不同</text>
+  <line class="divider" x1="372" y1="25" x2="372" y2="263" />
+  <text x="563" y="30" text-anchor="middle" class="title">循环滚珠</text>
+  <rect class="part" x="418" y="77" width="290" height="132" rx="11" />
+  <rect class="fixed" x="402" y="209" width="322" height="20" rx="0" />
+  <line class="line" x1="402" y1="209" x2="724" y2="209" />
+  <rect class="gap" x="455" y="102" width="216" height="84" rx="38" />
+  <path class="line" d="M466 117 H660 A26 26 0 0 1 660 197 H466 A26 26 0 0 1 466 117 Z" />
+  <circle class="ball" cx="470" cy="117" r="12" />
+  <circle class="ball" cx="470" cy="197" r="12" />
+  <circle class="ball" cx="497" cy="117" r="12" />
+  <circle class="ball" cx="497" cy="197" r="12" />
+  <circle class="ball" cx="524" cy="117" r="12" />
+  <circle class="ball" cx="524" cy="197" r="12" />
+  <circle class="ball" cx="551" cy="117" r="12" />
+  <circle class="ball" cx="551" cy="197" r="12" />
+  <circle class="ball" cx="578" cy="117" r="12" />
+  <circle class="ball" cx="578" cy="197" r="12" />
+  <circle class="ball" cx="605" cy="117" r="12" />
+  <circle class="ball" cx="605" cy="197" r="12" />
+  <circle class="ball" cx="632" cy="117" r="12" />
+  <circle class="ball" cx="632" cy="197" r="12" />
+  <circle class="ball" cx="659" cy="117" r="12" />
+  <circle class="ball" cx="659" cy="197" r="12" />
+  <circle class="ball" cx="438" cy="144" r="12" />
+  <circle class="ball" cx="438" cy="170" r="12" />
+  <circle class="ball" cx="687" cy="144" r="12" />
+  <circle class="ball" cx="687" cy="170" r="12" />
+  <line class="move" x1="519" y1="117" x2="563" y2="117" />
+  <line class="move" x1="610" y1="197" x2="568" y2="197" />
+  <text x="563" y="250" text-anchor="middle" class="small">承载段与回程通道首尾相接</text>
+  <line class="divider" x1="24" y1="273" x2="730" y2="273" />
+  <text x="188" y="302" text-anchor="middle" class="title">交叉滚柱</text>
+  <path class="part" d="M40 324 H335 V411 H272 L228 367 L184 411 H174 L130 367 L86 411 H40 Z" />
+  <path class="fixed" d="M40 411 H86 L130 455 L174 411 H184 L228 455 L272 411 H335 V495 H40 Z" />
+  <g transform="translate(130 411) rotate(45)">
+    <rect class="key" x="-31" y="-21" width="62" height="42" rx="2" />
+    <line class="axis" x1="0" y1="-25" x2="0" y2="25" />
+  </g>
+  <g transform="translate(228 411) rotate(-45)">
+    <rect class="key" x="-31" y="-21" width="62" height="42" rx="2" />
+    <line class="axis" x1="0" y1="-25" x2="0" y2="25" />
+  </g>
+  <text x="188" y="518" text-anchor="middle" class="small">相邻滚柱轴线交替取向</text>
+  <line class="divider" x1="372" y1="285" x2="372" y2="530" />
+  <text x="563" y="302" text-anchor="middle" class="title">滚动轴承</text>
+  <rect class="part" x="418" y="334" width="287" height="32" rx="0" />
+  <rect class="fixed" x="418" y="464" width="287" height="20" rx="0" />
+  <line class="line" x1="418" y1="464" x2="705" y2="464" />
+  <circle class="part" cx="563" cy="415" r="49" />
+  <circle class="gap" cx="563" cy="415" r="29" />
+  <circle class="part" cx="563" cy="415" r="13" />
+  <line class="axis" x1="563" y1="334" x2="563" y2="415" />
+  <circle class="ball" cx="602.0" cy="415.0" r="7" />
+  <circle class="ball" cx="590.6" cy="442.6" r="7" />
+  <circle class="ball" cx="563.0" cy="454.0" r="7" />
+  <circle class="ball" cx="535.4" cy="442.6" r="7" />
+  <circle class="ball" cx="524.0" cy="415.0" r="7" />
+  <circle class="ball" cx="535.4" cy="387.4" r="7" />
+  <circle class="ball" cx="563.0" cy="376.0" r="7" />
+  <circle class="ball" cx="590.6" cy="387.4" r="7" />
+  <path class="move" d="M604 386 A48 48 0 0 1 608 443" />
+  <text x="563" y="518" text-anchor="middle" class="small">外圈随滑台在导向面滚动</text>
+</svg>

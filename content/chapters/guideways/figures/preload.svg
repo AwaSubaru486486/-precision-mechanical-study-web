@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 266" role="img" aria-labelledby="title">
+  <title id="title">滚动导轨过盈与移动预紧</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="266" fill="#fbfaf6" />
+  <text x="188" y="28" text-anchor="middle" class="title">过盈装配</text>
+  <rect class="part" x="45" y="49" width="292" height="35" rx="0" />
+  <rect class="fixed" x="45" y="176" width="292" height="20" rx="0" />
+  <line class="line" x1="45" y1="176" x2="337" y2="176" />
+  <circle class="ball" cx="104" cy="130" r="46" />
+  <line class="axis" x1="55" y1="130" x2="153" y2="130" />
+  <line class="axis" x1="104" y1="81" x2="104" y2="179" />
+  <circle class="ball" cx="278" cy="130" r="46" />
+  <line class="axis" x1="229" y1="130" x2="327" y2="130" />
+  <line class="axis" x1="278" y1="81" x2="278" y2="179" />
+  <line class="contact" x1="45" y1="84" x2="337" y2="84" />
+  <line class="contact" x1="45" y1="176" x2="337" y2="176" />
+  <line class="force" x1="104" y1="50" x2="104" y2="95" />
+  <line class="force" x1="104" y1="207" x2="104" y2="165" />
+  <line class="dim" x1="188" y1="84" x2="188" y2="176" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="218.0" y="134.0" text-anchor="middle" class="small">A−Δ</text>
+  <text x="188" y="228" text-anchor="middle" class="small">实际滚动体尺寸 A</text>
+  <line class="divider" x1="373" y1="30" x2="373" y2="265" />
+  <text x="568" y="28" text-anchor="middle" class="title">移动导轨板</text>
+  <rect class="fixed" x="405" y="180" width="320" height="20" rx="0" />
+  <line class="line" x1="405" y1="180" x2="725" y2="180" />
+  <path class="steel" d="M426 69 H473 L501 98 L473 128 H426 Z" />
+  <path class="part" d="M528 98 L558 69 H583 V155 H558 L528 128 Z" />
+  <path class="part" d="M583 69 H610 L640 98 L610 128 H583 Z" />
+  <path class="fixed" d="M667 98 L697 69 H725 V155 H697 L667 128 Z" />
+  <circle class="ball" cx="515" cy="113" r="25" />
+  <line class="axis" x1="487" y1="113" x2="543" y2="113" />
+  <line class="axis" x1="515" y1="85" x2="515" y2="141" />
+  <circle class="ball" cx="654" cy="113" r="25" />
+  <line class="axis" x1="626" y1="113" x2="682" y2="113" />
+  <line class="axis" x1="654" y1="85" x2="654" y2="141" />
+  <rect class="part" x="397" y="104" width="50" height="16" rx="0" />
+  <rect class="part" x="391" y="94" width="13" height="35" rx="0" />
+  <line class="force" x1="398" y1="112" x2="478" y2="112" />
+  <line class="leader" x1="429" y1="104" x2="420" y2="54" />
+  <text x="420" y="49" text-anchor="middle" class="small">调整螺钉</text>
+  <text x="568" y="228" text-anchor="middle" class="small">先松后调，再锁紧并验全程</text>
+</svg>

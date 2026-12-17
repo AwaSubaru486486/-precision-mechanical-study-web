@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 544" role="img" aria-labelledby="title">
+  <title id="title">螺纹防松与紧固件防丢</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="544" fill="#fbfaf6" />
+  <text x="128" y="25" text-anchor="middle" class="title">双螺母</text>
+  <rect class="fixed" x="39" y="147" width="178" height="36" rx="0" />
+  <rect class="gap" x="115" y="42" width="26" height="176" rx="0" />
+  <rect class="part" x="98" y="91" width="60" height="28" rx="5" />
+  <rect class="part" x="98" y="119" width="60" height="28" rx="5" />
+  <path class="detail" d="M115 55 l26 10 M115 67 l26 10 M115 79 l26 10 M115 184 l26 10 M115 196 l26 10" />
+  <line class="axis" x1="128" y1="42" x2="128" y2="219" />
+  <line class="force" x1="92" y1="105" x2="107" y2="105" />
+  <line class="force" x1="164" y1="132" x2="149" y2="132" />
+  <text x="128" y="241" text-anchor="middle" class="small">相互顶紧保持正压力</text>
+  <line class="divider" x1="250" y1="20" x2="250" y2="259" />
+  <text x="375" y="25" text-anchor="middle" class="title">槽形螺母 + 开口销</text>
+  <rect class="fixed" x="290" y="147" width="170" height="36" rx="0" />
+  <rect class="gap" x="362" y="48" width="26" height="163" rx="0" />
+  <path class="part" d="M339 147 V96 H350 V80 H364 V96 H386 V80 H400 V96 H411 V147 Z" />
+  <path class="key" d="M337 90 H405 Q430 90 430 74 Q430 62 420 62 Q411 62 411 74 V102" />
+  <line class="axis" x1="375" y1="40" x2="375" y2="219" />
+  <line class="leader" x1="403" y1="90" x2="455" y2="54" />
+  <text x="455" y="51" text-anchor="end" class="small">开口销</text>
+  <text x="375" y="241" text-anchor="middle" class="small">销穿过槽及螺杆孔</text>
+  <line class="divider" x1="500" y1="20" x2="500" y2="259" />
+  <text x="625" y="25" text-anchor="middle" class="title">粘结防松</text>
+  <rect class="part" x="534" y="108" width="182" height="38" rx="0" />
+  <rect class="fixed" x="534" y="146" width="182" height="72" rx="0" />
+  <rect class="gap" x="616" y="108" width="18" height="89" rx="0" />
+  <rect class="part" x="609" y="100" width="32" height="12" rx="2" />
+  <line class="axis" x1="625" y1="96" x2="625" y2="203" />
+  <line class="detail" x1="616" y1="173" x2="634" y2="177" />
+  <line class="detail" x1="616" y1="179" x2="634" y2="183" />
+  <line class="detail" x1="616" y1="185" x2="634" y2="189" />
+  <line class="detail" x1="616" y1="191" x2="634" y2="195" />
+  <path class="key" d="M601 102 H649 V109 H668 V114 H592 V109 H601 Z" />
+  <line class="leader" x1="650" y1="107" x2="707" y2="67" />
+  <text x="707" y="64" text-anchor="end" class="small">胶层</text>
+  <text x="625" y="241" text-anchor="middle" class="small">胶层限制紧固件转动</text>
+  <line class="divider" x1="20" y1="270" x2="730" y2="270" />
+  <text x="375" y="300" text-anchor="middle" class="title">防止螺钉丢失（止挡与退出空间）</text>
+  <path class="part" d="M125 325 H305 V347 H285 V397 H305 V421 H125 Z" />
+  <path class="fixed" d="M125 421 H305 V497 H125 Z" />
+  <rect class="gap" x="202" y="335" width="27" height="86" rx="0" />
+  <rect class="gap" x="209" y="359" width="13" height="104" rx="0" />
+  <rect class="part" x="190" y="326" width="51" height="13" rx="0" />
+  <rect class="key" x="202" y="386" width="27" height="10" rx="0" />
+  <rect class="part" x="193" y="396" width="44" height="14" rx="0" />
+  <line class="axis" x1="216" y1="315" x2="216" y2="477" />
+  <line class="detail" x1="305" y1="347" x2="335" y2="347" />
+  <line class="detail" x1="305" y1="396" x2="335" y2="396" />
+  <line class="detail" x1="305" y1="421" x2="335" y2="421" />
+  <line class="detail" x1="222" y1="463" x2="335" y2="463" />
+  <line class="dim" x1="329" y1="347" x2="329" y2="396" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="344.0" y="374.5" text-anchor="middle" class="small">x</text>
+  <line class="dim" x1="329" y1="421" x2="329" y2="463" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="345.0" y="445.0" text-anchor="middle" class="small">x₁</text>
+  <path class="part" d="M444 325 H624 V347 H604 V397 H624 V421 H444 Z" />
+  <rect class="gap" x="521" y="335" width="27" height="86" rx="0" />
+  <rect class="gap" x="528" y="323" width="13" height="88" rx="0" />
+  <rect class="part" x="509" y="310" width="51" height="13" rx="0" />
+  <rect class="key" x="521" y="367" width="27" height="10" rx="0" />
+  <rect class="part" x="512" y="396" width="44" height="14" rx="0" />
+  <line class="axis" x1="535" y1="302" x2="535" y2="434" />
+  <line class="move" x1="535" y1="409" x2="535" y2="466" />
+  <text x="535" y="493" text-anchor="middle" class="small">退出后仍留在上件</text>
+  <text x="215" y="519" text-anchor="middle" class="small">拧入状态</text>
+  <text x="535" y="519" text-anchor="middle" class="small">退出状态，要求 x &gt; x₁</text>
+</svg>

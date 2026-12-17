@@ -1,0 +1,52 @@
+{
+  "number": "12-3",
+  "sectionId": "rolling-guideways",
+  "textbookPages": "教材第 293 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "在图12-21中，已知运动件的长度 $L=200\\mathrm{mm}$，$l=150\\mathrm{mm}$，保险量 $e=10\\mathrm{mm}$，限动销的直径 $d_{\\mathrm{sh}}=8\\mathrm{mm}$，求限动槽的长度 $b$（见图12-12）。"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-3-travel.svg",
+      "alt": "题设运动件长度、首末滚珠中心距、位移与保险量。",
+      "caption": "图12-21（重绘）"
+    },
+    {
+      "type": "figure",
+      "asset": "exercise-4-diagram.svg",
+      "alt": "限动销直径 dsh 与隔离架槽总长度 b。",
+      "caption": "图12-12（重绘）"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "用最大行程两端的保险量先求 Smax，再求保持架相对固定销的行程。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "从运动件初、终位置读出，L 包括两端保险量、首末球中心距及非循环滚珠相对位移的一半。"
+    },
+    {
+      "type": "equation",
+      "tex": "S_{\\max}=2(L-l-2e)=2(200-150-20)=60\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "保持架速度为上轨的一半，因此限动槽必须允许固定销中心与隔离架相对移动 30 mm。"
+    },
+    {
+      "type": "equation",
+      "tex": "b=d_{\\rm sh}+S_{\\max}/2=8+30=38\\,\\mathrm{mm}"
+    },
+    {
+      "type": "text",
+      "text": "回代 $b-d_{\\rm sh}=30$ mm，乘 2 等于运动件全行程 60 mm；保险量仍为每端 10 mm。"
+    }
+  ]
+}

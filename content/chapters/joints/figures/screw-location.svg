@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 344" role="img" aria-labelledby="title">
+  <title id="title">螺钉拧入量和精确定位</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 3 3 -3 M0 9 9 0 M6 12 12 6" fill="none" stroke="#91a4ab" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="9" height="9">
+      <path d="M-3 6 3 12 M0 0 9 9 M6 -3 12 3" fill="none" stroke="#adb4ad" stroke-width="1" />
+    </pattern>
+    <marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#355771" />
+    </marker>
+    <marker id="force" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#a3432d" />
+    </marker>
+    <marker id="move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 10 5 0 9Z" fill="#24746c" />
+    </marker>
+  </defs>
+  <style>
+    .line,.detail,.dim,.axis,.force,.move,.contact,.ghost,.leader,.divider{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .line{stroke:#28465d;stroke-width:2.2} .detail{stroke:#456176;stroke-width:1.4}
+    .dim,.leader{stroke:#355771;stroke-width:1.3} .axis{stroke:#708b9a;stroke-width:1.15;stroke-dasharray:8 4 2 4}
+    .force{stroke:#a3432d;stroke-width:2.4;marker-end:url(#force)} .move{stroke:#24746c;stroke-width:2.25;marker-end:url(#move)}
+    .contact{stroke:#a3432d;stroke-width:3} .ghost{stroke:#24746c;stroke-width:1.6;stroke-dasharray:6 5} .divider{stroke:#aebbc1;stroke-width:1}
+    .steel,.fixed,.part,.glass,.ball,.key,.gap,.oil{stroke:#28465d;stroke-width:1.8;stroke-linejoin:round}
+    .steel{fill:url(#hatch)} .fixed{fill:url(#hatch2)} .part{fill:#dce6e5} .glass{fill:#d8ebef} .ball{fill:#faf9f5} .key{fill:#dfc5a9} .gap{fill:#fbfaf6} .oil{fill:#a6d6d3;stroke:#24746c}
+    text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1e3849;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;stroke-linejoin:round}
+    .small{font-size:13px;font-weight:500} .label{font-size:16px} .title{font-size:18px;font-weight:700} .red{fill:#a3432d} .green{fill:#24746c}
+  </style>
+  <rect width="750" height="344" fill="#fbfaf6" />
+  <text x="180" y="30" text-anchor="middle" class="title">螺钉拧入深度</text>
+  <rect class="part" x="36" y="76" width="285" height="62" rx="0" />
+  <rect class="fixed" x="36" y="138" width="285" height="130" rx="0" />
+  <rect class="gap" x="160" y="76" width="30" height="62" rx="0" />
+  <rect class="gap" x="163" y="138" width="24" height="108" rx="0" />
+  <rect class="gap" x="166" y="76" width="18" height="136" rx="0" />
+  <rect class="part" x="159" y="68" width="32" height="12" rx="2" />
+  <line class="axis" x1="175" y1="64" x2="175" y2="218" />
+  <line class="detail" x1="166" y1="188" x2="184" y2="192" />
+  <line class="detail" x1="166" y1="194" x2="184" y2="198" />
+  <line class="detail" x1="166" y1="200" x2="184" y2="204" />
+  <line class="detail" x1="166" y1="206" x2="184" y2="210" />
+  <path class="detail" d="M163 245 L175 260 L187 245" />
+  <line class="detail" x1="321" y1="76" x2="352" y2="76" />
+  <line class="detail" x1="321" y1="138" x2="352" y2="138" />
+  <line class="detail" x1="190" y1="212" x2="352" y2="212" />
+  <line class="dim" x1="344" y1="76" x2="344" y2="138" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="358.0" y="111.0" text-anchor="middle" class="small">h</text>
+  <line class="dim" x1="344" y1="138" x2="344" y2="212" marker-start="url(#end)" marker-end="url(#end)" />
+  <text x="358.0" y="179.0" text-anchor="middle" class="small">l</text>
+  <text x="180" y="293" text-anchor="middle" class="small">盲孔底部保留工艺余量</text>
+  <line class="divider" x1="382" y1="26" x2="382" y2="314" />
+  <text x="565" y="30" text-anchor="middle" class="title">定位的两种做法</text>
+  <rect class="part" x="435" y="53" width="260" height="105" rx="6" />
+  <circle class="key" cx="458" cy="79" r="9" />
+  <circle class="key" cx="672" cy="131" r="9" />
+  <circle class="gap" cx="565" cy="105" r="15" />
+  <line class="axis" x1="458" y1="79" x2="672" y2="131" />
+  <text x="565" y="179" text-anchor="middle" class="small">两枚定位销对角布置</text>
+  <circle class="fixed" cx="565" cy="248" r="57" />
+  <circle class="part" cx="565" cy="248" r="27" />
+  <circle class="key" cx="565" cy="208" r="7" />
+  <circle class="gap" cx="524" cy="248" r="7" />
+  <circle class="gap" cx="606" cy="248" r="7" />
+  <line class="axis" x1="502" y1="248" x2="628" y2="248" />
+  <line class="axis" x1="565" y1="184" x2="565" y2="311" />
+  <line class="leader" x1="565" y1="220" x2="651" y2="196" />
+  <text x="654" y="192" text-anchor="start" class="small">定位销</text>
+  <line class="leader" x1="589" y1="248" x2="655" y2="263" />
+  <text x="658" y="259" text-anchor="start" class="small">圆柱止口</text>
+  <text x="565" y="326" text-anchor="middle" class="small">止口建立中心，销限制转角</text>
+</svg>
