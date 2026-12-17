@@ -135,3 +135,10 @@ export function timing({z1,z2,pitch,center}:Timing) {
 }
 
 export const wedge = (friction:number, angle:number) => friction/Math.sin(angle*rad/2);
+
+// Fixed ends, no slip. Positive travel winds onto the input pulley.
+export function beltTravel(input:number, radius:number) {
+  const length=12*input*rad;
+  const output=length/radius/rad;
+  return {input,radius,length,output,leftWrap:70+input,rightWrap:110-output};
+}

@@ -59,6 +59,33 @@ test("题 6-8 可在同一解析步骤切换位移图与轮廓图，单独对照
   await expect(layer).toContainText("tan 25°");
 });
 
+test("belts 选择平带与 V 带时隔离定格读数，拖动式带正反行程守恒",async({page})=>{
+  const button=(name:string)=>page.getByRole("button",{name,exact:true});
+  await page.goto("./#read/belts/overview");
+  await button("定格对照").click();
+  await button("V 带楔紧").click();
+  await expect(page.locator(".tracing")).toHaveCount(0);
+  await button("0.60").click();
+  await button("验证").click();
+  await expect(page.locator(".forecast-result")).toContainText("猜对了");
+  await button("平带包角").click();
+  await expect(page.locator(".forecast-result")).toHaveCount(0);
+  await expect(page.getByRole("slider",{name:"中心距 a"})).toHaveValue("245");
+  await page.goto("./#read/belts/other-belts");
+  const reading=page.locator(".experiment-line output");
+  await expect(reading).toContainText("24.00");
+  await expect(page.locator(".drive-readings")).toContainText("12.566");
+  await button("定格对照").click();
+  await button("36°").click();
+  await button("验证").click();
+  await expect(reading).toContainText("36.00");
+  await page.getByRole("slider",{name:"输入转角"}).press("Home");
+  await expect(reading).toContainText("-36.00");
+  await button("交换读数").click();
+  await expect(reading).toContainText("24.00");
+  await expect(page.locator(".tracing-value")).toContainText("-36.00");
+});
+
 test("目录聚焦不同小节时只标出本章的结构，移出后收起",async({page},info)=>{
   await page.goto("./#library");
   const section = (id:string)=>page.locator('.contents a[href$="/'+id+'"]');

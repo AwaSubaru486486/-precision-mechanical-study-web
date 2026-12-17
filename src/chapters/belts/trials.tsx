@@ -1,5 +1,5 @@
 import type { Trial } from "../../experiments/Forecast";
-import { beltRig, openBelt, timing, traction, wedge, type Load, type Timing } from "../../experiments/drives";
+import { beltRig, beltTravel, openBelt, timing, traction, wedge, type Load, type Timing } from "../../experiments/drives";
 import { Num } from "../cams/Controls";
 
 const {r1,r2}=beltRig;
@@ -38,6 +38,9 @@ export function groove(value:number) {
   const angle=value%100,f=(Math.floor(value/100)%100)/100,mode=Math.floor(value/1e4);
   return {angle,f,mode,effective:mode?f:wedge(f,angle)};
 }
+
+export const travelValue=(input:number,radius:number)=>radius*200+input+60;
+export const travel=(value:number)=>beltTravel(value%200-60,Math.floor(value/200));
 
 export const trials={
   overview:{
@@ -82,7 +85,7 @@ export const trials={
         <>包角 <Num n={drive.alpha}/>°，包住 <Num n={c.z1*drive.alpha/360} width={5}/> 个齿距，按 <Num n={engaged} dp={0} width={2}/> 齿校核。</>];
     },
   },
-  other:{
+  groove:{
     prompt:"V 带两侧贴合，槽角 60°，摩擦系数 0.30。等效摩擦系数是多少？",
     options:["0.60","0.30","0.35"],correct:0,target:grooveValue(60,.3,0),
     reason:"每侧法向力只有 sin 30° 的分量支承径向载荷。两侧法向力之和等于径向载荷的两倍，因而可用摩擦力也是平带的两倍。",
@@ -95,6 +98,20 @@ export const trials={
       return [mode?<>仅底面承载，等效系数 = <Num n={f} width={4}/></>
         : <>等效系数 = <Num n={f} width={4}/> / sin {angle/2}° ≈ <Num n={effective} width={5} dp={3}/></>,
         <>径向载荷 100 N，摩擦力上限 ≈ <Num n={100*effective}/> N</>];
+    },
+  },
+  travel:{
+    prompt:"输入轮半径 12 mm，收带时转过 60°。把输出轮半径从 30 mm 改为 20 mm，同样的带长让它转过多少度？",
+    options:["16°","24°","36°"],correct:2,target:travelValue(60,20),
+    reason:"输入轮收带 4π mm。输出轮放出同样的弧长，半径越小，转角越大。用 4π 除以 20 得 π/5 rad，即 36°。",
+    setting:v=>{
+      const {input,radius}=travel(v);
+      return <>输入 {input}°，输出轮半径 {radius} mm</>;
+    },
+    calculate:v=>{
+      const {input,radius,length,output}=travel(v);
+      return [<>s = 12 × ({input}° × π / 180°) ≈ <span className="drive-unit"><Num n={length} dp={3} width={7}/> mm</span></>,
+        <>φ₂ = s / {radius} ≈ <span className="drive-unit"><Num n={length/radius} dp={3}/> rad</span> ≈ <span className="drive-unit"><Num n={output}/>°</span></>];
     },
   },
 } satisfies Record<string,Trial>;

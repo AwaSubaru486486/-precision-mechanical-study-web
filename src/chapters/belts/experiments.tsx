@@ -5,7 +5,8 @@ import { Meter, Num } from "../cams/Controls";
 import { Choices } from "../mechanisms/Controls";
 import { Drive, red } from "./Drive";
 import { Mechanics } from "./Mechanics";
-import { baseLoad, groove, grooves, grooveValue, loadValue, pair, pairValue, pulleys, rig, rigValue, trials } from "./trials";
+import { Travel } from "./Travel";
+import { baseLoad, groove, grooves, grooveValue, loadValue, pair, pairValue, pulleys, rig, rigValue, travelValue, trials } from "./trials";
 
 function Overview({value,set}:Setting) {
   const {drive,angle,ratio}=rig(value);
@@ -110,8 +111,11 @@ function Groove({value,set}:Setting) {
 }
 
 export default {
-  overview:{initial:rigValue(beltRig.center,90),Drawing:Overview,trial:trials.overview},
+  overview:{
+    initial:rigValue(beltRig.center,90),Drawing:Overview,trial:trials.overview,
+    alternative:{labels:["平带包角","V 带楔紧"],initial:grooveValue(40,.3,0),Drawing:Groove,trial:trials.groove},
+  },
   "belt-mechanics":{initial:loadValue({...baseLoad,critical:false,stress:false}),Drawing:Mechanics,trial:trials.mechanics},
   "timing-belt":{initial:pairValue(pair),Drawing:Timing,trial:trials.timing},
-  "other-belts":{initial:grooveValue(40,.3,0),Drawing:Groove,trial:trials.other},
+  "other-belts":{initial:travelValue(60,30),Drawing:Travel,trial:trials.travel},
 } satisfies Record<string,Experiment>;

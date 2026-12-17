@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { beltRig, camLimits, camRig, motion, openBelt, profile, rotate, timing, traction, wedge } from "../../src/experiments/drives";
+import { beltRig, beltTravel, camLimits, camRig, motion, openBelt, profile, rotate, timing, traction, wedge } from "../../src/experiments/drives";
 import { distance } from "../../src/experiments/kinematics";
 
 describe("凸轮 · 20 mm 升程，角速度 1 rad/s", () => {
@@ -65,6 +65,19 @@ describe("凸轮 · 20 mm 升程，角速度 1 rad/s", () => {
 });
 
 describe("带传动",()=>{
+  it("拖动式带正反行程中两端收放等长，固定端始终在轮上",()=>{
+    const example=beltTravel(60,30);
+    expect(example.length).toBeCloseTo(4*Math.PI,10);
+    expect(example.output).toBeCloseTo(24,10);
+    expect(beltTravel(60,20).output).toBeCloseTo(36,10);
+    for (const r of [20,30,32]) for (const angle of [-60,0,60,90]) {
+      const {leftWrap,rightWrap,output}=beltTravel(angle,r);
+      expect(leftWrap*12+rightWrap*r).toBeCloseTo(70*12+110*r,10);
+      expect(Math.min(leftWrap,rightWrap)).toBeGreaterThan(0);
+      expect(Math.max(leftWrap,rightWrap)).toBeLessThan(180);
+      expect(output*r).toBeCloseTo(angle*12,10);
+    }
+  });
   const load={demand:120,preload:200,wrap:166,friction:.3,speed:10};
   it("两条公切线与包角、带长独立复核",()=>{
     const {r1,r2,center}=beltRig, {span,beta,alpha}=openBelt(r1,r2,center);

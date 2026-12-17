@@ -1,4 +1,19 @@
 .principle-page { min-width:0; }
+.mechanism-choices { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px; }
+.mechanism-choices button {
+  flex:1 0 auto; min-height:44px; padding:4px 8px;
+  border:0; border-radius:8px; background:none; color:var(--mute);
+}
+@media (hover:hover) and (pointer:fine) {
+  .mechanism-choices button:hover { background:var(--tint,#e8edff); color:var(--board); }
+}
+.mechanism-choices button[aria-pressed=true] {
+  background:var(--tint,#e8edff); color:var(--board);
+  box-shadow:inset 0 -2px var(--board);
+}
+@container (max-width:340px) {
+  .mechanism-choices button { padding-inline:4px; }
+}
 .play-lesson {
   color:var(--board); display:flex; align-items:center; gap:10px; width:fit-content;
   min-height:46px; margin-top:11px; padding:6px 14px 6px 7px; font-size:14px; font-weight:500;

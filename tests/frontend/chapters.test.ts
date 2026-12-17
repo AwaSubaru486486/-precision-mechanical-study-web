@@ -108,12 +108,15 @@ for (const id of course.chapters) {
     for (const section of chapter.sections) {
       const key = id + "/" + section.id;
       const lab = labs[section.id];
-      expect(Number.isFinite(lab.initial), key).toBe(true);
-      expect(lab.Drawing, key).toBeTypeOf("function");
       if (lab.afterFirstEquation) expect(section.blocks.some(b => b.type === "equation"), key).toBe(true);
-      if (lab.trial) {
-        expect(lab.trial.options[lab.trial.correct], key).toBeTruthy();
-        expect(Number.isFinite(lab.trial.target), key).toBe(true);
+      if (lab.alternative) expect(new Set(lab.alternative.labels).size, key).toBe(2);
+      for (const bench of lab.alternative ? [lab,lab.alternative] : [lab]) {
+        expect(Number.isFinite(bench.initial), key).toBe(true);
+        expect(bench.Drawing, key).toBeTypeOf("function");
+        if (bench.trial) {
+          expect(bench.trial.options[bench.trial.correct], key).toBeTruthy();
+          expect(Number.isFinite(bench.trial.target), key).toBe(true);
+        }
       }
       const check = section.learning!.check;
       const sketch = sketches[section.id]({arrow:"url(#a)", force:"url(#f)"});
