@@ -6,7 +6,9 @@
   initial-value:13%;
 }
 #root:has(.opening) { --opening-act:500ms; }
-#root:has(.opening[data-stage=scan]) .progress-readout { opacity:0; }
+/* Tall windows expose the first chapter numbers as well as the counter.
+   Keep the directory laid out and decoding while its italic font settles. */
+#root:has(.opening[data-stage=scan]) .dashboard { opacity:0; }
 .opening {
   position:fixed; inset:0; z-index:20; overflow:clip; isolation:isolate;
   user-select:none; color:var(--porcelain);
