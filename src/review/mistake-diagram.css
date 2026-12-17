@@ -1,0 +1,10 @@
+.mistake-diagram { margin:6px 0; color:var(--ink); }
+.mistake-diagram figcaption { font-size:15px; line-height:1.7; }
+.mistake-diagram svg {
+  width:100%; height:auto; max-height:116px; display:block; margin:10px 0;
+  border-radius:6px; background:var(--panel,#fff);
+}
+.mistake-diagram text { fill:currentColor; stroke:none; font-size:15px; text-anchor:middle; }
+.mistake-diagram .diagram-guide { stroke:var(--mute); stroke-dasharray:4 4; stroke-width:1.1; }
+.mistake-diagram .diagram-blue { color:var(--board); stroke-width:2; }
+.mistake-diagram .diagram-red { color:var(--vermilion); stroke-width:2; }

@@ -4,7 +4,7 @@ import ink from "../../plates/belt-ink.webp";
 
 export default {
   experiments: () => import("./experiments"),
-  mistakes: async () => ({ default: {} }),
+  mistakes: () => import("./mistakes"),
   plan: {
     model:"belt",name:"双轮测力台",glyph:"F",subtitle:"从张力差到打滑临界",lesson:"belt-mechanics",
     solid,ink,

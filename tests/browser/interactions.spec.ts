@@ -38,6 +38,27 @@ for (const {id, illustrated} of chapters) {
   }
 }
 
+test("题 6-8 可在同一解析步骤切换位移图与轮廓图，单独对照原图",async({page})=>{
+  await page.goto("./#exercise/cams/exercise-8");
+  await page.getByText("查看分步解析",{exact:true}).click();
+  const layer=page.locator(".solution-layer:visible");
+  const button=(name:string)=>page.getByRole("button",{name,exact:true});
+  await expect(layer).toHaveAttribute("viewBox","0 0 680 276");
+  await button("下一步图解").click();
+  await expect(layer).toContainText("0° 右侧");
+  await button("看补图").click();
+  await expect(layer).toHaveAttribute("viewBox","0 0 460 452");
+  await expect(layer).toContainText("16.14°");
+  await button("对照原图").click();
+  await expect(layer).toHaveCount(0);
+  await button("恢复辅助线").click();
+  await button("下一步图解").click();
+  await expect(layer).toContainText("13.65 mm");
+  await button("看题图").click();
+  await expect(layer).toHaveAttribute("viewBox","0 0 680 276");
+  await expect(layer).toContainText("tan 25°");
+});
+
 test("目录聚焦不同小节时只标出本章的结构，移出后收起",async({page},info)=>{
   await page.goto("./#library");
   const section = (id:string)=>page.locator('.contents a[href$="/'+id+'"]');

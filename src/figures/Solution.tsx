@@ -2,14 +2,29 @@ import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Blocks } from "../reading/Blocks";
 import { assetUrl, type ContentBlock } from "../course/data";
-import { type Guide, PlateOverlay } from "./solutionPlates";
+import { type Guide, type Overlay, PlateOverlay } from "./solutionPlates";
 import "./solution.css";
 
-export type GuideState = {step:number; original:boolean};
+export type GuideState = {step:number; original:boolean; supplement?:boolean};
 type Figure = Extract<ContentBlock,{type:"figure"}>;
 
-export function Solution({figure, plan, items, state, set}: {
+// A solution figure may have a different viewBox from the question. Resolve
+// image and marks together, and fall back to the question if they disagree.
+export function solutionView(plan:Guide|undefined, items:ContentBlock[], state?:GuideState) {
+  const extra=plan?.supplement;
+  const block=extra && items[extra.block];
+  const alternate=block?.type==="figure" && block.asset===extra?.asset &&
+    extra.steps.length===plan?.steps.length ? block : undefined;
+  const guide=state?.supplement && alternate ? extra : plan;
+  return {
+    alternate,
+    overlay:guide && state && !state.original ? {guide,step:state.step} : undefined,
+  };
+}
+
+export function Solution({figure, plan, items, state, set, alternate, overlay}: {
   figure?: Figure; plan?: Guide; items: ContentBlock[]; state?:GuideState; set:(state?:GuideState)=>void;
+  alternate?:Figure; overlay?:Overlay;
 }) {
   const bar = useRef<HTMLDivElement>(null);
   const step = state?.step ?? 0;
@@ -18,7 +33,7 @@ export function Solution({figure, plan, items, state, set}: {
     return <details><summary>查看分步解析</summary><Blocks items={items}/></details>;
   }
   function visit(next:number) {
-    set({step:next,original:false});
+    set({...state,step:next,original:false});
     const row = bar.current?.parentElement?.querySelectorAll<HTMLElement>(".solution-row")[next];
     if(!bar.current || !row) return;
     const b = bar.current.getBoundingClientRect();
@@ -34,13 +49,16 @@ export function Solution({figure, plan, items, state, set}: {
       <div className="solution-bar" ref={bar}>
         <div className="solution-mobile">
           <img src={assetUrl(figure.asset)} alt={figure.alt}/>
-          {state && !state.original && <PlateOverlay guide={plan} index={step}/>}
+          {overlay && <PlateOverlay guide={overlay.guide} index={step}/>}
         </div>
         <div className="solution-nav">
           <button disabled={!step} aria-label="上一步图解" onClick={()=>visit(step-1)}><ChevronLeft size={17}/></button>
           <span aria-live="polite">{step+1} / {plan.steps.length}</span>
           <button disabled={step+1===plan.steps.length} aria-label="下一步图解" onClick={()=>visit(step+1)}><ChevronRight size={17}/></button>
-          <button aria-pressed={state?.original ?? false} onClick={()=>set({step,original:!state?.original})}>{state?.original?"恢复辅助线":"对照原图"}</button>
+          {alternate && <button className="solution-swap" onClick={()=>set({step,original:false,supplement:!state?.supplement})}>
+            {state?.supplement?"看题图":"看补图"}
+          </button>}
+          <button aria-pressed={state?.original ?? false} onClick={()=>set({...state,step,original:!state?.original})}>{state?.original?"恢复辅助线":"对照原图"}</button>
         </div>
       </div>
       {plan.steps.map(({title,start},i)=><div className="solution-row" key={start} data-active={step===i||undefined}>

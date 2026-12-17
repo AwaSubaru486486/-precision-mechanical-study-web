@@ -4,21 +4,24 @@ import { useId } from "react";
 
 type Segment = [number,number,number,number];
 type Label = [number,number,string];
-type Step = {
-  title:string; start:number;
+type Marks = {
   forces?:Segment[]; reactions?:Segment[];
   arms?:string; axis?:string; labels?:Label[];
 };
-export type Guide = {
+type Plate = {
   asset: string;
   viewBox: [number, number, number, number];
-  steps: Step[];
+  steps: Marks[];
+};
+export type Guide = Omit<Plate,"steps"> & {
+  steps: (Marks & {title:string; start:number})[];
   note?: string;
+  supplement?: Plate & {block:number};
 };
 
-export type Overlay = { guide: Guide; step: number };
+export type Overlay = { guide: Plate; step: number };
 
-export function PlateOverlay({guide,index}:{guide:Guide;index:number}){
+export function PlateOverlay({guide,index}:{guide:Plate;index:number}){
   const id=useId();
   const step=guide.steps[index];
   if(!step) return null;

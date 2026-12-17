@@ -50,8 +50,14 @@ for (const {id, chapter} of chapters) {
       const { correct, options } = lesson.check;
       await check.getByRole("button").nth((correct + 1) % options.length).click();
       await expect(check.getByText("再想一想", { exact: true })).toBeVisible();
+      const diagram = check.locator(".mistake-diagram");
+      await expect(diagram.getByRole("img")).toBeVisible();
+      const firstReason = await diagram.locator("figcaption").innerText();
+      await check.locator(".check-options button").nth((correct + 2) % options.length).click();
+      await expect(diagram.locator("figcaption")).not.toHaveText(firstReason);
       await check.getByRole("button").nth(correct).click();
       await expect(check.getByText("理解正确", { exact: true })).toBeVisible();
+      await expect(diagram).toHaveCount(0);
       await check.getByRole("button", { name: "重新思考" }).click();
       await expect(check.getByText("理解正确", { exact: true })).toHaveCount(0);
       expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);

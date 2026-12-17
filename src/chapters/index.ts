@@ -2,6 +2,8 @@ import type { ComponentType } from "react";
 import type { Experiment } from "../experiments/Principle";
 import type { Guide } from "../figures/solutionPlates";
 import type { Sketches } from "../review/MistakeDiagram";
+import belts from "./belts";
+import cams from "./cams";
 import introduction from "./introduction";
 import linkages from "./linkages";
 import materials from "./materials";
@@ -41,6 +43,8 @@ export const designs: ReadonlyMap<string, ChapterDesign> = new Map<string, Chapt
   ["strength", strength],
   ["mechanisms", mechanisms],
   ["linkages", linkages],
+  ["cams", cams],
+  ["belts", belts],
 ]);
 
 // A course ID or answer text can also be a property name on Object.prototype.
@@ -56,5 +60,11 @@ export async function experimentFor(chapter: string, section: string) {
 export async function guideFor(chapter: string, question: string) {
   const plates = await designs.get(chapter)?.guides?.();
   const guide = lookup(plates?.default, question);
-  if (guide) return { ...guide, asset: "assets/" + chapter + "/" + guide.asset };
+  if (!guide) return;
+  const prefix = "assets/" + chapter + "/";
+  const { supplement } = guide;
+  return {
+    ...guide, asset: prefix + guide.asset,
+    supplement: supplement && { ...supplement, asset: prefix + supplement.asset },
+  };
 }

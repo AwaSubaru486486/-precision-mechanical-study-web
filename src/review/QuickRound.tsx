@@ -50,7 +50,7 @@ function Round({cards, chapter, close, mark, initial, pause}: {
   const [answers, setAnswers] = useState(initial?.answers ?? []);
   const [index, setIndex] = useState(initial?.index ?? 0);
   const current = deck[index];
-  const sketch = useSketch(current);
+  const sketch = useSketch(current?.path);
   const choice = answers[index] ?? null;
   const misses = deck.filter(({check}, i) => i < answers.length && answers[i] !== check.correct);
   useLayoutEffect(() => { dialog.current?.showModal(); }, []);

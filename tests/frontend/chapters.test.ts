@@ -87,6 +87,15 @@ for (const id of course.chapters) {
         expect(question.solution[step.start], key).toBeDefined();
         expect(step.title.trim(), key).not.toBe("");
       }
+      const extra = guides[qid].supplement;
+      if (extra) {
+        expect(question.solution[extra.block], key).toMatchObject({type:"figure",asset:extra.asset});
+        expect(plan!.supplement?.asset, key).toBe("assets/" + id + "/" + extra.asset);
+        expect(extra.steps, key).toHaveLength(plan!.steps.length);
+        const diagram = figures["../../content/chapters/" + id + "/figures/" + extra.asset];
+        const box = diagram.match(/<svg\b[^>]*\bviewBox=["']([^"']+)["']/)?.[1];
+        expect(box?.trim().split(/[\s,]+/).map(Number), key).toEqual(extra.viewBox);
+      }
     }
     expect(Object.keys(guides).sort()).toEqual(illustrated.sort());
   });

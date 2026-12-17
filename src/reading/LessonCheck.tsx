@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import { InlineMath } from "./InlineMath";
+import { MistakeDiagram, useSketch } from "../review/MistakeDiagram";
 import type { ChapterData } from "../course/data";
 
 type CheckData = NonNullable<ChapterData["sections"][number]["learning"]>["check"];
@@ -21,9 +22,11 @@ export function CheckOptions({check, choice, feedback, choose, locked = false}: 
   </div>;
 }
 
-export function LessonCheck({ check, answer }: { check: CheckData; answer:(correct:boolean)=>void }) {
+export function LessonCheck({ path, check, answer }: { path:string; check: CheckData; answer:(correct:boolean)=>void }) {
   const [choice, setChoice] = useState<number | null>(null);
   const feedback = useId();
+  const wrong = choice !== null && choice !== check.correct;
+  const sketch = useSketch(wrong ? path : undefined);
   return (
     <section className="lesson-check" aria-label="检验理解">
       <h2>检验理解</h2>
@@ -33,6 +36,7 @@ export function LessonCheck({ check, answer }: { check: CheckData; answer:(corre
       <div id={feedback} aria-live="polite">
         {choice !== null && <div className="check-feedback">
           <strong>{choice === check.correct ? "理解正确" : "再想一想"}</strong>
+          {wrong && sketch && <MistakeDiagram draw={sketch} option={check.options[choice]}/>}
           <p><InlineMath text={check.explanation} /></p>
           <button className="check-reset" onClick={() => setChoice(null)}><RotateCcw size={15} />重新思考</button>
         </div>}

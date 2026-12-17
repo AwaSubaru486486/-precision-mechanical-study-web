@@ -3,8 +3,9 @@ import solid from "../../plates/cam.webp";
 import ink from "../../plates/cam-ink.webp";
 
 export default {
+  guides: () => import("./guides"),
   experiments: () => import("./experiments"),
-  mistakes: async () => ({ default: {} }),
+  mistakes: () => import("./mistakes"),
   plan: {
     model:"cam", name:"偏置滚子凸轮", glyph:"φ", subtitle:"从凸轮轮廓到推杆位移", lesson:"follower-motion",
     solid, ink,
