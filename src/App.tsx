@@ -3,7 +3,7 @@ import { indexCourse } from "./course/courseIndex";
 import { usePageEffects } from "./navigation/usePageEffects";
 import { Navigation } from "./navigation/Navigation";
 import { Missing } from "./Missing";
-import { Aperture, LibraryBig } from "lucide-react";
+import { LibraryBig, RotateCcw } from "lucide-react";
 import { Directory } from "./library/Library";
 import { useCatalog } from "./course/useFile";
 import { createProgressStore } from "./progress";
@@ -136,7 +136,7 @@ function App() {
           精密机械设计
         </span>
         {view?.kind === "home" && <button className="intro-replay" type="button" onClick={replay}>
-          <Aperture size={16}/>重播开屏
+          <RotateCcw size={16}/>重播开屏
         </button>}
         {sample ? <span>试用样例 · 合成数据</span> : <span className="edition-stamp">V4</span>}
       </footer>

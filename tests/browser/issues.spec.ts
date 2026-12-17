@@ -263,7 +263,9 @@ test("连续拖动跨过零点和数位边界时，滑杆和单位留在原位",
 test("端盖与壳体随两个方向独立反光，触屏和低动效无需光照图", async ({page},info) => {
   const lights: string[] = [];
   page.on("request", r => { if (/\/light-(face|shell)-.*\.webp/.test(r.url())) lights.push(r.url()); });
-  await page.goto("./");
+  // Enter from the directory to isolate pointer lighting from the opening film.
+  await page.goto("./#library");
+  await page.locator('.mast .brand').click();
   const image = page.locator(".assembly-window img");
   const layer = page.locator(".reflections");
   await expect(image).toBeVisible();
