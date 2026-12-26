@@ -10,6 +10,7 @@ import joints from "./joints";
 import linkages from "./linkages";
 import materials from "./materials";
 import mechanisms from "./mechanisms";
+import screws from "./screws";
 import statics from "./statics";
 import strength from "./strength";
 
@@ -47,6 +48,7 @@ export const designs: ReadonlyMap<string, ChapterDesign> = new Map<string, Chapt
   ["linkages", linkages],
   ["cams", cams],
   ["belts", belts],
+  ["screws", screws],
   ["guideways", guideways],
   ["joints", joints],
 ]);

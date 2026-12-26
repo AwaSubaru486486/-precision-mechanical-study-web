@@ -3,8 +3,9 @@ import solid from "../../plates/screw.webp";
 import ink from "../../plates/screw-ink.webp";
 
 export default {
+  guides: () => import("./guides"),
   experiments: () => import("./experiments"),
-  mistakes: async () => ({ default: {} }),
+  mistakes: () => import("./mistakes"),
   plan: {
     model:"screw", name:"复合螺旋消隙试验台", glyph:"λ", subtitle:"从一圈导程到微量进给", lesson:"sliding-screws",
     solid, ink,

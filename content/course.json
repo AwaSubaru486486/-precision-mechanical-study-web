@@ -17,6 +17,7 @@
     "linkages",
     "cams",
     "belts",
+    "screws",
     "guideways",
     "joints"
   ],
@@ -26,13 +27,6 @@
       "editionId": "qiu-2",
       "number": 7,
       "title": "齿轮传动",
-      "note": "本章内容留空，待后续补充。"
-    },
-    {
-      "id": "screws",
-      "editionId": "qiu-2",
-      "number": 9,
-      "title": "螺旋传动",
       "note": "本章内容留空，待后续补充。"
     },
     {
