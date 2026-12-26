@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 381" role="img" aria-labelledby="title desc">
+<title id="title">螺纹副展开斜面与摩擦方向</title>
+<desc id="desc">分别比较轴向载荷下提升和尝试回落时的摩擦方向。两图的斜面和投影坐标相同。</desc>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#253f50"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#9d3d2f"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#21685f"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="#9aa8a4" stroke-width="1"/></pattern>
+</defs>
+<style>
+.line,.detail,.axis,.dim,.ghost,.force,.move,.vector,.rule,.return,.leader,.contact{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line,.detail,.dim,.vector,.leader{stroke:#253f50} .line{stroke-width:2.35} .detail,.dim,.leader{stroke-width:1.25}
+.axis{stroke:#596d75;stroke-width:1.25;stroke-dasharray:10 4 2 4} .ghost{stroke:#657a85;stroke-width:1.7;stroke-dasharray:6 4}
+.dim{marker-start:url(#end);marker-end:url(#end)} .vector{stroke-width:2.25;marker-end:url(#end)} .rule{stroke:#b4c4ca;stroke-width:1.15}
+.force{stroke:#9d3d2f;stroke-width:2.5;marker-end:url(#red)} .contact{stroke:#9d3d2f;stroke-width:3.2}
+.move,.return{stroke:#21685f;stroke-width:2.5;marker-end:url(#green)} .return{stroke-dasharray:7 5}
+.paper{fill:#fbfaf6} .part,.fixture,.hatch,.pin,.ball,.emphasis,.index{stroke:#253f50;stroke-width:1.8;stroke-linejoin:round}
+.part{fill:#dce6ed} .fixture{fill:#e6e2d9} .hatch{fill:url(#hatch)} .pin{fill:#fbfaf6} .ball{fill:#f1d9bc} .emphasis{fill:#d2e5dc} .index{fill:#253f50}
+text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1b3648} .head{font-size:20px;font-weight:700} .small{font-size:14px;font-weight:500} .note{font-size:14px;font-weight:500;fill:#435c67}
+.red{fill:#9d3d2f} .green{fill:#21685f} .indextext{fill:#fbfaf6;font-size:14px}
+</style>
+<rect x="0" y="0" width="820" height="381" rx="0" class="paper"/>
+<text x="40" y="43" text-anchor="start" class="head">提升 · 输入圆周力</text>
+<text x="439" y="43" text-anchor="start" class="head">回落趋势 · 轴向载荷主动</text>
+<line x1="410" y1="32" x2="410" y2="344" class="rule"/>
+<g transform="translate(38 53)">
+<path d="M32 248 L333 140 V248Z" class="fixture"/>
+<line x1="31" y1="248" x2="343" y2="248" class="axis"/>
+<path d="M101 248 A69 69 0 0 0 97 224" class="detail"/>
+<text x="106" y="237" text-anchor="start" class="">λ</text>
+<path d="M162 201 L144 152 L200 132 L218 181Z" class="part"/>
+<circle cx="182" cy="170" r="3" class="pin"/>
+<line x1="182" y1="170" x2="151" y2="86" class="vector"/>
+<text x="135" y="86" text-anchor="start" class="">N′</text>
+<line x1="182" y1="170" x2="182" y2="271" class="force"/>
+<text x="190" y="276" text-anchor="start" class="red">Fₐ</text>
+<line x1="182" y1="170" x2="295" y2="170" class="force"/><text x="302" y="172" text-anchor="start" class="red">Q</text>
+<line x1="182" y1="170" x2="106" y2="197" class="move"/><text x="48" y="199" text-anchor="start" class="green">fᵥN′</text>
+<text x="34" y="305" text-anchor="start" class="note">正向滑动时，摩擦沿斜面向下</text>
+</g>
+<g transform="translate(440 53)">
+<path d="M32 248 L333 140 V248Z" class="fixture"/>
+<line x1="31" y1="248" x2="343" y2="248" class="axis"/>
+<path d="M101 248 A69 69 0 0 0 97 224" class="detail"/>
+<text x="106" y="237" text-anchor="start" class="">λ</text>
+<path d="M162 201 L144 152 L200 132 L218 181Z" class="part"/>
+<circle cx="182" cy="170" r="3" class="pin"/>
+<line x1="182" y1="170" x2="151" y2="86" class="vector"/>
+<text x="135" y="86" text-anchor="start" class="">N′</text>
+<line x1="182" y1="170" x2="182" y2="271" class="force"/>
+<text x="190" y="276" text-anchor="start" class="red">Fₐ</text>
+
+<line x1="182" y1="170" x2="258" y2="143" class="move"/><text x="260" y="130" text-anchor="start" class="green">静摩擦</text>
+<text x="24" y="305" text-anchor="start" class="note">当 λ ≤ ρᵥ 时，静摩擦可维持平衡</text>
+</g>
+</svg>
