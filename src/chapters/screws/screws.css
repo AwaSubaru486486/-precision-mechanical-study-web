@@ -1,0 +1,4 @@
+/* Touch gestures are resolved on the SVG viewport in mobile Chromium. */
+.principle > svg:has(.screw-wheel) { touch-action:pinch-zoom; }
+.principle > svg:has(.screw-chart) { touch-action:pan-y pinch-zoom; }
+.principle .screw-wheel:active { cursor:grabbing; }
