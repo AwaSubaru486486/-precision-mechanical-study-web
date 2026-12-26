@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" role="img" aria-labelledby="title desc">
+<title id="title">图9-30 差动螺旋装置</title>
+<desc id="desc">手轮在左，螺杆一段与机架螺母配合，另一段与滑板螺母配合；保留原题零件编号、螺纹规格及转向标记。</desc>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#253f50"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#9d3d2f"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#21685f"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="#9aa8a4" stroke-width="1"/></pattern>
+</defs>
+<style>
+.line,.detail,.axis,.dim,.ghost,.force,.move,.vector,.rule,.return,.leader,.contact{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line,.detail,.dim,.vector,.leader{stroke:#253f50} .line{stroke-width:2.35} .detail,.dim,.leader{stroke-width:1.25}
+.axis{stroke:#596d75;stroke-width:1.25;stroke-dasharray:10 4 2 4} .ghost{stroke:#657a85;stroke-width:1.7;stroke-dasharray:6 4}
+.dim{marker-start:url(#end);marker-end:url(#end)} .vector{stroke-width:2.25;marker-end:url(#end)} .rule{stroke:#b4c4ca;stroke-width:1.15}
+.force{stroke:#9d3d2f;stroke-width:2.5;marker-end:url(#red)} .contact{stroke:#9d3d2f;stroke-width:3.2}
+.move,.return{stroke:#21685f;stroke-width:2.5;marker-end:url(#green)} .return{stroke-dasharray:7 5}
+.paper{fill:#fbfaf6} .part,.fixture,.hatch,.pin,.ball,.emphasis,.index{stroke:#253f50;stroke-width:1.8;stroke-linejoin:round}
+.part{fill:#dce6ed} .fixture{fill:#e6e2d9} .hatch{fill:url(#hatch)} .pin{fill:#fbfaf6} .ball{fill:#f1d9bc} .emphasis{fill:#d2e5dc} .index{fill:#253f50}
+text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1b3648} .head{font-size:20px;font-weight:700} .small{font-size:14px;font-weight:500} .note{font-size:14px;font-weight:500;fill:#435c67}
+.red{fill:#9d3d2f} .green{fill:#21685f} .indextext{fill:#fbfaf6;font-size:14px}
+</style>
+<rect x="0" y="0" width="820" height="390" rx="0" class="paper"/>
+<line x1="103" y1="300" x2="760" y2="300" class="line"/>
+<rect x="172" y="275" width="579" height="24" rx="2" class="hatch"/>
+<path d="M276 275 V205 H253 V127 H362 V205 H336 V275Z" class="fixture"/>
+<path d="M480 275 V246 H536 V146 H641 V246 H706 V275Z" class="emphasis"/>
+<path d="M92 146 H390 V152 H656 V178 H390 V188 H92Z" class="part"/>
+<line x1="65" y1="167" x2="711" y2="167" class="axis"/>
+<line x1="194" y1="149" x2="207" y2="185" class="detail"/>
+<line x1="208" y1="149" x2="221" y2="185" class="detail"/>
+<line x1="222" y1="149" x2="235" y2="185" class="detail"/>
+<line x1="236" y1="149" x2="249" y2="185" class="detail"/>
+<line x1="250" y1="149" x2="263" y2="185" class="detail"/>
+<line x1="264" y1="149" x2="277" y2="185" class="detail"/>
+<line x1="278" y1="149" x2="291" y2="185" class="detail"/>
+<line x1="292" y1="149" x2="305" y2="185" class="detail"/>
+<line x1="306" y1="149" x2="319" y2="185" class="detail"/>
+<line x1="320" y1="149" x2="333" y2="185" class="detail"/>
+<line x1="334" y1="149" x2="347" y2="185" class="detail"/>
+<line x1="348" y1="149" x2="361" y2="185" class="detail"/>
+<line x1="362" y1="149" x2="375" y2="185" class="detail"/>
+<line x1="436" y1="153" x2="446" y2="177" class="detail"/>
+<line x1="450" y1="153" x2="460" y2="177" class="detail"/>
+<line x1="464" y1="153" x2="474" y2="177" class="detail"/>
+<line x1="478" y1="153" x2="488" y2="177" class="detail"/>
+<line x1="492" y1="153" x2="502" y2="177" class="detail"/>
+<line x1="506" y1="153" x2="516" y2="177" class="detail"/>
+<line x1="520" y1="153" x2="530" y2="177" class="detail"/>
+<line x1="534" y1="153" x2="544" y2="177" class="detail"/>
+<line x1="548" y1="153" x2="558" y2="177" class="detail"/>
+<line x1="562" y1="153" x2="572" y2="177" class="detail"/>
+<line x1="576" y1="153" x2="586" y2="177" class="detail"/>
+<line x1="590" y1="153" x2="600" y2="177" class="detail"/>
+<line x1="604" y1="153" x2="614" y2="177" class="detail"/>
+<rect x="115" y="139" width="47" height="55" rx="4" class="fixture"/>
+<ellipse cx="111" cy="167" rx="14" ry="77" class="part"/>
+<ellipse cx="109" cy="167" rx="7" ry="65" class="pin"/>
+<circle cx="113" cy="167" r="8" class="pin"/>
+<path d="M99 108 C64 127 62 196 97 230" class="force"/>
+<text x="34" y="250" text-anchor="start" class="red small">图示转向</text>
+<circle cx="223" cy="66" r="14" class="index"/><text x="223" y="71" text-anchor="middle" class="indextext">1</text>
+<line x1="234" y1="76" x2="245" y2="146" class="leader"/>
+<circle cx="335" cy="76" r="14" class="index"/><text x="335" y="81" text-anchor="middle" class="indextext">2</text>
+<line x1="335" y1="91" x2="335" y2="127" class="leader"/>
+<circle cx="608" cy="76" r="14" class="index"/><text x="608" y="81" text-anchor="middle" class="indextext">3</text>
+<line x1="608" y1="91" x2="608" y2="146" class="leader"/>
+<path d="M271 188 L251 228 H197" class="leader"/>
+<text x="197" y="248" text-anchor="start" class="">M16×1.5</text>
+<path d="M514 178 L507 217 H423" class="leader"/>
+<text x="423" y="238" text-anchor="start" class="">M12×1</text>
+<line x1="487" y1="263" x2="699" y2="263" class="detail"/>
+<text x="38" y="349" text-anchor="start" class="note">从左侧手轮端看，顺时针转动</text>
+<text x="737" y="349" text-anchor="start" class="note">导轨</text>
+</svg>

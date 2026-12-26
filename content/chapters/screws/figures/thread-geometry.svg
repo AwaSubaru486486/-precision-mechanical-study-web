@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 465" role="img" aria-labelledby="title desc">
+<title id="title">螺距、导程与升角</title>
+<desc id="desc">双线螺纹以中径圆柱展开。上部标出三个直径和轴向尺寸，下部是计算升角的三角形。</desc>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#253f50"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#9d3d2f"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#21685f"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="#9aa8a4" stroke-width="1"/></pattern>
+</defs>
+<style>
+.line,.detail,.axis,.dim,.ghost,.force,.move,.vector,.rule,.return,.leader,.contact{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line,.detail,.dim,.vector,.leader{stroke:#253f50} .line{stroke-width:2.35} .detail,.dim,.leader{stroke-width:1.25}
+.axis{stroke:#596d75;stroke-width:1.25;stroke-dasharray:10 4 2 4} .ghost{stroke:#657a85;stroke-width:1.7;stroke-dasharray:6 4}
+.dim{marker-start:url(#end);marker-end:url(#end)} .vector{stroke-width:2.25;marker-end:url(#end)} .rule{stroke:#b4c4ca;stroke-width:1.15}
+.force{stroke:#9d3d2f;stroke-width:2.5;marker-end:url(#red)} .contact{stroke:#9d3d2f;stroke-width:3.2}
+.move,.return{stroke:#21685f;stroke-width:2.5;marker-end:url(#green)} .return{stroke-dasharray:7 5}
+.paper{fill:#fbfaf6} .part,.fixture,.hatch,.pin,.ball,.emphasis,.index{stroke:#253f50;stroke-width:1.8;stroke-linejoin:round}
+.part{fill:#dce6ed} .fixture{fill:#e6e2d9} .hatch{fill:url(#hatch)} .pin{fill:#fbfaf6} .ball{fill:#f1d9bc} .emphasis{fill:#d2e5dc} .index{fill:#253f50}
+text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1b3648} .head{font-size:20px;font-weight:700} .small{font-size:14px;font-weight:500} .note{font-size:14px;font-weight:500;fill:#435c67}
+.red{fill:#9d3d2f} .green{fill:#21685f} .indextext{fill:#fbfaf6;font-size:14px}
+</style>
+<rect x="0" y="0" width="820" height="465" rx="0" class="paper"/>
+<text x="38" y="42" text-anchor="start" class="head">双线螺纹 · 外螺纹轴向截面</text>
+<line x1="53" y1="150" x2="760" y2="150" class="axis"/>
+<path d="M92 114 H127 L141 87 H160 L174 114 H207 L221 87 H240 L254 114 H287 L301 87 H320 L334 114 H367 L381 87 H400 L414 114 H447 L461 87 H480 L494 114 H527 L541 87 H560 L574 114 H661 V186 H574 L560 213 H541 L527 186 H494 L480 213 H461 L447 186 H414 L400 213 H381 L367 186 H334 L320 213 H301 L287 186 H254 L240 213 H221 L207 186 H174 L160 213 H141 L127 186 H92Z" class="part"/>
+<line x1="92" y1="107.25" x2="665" y2="107.25" class="ghost"/>
+<line x1="92" y1="192.75" x2="665" y2="192.75" class="ghost"/>
+<circle cx="150.5" cy="87" r="4" class="emphasis"/>
+<circle cx="230.5" cy="87" r="4" class="ball"/>
+<circle cx="310.5" cy="87" r="4" class="emphasis"/>
+<circle cx="390.5" cy="87" r="4" class="ball"/>
+<circle cx="470.5" cy="87" r="4" class="emphasis"/>
+<circle cx="550.5" cy="87" r="4" class="ball"/>
+<line x1="150.5" y1="70" x2="150.5" y2="87" class="detail"/>
+<line x1="230.5" y1="70" x2="230.5" y2="87" class="detail"/>
+<line x1="150.5" y1="74" x2="230.5" y2="74" class="dim"/>
+<text x="191" y="68" text-anchor="middle" class="small">P</text>
+<line x1="150.5" y1="213" x2="150.5" y2="249" class="detail"/>
+<line x1="310.5" y1="213" x2="310.5" y2="249" class="detail"/>
+<line x1="150.5" y1="242" x2="310.5" y2="242" class="dim"/>
+<text x="230.5" y="264" text-anchor="middle" class="small">Pₕ = 2P</text>
+<line x1="661" y1="87" x2="697" y2="87" class="detail"/><line x1="661" y1="213" x2="697" y2="213" class="detail"/><line x1="691" y1="88" x2="691" y2="212" class="dim"/><text x="704" y="146" text-anchor="middle" class="small">d</text>
+<line x1="661" y1="107.25" x2="735" y2="107.25" class="detail"/><line x1="661" y1="192.75" x2="735" y2="192.75" class="detail"/><line x1="729" y1="108" x2="729" y2="192" class="dim"/><text x="742" y="146" text-anchor="middle" class="small">d₂</text>
+<line x1="661" y1="113" x2="773" y2="113" class="detail"/><line x1="661" y1="187" x2="773" y2="187" class="detail"/><line x1="767" y1="114" x2="767" y2="186" class="dim"/><text x="780" y="146" text-anchor="middle" class="small">d₁</text>
+<line x1="34" y1="278" x2="786" y2="278" class="rule"/>
+<text x="38" y="313" text-anchor="start" class="head">中径圆柱的展开</text>
+<path d="M259 414 H694 V331Z" class="part"/>
+<line x1="694" y1="414" x2="259" y2="414" class="dim"/>
+<line x1="713" y1="413" x2="713" y2="332" class="dim"/>
+<text x="476" y="442" text-anchor="middle" class="">πd₂  ·  一圈周长</text>
+<text x="729" y="379" text-anchor="start" class="">Pₕ</text>
+<path d="M326 414 A67 67 0 0 0 325 401" class="detail"/>
+<text x="369" y="410" text-anchor="start">λ</text>
+<text x="45" y="360" text-anchor="start" class="">同一条螺线</text>
+<text x="45" y="386" text-anchor="start" class="note">一周的轴向升高</text>
+</svg>

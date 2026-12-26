@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 373" role="img" aria-labelledby="title desc">
+<title id="title">滑动螺旋的承压与失稳校核</title>
+<desc id="desc">左图标出有效旋合高度、牙高、牙根宽。右图为压杆的无载轴线和屈曲形态。</desc>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#253f50"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#9d3d2f"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#21685f"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="#9aa8a4" stroke-width="1"/></pattern>
+</defs>
+<style>
+.line,.detail,.axis,.dim,.ghost,.force,.move,.vector,.rule,.return,.leader,.contact{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line,.detail,.dim,.vector,.leader{stroke:#253f50} .line{stroke-width:2.35} .detail,.dim,.leader{stroke-width:1.25}
+.axis{stroke:#596d75;stroke-width:1.25;stroke-dasharray:10 4 2 4} .ghost{stroke:#657a85;stroke-width:1.7;stroke-dasharray:6 4}
+.dim{marker-start:url(#end);marker-end:url(#end)} .vector{stroke-width:2.25;marker-end:url(#end)} .rule{stroke:#b4c4ca;stroke-width:1.15}
+.force{stroke:#9d3d2f;stroke-width:2.5;marker-end:url(#red)} .contact{stroke:#9d3d2f;stroke-width:3.2}
+.move,.return{stroke:#21685f;stroke-width:2.5;marker-end:url(#green)} .return{stroke-dasharray:7 5}
+.paper{fill:#fbfaf6} .part,.fixture,.hatch,.pin,.ball,.emphasis,.index{stroke:#253f50;stroke-width:1.8;stroke-linejoin:round}
+.part{fill:#dce6ed} .fixture{fill:#e6e2d9} .hatch{fill:url(#hatch)} .pin{fill:#fbfaf6} .ball{fill:#f1d9bc} .emphasis{fill:#d2e5dc} .index{fill:#253f50}
+text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1b3648} .head{font-size:20px;font-weight:700} .small{font-size:14px;font-weight:500} .note{font-size:14px;font-weight:500;fill:#435c67}
+.red{fill:#9d3d2f} .green{fill:#21685f} .indextext{fill:#fbfaf6;font-size:14px}
+</style>
+<rect x="0" y="0" width="820" height="373" rx="0" class="paper"/>
+<text x="38" y="43" text-anchor="start" class="head">旋合牙面的投影与牙根</text>
+<text x="437" y="43" text-anchor="start" class="head">长螺杆受压时的稳定性</text>
+<line x1="409" y1="26" x2="409" y2="345" class="rule"/>
+<g transform="translate(38 72)">
+<rect x="45" y="30" width="293" height="42" rx="0" class="hatch"/>
+<path d="M45 72 H68 L81 115 H102 L115 72 H147 L160 115 H181 L194 72 H226 L239 115 H260 L273 72 H338" class="line"/>
+<path d="M45 122 H100 L113 79 H134 L147 122 H179 L192 79 H213 L226 122 H258 L271 79 H292 L305 122 H338 V178 H45Z" class="part"/>
+<line x1="113" y1="79" x2="102" y2="115" class="contact"/>
+<line x1="192" y1="79" x2="181" y2="115" class="contact"/>
+<line x1="271" y1="79" x2="260" y2="115" class="contact"/>
+<path d="M52 179 V205 M289 179 V205" class="detail"/>
+<line x1="52" y1="199" x2="289" y2="199" class="dim"/>
+<text x="170" y="226" text-anchor="middle">有效旋合高度 H</text>
+<path d="M17 79 H59 M17 115 H80" class="detail"/>
+<line x1="21" y1="79" x2="21" y2="115" class="dim"/>
+<text x="1" y="102" text-anchor="start" class="small">h</text>
+<path d="M179 122 V151 M226 122 V151" class="detail"/>
+<line x1="179" y1="146" x2="226" y2="146" class="dim"/>
+<text x="202.5" y="168" text-anchor="middle" class="small">b</text>
+<text x="42" y="262" text-anchor="start" class="note">承压看工作面，剪切与弯曲看牙根</text>
+</g>
+<g transform="translate(436 72)">
+<rect x="103" y="23" width="136" height="19" rx="0" class="hatch"/>
+<rect x="106" y="211" width="128" height="19" rx="0" class="hatch"/>
+<circle cx="172" cy="201" r="8" class="pin"/>
+<line x1="172" y1="43" x2="172" y2="195" class="ghost"/>
+<path d="M172 43 C171 96 259 115 172 195" class="line"/>
+<line x1="172" y1="0" x2="172" y2="53" class="force"/>
+<text x="199" y="16" text-anchor="start" class="red">Fₐ</text>
+<line x1="104" y1="43" x2="71" y2="43" class="detail"/>
+<line x1="104" y1="201" x2="71" y2="201" class="detail"/>
+<line x1="79" y1="43" x2="79" y2="201" class="dim"/>
+<text x="60" y="127" text-anchor="start" class="">L</text>
+<text x="228" y="124" text-anchor="start" class="small">屈曲示意</text>
+<text x="32" y="262" text-anchor="start" class="note">支承改变有效长度，细长压杆先查侧弯</text>
+</g>
+</svg>
