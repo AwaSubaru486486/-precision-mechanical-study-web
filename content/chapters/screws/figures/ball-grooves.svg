@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 396" role="img" aria-labelledby="title desc">
+<title id="title">滚珠丝杠的单圆弧与双圆弧滚道</title>
+<desc id="desc">两个法向截面分别显示接触点、轴向和径向参考。采用分离的圆弧和轮廓线突出滚道结构。</desc>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#253f50"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#9d3d2f"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#21685f"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="#9aa8a4" stroke-width="1"/></pattern>
+</defs>
+<style>
+.line,.detail,.axis,.dim,.ghost,.force,.move,.vector,.rule,.return,.leader,.contact{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line,.detail,.dim,.vector,.leader{stroke:#253f50} .line{stroke-width:2.35} .detail,.dim,.leader{stroke-width:1.25}
+.axis{stroke:#596d75;stroke-width:1.25;stroke-dasharray:10 4 2 4} .ghost{stroke:#657a85;stroke-width:1.7;stroke-dasharray:6 4}
+.dim{marker-start:url(#end);marker-end:url(#end)} .vector{stroke-width:2.25;marker-end:url(#end)} .rule{stroke:#b4c4ca;stroke-width:1.15}
+.force{stroke:#9d3d2f;stroke-width:2.5;marker-end:url(#red)} .contact{stroke:#9d3d2f;stroke-width:3.2}
+.move,.return{stroke:#21685f;stroke-width:2.5;marker-end:url(#green)} .return{stroke-dasharray:7 5}
+.paper{fill:#fbfaf6} .part,.fixture,.hatch,.pin,.ball,.emphasis,.index{stroke:#253f50;stroke-width:1.8;stroke-linejoin:round}
+.part{fill:#dce6ed} .fixture{fill:#e6e2d9} .hatch{fill:url(#hatch)} .pin{fill:#fbfaf6} .ball{fill:#f1d9bc} .emphasis{fill:#d2e5dc} .index{fill:#253f50}
+text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1b3648} .head{font-size:20px;font-weight:700} .small{font-size:14px;font-weight:500} .note{font-size:14px;font-weight:500;fill:#435c67}
+.red{fill:#9d3d2f} .green{fill:#21685f} .indextext{fill:#fbfaf6;font-size:14px}
+</style>
+<rect x="0" y="0" width="820" height="396" rx="0" class="paper"/>
+<line x1="410" y1="31" x2="410" y2="363" class="rule"/>
+<text x="40" y="45" text-anchor="start" class="head">单圆弧滚道</text>
+<text x="438" y="45" text-anchor="start" class="head">双圆弧滚道</text>
+<g transform="translate(43 67)">
+<path d="M27 96 H128 L124 108 A52 52 0 0 1 222 108 L226 96 H317 V22 H27Z" class="fixture"/>
+<path d="M27 150 H125 L128 138 A52 52 0 0 0 226 138 L230 150 H317 V225 H27Z" class="part"/>
+<circle cx="175" cy="123" r="49" class="ball"/>
+<circle cx="175" cy="123" r="3" class="pin"/>
+<line x1="100" y1="198" x2="253" y2="45" class="axis"/>
+<line x1="175" y1="205" x2="175" y2="50" class="ghost"/>
+<line x1="175" y1="176" x2="175" y2="125" class="vector"/>
+<circle cx="140" cy="158" r="4" class="index"/>
+<circle cx="210" cy="88" r="4" class="index"/>
+<text x="42" y="245" text-anchor="start" class="small">丝杠滚道</text>
+<text x="41" y="73" text-anchor="start" class="small">螺母滚道</text>
+<text x="254" y="47" text-anchor="start" class="red small">接触法线</text>
+<text x="189" y="206" text-anchor="start" class="small">径向</text>
+<text x="23" y="285" text-anchor="start" class="note">上下两条沟各以一段圆弧成形</text>
+</g>
+<g transform="translate(440 67)">
+<path d="M27 96 H130 L131 101 A53 53 0 0 1 176 72 A53 53 0 0 1 221 101 L224 96 H317 V22 H27Z" class="fixture"/>
+<path d="M27 150 H127 L131 145 A53 53 0 0 0 176 174 A53 53 0 0 0 221 145 L225 150 H317 V225 H27Z" class="part"/>
+<circle cx="176" cy="123" r="50" class="ball"/>
+<circle cx="176" cy="123" r="3" class="pin"/>
+<line x1="96" y1="203" x2="250" y2="49" class="axis"/>
+<line x1="176" y1="210" x2="176" y2="48" class="ghost"/>
+<circle cx="141" cy="158" r="4" class="index"/>
+<circle cx="211" cy="88" r="4" class="index"/>
+<path d="M176 157 A34 34 0 0 1 153 148" class="detail"/>
+<text x="135" y="184" text-anchor="start" class="red">α</text>
+<line x1="217" y1="209" x2="300" y2="209" class="vector"/>
+<text x="284" y="191" text-anchor="start" class="small">轴向</text>
+<text x="24" y="285" text-anchor="start" class="note">偏心圆弧调节接触位置和角度</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "number": "9-1",
+  "sectionId": "overview",
+  "textbookPages": "教材第 211 页",
+  "publication": "authorized",
+  "statement": [
+    {
+      "type": "text",
+      "text": "螺距与导程有何区别？两者之间又有何关系？"
+    }
+  ],
+  "hints": [
+    {
+      "type": "text",
+      "text": "一个沿轴量相邻牙，一个沿同一条螺线走整圈。先数独立螺旋线。"
+    }
+  ],
+  "solution": [
+    {
+      "type": "text",
+      "text": "在同一轴向直线上，量相邻两牙对应点之间的距离，得到螺距 $P$。跟踪同一条螺旋线绕完一圈，起点与终点的轴向距离是导程 $P_h$。"
+    },
+    {
+      "type": "equation",
+      "tex": "P_h=nP"
+    },
+    {
+      "type": "text",
+      "text": "单线时二者相等，双线和三线时导程分别为螺距的两倍、三倍。例如相邻牙距为 3 mm 的双线螺纹，一圈移动 6 mm。若数到第二条螺线，不能继续把它当第一条螺线来量。"
+    }
+  ]
+}

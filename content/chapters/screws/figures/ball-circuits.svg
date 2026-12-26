@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 444" role="img" aria-labelledby="title desc">
+<title id="title">内循环与外循环的返回路径</title>
+<desc id="desc">上方画单圈内循环反向器跨过牙顶。下方画离开有载滚道的跨圈外循环。闭合路径采用实线承载和虚线返珠。</desc>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#253f50"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#9d3d2f"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9Z" fill="#21685f"/></marker>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2 2 -2 M0 8 8 0 M6 10 10 6" fill="none" stroke="#9aa8a4" stroke-width="1"/></pattern>
+</defs>
+<style>
+.line,.detail,.axis,.dim,.ghost,.force,.move,.vector,.rule,.return,.leader,.contact{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line,.detail,.dim,.vector,.leader{stroke:#253f50} .line{stroke-width:2.35} .detail,.dim,.leader{stroke-width:1.25}
+.axis{stroke:#596d75;stroke-width:1.25;stroke-dasharray:10 4 2 4} .ghost{stroke:#657a85;stroke-width:1.7;stroke-dasharray:6 4}
+.dim{marker-start:url(#end);marker-end:url(#end)} .vector{stroke-width:2.25;marker-end:url(#end)} .rule{stroke:#b4c4ca;stroke-width:1.15}
+.force{stroke:#9d3d2f;stroke-width:2.5;marker-end:url(#red)} .contact{stroke:#9d3d2f;stroke-width:3.2}
+.move,.return{stroke:#21685f;stroke-width:2.5;marker-end:url(#green)} .return{stroke-dasharray:7 5}
+.paper{fill:#fbfaf6} .part,.fixture,.hatch,.pin,.ball,.emphasis,.index{stroke:#253f50;stroke-width:1.8;stroke-linejoin:round}
+.part{fill:#dce6ed} .fixture{fill:#e6e2d9} .hatch{fill:url(#hatch)} .pin{fill:#fbfaf6} .ball{fill:#f1d9bc} .emphasis{fill:#d2e5dc} .index{fill:#253f50}
+text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:#1b3648} .head{font-size:20px;font-weight:700} .small{font-size:14px;font-weight:500} .note{font-size:14px;font-weight:500;fill:#435c67}
+.red{fill:#9d3d2f} .green{fill:#21685f} .indextext{fill:#fbfaf6;font-size:14px}
+</style>
+<rect x="0" y="0" width="820" height="444" rx="0" class="paper"/>
+<text x="34" y="42" text-anchor="start" class="head">内循环 · 一列的局部展开</text>
+<g transform="translate(51 43)">
+<rect x="43" y="25" width="541" height="137" rx="15" class="fixture"/>
+<path d="M147 122 C237 122 369 62 486 63" class="vector"/>
+<path d="M486 63 C533 63 531 125 473 130 H181 C162 130 152 129 147 122" class="return"/>
+<circle cx="176" cy="120" r="7" class="ball"/>
+<circle cx="218" cy="113" r="7" class="ball"/>
+<circle cx="260" cy="104" r="7" class="ball"/>
+<circle cx="302" cy="93" r="7" class="ball"/>
+<circle cx="344" cy="83" r="7" class="ball"/>
+<circle cx="386" cy="74" r="7" class="ball"/>
+<circle cx="428" cy="67" r="7" class="ball"/>
+<line x1="490" y1="120" x2="609" y2="97" class="leader"/>
+<text x="615" y="97" text-anchor="start" class="small">反向器</text>
+<text x="70" y="51" text-anchor="start" class="green small">螺母内 · 跨牙顶返珠</text>
+<text x="222" y="83" text-anchor="start" class="small">有载滚道</text>
+</g>
+<line x1="34" y1="223" x2="789" y2="223" class="rule"/>
+<text x="34" y="258" text-anchor="start" class="head">外循环 · 跨若干圈返回</text>
+<g transform="translate(51 266)">
+<rect x="43" y="29" width="541" height="110" rx="15" class="fixture"/>
+<path d="M124 113 C184 97 229 141 286 111 S368 127 426 102 S472 100 520 83" class="vector"/>
+<path d="M520 83 C571 82 567 16 523 12 H154 C96 12 80 81 124 113" class="return"/>
+<circle cx="151" cy="109" r="7" class="ball"/>
+<circle cx="199" cy="116" r="7" class="ball"/>
+<circle cx="246" cy="122" r="7" class="ball"/>
+<circle cx="294" cy="107" r="7" class="ball"/>
+<circle cx="343" cy="102" r="7" class="ball"/>
+<circle cx="391" cy="110" r="7" class="ball"/>
+<circle cx="439" cy="97" r="7" class="ball"/>
+<circle cx="488" cy="90" r="7" class="ball"/>
+<line x1="535" y1="14" x2="608" y2="14" class="leader"/>
+<text x="613" y="19" text-anchor="start" class="green small">回珠通道</text>
+<text x="615" y="58" text-anchor="start" class="note">离开丝杠滚道</text>
+<text x="222" y="164" text-anchor="start" class="note">滚珠在出口和入口之间完成循环</text>
+</g>
+</svg>
