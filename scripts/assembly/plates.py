@@ -935,6 +935,164 @@ def joint():
         bevel(head, .009)
 
 
+def screw():
+    """Two parallel demonstrators. Both saddles slide on keys below their axes."""
+    base = box((0, 0, .17), (8.84, 3.16, .34), graphite)
+    for x in (-4.10, 4.10):
+        for y in (-1.28, 1.28):
+            bore(base, (x, y, .17), .09, .6)
+            bore(base, (x, y, .34), .18, .18)
+            socket_bolt(x, y, .325)
+            bevel(cylinder((x, y, -.064), .245, .128, graphite), .025)
+    bevel(base, .068)
+    bevel(box((0, -1.591, .17), (7.78, .027, .19), steel), .012)
+    for i in range(-37, 38):
+        h = .127 if i % 5 == 0 else .063
+        box((i/10, -1.607, .25-h/2), (.014, .006, h), graphite)
+
+    def helix(start, y, z, pitch, turns, profile, name):
+        # One axial pitch swept around +X. Share the root seam with the
+        # following turn, so the line drawing contains no stacked rings.
+        sides = 64
+        n = len(profile)-1
+        points, faces = [], []
+        for i in range((turns+1)*sides+1):
+            a = math.tau*i/sides
+            for dx, r in profile[:-1]:
+                points.append((start+pitch*i/sides+dx, y+r*math.cos(a), z+r*math.sin(a)))
+        for i in range(turns*sides):
+            for j in range(n):
+                k = n*i+j
+                edge = k+1 if j+1<n else n*(i+sides)
+                faces.append((k, k+n, edge+n, edge))
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(points, [], faces)
+        mesh.update()
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(obj)
+        mesh.materials.append(steel)
+        for face in mesh.polygons:
+            face.use_smooth = True
+        if name != "Ball race":
+            for edge in mesh.edges:
+                if abs(edge.vertices[0]-edge.vertices[1]) == n:
+                    edge.use_edge_sharp = True
+
+    # The right-hand drive winds through a fixed bronze bush. The left
+    # journal floats axially. Two nuts clamped to one shoe take up play.
+    y, z = -.78, 1.19
+    cylinder((.104, y, z), .196, 7.888, steel, "X", 64)
+    for start, pitch, turns in [(-3.0, .19, 17), (.48, .20, 13)]:
+        flank = .10*math.tan(math.radians(15))
+        w = pitch/4-flank/2
+        helix(start, y, z, pitch, turns,
+              [(-pitch/2, .20), (-w-flank, .20), (-w, .30), (w, .30),
+               (w+flank, .20), (pitch/2, .20)], "Trapezoidal thread")
+    sleeve(.35, y, z, .065, .23, .197, graphite)
+    bevel(box((-.23, y, .417), (5.77, .46, .154), steel), .018)
+    bevel(box((-.62, y, .608), (1.72, 1.06, .228), lapis), .03)
+    bevel(box((-.62, y, .72), (1.17, .52, .12), graphite), .014)
+    for x in (-.93, -.31):
+        sleeve(x, y, z, .56, .445, .302, brass)
+        sleeve(x, y, z, .29, .486, .446, lapis)
+        bevel(box((x, y, 1.671), (.27, .37, .089), steel), .012)
+        socket_bolt(x, y, 1.78)
+    sleeve(-.62, y, z, .058, .45, .306, graphite)
+    for x in (-1.205, -.035):
+        sleeve(x, y, z, .068, .476, .306, steel)
+    for dz in (-.17, .17):
+        cylinder((-.62, y-.465, z+dz), .035, 1.34, steel, "X")
+        for x in (-1.24, 0):
+            bevel(cylinder((x, y-.465, z+dz), .075, .09, brass, "X", 6), .007)
+            bevel(box((x, y-.407, z+dz), (.065, .20, .136), steel), .01)
+    bevel(box((-.62, -1.363, .60), (.14, .16, .22), steel), .014)
+    box((-.62, -1.54, .383), (.036, .28, .085), brass)
+    for x, hole in [(-3.48, .32), (2.98, .434)]:
+        pedestal = box((x, y, .997), (.59, 1.07, 1.314), lapis)
+        bore(pedestal, (x, y, z), hole, .9, "X", 64)
+        bevel(pedestal, .053)
+        for dy in (-.34, .34):
+            socket_bolt(x, y+dy, 1.712)
+        sleeve(x, y, z, .657, hole-.003, .197 if x<0 else .302, brass)
+    sleeve(3.405, y, z, .344, .49, .197, graphite)
+    drum_scale(3.264, y, z, .49, .24)
+    sleeve(3.62, y, z, .10, .514, .197, brass)
+    # Six lightening holes in the wheel web, flanged rim and offset handle.
+    wheel = cylinder((3.835, y, z), .729, .15, lapis, "X", 96)
+    for i in range(6):
+        a = (i+.5)*math.pi/3
+        bore(wheel, (3.835, y+.447*math.cos(a), z+.447*math.sin(a)), .15, .35, "X")
+    bevel(wheel, .015)
+    sleeve(3.835, y, z, .274, .774, .643, steel)
+    sleeve(3.835, y, z, .177, .784, .768, graphite)
+    sleeve(3.859, y, z, .378, .266, .197, brass)
+    bevel(cylinder((4.07, y, z), .176, .076, graphite, "X", 6), .011)
+    cylinder((4.11, y-.351, z+.608), .061, .40, steel, "X")
+    bevel(cylinder((4.232, y-.351, z+.608), .112, .362, brass, "X"), .036)
+
+    # Raised ball screw: the circular groove has a .09 radius. Two independent
+    # return tubes each bridge three leads. A cutaway exposes the helical tracks.
+    y, z = .74, 2.96
+    for x in (-3.56, 3.68):
+        bevel(box((x, y, .46), (1.1, 1.22, .24), steel), .026)
+        for dx in (-.39, .39):
+            socket_bolt(x+dx, y, .65)
+        post = box((x, y, 2.024), (.48, 1.14, 2.888), lapis)
+        bore(post, (x, y, z), .39, .7, "X", 64)
+        subtract(post, bevel(box((x, y, 1.36), (.72, .54, 1.04), graphite), .14))
+        bevel(post, .048)
+        sleeve(x, y, z, .532, .387, .221, steel)
+        for dx in (-.27, .27):
+            sleeve(x+dx, y, z, .07, .33, .221, graphite)
+        socket_bolt(x, y, 3.527)
+    bevel(cylinder((.05, y, z), .22, 7.95, steel, "X", 64), .018)
+    bevel(cylinder((4.109, y, z), .33, .28, brass, "X", 6), .025)
+    arc = [(.09*math.sin(a), .333-.09*math.cos(a))
+           for a in [math.radians(i*8) for i in range(-9, 10)]]
+    helix(-3.04, y, z, .24, 26, [(-.12, arc[0][1]), *arc, (.12, arc[-1][1])], "Ball race")
+    bevel(box((.06, y, 2.065), (6.77, .73, .206), graphite), .026)
+    bevel(box((.06, y, 2.219), (6.77, .49, .102), steel), .018)
+    bevel(box((.80, y, 2.371), (2.51, .82, .202), lapis), .024)
+    sleeve(.8, y, z, .10, .615, .32, brass)
+    for sign in (-1, 1):
+        x = .8+sign*.60
+        nut = cylinder((x, y, z), .536, 1.10, steel, "X", 96)
+        bore(nut, (x, y, z), .403, 1.3, "X", 96)
+        subtract(nut, bevel(box((x, y-.46, z), (.75, .62, .292), graphite), .055))
+        bevel(nut, .014)
+        sleeve(x-sign*.464, y, z, .17, .613, .535, lapis)
+        sleeve(x+sign*.504, y, z, .092, .55, .399, graphite)
+        for dx in (-.24, 0, .24):
+            for j in (-1, 0, 1):
+                a = math.pi+j*.494
+                bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=.079,
+                    location=(x+dx+j*.494*.24/math.tau, y+.322*math.cos(a), z+.322*math.sin(a)))
+                bpy.context.object.data.materials.append(brass)
+                bpy.ops.object.shade_smooth()
+        tube = bpy.data.curves.new("Ball return", "CURVE")
+        tube.dimensions = "3D"
+        tube.bevel_depth, tube.bevel_resolution = .098, 4
+        path = tube.splines.new("POLY")
+        bends = [(-.36, .405)]
+        for side in (-1, 1):
+            for i in range(13):
+                a = (i/12+(side+1)/2)*math.pi/2
+                bends.append((side*.20-.16*math.cos(a), .71+.16*math.sin(a)))
+        bends.append((.36, .405))
+        path.points.add(len(bends)-1)
+        # Index both mouths to the groove at the angular position of the pipe.
+        offset = .12-.24*math.atan2(.8, .6)/math.tau
+        for point, (dx, r) in zip(path.points, bends):
+            point.co = (x+offset+dx, y-.6*r, z+.8*r, 1)
+        pipe = bpy.data.objects.new("Bronze transfer pipe", tube)
+        bpy.context.collection.objects.link(pipe)
+        tube.materials.append(brass)
+        bpy.ops.object.select_all(action="DESELECT")
+        pipe.select_set(True)
+        bpy.context.view_layer.objects.active = pipe
+        bpy.ops.object.convert(target="MESH")
+
+
 direction = Vector((8, -15, 8)).normalized()
 camera_data = bpy.data.cameras.new("Axonometric")
 camera = bpy.data.objects.new("Camera", camera_data)
@@ -1031,6 +1189,7 @@ models = {
     belt: (0, 0, 2.10),
     guideway: (0, 0, 1.97),
     joint: (0, 0, 1.85),
+    screw: (0, 0, 1.96),
 }
 parser = argparse.ArgumentParser(prog="plates.py")
 parser.add_argument("mode", nargs="?", choices=["plate", "orbit"], default="plate")
